@@ -254,16 +254,23 @@ class TemplateTagTests(SimpleTestCase):
 
 class DocsSiteTests(SimpleTestCase):
     def test_pages(self):
-        for name in ("home", "index", "components", "patterns", "templates", "tokens", "icons", "catalogue-json"):
+        for name in ("index", "components", "patterns", "templates", "tokens", "icons", "catalogue-json"):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(f"orca:{name}")).status_code, 200)
+
+    def test_root_opens_the_first_guide_page(self):
+        """There is no overview page: the site root redirects to Installation, and no page links to an Overview."""
+        res = self.client.get(reverse("orca:home"))
+        self.assertRedirects(res, reverse("orca:guide", args=["installation"]))
+        html = self.client.get(reverse("orca:guide", args=["usage"])).content.decode()
+        self.assertNotIn(">Overview<", html)
 
     def test_every_docs_page_is_a_blog_page(self):
         """Docs pages use the Blog page template: title, introduction, version and last update, a reading column and "On this page"."""
         from orca import __released__, __version__
         from orca.views import GUIDE
 
-        urls = [reverse(f"orca:{n}") for n in ("home", "index", "components", "patterns", "templates", "tokens", "icons")]
+        urls = [reverse(f"orca:{n}") for n in ("index", "components", "patterns", "templates", "tokens", "icons")]
         urls += [reverse("orca:guide", args=[slug]) for slug, _, _ in GUIDE] + [reverse("orca:element", args=["button"])]
         for url in urls:
             with self.subTest(url=url):
@@ -287,7 +294,7 @@ class DocsSiteTests(SimpleTestCase):
         self.assertNotIn("Version", bare, "meta shows only what the page passes")
 
     def test_nav_tree_parents_have_icons_and_a_chevron_at_the_end(self):
-        html = self.client.get(reverse("orca:home")).content.decode()
+        html = self.client.get(reverse("orca:guide", args=["installation"])).content.decode()
         tree = html[html.index('id="orca-docs-tree"'):]
         for summary in re.findall(r"<summary>(.*?)</summary>", tree[:tree.index("</nav>")], re.S):
             self.assertTrue(summary.endswith("</svg></span>") and summary.count('class="orca-chevron"') == 1, summary[:80])
@@ -332,6 +339,7 @@ class DocsSiteTests(SimpleTestCase):
             index = (root / "index.html").read_text()
             self.assertNotIn("<!doctype", index.lower())
             self.assertIn("<title>", index)
+            self.assertIn('href="guide-installation.html"', index, "the root page leads to the first guide page")
             broken = []
             for page in root.glob("*.html"):
                 html = page.read_text()
@@ -353,7 +361,7 @@ class DocsSiteTests(SimpleTestCase):
         own = [str(p) for p in templates.rglob("*.html") if re.search(r'class="(?:[^"]* )?docs-', p.read_text())]
         self.assertEqual(own, [], "docs pages use ORCA classes, not docs-* ones")
         self.assertEqual(list((ROOT / "orca/static/orca/css").glob("docs*.css")), [])
-        for url in (reverse("orca:home"), reverse("orca:index"), reverse("orca:element", args=["button"])):
+        for url in (reverse("orca:guide", args=["installation"]), reverse("orca:index"), reverse("orca:element", args=["button"])):
             html = self.client.get(url).content.decode()
             self.assertNotIn("docs.css", html)
             self.assertIn('class="orca-topbar"', html)

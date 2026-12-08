@@ -7,7 +7,7 @@ the code. Serve it with ``path("orca/", include("orca.urls"))``; export it as st
 
 from __future__ import annotations
 
-from django.http import Http404, JsonResponse
+from django.http import Http404, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.template import Context, Template, TemplateSyntaxError
 from django.urls import reverse
@@ -93,8 +93,9 @@ def _stats() -> dict:
 
 
 def home(request):
+    """The site has no landing page of its own: the root opens the first guide page."""
     _guard()
-    return render(request, "orca/docs/home.html", _ctx("home", title="Overview", stats=_stats(), reading_time=5))
+    return HttpResponseRedirect(reverse("orca:guide", args=[GUIDE[0][0]]))
 
 
 LEVEL_INTROS = {
@@ -156,7 +157,7 @@ def guide(request, slug):
     _guard()
     if slug not in GUIDE_TITLES:
         raise Http404(f"No guide page {slug!r}")
-    extra = {"title": GUIDE_TITLES[slug], "kicker": "Guide", "slug": slug, "breadcrumbs": [("Overview", reverse("orca:home")), ("Guide", "")]}
+    extra = {"title": GUIDE_TITLES[slug], "kicker": "Guide", "slug": slug}
     if slug == "brand-and-themes":
         extra.update(brand_tokens=tokens.BRAND_TOKENS, brand=compute_brand())
     if slug == "brand-generator":

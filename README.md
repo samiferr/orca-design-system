@@ -71,8 +71,8 @@ ORCA = {
 
 ## Documentation website
 
-The documentation website is generated from the package itself: an overview, nine guide pages (installation, usage,
-brand and themes, AI agents, principles, accessibility, localization, tooling, roadmap), one page per element with
+The documentation website is generated from the package itself: ten guide pages (installation, usage,
+brand and themes, brand generator, AI agents, principles, accessibility, localization, tooling, roadmap), one page per element with
 live examples, and the token and icon references.
 
 ```python

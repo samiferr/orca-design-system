@@ -6,7 +6,7 @@
 {% block extra_head %}<meta name="description" content="{% block description %}ORCA is a Django design system where every element documents when and how to use it, for developers and AI coding agents.{% endblock %}">
   <script src="{% static 'orca/js/docs.js' %}" defer></script>{% endblock %}
 
-{% block brand %}{% url 'orca:home' as home_url %}{% orca_logo href=home_url %}<span class="orca-badge orca-badge--grey">v{{ version }}</span>{% endblock %}
+{% block brand %}{% url 'orca:guide' 'installation' as home_url %}{% orca_logo href=home_url %}<span class="orca-badge orca-badge--grey">v{{ version }}</span>{% endblock %}
 {% block top_bar_end %}<nav aria-label="Main"><ul class="orca-topnav">
   <li><a href="{% url 'orca:guide' 'installation' %}"{% if page|slice:":6" == "guide-" %} aria-current="page"{% endif %}>Guide</a></li>
   {% for lvl in levels %}<li><a href="{% url lvl.url %}"{% if page == lvl.title|lower or el.level == lvl.key %} aria-current="page"{% endif %}>{{ lvl.title }}</a></li>{% endfor %}
@@ -23,7 +23,6 @@
   <p class="orca-sr-only" id="orca-docs-tree-status" role="status"></p>
   <ul class="orca-nav-tree" id="orca-docs-tree">
     <li><details open><summary>{% icon "book" %}Get started<span class="orca-chevron">{% icon "chevron-down" size="xs" %}</span></summary><ul>
-      <li><a href="{% url 'orca:home' %}"{% if page == "home" %} aria-current="page"{% endif %}>Overview</a></li>
       {% for slug, guide_title, icon_name in guide_nav %}<li><a href="{% url 'orca:guide' slug %}"{% if page == "guide-"|add:slug %} aria-current="page"{% endif %}>{{ guide_title }}</a></li>{% endfor %}
     </ul></details></li>
     {% for lvl in levels %}<li><details{% if el.level == lvl.key or page == lvl.title|lower %} open{% endif %}><summary>{% icon lvl.icon %}{{ lvl.title }}<span class="orca-count orca-count--neutral">{{ lvl.count }}</span><span class="orca-chevron">{% icon "chevron-down" size="xs" %}</span></summary><ul>

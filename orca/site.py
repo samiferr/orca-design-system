@@ -67,6 +67,12 @@ def _rewrite(html: str, mapping: dict[str, str], static_url: str, used_static: s
     return "".join(part if _PRE.fullmatch(part) else _LINK.sub(repl, part) for part in _PRE.split(html))
 
 
+def _redirect_page(target: str) -> str:
+    """index.html for hosts that open the site root: a link, plus a script, that leads to ``target``. Valid as a fragment."""
+    return (f'<title>ORCA design system</title>\n<p>Opening <a href="{target}">the ORCA documentation</a>.</p>\n'
+            f'<script>location.replace("{target}");</script>\n')
+
+
 def export(out_dir: str | Path, fragment_index: bool = False) -> list[Path]:
     """Render every page into ``out_dir``. Returns the files written.
 
@@ -85,6 +91,12 @@ def export(out_dir: str | Path, fragment_index: bool = False) -> list[Path]:
 
     for url, name in mapping.items():
         res = client.get(url)
+        if res.status_code in (301, 302) and name == "index.html" and res["Location"] in mapping:
+            # The site root has no page of its own: index.html sends the reader to the page it redirects to.
+            body = _redirect_page(mapping[res["Location"]])
+            (out / name).write_text(body, encoding="utf-8")
+            written.append(out / name)
+            continue
         if res.status_code != 200:
             raise RuntimeError(f"{url} answered {res.status_code}; the export stopped.")
         body = res.content.decode("utf-8")
