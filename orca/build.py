@@ -64,7 +64,7 @@ def catalogue_markdown() -> dict[Path, str]:
 
     files = {}
     for level in registry.RELEASED_LEVELS:
-        folder = DOCS_DIR / registry.LEVEL_TITLES[level].lower()
+        folder = DOCS_DIR / registry.LEVEL_TITLES[level].lower().replace(" ", "-")
         files[folder / "README.md"] = index_markdown(level)
         for category in registry.categories(level):
             parts = [f"# {category.title}\n", category.intro + "\n"]

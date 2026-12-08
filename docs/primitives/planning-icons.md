@@ -4,7 +4,7 @@ Time and scheduling icons, on the same 16px grid as the rest of the set.
 
 ## Planning icons
 
-`id: planning-icons` · level: primitive · source: ORCA
+`id: planning-icons` · level: primitives · source: ORCA
 
 calendar, clock, repeat, bell (notifications), alarm, timer, hourglass, flag, pin, calendar-plus, today.
 

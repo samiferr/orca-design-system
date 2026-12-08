@@ -44,6 +44,23 @@ generic("generic-detail", "Generic detail template", "orca/generic/detail.html",
         ["Generic detail template", "Detail page"], APP_BLOCKS + ["detail_actions", "detail", "detail_extra"],
         APP_CONTEXT + ["`object`, `fields`, `update_url`, `delete_url`."])
 
+generic("profile-page", "User profile template", "orca/generic/profile.html",
+        "A person's profile page: name and role as the title, avatar and contact details at the side, "
+        "and tabs for their details and recent activity. Edit profile sits in the page actions.",
+        "People look for a person's contact details first, so they stand apart from the longer details (Practical UI L01, Von Restorff effect); "
+        "tabs keep details and activity on one page without a long scroll (Miller's law), and the same layout for every person makes profiles familiar (Jakob's law).",
+        ["The signed-in user's own profile (My account).", "A colleague's or customer's page in a people directory."],
+        ["Point a `DetailView` (or a `TemplateView` for the signed-in user) at the template and pass `profile`, `details` and `activity`.",
+         "Add tabs with `extra_tabs` and `extra_panels`; replace the side panel with `profile_summary`, or a tab's content with `profile_details` or `profile_activity`."],
+        ["L01", "jakob", "miller", "restorff"], ["app-shell", "key-value-list", "tab-bar", "timeline-item"],
+        [],
+        APP_BLOCKS + ["profile_actions", "profile_summary", "profile_tabs", "profile_details", "profile_activity", "extra_tabs", "extra_panels", "profile_extra"],
+        APP_CONTEXT + ["`profile`: `{\"name\", \"role\", \"email\", \"avatar_url\"}` (any object with those attributes works, a user model included).",
+                       "`contact`: `[{\"label\", \"value\"}]` shown under the avatar (phone, location, time zone).",
+                       "`details`: `[{\"label\", \"value\"}]` for the Details tab; an empty value shows *Not set*.",
+                       "`activity`: `[{\"text\", \"when\", \"datetime\", \"detail\"}]`, newest first.", "`update_url`: shows Edit profile."],
+        avoid=["Settings with many options: use the settings panel and a form page instead of growing the profile."])
+
 generic("generic-form", "Generic form template", "orca/generic/form.html",
         "A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel.",
         "One column is the fastest form to fill (Practical UI R01); the error summary and inline errors from `orca_form_errors` and `orca_field` "

@@ -4,7 +4,7 @@ One icon set, 16px, single ink in currentColor. Icons support words and never re
 
 ## Icon
 
-`id: icon` · level: primitive · source: Tangerine
+`id: icon` · level: primitives · source: Tangerine
 
 An inline SVG glyph from the ORCA set, sized by token and coloured like its text.
 
@@ -88,7 +88,7 @@ A small picture that stands for an object or action, such as a magnifier for sea
 
 ## Status icon
 
-`id: status-icon` · level: primitive · source: Tangerine
+`id: status-icon` · level: primitives · source: Tangerine
 
 The four status glyphs (success, warning, error, info), each a distinct shape in its status colour.
 
@@ -168,7 +168,7 @@ A symbol that shows state, such as success, warning, error or information. Each 
 
 ## Icon set
 
-`id: icon-set` · level: primitive · source: Tangerine
+`id: icon-set` · level: primitives · source: Tangerine
 
 The named glyphs: 106 from Vanilla (via Tangerine) plus ORCA glyphs for ideas Vanilla lacks.
 

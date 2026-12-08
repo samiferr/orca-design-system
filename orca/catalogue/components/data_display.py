@@ -21,7 +21,7 @@ add(Component(
          "Make the whole card a link (`<a class=\"orca-stat-card\">`) when it leads to the detail."],
     classes=[".orca-stat-card", ".orca-stat-card__head", ".orca-stat-card__icon", ".orca-stat-card__foot"],
     laws=["restorff", "miller", "W11"],
-    uses=["stat-label", "delta", "icon", "sparkline"],
+    uses=["stat-label", "delta", "icon"],
     examples=[("Stat cards", """<div class="orca-card-grid" style="grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr))">
   <div class="orca-stat-card"><div class="orca-stat-card__head"><span class="orca-stat-card__icon" aria-hidden="true">{% icon "user" %}</span><p class="orca-stat-label">Visitors today</p></div><p class="orca-stat-value">12,480</p><div class="orca-stat-card__foot"><span class="orca-delta orca-delta--up">{% icon "arrow-up" size="xs" %}+8%</span>vs last Friday</div>{% orca_sparkline "820,940,1200,1100,1480,1620,1540" "Visitors per hour today, rising" %}</div>
   <a class="orca-stat-card" href="#"><div class="orca-stat-card__head"><span class="orca-stat-card__icon" aria-hidden="true">{% icon "home" %}</span><p class="orca-stat-label">Inside now</p></div><p class="orca-stat-value">1,204</p><div class="orca-stat-card__foot">of 1,500 capacity</div></a>

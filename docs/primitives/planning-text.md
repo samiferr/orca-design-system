@@ -4,7 +4,7 @@ How dates, times and durations are written: machine-readable (`<time datetime>`)
 
 ## Day number
 
-`id: day-number` · level: primitive · source: ORCA
+`id: day-number` · level: primitives · source: ORCA
 
 The day of the month in a calendar cell or date badge.
 
@@ -59,7 +59,7 @@ The number of the day within a month, shown in a calendar cell or date badge, su
 
 ## Weekday name
 
-`id: weekday-name` · level: primitive · source: ORCA
+`id: weekday-name` · level: primitives · source: ORCA
 
 The day of the week as a short uppercase label or a full word.
 
@@ -119,7 +119,7 @@ The name of a day of the week, short in column headers (Mon) or in full in lists
 
 ## Month name
 
-`id: month-name` · level: primitive · source: ORCA
+`id: month-name` · level: primitives · source: ORCA
 
 The month, with its year, heading a calendar or group of agenda items.
 
@@ -178,7 +178,7 @@ The name of a month, often with its year, used as a heading for a calendar or a 
 
 ## Year label
 
-`id: year-label` · level: primitive · source: ORCA
+`id: year-label` · level: primitives · source: ORCA
 
 The year, muted, beside a month or in a year view.
 
@@ -233,7 +233,7 @@ The year shown as a small, quiet label next to a month or as the heading of a ye
 
 ## Week number
 
-`id: week-number` · level: primitive · source: ORCA
+`id: week-number` · level: primitives · source: ORCA
 
 The ISO week number, labelled.
 
@@ -289,7 +289,7 @@ The number of a week within the year, such as W45. Some regions and teams plan b
 
 ## Time label
 
-`id: time-label` · level: primitive · source: ORCA
+`id: time-label` · level: primitives · source: ORCA
 
 A clock time in the reader's 12- or 24-hour convention.
 
@@ -347,7 +347,7 @@ A time of day written as text, such as 08:30 or 8:30 AM, in the format the reade
 
 ## Date label
 
-`id: date-label` · level: primitive · source: ORCA
+`id: date-label` · level: primitives · source: ORCA
 
 A date written for people: '6 November 2026', 'Fri 6 Nov'.
 
@@ -405,7 +405,7 @@ A date written out for people to read, such as 6 November 2026 or Fri 6 Nov.
 
 ## Relative time label
 
-`id: relative-time` · level: primitive · source: ORCA
+`id: relative-time` · level: primitives · source: ORCA
 
 '2 minutes ago', 'in 3 days', with the exact time on hover and for screen readers.
 
@@ -465,7 +465,7 @@ A time written as how long ago or from now it is, such as '2 minutes ago' or 'in
 
 ## Timezone label
 
-`id: timezone-label` · level: primitive · source: ORCA
+`id: timezone-label` · level: primitives · source: ORCA
 
 A small outlined timezone abbreviation, with the full zone in its title.
 
@@ -522,7 +522,7 @@ A short label, such as CET or UTC+1, that tells readers which timezone a time is
 
 ## Duration label
 
-`id: duration-label` · level: primitive · source: ORCA
+`id: duration-label` · level: primitives · source: ORCA
 
 A length of time: '45 min', '1 h 30 min', '3 d'.
 
@@ -577,7 +577,7 @@ A length of time written in short form, such as 45 min, 1 h 30 min or 3 d.
 
 ## Countdown label
 
-`id: countdown-label` · level: primitive · source: ORCA
+`id: countdown-label` · level: primitives · source: ORCA
 
 Time left until a moment, updating live.
 

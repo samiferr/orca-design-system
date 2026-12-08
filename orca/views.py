@@ -7,7 +7,7 @@ the code. Serve it with ``path("orca/", include("orca.urls"))``; export it as st
 
 from __future__ import annotations
 
-from django.http import Http404, HttpResponseRedirect, JsonResponse
+from django.http import Http404, HttpResponsePermanentRedirect, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.template import Context, Template, TemplateSyntaxError
 from django.urls import reverse
@@ -17,6 +17,7 @@ from django.utils.safestring import mark_safe
 from . import __released__, __version__, icons, javascript as js_reference, tokens
 from .catalogue import registry
 from .catalogue.format import format_example
+from .catalogue import levels
 from .catalogue.guide import LEVELS
 from .conf import DARK_GROUNDS, LIGHT_GROUNDS, PAPER_GROUNDS, compute_brand, docs_enabled
 from .samples import SAMPLE
@@ -30,7 +31,7 @@ PRELUDE = "{% load orca static %}"
 # Guide pages, in reading order: (slug, title, one-line summary)
 GUIDE = [
     ("installation", "Installation", "Install the package, add the app and load ORCA in your base template."),
-    ("usage", "Usage", "The parts ORCA is made of, from primitives to whole screens, and when to use each."),
+    ("usage", "Usage", "The four levels of ORCA, from primitives to ready-made page templates, and how to build a screen with them."),
     ("brand-and-themes", "Brand and themes", "The brand tokens a project may change, and the light, dark and paper themes."),
     ("brand-generator", "Brand generator", "Try a brand colour, theme and density on this page, then copy the ORCA settings into your project."),
     ("ai-agents", "For AI agents", "How coding agents look elements up, the hard rules they follow and how their output is checked."),
@@ -38,13 +39,13 @@ GUIDE = [
     ("accessibility", "Accessibility", "Contrast, focus, touch targets, motion and markup commitments, and how they are tested."),
     ("localization", "Localization", "Translation, right-to-left layouts, text expansion, dates, times and numbers."),
     ("tooling", "Tooling", "Command line, lint, system checks, the build and the static documentation export."),
-    ("roadmap", "Levels and roadmap", "The five ORCA levels, each a group of the one before, and what each release delivers."),
+    ("roadmap", "Levels and roadmap", "The four ORCA levels, what puts an element in each, and what each release delivered."),
 ]
 GUIDE_TITLES = {slug: title for slug, title, _ in GUIDE}
 # Icons of the documentation sidebar (shown alone when it is collapsed to a rail).
 GUIDE_ICONS = {"installation": "repository", "usage": "code", "brand-and-themes": "sun", "brand-generator": "settings", "ai-agents": "generative-ai",
                "principles": "book", "accessibility": "show", "localization": "website", "tooling": "devtools", "roadmap": "map"}
-LEVEL_ICONS = {"primitive": "grid", "component": "cluster-host", "pattern": "blueprint", "template": "folder"}
+LEVEL_ICONS = {"primitive": "grid", "simple": "cluster-host", "complex": "blueprint", "template": "folder"}
 
 
 # Live examples of the Usage guide page: (key, title, template). Rendered with ORCA's tags, shown with their code.
@@ -54,38 +55,12 @@ USAGE_EXAMPLES = [
   <button class="orca-button" type="button">Cancel</button>
   <span class="orca-badge orca-badge--subtle orca-badge--positive">{% icon "success" %}Online</span>
 </div>"""),
-    ("components", "A form field", """<div class="orca-field" style="max-width: 24rem">
+    ("simple", "A form field", """<div class="orca-field" style="max-width: 24rem">
   <label class="orca-label" for="usage-email">Email address</label>
   <p class="orca-help" id="usage-email-help">We send the monthly report here.</p>
   <input class="orca-input" id="usage-email" name="email" type="email" autocomplete="email" aria-describedby="usage-email-help">
 </div>"""),
-    ("profile", "Profile page content", """<div class="orca-vstack">
-  <div class="orca-person">
-    <span class="orca-avatar" aria-hidden="true">AL</span>
-    <span class="orca-person__text">
-      <span class="orca-person__name">Ada Lovelace</span>
-      <span class="orca-person__role">Site manager, North building</span>
-    </span>
-    <a class="orca-icon-button" href="#" aria-label="Email Ada Lovelace">{% icon "mail" %}</a>
-  </div>
-  <div class="orca-tabs">
-    <div class="orca-tabs__list" role="tablist" aria-label="Profile" data-orca-tabs>
-      <button class="orca-tab" role="tab" type="button" id="usage-pt-1" aria-controls="usage-pp-1" aria-selected="true">Details</button>
-      <button class="orca-tab" role="tab" type="button" id="usage-pt-2" aria-controls="usage-pp-2" aria-selected="false">Activity</button>
-    </div>
-    <div class="orca-tabs__panel" role="tabpanel" id="usage-pp-1" aria-labelledby="usage-pt-1" tabindex="0">
-      <dl class="orca-kv" style="max-width: 30rem">
-        <div><dt>Email</dt><dd>ada@acme.com</dd></div>
-        <div><dt>Role</dt><dd>Site manager</dd></div>
-        <div><dt>Time zone</dt><dd>Europe/London</dd></div>
-        <div><dt>Phone</dt><dd class="orca-muted">Not set</dd></div>
-      </dl>
-    </div>
-    <div class="orca-tabs__panel" role="tabpanel" id="usage-pp-2" aria-labelledby="usage-pt-2" tabindex="0" hidden>
-      <p class="orca-p">Signed in 2 hours ago from London.</p>
-    </div>
-  </div>
-</div>"""),
+    ("complex", "A chart drawn from Python data", """{% orca_chart "bar" sample.by_entrance title="Visitors by entrance" subtitle="Today" %}"""),
     ("own_component", "A component of your own: a usage meter", """<div class="orca-stack" style="max-width: 20rem">
   <div class="orca-row" style="justify-content: space-between">
     <span id="usage-meter-label">Uploads this month</span>
@@ -116,7 +91,10 @@ def _guard():
         raise Http404("The ORCA documentation is disabled (ORCA['DOCS_ENABLED'] = False).")
 
 
-LEVEL_URLS = {"primitive": "orca:index", "component": "orca:components", "pattern": "orca:patterns", "template": "orca:templates"}
+# How the ORCA guide (the inventory ORCA was built from) names its parts. They predate the four levels.
+GUIDE_PARTS = {"primitive": "Primitives", "component": "Components", "pattern": "Patterns", "template": "Templates"}
+
+LEVEL_URLS = {"primitive": "orca:index", "simple": "orca:simple", "complex": "orca:complex", "template": "orca:templates"}
 
 
 def _levels() -> list[dict]:
@@ -137,8 +115,8 @@ def _stats() -> dict:
     return {
         "elements": len(els),
         "primitives": len(registry.all_elements("primitive")),
-        "components": len(registry.all_elements("component")),
-        "patterns": len(registry.all_elements("pattern")),
+        "simple": len(registry.all_elements("simple")),
+        "complex": len(registry.all_elements("complex")),
         "templates": len(registry.all_elements("template")),
         "guide_items": sum(len(v) for lvl in LEVELS.values() for v in lvl.values()),
         "categories": len(registry.categories()),
@@ -155,10 +133,10 @@ def home(request):
 
 
 LEVEL_INTROS = {
-    "primitive": "The smallest building blocks and the base styles every other level uses. Break one down further and it stops being useful.",
-    "component": "Small groups of primitives that work as one unit and do one job. Each can be reused on its own and appears inside many patterns.",
-    "pattern": "Components combined into larger sections that recur across an interface: page frames, data tables, forms, charts, calendars, schedulers and planning boards. The complex ones are built from your data with one template tag.",
-    "template": "Whole-page Django templates you extend: layouts, generic CRUD and parent-child templates for class-based views, page-type skeletons, the structural layouts they use, and the named blocks (slots) you fill. Each has a live preview with placeholder content.",
+    "primitive": "The basic elements: buttons, inputs, badges, text, icons, and the colour, type and spacing styles everything else uses. Break one down further and it stops being useful.",
+    "simple": "Built from primitives with HTML and CSS alone: layouts, form fields, lists, cards, alerts, headers. Copy the markup, change the content. Nothing to wire up.",
+    "complex": "Components that need JavaScript and backend code: menus, dialogs, pickers, data tables, charts, calendars, schedulers and planning boards. Each says what orca.js does for it and what your Python passes in, usually through one template tag.",
+    "template": "Ready-to-use Django templates for whole pages: the base layouts, a user profile, list, detail and form views, a dashboard and more. Extend one, fill its blocks, and point a view at it. Each has a live preview with placeholder content.",
 }
 
 
@@ -175,16 +153,22 @@ def primitives(request):
     return level_index(request, "primitive")
 
 
-def components(request):
-    return level_index(request, "component")
+def simple_components(request):
+    return level_index(request, "simple")
 
 
-def patterns(request):
-    return level_index(request, "pattern")
+def complex_components(request):
+    return level_index(request, "complex")
 
 
 def templates(request):
     return level_index(request, "template")
+
+
+def moved(request, to):
+    """Addresses from before the four levels (components/, patterns/, templates/) lead to their new pages."""
+    _guard()
+    return HttpResponsePermanentRedirect(reverse(to))
 
 
 def template_preview(request, element_id):
@@ -227,8 +211,8 @@ def guide(request, slug):
                        "next": lv.key not in registry.RELEASED_LEVELS and (i == 0 or registry.LEVEL_DEFS[i - 1].key in registry.RELEASED_LEVELS)}
                       for i, lv in enumerate(registry.LEVEL_DEFS)]
         extra.update(stats=_stats(), level_defs=level_defs,
-                     coverage=[(registry.LEVEL_TITLES[lvl], [(s, len(items)) for s, items in LEVELS[lvl].items()])
-                               for lvl in registry.RELEASED_LEVELS])
+                     coverage=[(GUIDE_PARTS[part], [(s, len(items)) for s, items in sections.items()])
+                               for part, sections in LEVELS.items()])
     if slug == "tooling":
         extra.update(stats=_stats())
     if slug == "usage":
@@ -258,7 +242,8 @@ def element(request, element_id):
     category = next(c for c in registry.categories() if c.key == el.category)
     level_url = reverse(LEVEL_URLS.get(el.level, "orca:index"))
     return render(request, "orca/docs/element.html", _ctx(
-        el.id, el=el, examples=examples, related=related, uses=uses, used_by=used_by, title=el.name,
+        el.id, el=el, examples=examples, related=related, uses=uses, used_by=used_by, title=el.name, needs=levels.needs(el),
+        level_title=registry.LEVEL_TITLES[el.level], level_url=level_url,
         kicker=f"{registry.LEVEL_TITLES[el.level]} · {category.title}",
         breadcrumbs=[(registry.LEVEL_TITLES[el.level], level_url), (category.title, f"{level_url}#cat-{category.key}")],
     ))

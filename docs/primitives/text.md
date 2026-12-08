@@ -4,7 +4,7 @@ Text styles with a fixed role. Choose by what the text is (a page title, a stat 
 
 ## Heading (h1–h6)
 
-`id: heading` · level: primitive · source: Tangerine
+`id: heading` · level: primitives · source: Tangerine
 
 Headings h1 to h6, plus a display style for marketing pages.
 
@@ -74,7 +74,7 @@ Headings are titles that label each part of a page, from the main title (h1) dow
 
 ## Page title
 
-`id: page-title` · level: primitive · source: Tangerine
+`id: page-title` · level: primitives · source: Tangerine
 
 The one title that names the page.
 
@@ -145,7 +145,7 @@ The page title is the main heading of a page. It tells people which page or item
 
 ## Page subtitle
 
-`id: page-subtitle` · level: primitive · source: Tangerine
+`id: page-subtitle` · level: primitives · source: Tangerine
 
 One sentence under the page title saying what the page is for.
 
@@ -204,7 +204,7 @@ A page subtitle is one short sentence under the page title. It explains what the
 
 ## Section title
 
-`id: section-title` · level: primitive · source: Tangerine
+`id: section-title` · level: primitives · source: Tangerine
 
 Title of a section in a page: a group of panels or part of a long form.
 
@@ -261,7 +261,7 @@ A section title heads a group of related content on a page, such as a set of pan
 
 ## Panel title
 
-`id: panel-title` · level: primitive · source: Tangerine
+`id: panel-title` · level: primitives · source: Tangerine
 
 Title at the top of a panel or card group.
 
@@ -319,7 +319,7 @@ A panel title is the heading of a boxed block of content, such as a card, table 
 
 ## Alert title
 
-`id: alert-title` · level: primitive · source: Tangerine
+`id: alert-title` · level: primitives · source: Tangerine
 
 Bold first line of an alert, callout or notification, stating what happened.
 
@@ -373,7 +373,7 @@ An alert title is the bold first line of a message box. It states plainly what h
 
 ## Paragraph
 
-`id: paragraph` · level: primitive · source: Tangerine
+`id: paragraph` · level: primitives · source: Tangerine
 
 Running text at 16/24 with a 70-character measure.
 
@@ -431,7 +431,7 @@ A paragraph is a block of running text. It carries explanations and descriptions
 
 ## Text link
 
-`id: text-link` · level: primitive · source: Tangerine
+`id: text-link` · level: primitives · source: Tangerine
 
 An underlined, accent-coloured link in text.
 
@@ -500,7 +500,7 @@ A text link is clickable text that takes the reader to another page, file or pla
 
 ## Muted text
 
-`id: muted-text` · level: primitive · source: Tangerine
+`id: muted-text` · level: primitives · source: Tangerine
 
 Secondary text in `--orca-text-muted` (60% ink, still 4.5:1).
 
@@ -556,7 +556,7 @@ Muted text is secondary text shown in a softer colour so the main content stands
 
 ## Small text
 
-`id: small-text` · level: primitive · source: Tangerine
+`id: small-text` · level: primitives · source: Tangerine
 
 14/20 detail text for help, meta and timestamps.
 
@@ -612,7 +612,7 @@ Small text is a smaller type size for supporting information such as help, capti
 
 ## Tabular number
 
-`id: tabular-number` · level: primitive · source: Tangerine
+`id: tabular-number` · level: primitives · source: Tangerine
 
 Equal-width digits that line up in columns and do not shift when numbers update.
 
@@ -663,7 +663,7 @@ Tabular numbers use digits of equal width, so figures line up in columns and do 
 
 ## Keyboard key
 
-`id: kbd` · level: primitive · source: Tangerine
+`id: kbd` · level: primitives · source: Tangerine
 
 A key or shortcut the person presses.
 
@@ -720,7 +720,7 @@ A keyboard key element shows a key or key combination in a key-like shape, so re
 
 ## Stat label
 
-`id: stat-label` · level: primitive · source: Tangerine
+`id: stat-label` · level: primitives · source: Tangerine
 
 The name of a measured value, shown above it.
 
@@ -781,7 +781,7 @@ A stat label is the short name of a measured value, shown with the number so rea
 
 ## Stat value
 
-`id: stat-value` · level: primitive · source: Tangerine
+`id: stat-value` · level: primitives · source: Tangerine
 
 The large tabular number a KPI tile exists to show.
 
@@ -848,7 +848,7 @@ A stat value is a large number that shows one key measurement. It is the main th
 
 ## Delta (up, down, flat)
 
-`id: delta` · level: primitive · source: ORCA
+`id: delta` · level: primitives · source: ORCA
 
 Change against a reference: arrow, signed value, colour, and the reference in words.
 
@@ -926,7 +926,7 @@ A delta shows how a value changed compared with an earlier period or a target, u
 
 ## Code text
 
-`id: code-text` · level: primitive · source: Tangerine
+`id: code-text` · level: primitives · source: Tangerine
 
 Inline code, identifiers, file names and values the person may copy.
 
@@ -979,7 +979,7 @@ Code text shows short technical values in a monospace font, so they stand out fr
 
 ## Card kicker
 
-`id: card-kicker` · level: primitive · source: Tangerine
+`id: card-kicker` · level: primitives · source: Tangerine
 
 A short uppercase category label above a card title.
 
@@ -1042,7 +1042,7 @@ A card kicker is a short label above a card title that names the card's category
 
 ## Card title
 
-`id: card-title` · level: primitive · source: Tangerine
+`id: card-title` · level: primitives · source: Tangerine
 
 The name of the object a card represents.
 
@@ -1097,7 +1097,7 @@ A card title is the name of the item a card stands for. It is the first thing pe
 
 ## Card meta
 
-`id: card-meta` · level: primitive · source: Tangerine
+`id: card-meta` · level: primitives · source: Tangerine
 
 Secondary facts under a card title, separated by middle dots.
 
@@ -1150,7 +1150,7 @@ Card meta is a line of small secondary facts under a card title, such as type, d
 
 ## Dialog title
 
-`id: dialog-title` · level: primitive · source: Tangerine
+`id: dialog-title` · level: primitives · source: Tangerine
 
 The question or statement a dialog or drawer is about.
 
@@ -1210,7 +1210,7 @@ A dialog title is the heading of a pop-up window. It says in a few words what th
 
 ## Empty-state title
 
-`id: empty-title` · level: primitive · source: Tangerine
+`id: empty-title` · level: primitives · source: Tangerine
 
 What is missing, said plainly, in an empty region.
 
@@ -1269,7 +1269,7 @@ An empty-state title is the short heading shown when a list, table or search has
 
 ## Empty-state text
 
-`id: empty-text` · level: primitive · source: Tangerine
+`id: empty-text` · level: primitives · source: Tangerine
 
 One sentence that says why it is empty and what to do next.
 

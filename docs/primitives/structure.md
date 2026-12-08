@@ -4,7 +4,7 @@ Marks that organise and connect (rules, separators, focus, markers, backdrops), 
 
 ## Divider
 
-`id: divider` · level: primitive · source: Tangerine
+`id: divider` · level: primitives · source: Tangerine
 
 A horizontal or vertical rule: default, muted, medium and large spacing, labelled, highlight and brand.
 
@@ -76,7 +76,7 @@ A divider is a thin line that separates groups of content, either across a page 
 
 ## Chevron separator
 
-`id: chevron-separator` · level: primitive · source: Tangerine
+`id: chevron-separator` · level: primitives · source: Tangerine
 
 A small muted chevron between breadcrumb items or path segments.
 
@@ -139,7 +139,7 @@ A chevron separator is a small arrow-like mark placed between items in a path, s
 
 ## Screen-reader-only text
 
-`id: sr-only` · level: primitive · source: Tangerine
+`id: sr-only` · level: primitives · source: Tangerine
 
 Text that assistive technology reads but the screen does not show.
 
@@ -199,7 +199,7 @@ Screen-reader-only text is content hidden from the screen but still read aloud b
 
 ## Skip link
 
-`id: skip-link` · level: primitive · source: Tangerine
+`id: skip-link` · level: primitives · source: Tangerine
 
 The first focusable link on a page; it jumps past the navigation to the main content.
 
@@ -255,7 +255,7 @@ A skip link is a link at the very top of a page that lets keyboard and screen re
 
 ## Focus ring
 
-`id: focus-ring` · level: primitive · source: Tangerine
+`id: focus-ring` · level: primitives · source: Tangerine
 
 The 3px keyboard focus outline, drawn inside controls (outside for ticks and switches).
 
@@ -320,7 +320,7 @@ A focus ring is the visible outline around the element that currently has keyboa
 
 ## Accordion chevron
 
-`id: chevron` · level: primitive · source: Tangerine
+`id: chevron` · level: primitives · source: Tangerine
 
 A chevron that points down when its section is open and sideways when closed.
 
@@ -385,7 +385,7 @@ A chevron is a small arrow that points down when a section is open and sideways 
 
 ## Step marker
 
-`id: step-marker` · level: primitive · source: Tangerine
+`id: step-marker` · level: primitives · source: Tangerine
 
 A round marker for one step of a process: to do, current, done or error.
 
@@ -451,7 +451,7 @@ A step marker is a small mark showing one step of a process, with its state such
 
 ## Carousel dot
 
-`id: carousel-dot` · level: primitive · source: ORCA
+`id: carousel-dot` · level: primitives · source: ORCA
 
 A position marker and button for one slide of a carousel or gallery.
 
@@ -512,7 +512,7 @@ A carousel dot is a small clickable marker for one slide in a carousel or galler
 
 ## Pagination gap (ellipsis)
 
-`id: pagination-gap` · level: primitive · source: Tangerine
+`id: pagination-gap` · level: primitives · source: Tangerine
 
 The ellipsis between page numbers that are not shown.
 
@@ -570,7 +570,7 @@ A pagination gap is an ellipsis between page numbers showing that some pages are
 
 ## Dialog backdrop
 
-`id: dialog-backdrop` · level: primitive · source: Tangerine
+`id: dialog-backdrop` · level: primitives · source: Tangerine
 
 The dimmed layer behind a modal dialog, plus the dialog surface itself.
 
@@ -642,7 +642,7 @@ A dialog backdrop is the dimmed layer behind a modal dialog. It focuses attentio
 
 ## Drawer backdrop
 
-`id: drawer-backdrop` · level: primitive · source: Tangerine
+`id: drawer-backdrop` · level: primitives · source: Tangerine
 
 The scrim behind a side drawer; pressing it closes the drawer.
 

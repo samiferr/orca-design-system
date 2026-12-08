@@ -15,7 +15,7 @@ from django.urls import reverse
 
 from orca import build, color, icons, tokens
 from orca.catalogue import registry
-from orca.catalogue.guide import all_items
+from orca.catalogue.guide import LEVELS as GUIDE_LEVELS, all_items
 from orca.conf import compute_brand
 from orca.views import render_snippet
 
@@ -27,20 +27,20 @@ CSS_TOKENS = set(re.findall(r"--orca-([a-z0-9-]+)\s*:", TOKENS_CSS))
 
 
 class GuideCoverageTests(SimpleTestCase):
-    def test_every_guide_item_of_each_released_level_is_covered_once(self):
-        for level in registry.RELEASED_LEVELS:
-            with self.subTest(level=level):
-                covered = {}
-                for el in registry.all_elements(level):
-                    for item in el.guide:
-                        covered.setdefault(item, []).append(el.id)
-                guide = [item for _, item in all_items(level)]
-                self.assertEqual([i for i in guide if i not in covered], [], "guide items with no element")
-                self.assertEqual({k: v for k, v in covered.items() if len(v) > 1}, {}, "guide items claimed twice")
-                self.assertEqual([k for k in covered if k not in guide], [], "element.guide entries not in the guide")
+    def test_every_guide_item_is_covered_once(self):
+        """The guide groups its items in its own parts (primitives, components, patterns, templates); any level may cover them."""
+        covered = {}
+        for el in registry.all_elements():
+            for item in el.guide:
+                covered.setdefault(item, []).append(el.id)
+        guide = [item for part in GUIDE_LEVELS for _, item in all_items(part)]
+        self.assertEqual([i for i in guide if i not in covered], [], "guide items with no element")
+        # An item named in two guide parts (a "Page title" primitive and a "Page title" slot) has one element per part.
+        self.assertEqual({k: v for k, v in covered.items() if len(v) > guide.count(k)}, {}, "guide items claimed twice")
+        self.assertEqual([k for k in covered if k not in guide], [], "element.guide entries not in the guide")
 
     def test_components_say_what_they_are_built_from(self):
-        for el in registry.all_elements("component"):
+        for el in registry.all_elements("simple") + registry.all_elements("complex"):
             self.assertTrue(el.uses, f"{el.id}: a component lists the elements it is built from")
 
 
@@ -255,7 +255,7 @@ class TemplateTagTests(SimpleTestCase):
 
 class DocsSiteTests(SimpleTestCase):
     def test_pages(self):
-        for name in ("index", "components", "patterns", "templates", "tokens", "icons", "javascript", "catalogue-json"):
+        for name in ("index", "simple", "complex", "templates", "tokens", "icons", "javascript", "catalogue-json"):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(f"orca:{name}")).status_code, 200)
 
@@ -274,7 +274,8 @@ class DocsSiteTests(SimpleTestCase):
 
     def test_usage_page_covers_every_part_and_links_the_references(self):
         html = self.client.get(reverse("orca:guide", args=["usage"])).content.decode()
-        for anchor in ("primitives", "components", "django-templates", "screens", "css-tokens", "javascript-utilities", "profile-page", "login-page"):
+        for anchor in ("primitives", "simple-components", "complex-components", "page-templates", "own-component", "own-template",
+                       "css-tokens", "javascript-utilities", "profile-page", "login-page"):
             self.assertIn(f'id="{anchor}"', html)
         self.assertIn(f'href="{reverse("orca:tokens")}"', html)
         self.assertIn(f'href="{reverse("orca:javascript")}"', html)
@@ -292,7 +293,7 @@ class DocsSiteTests(SimpleTestCase):
         from orca import __released__, __version__
         from orca.views import GUIDE
 
-        urls = [reverse(f"orca:{n}") for n in ("index", "components", "patterns", "templates", "tokens", "icons", "javascript")]
+        urls = [reverse(f"orca:{n}") for n in ("index", "simple", "complex", "templates", "tokens", "icons", "javascript")]
         urls += [reverse("orca:guide", args=[slug]) for slug, _, _ in GUIDE] + [reverse("orca:element", args=["button"])]
         for url in urls:
             with self.subTest(url=url):
@@ -404,12 +405,58 @@ class LevelTests(SimpleTestCase):
         for before, level in zip(registry.LEVEL_DEFS, registry.LEVEL_DEFS[1:]):
             self.assertEqual(level.built_from, before.key)
 
-    def test_each_element_is_built_from_the_level_below(self):
+    def test_no_element_is_built_from_a_later_level(self):
         order = {k: i for i, k in enumerate(registry.LEVELS)}
         els = {e.id: e for e in registry.all_elements()}
-        skips = [f"{e.id} ({e.level}) uses {u} ({els[u].level})" for e in els.values() for u in e.uses
-                 if not 0 <= order[e.level] - order[els[u].level] <= 1]
-        self.assertEqual(skips, [], "a component groups primitives, a pattern components, a template patterns")
+        later = [f"{e.id} ({e.level}) uses {u} ({els[u].level})" for e in els.values() for u in e.uses if order[els[u].level] > order[e.level]]
+        self.assertEqual(later, [], "an element is built from its own level or the levels before it")
+
+    def test_components_are_built_from_earlier_levels_than_page_templates(self):
+        for el in registry.all_elements("simple") + registry.all_elements("complex"):
+            with self.subTest(el=el.id):
+                self.assertTrue(all(registry.get(u).level != "template" for u in el.uses))
+
+    def test_a_simple_component_never_contains_a_complex_one(self):
+        from orca.catalogue import levels
+
+        for el in registry.all_elements("simple"):
+            with self.subTest(el=el.id):
+                self.assertNotIn(el.id, levels.COMPLEX)
+                self.assertEqual([u for u in el.uses if registry.get(u).level == "complex"], [])
+
+    def test_every_complex_component_says_what_it_needs(self):
+        """Complex = needs orca.js, an ORCA template tag drawing Python data, or server code; or contains a complex part."""
+        from orca.catalogue import levels
+
+        self.assertEqual(sorted(levels.COMPLEX - {e.id for e in registry.all_elements("complex")}), [], "COMPLEX names unknown elements")
+        for el in registry.all_elements("complex"):
+            with self.subTest(el=el.id):
+                needs = levels.needs(el)
+                parts = [u for u in el.uses if registry.get(u).level == "complex"]
+                self.assertTrue(needs["js"] or needs["tags"] or needs["server"] or parts, "no script, tag, server code or complex part")
+                if needs["js"] or needs["tags"] or needs["server"]:
+                    html = self.client.get(reverse("orca:element", args=[el.id])).content.decode()
+                    self.assertIn('id="needs-h"', html)
+
+    def test_page_templates_are_django_templates(self):
+        for el in registry.all_elements("template"):
+            with self.subTest(el=el.id):
+                self.assertTrue(el.template or el.blocks or el.preview, "a page template names its template or block")
+
+    def test_old_level_addresses_lead_to_the_new_pages(self):
+        for old, new in (("old-components", "simple"), ("old-patterns", "complex"), ("old-templates", "templates")):
+            with self.subTest(old=old):
+                self.assertRedirects(self.client.get(reverse(f"orca:{old}")), reverse(f"orca:{new}"), status_code=301)
+
+    def test_profile_page_template(self):
+        from orca.previews import context
+
+        html = self.client.get(reverse("orca:preview", args=["profile-page"])).content.decode()
+        for text in ("Person name", "Edit profile", 'role="tablist"', "person@example.com", "Not set"):
+            self.assertIn(text, html)
+        self.assertEqual(html.count("<h1"), 1)
+        self.assertEqual(registry.get("profile-page").category, "page-ready")
+        self.assertIn("details", context("profile-page"))
 
     def test_built_from_lists_have_no_redundant_parts(self):
         els = {e.id: e for e in registry.all_elements()}
@@ -429,7 +476,7 @@ class LevelTests(SimpleTestCase):
         res = self.client.get(reverse("orca:guide", args=["roadmap"]))
         for alias in ("Atoms", "Molecules", "Organisms"):
             self.assertNotContains(res, alias)
-        self.assertContains(res, "A group of components that")
+        self.assertContains(res, "Built from primitives with HTML and CSS")
 
 
 class PageFilterTests(SimpleTestCase):
@@ -685,7 +732,7 @@ class TemplateLevelTests(SimpleTestCase):
                      "orca/generic/detail.html", "orca/layouts/simple_data.html"):
             offered |= self.blocks_of(name)
         for el in registry.all_elements("template"):
-            if el.category == "template-slots":
+            if el.category == "page-blocks":
                 self.assertIn(el.blocks[0], offered, f"{el.id}: no layout offers block {el.blocks[0]}")
 
     def test_error_500_renders_without_a_request(self):

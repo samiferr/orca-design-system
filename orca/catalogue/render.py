@@ -10,7 +10,7 @@ def _bullets(items: list[str]) -> str:
 
 
 def element_markdown(el: registry.Element) -> str:
-    out = [f"## {el.name}", "", f"`id: {el.id}` · level: {el.level} · source: {el.source}", "", el.summary, ""]
+    out = [f"## {el.name}", "", f"`id: {el.id}` · level: {registry.LEVEL_TITLES[el.level].lower()} · source: {el.source}", "", el.summary, ""]
     if el.uses:
         out += ["Built from: " + ", ".join(f"`{u}`" for u in el.uses), ""]
     if el.about:

@@ -74,7 +74,7 @@ add(Template(
     why="When watching and adjusting at the same time (zones, settings), the picture must stay visible next to the controls (Practical UI L14: less travel between related things).",
     when=["Video, zone and recording pages; any media with its settings."],
     how=["`<div class=\"orca-media-split\">` with `.orca-media-split__media` (the player or snapshot) and `.orca-media-split__side` (panels)."],
-    laws=["L14", "L01"], uses=["recording-player", "panel"], classes=[".orca-media-split", ".orca-media-split__media", ".orca-media-split__side"], source="Tangerine",
+    laws=["L14", "L01"], uses=["captioned-media", "panel"], classes=[".orca-media-split", ".orca-media-split__media", ".orca-media-split__side"], source="Tangerine",
     examples=[("Media split", '<div class="orca-media-split"><div class="orca-media-split__media"><div class="orca-skeleton orca-aspect-16x9"></div></div><div class="orca-media-split__side">' + PANEL.format("Status") + PANEL.format("Settings") + "</div></div>")],
     guide=["Media split"],
 ))

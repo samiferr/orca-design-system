@@ -4,7 +4,7 @@ Things people press. One primary action per screen; everything else is quieter.
 
 ## Button
 
-`id: button` · level: primitive · source: Tangerine
+`id: button` · level: primitives · source: Tangerine
 
 A command. Variants show importance: primary, secondary (default), ghost, link, plus brand, danger, neutral, elevated and outlines.
 
@@ -113,7 +113,7 @@ A control that triggers an action when pressed, such as saving a form or opening
 
 ## Button sizes
 
-`id: button-size` · level: primitive · source: Tangerine
+`id: button-size` · level: primitives · source: Tangerine
 
 Size modifiers: sm, dense, default, lg, xl, plus block (full width) and icon-only.
 
@@ -186,7 +186,7 @@ Different heights and widths for buttons, such as small, regular and large, chos
 
 ## Link (tertiary action)
 
-`id: link-action` · level: primitive · source: Tangerine
+`id: link-action` · level: primitives · source: Tangerine
 
 A text-styled button or link for the least important actions.
 
@@ -246,7 +246,7 @@ A button or link drawn as plain text for low-priority actions, such as 'Clear fi
 
 ## Pin button
 
-`id: pin-button` · level: primitive · source: Tangerine
+`id: pin-button` · level: primitives · source: Tangerine
 
 A toggle that pins an item to the top of a list or the dashboard.
 
@@ -307,7 +307,7 @@ A toggle button that pins an item so it stays at the top of a list or on a dashb
 
 ## Email button
 
-`id: email-button` · level: primitive · source: Tangerine
+`id: email-button` · level: primitives · source: Tangerine
 
 A mailto link styled as a button, with the address shown beside it.
 
@@ -364,7 +364,7 @@ A link that opens the user's email app with the recipient, subject and body fill
 
 ## Toggle button (pressed)
 
-`id: toggle-button` · level: primitive · source: Tangerine
+`id: toggle-button` · level: primitives · source: Tangerine
 
 A button that stays pressed to show an on state.
 
@@ -429,7 +429,7 @@ A button that stays pressed to show something is on and pops back when pressed a
 
 ## Icon button
 
-`id: icon-button` · level: primitive · source: Tangerine
+`id: icon-button` · level: primitives · source: Tangerine
 
 A square button with one 16px icon and an accessible name. Quiet, outlined, accent and neutral-fill variants.
 
@@ -508,7 +508,7 @@ A button that shows only an icon, used for common actions such as close, search 
 
 ## Floating action button (FAB)
 
-`id: fab` · level: primitive · source: ORCA
+`id: fab` · level: primitives · source: ORCA
 
 A large floating button for a phone screen's one create action.
 

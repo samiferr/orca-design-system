@@ -1,6 +1,6 @@
 """Command line for humans and AI agents. No Django project needed.
 
-    python -m orca list [category]     every element id, grouped by category
+    python -m orca list [level|category]  every element id, by level and category (level: primitive, simple, complex, template)
     python -m orca show <id>           when / how / example of one element
     python -m orca search <words>      find elements by name, guide item or class
     python -m orca icons               all icon names and aliases
@@ -24,9 +24,13 @@ def main(argv: list[str] | None = None) -> int:
     cmd = args.pop(0) if args else "help"
 
     if cmd == "list":
+        shown_level = ""
         for cat in registry.categories():
-            if args and args[0] not in (cat.key, cat.title):
+            if args and args[0] not in (cat.key, cat.title, cat.level):
                 continue
+            if cat.level != shown_level:
+                shown_level = cat.level
+                print(f"\n== {registry.LEVEL_TITLES[cat.level]} ==")
             print(f"\n{cat.title} ({cat.key})")
             for el in registry.by_category(cat.key):
                 print(f"  {el.id:<24} {el.summary}")

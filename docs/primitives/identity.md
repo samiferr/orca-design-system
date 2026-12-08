@@ -4,7 +4,7 @@ The product's logo and favicon, and people's avatars.
 
 ## Logo
 
-`id: logo` · level: primitive · source: Tangerine
+`id: logo` · level: primitives · source: Tangerine
 
 The product's logo image, or its name as a wordmark with a brand bar when no logo is set.
 
@@ -71,7 +71,7 @@ The symbol or wordmark that identifies a product or brand. It usually sits in a 
 
 ## Avatar
 
-`id: avatar` · level: primitive · source: Tangerine
+`id: avatar` · level: primitives · source: Tangerine
 
 A person's picture or initials in a circle (or square for organisations and devices).
 
@@ -144,7 +144,7 @@ A small picture or set of initials that stands for a person, team or account.
 
 ## Favicon set
 
-`id: favicon` · level: primitive · source: Tangerine
+`id: favicon` · level: primitives · source: Tangerine
 
 The browser-tab and home-screen icons for the product.
 

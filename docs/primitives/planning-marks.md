@@ -4,7 +4,7 @@ Marks for calendars, schedules and timelines. Each state pairs colour with a sha
 
 ## Today marker
 
-`id: today-marker` · level: primitive · source: ORCA
+`id: today-marker` · level: primitives · source: ORCA
 
 Today's day number outlined in red, bold.
 
@@ -61,7 +61,7 @@ A visual mark that highlights the current day in a calendar so people can find '
 
 ## Selected-day marker
 
-`id: selected-day-marker` · level: primitive · source: ORCA
+`id: selected-day-marker` · level: primitives · source: ORCA
 
 The chosen day filled with the accent colour.
 
@@ -113,7 +113,7 @@ A visual mark showing which calendar day or range the user has chosen.
 
 ## Out-of-month day marker
 
-`id: outside-day-marker` · level: primitive · source: ORCA
+`id: outside-day-marker` · level: primitives · source: ORCA
 
 Days of the previous or next month shown muted.
 
@@ -165,7 +165,7 @@ A style for days that belong to the previous or next month but appear in a month
 
 ## Weekend marker
 
-`id: weekend-marker` · level: primitive · source: ORCA
+`id: weekend-marker` · level: primitives · source: ORCA
 
 A faint tint behind weekend days and columns.
 
@@ -221,7 +221,7 @@ A light tint or style that sets weekend days apart from weekdays in calendars an
 
 ## Holiday marker
 
-`id: holiday-marker` · level: primitive · source: ORCA
+`id: holiday-marker` · level: primitives · source: ORCA
 
 A purple tint and underline on holidays and closed days, plus the holiday's name.
 
@@ -274,7 +274,7 @@ A mark on calendar days that are public holidays or closure days, often with the
 
 ## Event dot
 
-`id: event-dot` · level: primitive · source: ORCA
+`id: event-dot` · level: primitives · source: ORCA
 
 A small dot showing a day has events, or marking an event's calendar.
 
@@ -329,7 +329,7 @@ A small dot in a calendar cell that shows a day has events, or colour-codes an e
 
 ## Event bar
 
-`id: event-bar` · level: primitive · source: ORCA
+`id: event-bar` · level: primitives · source: ORCA
 
 A timed event: a tinted bar with a 3px leading edge in the calendar colour.
 
@@ -386,7 +386,7 @@ A horizontal block in a calendar that shows one timed event with its title and t
 
 ## All-day bar
 
-`id: allday-bar` · level: primitive · source: ORCA
+`id: allday-bar` · level: primitives · source: ORCA
 
 A solid bar for all-day and multi-day events, with arrow ends when it continues.
 
@@ -441,7 +441,7 @@ A bar that spans the width of a day or several days to show an event with no set
 
 ## Hour gridline
 
-`id: hour-gridline` · level: primitive · source: ORCA
+`id: hour-gridline` · level: primitives · source: ORCA
 
 Hour and half-hour lines with the hour label in the gutter.
 
@@ -503,7 +503,7 @@ A faint horizontal line across a day or week view that marks each hour, with a t
 
 ## Now indicator
 
-`id: now-indicator` · level: primitive · source: ORCA
+`id: now-indicator` · level: primitives · source: ORCA
 
 A red line with a dot at the current time across day and week views.
 
@@ -557,7 +557,7 @@ A line across a day or week view that shows the current time and moves as time p
 
 ## Availability colour (free, busy, tentative)
 
-`id: availability-color` · level: primitive · source: ORCA
+`id: availability-color` · level: primitives · source: ORCA
 
 Free, busy, tentative and off states as filled, solid, hatched and dashed marks.
 
@@ -615,7 +615,7 @@ A set of marks that show whether time slots or people are free, busy, tentative 
 
 ## Priority marker
 
-`id: priority-marker` · level: primitive · source: ORCA
+`id: priority-marker` · level: primitives · source: ORCA
 
 Signal bars plus a word: low, medium, high, urgent.
 
@@ -672,7 +672,7 @@ A small mark that shows how important a task, ticket or alert is, such as low, m
 
 ## Deadline marker
 
-`id: deadline-marker` · level: primitive · source: ORCA
+`id: deadline-marker` · level: primitives · source: ORCA
 
 A flag icon with the due date; a caution flag when it is close.
 
@@ -733,7 +733,7 @@ A mark that shows when something is due, usually a flag icon with the date.
 
 ## Overdue marker
 
-`id: overdue-marker` · level: primitive · source: ORCA
+`id: overdue-marker` · level: primitives · source: ORCA
 
 Bold red text with the error glyph and how late it is.
 
@@ -789,7 +789,7 @@ A strong mark that shows something has passed its due date, ideally saying how l
 
 ## Milestone marker
 
-`id: milestone-marker` · level: primitive · source: ORCA
+`id: milestone-marker` · level: primitives · source: ORCA
 
 A diamond: filled (reached), outlined (upcoming), red outline (missed), green (done).
 
@@ -846,7 +846,7 @@ A diamond-shaped mark on a plan or timeline that shows a key point or achievemen
 
 ## Drag handle
 
-`id: drag-handle` · level: primitive · source: ORCA
+`id: drag-handle` · level: primitives · source: ORCA
 
 A grip button for moving an item, usable by keyboard too.
 
@@ -909,7 +909,7 @@ A small grip control that lets people pick up an item and move it, often to reor
 
 ## Resize handle
 
-`id: resize-handle` · level: primitive · source: ORCA
+`id: resize-handle` · level: primitives · source: ORCA
 
 A grip on the edge of an event or panel that changes its length.
 

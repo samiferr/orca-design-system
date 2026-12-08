@@ -4,7 +4,7 @@ Native form controls, styled. They work with keyboards, screen readers, autofill
 
 ## Text input
 
-`id: text-input` · level: primitive · source: Tangerine
+`id: text-input` · level: primitives · source: Tangerine
 
 A single-line field: filled, square, with a 1.5px bottom border.
 
@@ -98,7 +98,7 @@ A single-line box where people type short text such as a name, email address or 
 
 ## Textarea
 
-`id: textarea` · level: primitive · source: Tangerine
+`id: textarea` · level: primitives · source: Tangerine
 
 A multi-line field that grows vertically.
 
@@ -154,7 +154,7 @@ A multi-line box for longer free text such as notes, messages or descriptions. I
 
 ## Select (native)
 
-`id: select` · level: primitive · source: Tangerine
+`id: select` · level: primitives · source: Tangerine
 
 The browser's dropdown, styled with an ORCA chevron.
 
@@ -221,7 +221,7 @@ A dropdown menu that lets people pick one option from a list. It saves space whe
 
 ## Multiple select (listbox)
 
-`id: listbox` · level: primitive · source: Tangerine
+`id: listbox` · level: primitives · source: Tangerine
 
 A native `<select multiple>` showing several options at once.
 
@@ -285,7 +285,7 @@ A list that shows several options at once and lets people select one or more. It
 
 ## Search input
 
-`id: search-input` · level: primitive · source: Tangerine
+`id: search-input` · level: primitives · source: Tangerine
 
 A text field with a magnifier and a clear button.
 
@@ -349,7 +349,7 @@ A text field made for searching, usually with a magnifier icon and a button to c
 
 ## Checkbox
 
-`id: checkbox` · level: primitive · source: Tangerine
+`id: checkbox` · level: primitives · source: Tangerine
 
 A square tick for an on/off choice applied when the form is saved, or for one of several choices.
 
@@ -425,7 +425,7 @@ A small box that people tick or untick. It records a yes or no, or lets people p
 
 ## Radio
 
-`id: radio` · level: primitive · source: Tangerine
+`id: radio` · level: primitives · source: Tangerine
 
 A round mark for choosing exactly one of a few visible options.
 
@@ -492,7 +492,7 @@ A round button used in a group where only one option can be chosen at a time.
 
 ## Switch
 
-`id: switch` · level: primitive · source: Tangerine
+`id: switch` · level: primitives · source: Tangerine
 
 An on/off control that takes effect immediately.
 
@@ -570,7 +570,7 @@ A toggle that turns a setting on or off and takes effect right away, like a phys
 
 ## Number input
 
-`id: number-input` · level: primitive · source: Tangerine
+`id: number-input` · level: primitives · source: Tangerine
 
 A number field with large minus and plus buttons for small adjustments.
 
@@ -640,7 +640,7 @@ A field for entering a number, often with plus and minus buttons for small chang
 
 ## Colour input
 
-`id: color-input` · level: primitive · source: ORCA
+`id: color-input` · level: primitives · source: ORCA
 
 A native colour picker paired with its hex value.
 
@@ -698,7 +698,7 @@ A control for picking a colour, usually a swatch that opens a picker plus a text
 
 ## File input
 
-`id: file-input` · level: primitive · source: Tangerine
+`id: file-input` · level: primitives · source: Tangerine
 
 The native file picker with an ORCA-styled button.
 
@@ -754,7 +754,7 @@ A control that lets people choose a file from their device to upload, such as a 
 
 ## OTP digit box
 
-`id: otp-digit` · level: primitive · source: ORCA
+`id: otp-digit` · level: primitives · source: ORCA
 
 One box per digit of a one-time code, with auto-advance and paste.
 
@@ -823,7 +823,7 @@ A row of single-digit boxes for entering a one-time code, such as a text-message
 
 ## Input addon (prefix, suffix)
 
-`id: input-addon` · level: primitive · source: Tangerine
+`id: input-addon` · level: primitives · source: Tangerine
 
 A fixed unit, prefix or button joined to an input.
 

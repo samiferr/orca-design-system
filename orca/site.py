@@ -30,9 +30,13 @@ def pages() -> dict[str, str]:
     out = {
         reverse("orca:home"): "index.html",
         reverse("orca:index"): "primitives.html",
-        reverse("orca:components"): "components.html",
-        reverse("orca:patterns"): "patterns.html",
-        reverse("orca:templates"): "templates.html",
+        reverse("orca:simple"): "simple-components.html",
+        reverse("orca:complex"): "complex-components.html",
+        reverse("orca:templates"): "page-templates.html",
+        # Old addresses, kept as pages that lead to the new ones.
+        reverse("orca:old-components"): "components.html",
+        reverse("orca:old-patterns"): "patterns.html",
+        reverse("orca:old-templates"): "templates.html",
         reverse("orca:tokens"): "tokens.html",
         reverse("orca:icons"): "icons.html",
         reverse("orca:javascript"): "javascript.html",
@@ -92,8 +96,8 @@ def export(out_dir: str | Path, fragment_index: bool = False) -> list[Path]:
 
     for url, name in mapping.items():
         res = client.get(url)
-        if res.status_code in (301, 302) and name == "index.html" and res["Location"] in mapping:
-            # The site root has no page of its own: index.html sends the reader to the page it redirects to.
+        if res.status_code in (301, 302) and res["Location"] in mapping:
+            # The site root and the old level addresses have no page of their own: the file sends the reader on.
             body = _redirect_page(mapping[res["Location"]])
             (out / name).write_text(body, encoding="utf-8")
             written.append(out / name)

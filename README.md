@@ -4,29 +4,29 @@ ORCA is a Django design system that helps developers and AI coding agents build 
 without guessing. **Every element has a general description, then when (and when not) and how to use it in ORCA**,
 the tokens and classes it uses, the UX principles it applies, and a copy-ready template example.
 
-- **Structure:** five levels from the ORCA Design System Guide, each built from the level before it:
-  **Primitives** → **Components** (groups of primitives) → **Patterns** (groups of components) →
-  **Templates** (groups of patterns) → **Pages** (templates with real content).
+- **Structure:** four levels, each built from the levels before it:
+  **Primitives** (basic elements) → **Simple components** (built from primitives with HTML and CSS: layouts, forms,
+  lists) → **Complex components** (need JavaScript and backend code: menus, dialogs, data tables, charts, calendars)
+  → **Page templates** (ready-to-use Django templates: user profile, list view, dashboard).
 - **Rules:** *Practical UI* (Dannaway, 2024) and *Laws of UX* (Yablonski, 2024). Each element names the rules it applies.
 - **Base:** the Tangerine system from `wise_people_analyzer` (Vanilla framework 4.59 values): square corners,
   1.5px borders, filled fields, an 8px grid, light / dark / paper themes. ORCA has one appearance, named ORCA.
 - **Grounds:** the same backgrounds as `wise_people_analyzer`: a grey page (`--orca-bg-page`), white panels and
   sidebar (`--orca-bg-panel`), pale yellow stat cards (`--orca-bg-stat`) and a dark brand top bar (`--orca-brand-bar`).
-- **Page filters** always open in a right drawer from a Filters button in the page actions (the `filter-drawer` pattern).
-- **Phase 1: Primitives.** 141 elements covering all 214 primitive items of the guide, including the planning
+- **Page filters** always open in a right drawer from a Filters button in the page actions (the `filter-drawer` component).
+- **Primitives.** 141 elements covering all 214 primitive items of the guide, including the planning
   primitives (date, time, calendar marks) the guide marks as not built yet.
-- **Phase 2: Components.** 145 elements covering all 154 component items of the guide: form fields,
-  pickers, menus, tabs, dialogs, toasts, cards, calendar and schedule parts, plan items. Each lists the primitives it is
-  built from, and template tags render the fiddly ones from Django objects.
-- **Phase 3: Patterns.** 97 elements covering all 98 pattern items of the guide: page frame (header,
-  sidebar, drawer, settings panel), data tables and filtering, forms and editors, media, record management, eight
-  chart types, marketing and docs sections, email frame, calendar views, scheduler, event editing and planning boards.
-  Chart.js draws the charts (bundled, and loaded only on pages with charts) and the server renders the calendars, both
-  from plain Python data through one template tag.
-- **Phase 4 (this release): Templates.** 60 elements covering all 67 template items of the guide: real Django templates
-  you extend (app shell, auth, error, email, marketing, blog and docs layouts), generic list / detail / form / confirm and
-  parent-child templates that work with class-based views, page-type skeletons (dashboard, calendar, scheduler, board,
-  timeline, booking, event editor, simple data page), structural layouts and the named slots (blocks) you fill.
+- **Simple components.** 185 elements: layouts, page frame, navigation, form fields, date inputs, alerts, cards, lists,
+  key/value lists, calendar and schedule parts, plan items. Each lists the primitives it is built from, and template
+  tags write the form ones from Django objects.
+- **Complex components.** 91 elements: sidebar, drawer, tabs, dialogs, toasts, menus, comboboxes and pickers, editors,
+  data tables, eight chart types, calendar views, scheduler, event editing and planning boards. Each names what it
+  needs: orca.js hooks, the template tag that draws it from plain Python data (Chart.js draws the charts, bundled and
+  loaded only on pages with charts; the server renders the calendars), and the views and URLs to copy.
+- **Page templates.** 54 elements: ready pages for class-based views (list, detail, form, confirm, parent-child and
+  user profile), pages by type (dashboard, calendar, scheduler, board, timeline, booking, event editor, simple data),
+  the layouts they extend (app shell, auth, error, email, marketing, blog, docs) and the named blocks you fill.
+- Together they cover all 536 items of the ORCA Design System Guide.
 
 ## Install
 
@@ -107,7 +107,7 @@ python demo/manage.py orca_site site/
 {% orca_sparkline values "Visitors per hour" %}  {% orca_donut segments total_label="Visitors" %}
 ```
 
-## Patterns from your data
+## Complex components from your data
 
 ```django
 {% orca_chart "bar" data title="Visitors per day" subtitle="This week" %}    {# data: {"labels": [...], "series": [{"name", "values"}]} #}
@@ -174,7 +174,7 @@ python manage.py orca_lint templates/   # check templates and CSS against ORCA's
 python manage.py orca_site site/        # export the documentation website
 ```
 
-The same content is in [`docs/primitives/`](docs/primitives/README.md) and [`docs/components/`](docs/components/README.md) and [`docs/patterns/`](docs/patterns/README.md) and [`docs/templates/`](docs/templates/README.md) (Markdown, one file per category) and
+The same content is in [`docs/primitives/`](docs/primitives/README.md), [`docs/simple-components/`](docs/simple-components/README.md), [`docs/complex-components/`](docs/complex-components/README.md) and [`docs/page-templates/`](docs/page-templates/README.md) (Markdown, one file per category) and
 [`docs/catalogue.json`](docs/catalogue.json) (machine-readable). AI agents: start with [`AGENTS.md`](AGENTS.md).
 
 ## What is in the package
@@ -183,16 +183,15 @@ The same content is in [`docs/primitives/`](docs/primitives/README.md) and [`doc
 |---|---|
 | `orca/tokens.py` | Single source of every token (generated into `static/orca/css/tokens.css`) |
 | `orca/static/orca/css/orca.css` | All primitives, in cascade layers `orca.base`, `orca.primitives`, `orca.utilities` |
-| `orca/static/orca/css/components.css` | All components, in the `orca.components` layer |
-| `orca/static/orca/css/patterns.css` | All patterns, in the `orca.patterns` layer |
+| `orca/static/orca/css/components.css`, `patterns.css` | The components' styles, in the `orca.components` and `orca.patterns` layers |
 | `orca/static/orca/css/templates.css` | Structural layouts and page frames, in the `orca.templates` layer |
 | `orca/templates/orca/layouts/`, `orca/generic/`, `orca/errors/` | The Django templates you extend |
 | `orca/mixins.py` | `OrcaPageMixin` for class-based views |
-| `orca/charts.py`, `orca/calendar_views.py` | Server side of the chart and calendar pattern tags |
+| `orca/charts.py`, `orca/calendar_views.py` | Server side of the chart, calendar, scheduler and Gantt tags |
 | `orca/samples.py` | Sample data used by the documentation examples |
 | `orca/static/orca/js/orca.js` | Optional progressive enhancement, opt-in by data attribute: menus, listbox, combobox, tabs, dialogs and confirm, toasts, date shortcuts and ranges, repeating rows, carousel, steppers, OTP, theme |
 | `orca/components.py` | Server side of the component tags (field wiring, page windows, month grids, charts) |
-| `orca/catalogue/` | The element catalogue: when, how, a11y, tokens, classes, principles, examples |
+| `orca/catalogue/` | The element catalogue: when, how, a11y, tokens, classes, principles, examples; `levels.py` places every element in its level |
 | `orca/data/about/` | The general description of every element (what it is, use cases, when not to use it, best practices) |
 | `orca/templatetags/orca.py` | `orca_head`, `orca_html_attrs`, `icon`, `status_icon`, `orca_logo`, `orca_illustration`, `orca_timezone_options`, filters `orca_duration`, `orca_initials` |
 | `orca/icons.py`, `orca/data/` | 106 Vanilla glyphs plus ORCA glyphs (home, edit, calendar, clock, …) |
@@ -210,13 +209,12 @@ python -m venv .venv && .venv/bin/pip install -e .
 The tests check that every guide item is covered, every element has a general description, its when/how and a rendering example,
 documented classes and tokens exist, text and control contrast hold in all three themes, and generated files are current.
 
-## Roadmap
+## Levels
 
-1. **Primitives** (released): the smallest pieces and the base styles.
-2. **Components** (released): groups of primitives (form field, search bar, date picker, pagination, stat card…).
-3. **Patterns** (released): groups of components (page head with page actions, filter drawer, sidebar, data table…).
-4. **Templates** (this release): groups of patterns (app shell, list page, detail page…).
-5. Pages: templates filled with real content.
+1. **Primitives** (released): basic elements and the base styles.
+2. **Simple components** (released): built from primitives with HTML and CSS (layouts, form field, list, card…).
+3. **Complex components** (released): need JavaScript and backend code (dialog, data table, chart, calendar…).
+4. **Page templates** (released): ready-to-use Django templates (user profile, list view, dashboard…).
 
 ## Licences
 

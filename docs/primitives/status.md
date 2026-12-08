@@ -4,7 +4,7 @@ Small marks that show a condition or categorise an item. Status pairs colour wit
 
 ## Status dot
 
-`id: status-dot` · level: primitive · source: Tangerine
+`id: status-dot` · level: primitives · source: Tangerine
 
 A 12px round mark before a word that shows live state.
 
@@ -69,7 +69,7 @@ A small coloured circle next to a word showing the current state of something, s
 
 ## Badge
 
-`id: badge` · level: primitive · source: Tangerine
+`id: badge` · level: primitives · source: Tangerine
 
 A compact square label with a status or category word, solid or subtle.
 
@@ -171,7 +171,7 @@ A small label with a short word that shows a status or category, such as Approve
 
 ## Alert icon
 
-`id: alert-icon` · level: primitive · source: Tangerine
+`id: alert-icon` · level: primitives · source: Tangerine
 
 The status glyph at the start of an alert, callout or field message, in its left inset.
 
@@ -234,7 +234,7 @@ The symbol at the start of a message that shows its type, such as an error, warn
 
 ## Count badge
 
-`id: count-badge` · level: primitive · source: ORCA
+`id: count-badge` · level: primitives · source: ORCA
 
 A small pill with a number: unread items, pending tasks.
 
@@ -299,7 +299,7 @@ A small circle or pill with a number showing how many items need attention, such
 
 ## Tag
 
-`id: tag` · level: primitive · source: Tangerine
+`id: tag` · level: primitives · source: Tangerine
 
 A label for a keyword or category; static, selectable (filter) or removable (chosen value).
 

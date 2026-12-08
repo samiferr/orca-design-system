@@ -1,8 +1,8 @@
 {% extends "orca/docs/guide/_base.html" %}{% load orca %}
-{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">ORCA has five levels. Each is built only from the level below it, and each release completes one level.</p>{% endblock %}
+{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">ORCA has four levels: primitives, simple components, complex components and page templates. Each is built from the levels before it, and all four are released.</p>{% endblock %}
 {% block article %}
 <section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">The five levels</h2>
+  <h2 class="orca-section-title">The four levels</h2>
   <ol class="orca-steps orca-steps--vertical">
     {% for item in level_defs %}{% with lv=item.level %}
     <li class="orca-steps__item{% if item.released %} orca-steps__item--done{% endif %}"{% if item.next %} aria-current="step"{% endif %}>
@@ -13,15 +13,22 @@
     </li>
     {% endwith %}{% endfor %}
   </ol>
-  <p class="orca-p">Each component, pattern and template lists what it is built from: elements one level down, or from its own level when it nests one. No level is skipped, and a part already contained in a listed element is not listed again. The tests enforce both rules.</p>
+  <p class="orca-p">Every element lists what it is built from: elements of its own level or of the levels before it, never of a later one. What decides between simple and complex is the job, not the size:</p>
+  <ul>
+    <li><strong>Simple</strong> when HTML and CSS do the job. A small touch of script, such as a Dismiss button, may add to it, and a template tag may write it from a Django form; it still works without them.</li>
+    <li><strong>Complex</strong> when the job needs <code class="orca-code">orca.js</code> (menus, dialogs, tabs, pickers), Python data drawn by an ORCA template tag (charts, calendars, schedulers), or server code of its own (editors, boards); or when it is built from a complex component.</li>
+  </ul>
+  <p class="orca-p">So a simple component never contains a complex one: once a part needs script or Python to work, the whole is complex. The tests enforce this, and that every complex component names what it needs on its page.</p>
+  <h3 class="orca-h5">From five parts to four levels</h3>
+  <p class="orca-p">Earlier releases sorted elements into primitives, components, patterns and templates by size. They are now sorted by what they need: the components and the simpler patterns became simple components, the interactive and data-driven ones complex components, and the templates page templates, with a user profile added. The old addresses (<code class="orca-code">components/</code>, <code class="orca-code">patterns/</code>, <code class="orca-code">templates/</code>) lead to the new pages, and element addresses did not change.</p>
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Coverage</h2>
-  <p class="orca-p">{{ stats.primitives }} primitives, {{ stats.components }} components, {{ stats.patterns }} patterns and {{ stats.templates }} templates cover all {{ stats.guide_items }} items in the ORCA guide, including the planning items it lists as not built yet. Variants of one thing share an element, and the tests fail if any item loses its element.</p>
+  <p class="orca-p">{{ stats.primitives }} primitives, {{ stats.simple }} simple components, {{ stats.complex }} complex components and {{ stats.templates }} page templates cover all {{ stats.guide_items }} items in the ORCA guide, including the planning items it lists as not built yet. Variants of one thing share an element, and the tests fail if any item loses its element. The guide predates the four levels, so the tables below keep its own grouping.</p>
   {% for title, sections in coverage %}
   <section class="orca-table-card" aria-label="{{ title }}">
-  <div class="orca-panel-header"><div class="orca-panel-header__text"><h3 class="orca-panel-title">{{ title }}</h3></div></div>
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h3 class="orca-panel-title">Guide part: {{ title }}</h3></div></div>
   <div class="orca-table-wrap"><table class="orca-table">
     <thead><tr><th scope="col">Guide section</th><th scope="col" class="is-num">Items</th><th scope="col">Status</th></tr></thead>
     <tbody>{% for section, count in sections %}<tr><td>{{ section }}</td><td class="is-num">{{ count }}</td><td><span class="orca-status"><span class="orca-dot orca-dot--positive"></span>Covered</span></td></tr>{% endfor %}</tbody>
@@ -29,6 +36,6 @@
   </section>
   {% endfor %}
   <p class="orca-p">ORCA adds a few things the guide does not list: a <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'skeleton' %}">skeleton</a> loading primitive, realistic sample data in <code class="orca-code">orca.samples</code>, and template tags that render components from Django objects: <code class="orca-code">orca_field</code>, <code class="orca-code">orca_form_errors</code>, <code class="orca-code">orca_messages</code>, <code class="orca-code">orca_pagination</code>, <code class="orca-code">orca_mini_calendar</code>, <code class="orca-code">orca_sparkline</code> and <code class="orca-code">orca_donut</code>.</p>
-  <p class="orca-p">For patterns, there are Chart.js charts and server-rendered calendars: <code class="orca-code">orca_chart</code>, <code class="orca-code">orca_month_calendar</code>, <code class="orca-code">orca_week_view</code>, <code class="orca-code">orca_agenda</code>, <code class="orca-code">orca_year_view</code>. Emails get an inline-styled frame (<code class="orca-code">orca/email/base.html</code>).</p>
+  <p class="orca-p">For complex components, there are Chart.js charts and server-rendered calendars, schedulers and Gantt charts: <code class="orca-code">orca_chart</code>, <code class="orca-code">orca_month_calendar</code>, <code class="orca-code">orca_week_view</code>, <code class="orca-code">orca_agenda</code>, <code class="orca-code">orca_year_view</code>, <code class="orca-code">orca_scheduler</code>, <code class="orca-code">orca_gantt</code>. Emails get an inline-styled frame (<code class="orca-code">orca/email/base.html</code>).</p>
 </section>
 {% endblock %}

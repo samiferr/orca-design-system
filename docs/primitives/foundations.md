@@ -4,7 +4,7 @@ The tokens all other elements are built from: colour, type, space, shape, elevat
 
 ## Colour palette
 
-`id: color-palette` · level: primitive · source: ORCA
+`id: color-palette` · level: primitives · source: ORCA
 
 Raw colours: a 13-step gray scale and eleven hues with nine numbered steps each.
 
@@ -72,7 +72,7 @@ A color palette is the fixed set of raw colors a product draws from, usually a g
 
 ## Semantic colour tokens
 
-`id: semantic-colors` · level: primitive · source: Tangerine
+`id: semantic-colors` · level: primitives · source: Tangerine
 
 Colours named by their job: text, backgrounds, lines, interaction, status, actions, planning and data.
 
@@ -146,7 +146,7 @@ Semantic colors are named by their purpose, such as text, border, error or succe
 
 ## Brand colour and surfaces
 
-`id: brand-color` · level: primitive · source: ORCA
+`id: brand-color` · level: primitives · source: ORCA
 
 The one brand colour, the fills derived from it, and the page surfaces it sits on.
 
@@ -219,7 +219,7 @@ The brand color is the one signature color that identifies a product. It marks a
 
 ## Accent colour
 
-`id: accent-color` · level: primitive · source: ORCA
+`id: accent-color` · level: primitives · source: ORCA
 
 The single interactive colour: links, checked ticks, radios, switches, progress, selected days.
 
@@ -283,7 +283,7 @@ The accent color is the single color that signals something is interactive or se
 
 ## Themes
 
-`id: themes` · level: primitive · source: Tangerine
+`id: themes` · level: primitives · source: Tangerine
 
 Light, dark and paper share every token name. ORCA has one appearance, named ORCA.
 
@@ -349,7 +349,7 @@ A theme is a complete set of colors for the same interface, such as light or dar
 
 ## Fonts and type styles
 
-`id: typography` · level: primitive · source: Tangerine
+`id: typography` · level: primitives · source: Tangerine
 
 Ubuntu Sans (variable) for everything, JetBrains Mono for code, on a fixed type scale.
 
@@ -426,7 +426,7 @@ Typography is the choice and arrangement of fonts, sizes and weights so text is 
 
 ## Spacing scale
 
-`id: spacing` · level: primitive · source: Tangerine
+`id: spacing` · level: primitives · source: Tangerine
 
 Eleven spacing steps on the 8px unit, named by their pixel value.
 
@@ -494,7 +494,7 @@ Spacing is the empty room around and between elements. A fixed scale of steps ma
 
 ## Borders
 
-`id: borders` · level: primitive · source: Tangerine
+`id: borders` · level: primitives · source: Tangerine
 
 Three line weights: 1px hairline, 1.5px outline, 3px emphasis bar.
 
@@ -557,7 +557,7 @@ Borders are lines drawn around or between elements to outline them and separate 
 
 ## Corner radii
 
-`id: radii` · level: primitive · source: Tangerine
+`id: radii` · level: primitives · source: Tangerine
 
 ORCA is square; only round marks and bar ends are rounded.
 
@@ -618,7 +618,7 @@ Corner radii set how rounded the corners of elements are. A consistent corner st
 
 ## Shadows and elevation
 
-`id: shadows` · level: primitive · source: Tangerine
+`id: shadows` · level: primitives · source: Tangerine
 
 Three shadows (card, elevated, dragged) and elevation utilities. Only floating things cast a shadow.
 
@@ -681,7 +681,7 @@ Shadows suggest depth by making an element look lifted above the page. They help
 
 ## Layers (z-index)
 
-`id: layers` · level: primitive · source: ORCA
+`id: layers` · level: primitives · source: ORCA
 
 A fixed stacking order from page content to the skip link.
 
@@ -738,7 +738,7 @@ Layers define the stacking order of elements that overlap, such as sticky header
 
 ## Control heights
 
-`id: control-heights` · level: primitive · source: Tangerine
+`id: control-heights` · level: primitives · source: Tangerine
 
 Five heights shared by buttons, fields, selects and toggles: sm, dense, md, lg, xl.
 
@@ -799,7 +799,7 @@ Control heights are the standard sizes shared by buttons, fields and selects, so
 
 ## Motion
 
-`id: motion` · level: primitive · source: Tangerine
+`id: motion` · level: primitives · source: Tangerine
 
 Four durations and two easings, all under the 400 ms Doherty threshold.
 
@@ -858,7 +858,7 @@ Motion is movement and transition in an interface, such as fades and slides, use
 
 ## Aspect-ratio utilities
 
-`id: aspect-ratio` · level: primitive · source: ORCA
+`id: aspect-ratio` · level: primitives · source: ORCA
 
 Reserve the space of images and video before they load.
 
@@ -911,7 +911,7 @@ An aspect ratio is the proportion of an element's width to its height. Setting i
 
 ## Scrollbar style
 
-`id: scrollbar` · level: primitive · source: ORCA
+`id: scrollbar` · level: primitives · source: ORCA
 
 A thin, token-coloured scrollbar for inner scrolling regions.
 

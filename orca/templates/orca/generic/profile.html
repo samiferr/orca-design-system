@@ -1,0 +1,35 @@
+{% extends "orca/layouts/app.html" %}{% load orca %}
+{% block title %}{{ title|default:profile.name }}{% endblock %}
+{% block page_title %}{{ title|default:profile.name }}{% endblock %}
+{% block page_subtitle %}{% if profile.role %}<p class="orca-page-subtitle">{{ profile.role }}</p>{% endif %}{% endblock %}
+{% block page_actions %}{% block profile_actions %}{% if update_url %}<a class="orca-button" href="{{ update_url }}">{% icon "edit" %}Edit profile</a>{% endif %}{% endblock %}{% endblock %}
+{% block content %}<div class="orca-split orca-split--aside-start">
+  {% block profile_summary %}<aside class="orca-panel" aria-label="Contact">
+    <div class="orca-panel__body orca-vstack">
+      {% if profile.avatar_url %}<img class="orca-avatar orca-avatar--xl" src="{{ profile.avatar_url }}" alt="">{% else %}<span class="orca-avatar orca-avatar--xl" aria-hidden="true">{{ profile.name|orca_initials }}</span>{% endif %}
+      <dl class="orca-kv orca-kv--stacked">
+        {% if profile.email %}<div><dt>Email</dt><dd><a class="orca-link" href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd></div>{% endif %}
+        {% for item in contact %}<div><dt>{{ item.label }}</dt><dd>{{ item.value|default:"Not set" }}</dd></div>{% endfor %}
+      </dl>
+    </div>
+  </aside>{% endblock %}
+  <div class="orca-vstack">
+    {% block profile_tabs %}<section class="orca-panel" aria-label="Profile"><div class="orca-tabs">
+      <div class="orca-tabs__list" role="tablist" aria-label="Profile" data-orca-tabs>
+        <button class="orca-tab" role="tab" type="button" id="profile-tab-details" aria-controls="profile-panel-details" aria-selected="true">Details</button>
+        <button class="orca-tab" role="tab" type="button" id="profile-tab-activity" aria-controls="profile-panel-activity" aria-selected="false">Activity</button>
+        {% block extra_tabs %}{% endblock %}
+      </div>
+      <div class="orca-tabs__panel" role="tabpanel" id="profile-panel-details" aria-labelledby="profile-tab-details" tabindex="0">
+        {% block profile_details %}<dl class="orca-kv">{% for item in details %}<div><dt>{{ item.label }}</dt><dd{% if not item.value %} class="orca-muted"{% endif %}>{{ item.value|default:"Not set" }}</dd></div>{% endfor %}</dl>{% endblock %}
+      </div>
+      <div class="orca-tabs__panel" role="tabpanel" id="profile-panel-activity" aria-labelledby="profile-tab-activity" tabindex="0" hidden>
+        {% block profile_activity %}{% if activity %}<ol class="orca-timeline">{% for entry in activity %}
+          <li class="orca-timeline__item"><span class="orca-dot"></span><div><div class="orca-timeline__head"><span class="orca-timeline__title">{{ entry.text }}</span><time class="orca-timeline__time"{% if entry.datetime %} datetime="{{ entry.datetime }}"{% endif %}>{{ entry.when }}</time></div>{% if entry.detail %}<p class="orca-timeline__desc">{{ entry.detail }}</p>{% endif %}</div></li>{% endfor %}
+        </ol>{% else %}<p class="orca-p orca-muted">No activity yet.</p>{% endif %}{% endblock %}
+      </div>
+      {% block extra_panels %}{% endblock %}
+    </div></section>{% endblock %}
+    {% block profile_extra %}{% endblock %}
+  </div>
+</div>{% endblock %}

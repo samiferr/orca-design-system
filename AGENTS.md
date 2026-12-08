@@ -6,11 +6,16 @@ You are building a Django UI with ORCA. Follow these rules exactly. When unsure,
 
 - `python -m orca search <words>` finds the element; `python -m orca show <id>` prints a **general description, then when, when not, how,
   accessibility notes, classes, tokens and a working example**. Copy the example, then adapt the content.
-- The same text is in `docs/primitives/<category>.md`, `docs/components/<category>.md`, `docs/patterns/<category>.md`, `docs/templates/<category>.md` and `docs/catalogue.json`.
+- ORCA has four levels: **primitives** (basic elements), **simple components** (built from primitives with HTML and
+  CSS: layouts, forms, lists), **complex components** (need orca.js or backend code: menus, dialogs, tables, charts,
+  calendars) and **page templates** (ready Django templates: user profile, list view, dashboard).
+  `python -m orca list <level>` lists one level (`primitive`, `simple`, `complex`, `template`).
+- The same text is in `docs/primitives/<category>.md`, `docs/simple-components/<category>.md`,
+  `docs/complex-components/<category>.md`, `docs/page-templates/<category>.md` and `docs/catalogue.json`.
 - When an element needs Python (views, forms, mixins, URLs, settings), `python -m orca show <id>` ends with its
   **Server code**: copy it too. Generic pages use `orca.mixins.OrcaPageMixin`; charts and calendars take plain data.
-- **Prefer a pattern over assembling components, and a component over assembling primitives.** Each element's
-  "Built from" list names what it is made of.
+- **Prefer a page template over assembling components, and a component over assembling primitives.** Each element's
+  "Built from" list names what it is made of; a complex component's "What it needs" lists its orca.js hooks, tags and server code.
 - Charts, calendars and emails come from tags; never hand-draw SVG or write a Chart.js configuration yourself (the tags draw charts with Chart.js in token colours): `{% orca_chart kind data %}`,
   `{% orca_month_calendar events %}`, `{% orca_week_view events days=7|3|1 %}`, `{% orca_agenda events %}`,
   `{% orca_year_view year events=events %}`, and emails extend `orca/email/base.html`.
@@ -39,11 +44,11 @@ You are building a Django UI with ORCA. Follow these rules exactly. When unsure,
 9. **Native controls first**: `<input type="date">`, `<select>`, `<dialog>`, `<details>`, `<progress>`.
 10. **Page filters live in a right drawer.** A page's filters never sit in a row above the results or in a side
     column: a `Filters` button (filter icon, count of applied filters) in the page actions (`{% block page_actions %}`,
-    `.orca-page-head__actions`) opens the `filter-drawer` pattern (`<dialog class="orca-drawer">`, right side).
+    `.orca-page-head__actions`) opens the `filter-drawer` component (`<dialog class="orca-drawer">`, right side).
     Applied filters show above the results as removable tags with `Clear all` (`filter-bar`).
 11. **Grounds as in wise_people_analyzer**: the body is `--orca-bg-page` (set by ORCA); panels, cards and the
     sidebar are `--orca-bg-panel`; stat cards are `--orca-bg-stat` with `--orca-border-stat`; the top bar is
-    `--orca-brand-bar` with `--orca-brand-bar-on` text. Patterns already apply them.
+    `--orca-brand-bar` with `--orca-brand-bar-on` text. Components and page templates already apply them.
 12. **Write like ORCA**: sentence case, verbs on buttons ("Save image", never "OK"/"Submit"), no exclamation marks,
     numbers as digits with separators, errors say what happened and what to do.
 
@@ -80,26 +85,26 @@ Do not write the document skeleton yourself: extend a layout.
 ```django
 {% extends "orca/layouts/app.html" %}{% load orca %}
 {% block page_actions %}<a class="orca-button orca-button--primary" href="{% url 'image-create' %}">Add image</a>{% endblock %}
-{% block content %}<div class="orca-vstack">…patterns…</div>{% endblock %}
+{% block content %}<div class="orca-vstack">…components…</div>{% endblock %}
 ```
 
 Context: `title`, `subtitle`, `breadcrumbs` [(label, url)], `nav` (sidebar sections). Other layouts: `auth`, `error`,
 `marketing`, `docs`, `dashboard`, `calendar`, `scheduler`, `board`, `timeline`, `booking`, `event_editor`,
-`simple_data`; CRUD: `orca/generic/list|detail|form|confirm_delete|confirm_action.html` and the parent-child set.
+`simple_data`; CRUD: `orca/generic/list|detail|form|confirm_delete|confirm_action.html` and the parent-child set;
+a person's page: `orca/generic/profile.html`.
 `python -m orca show app-shell` lists every block and context variable.
 
-## 5. Levels and scope of this release
+## 5. Levels
 
-Each ORCA level is a group of the level before it, never skipping one (a pattern uses components, not primitives):
+An element is built from elements of its own level or of the levels before it, never of a later one:
 
-| Level | Is a group of | Examples |
+| Level | What it is | Examples |
 |---|---|---|
-| Primitive | – (smallest piece) | button, input, icon, text style, status mark |
-| Component | primitives | form field, search bar, date picker, stat card |
-| Pattern | components | page head with page actions, filter drawer, data table |
-| Template | patterns | app shell, list page, detail page |
-| Page | a template with real content | the empty, overdue, right-to-left and dark variations |
+| Primitive | a basic element | button, input, icon, text style, status mark |
+| Simple component | primitives in HTML and CSS | layouts, form field, search bar, list, card, alert |
+| Complex component | needs orca.js, an ORCA template tag drawing your data, or server code | dropdown menu, dialog, tabs, data table, chart, calendar, kanban board |
+| Page template | a ready Django template for a whole page | user profile, list, detail, form, dashboard, calendar page |
 
-Released: **primitives**, **components**, **patterns** and **templates**. Pages from the ORCA guide come next.
-Start every page from a template: extend `orca/layouts/app.html` (or a page-type layout) and fill its blocks;
+A simple component never contains a complex one: once a part needs script or Python to work, the whole is complex.
+All four levels are released. Start every page from a page template: extend `orca/layouts/app.html` (or a page-type layout) and fill its blocks;
 for CRUD use `orca/generic/*.html` with `orca.mixins.OrcaPageMixin`. Never copy a layout's markup into a page.

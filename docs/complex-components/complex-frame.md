@@ -1,0 +1,1051 @@
+# Page frame and navigation
+
+A sidebar that collapses and opens on phones, drawers, tab bars, the account menu and the theme settings.
+
+## Tab bar
+
+`id: tab-bar` · level: complex components · source: Tangerine
+
+Tabs that switch between views of one object, in place or by page.
+
+Built from: `focus-ring`, `count-badge`, `text-link`
+
+### General description
+
+A row of labelled tabs that switches between related views of the same content or object, showing one view at a time.
+
+#### Use cases
+
+- Splitting a detail page into overview, activity and settings.
+- Showing different views of the same data in the same space.
+- Keeping a long page short by grouping content.
+
+#### When not to use it
+
+- Steps that must happen in order: use a stepper.
+- Unrelated pages or sections of a site: use navigation links.
+
+#### Best practices
+
+- Use short, clear labels.
+- Always show which tab is selected.
+- Support arrow keys to move between tabs.
+- Keep the number of tabs small and avoid hiding critical content.
+
+### When to use
+
+- 2 to about 7 views of one thing: Overview, Zones, Recordings.
+
+### When not to use
+
+- Steps of a process: use steps.
+- Unrelated destinations: use navigation.
+
+### How to use
+
+- In-page: `<div class="orca-tabs"><div class="orca-tabs__list" role="tablist" data-orca-tabs aria-label=…>` of `<button class="orca-tab" role="tab" aria-selected aria-controls>`; panels `role="tabpanel"` with `hidden`.
+- By page (server-rendered): `<nav class="orca-tabs__list">` of `<a class="orca-tab" aria-current="page">` links.
+- orca.js adds arrow keys, Home and End. On narrow screens the list scrolls sideways.
+
+#### Example: In-page tabs
+
+```django
+<div class="orca-tabs">
+  <div class="orca-tabs__list" role="tablist" aria-label="Video" data-orca-tabs>
+    <button class="orca-tab" role="tab" type="button" id="tb-1" aria-controls="tp-1" aria-selected="true">Overview</button>
+    <button class="orca-tab" role="tab" type="button" id="tb-2" aria-controls="tp-2" aria-selected="false">Zones</button>
+    <button class="orca-tab" role="tab" type="button" id="tb-3" aria-controls="tp-3" aria-selected="false">Recordings</button>
+  </div>
+  <div class="orca-tabs__panel" role="tabpanel" id="tp-1" aria-labelledby="tb-1" tabindex="0">
+    <p class="orca-p">Counting since 3 March. 12,480 people this week.</p>
+  </div>
+  <div class="orca-tabs__panel" role="tabpanel" id="tp-2" aria-labelledby="tb-2" tabindex="0" hidden>
+    <p class="orca-p">2 zones: Door line, Staff area.</p>
+  </div>
+  <div class="orca-tabs__panel" role="tabpanel" id="tp-3" aria-labelledby="tb-3" tabindex="0" hidden>
+    <p class="orca-p">No recordings in the last 24 hours.</p>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-tabs`, `.orca-tabs__list`, `.orca-tab`, `.orca-tabs__panel`, `.orca-tabs--brand`
+
+**Principles applied:** Miller's law: chunk information so working memory is not overloaded; Jakob's law: work the way products people already know work
+
+**Related:** `child-tabs`
+
+**ORCA guide items covered:** Tab bar
+
+---
+
+## Settings toggle
+
+`id: settings-toggle` · level: complex components · source: ORCA
+
+An icon button that opens the display settings panel (theme, density).
+
+Built from: `icon-button`
+
+### General description
+
+A button, usually an icon, that opens or closes a panel of display or app settings without leaving the page.
+
+#### Use cases
+
+- Opening quick display settings such as theme or density.
+- Showing options that are used rarely.
+- Keeping the main screen simple while settings stay close.
+
+#### When not to use it
+
+- Important settings people need often: show them directly.
+- Large sets of preferences: use a full settings page.
+
+#### Best practices
+
+- Use a familiar icon with a text label for assistive tools.
+- Tell screen readers if the panel is open or closed.
+- Let Escape close the panel.
+- Save changes right away and show the result.
+
+### When to use
+
+- Top bar or page head of products with display settings.
+
+### How to use
+
+- `<button class="orca-icon-button" type="button" aria-label="Display settings" aria-expanded="false" aria-controls="panel-id" data-orca-disclose>{% icon "sliders" %}</button>`.
+- The panel is a separate pattern (settings panel) and can hold the theme toggle.
+
+#### Example: Settings toggle
+
+```django
+<button class="orca-icon-button orca-icon-button--outlined" type="button" aria-label="Display settings" aria-expanded="false" aria-controls="st-panel" data-orca-disclose>
+  {% icon "sliders" %}
+</button>
+<div id="st-panel" hidden style="margin-top: var(--orca-space-8); padding: var(--orca-space-16); max-width: 22rem" class="orca-elevation-2">
+  <fieldset class="orca-segmented" data-orca-theme-choice>
+    <legend class="orca-label">Theme</legend>
+    <label class="orca-segmented__item"><input type="radio" name="st-theme" value="auto" checked>Auto</label>
+    <label class="orca-segmented__item"><input type="radio" name="st-theme" value="light">Light</label>
+    <label class="orca-segmented__item"><input type="radio" name="st-theme" value="dark">Dark</label>
+  </fieldset>
+</div>
+```
+
+**Classes:** `.orca-icon-button`
+
+**Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI S04: Reveal secondary information when needed
+
+**Related:** `theme-toggle`
+
+**ORCA guide items covered:** Settings toggle
+
+---
+
+## User chip
+
+`id: user-chip` · level: complex components · source: Tangerine
+
+Avatar, name and role of the signed-in person; opens the account menu.
+
+Built from: `avatar`, `dropdown-menu`
+
+### General description
+
+A small element in the top corner showing the signed-in person's avatar, name and role. It usually opens an account menu.
+
+#### Use cases
+
+- Top bars of web applications.
+- Opening profile, settings and sign out.
+- Showing which account is active.
+
+#### When not to use it
+
+- Public pages with no sign-in; show a Sign in button instead.
+- Long lists of people; use a table row or card.
+
+#### Best practices
+
+- Place it at the top right.
+- Show the name or give the button an accessible name.
+- Include Sign out in the menu.
+- Let it shrink to just the avatar on small screens.
+
+### When to use
+
+- The end of the top bar.
+
+### How to use
+
+- `<button class="orca-user-chip" type="button" aria-haspopup="menu" aria-expanded="false" data-orca-menu aria-controls=…>` with a small avatar and `.orca-user-chip__text` (`__name`, `__role`), inside an `.orca-anchor` with the menu.
+- Menu: Profile, Settings, separator, Sign out. Below 620px only the avatar shows; the button keeps the name as its accessible name.
+
+#### Example: User chip
+
+```django
+<div class="orca-anchor">
+  <button class="orca-user-chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="uc-menu" data-orca-menu>
+    <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
+    <span class="orca-user-chip__text">
+      <span class="orca-user-chip__name">Ada Lovelace</span>
+      <span class="orca-user-chip__role">Administrator</span>
+    </span>
+    {% icon "chevron-down" size="xs" %}
+  </button>
+  <ul class="orca-popover orca-popover--end" role="menu" id="uc-menu" hidden>
+    <li role="none">
+      <a class="orca-menu__item" role="menuitem" href="#">
+        {% icon "user" %}
+        Profile
+      </a>
+    </li>
+    <li role="none">
+      <a class="orca-menu__item" role="menuitem" href="#">
+        {% icon "settings" %}
+        Settings
+      </a>
+    </li>
+    <li role="separator" class="orca-menu__separator"></li>
+    <li role="none">
+      <a class="orca-menu__item" role="menuitem" href="#">
+        {% icon "log-out" %}
+        Sign out
+      </a>
+    </li>
+  </ul>
+</div>
+```
+
+**Classes:** `.orca-user-chip`, `.orca-user-chip__text`, `.orca-user-chip__name`, `.orca-user-chip__role`
+
+**Principles applied:** Jakob's law: work the way products people already know work; Peak–end rule: people judge an experience by its peak and its end
+
+**ORCA guide items covered:** User chip
+
+---
+
+## Theme toggle
+
+`id: theme-toggle` · level: complex components · source: Tangerine
+
+A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser.
+
+Built from: `radio`
+
+### General description
+
+A control to switch the look of an interface between themes such as light and dark. It follows the system setting by default and remembers the choice.
+
+#### Use cases
+
+- Settings and account pages.
+- Top bar shortcut for switching between light and dark.
+- Reading in different lighting.
+
+#### When not to use it
+
+- Basic colour changes with no real need; follow the system setting.
+- Sites with a single fixed look.
+
+#### Best practices
+
+- Offer an automatic option that follows the system setting.
+- Show all choices at once.
+- Remember the choice for the next visit.
+- Apply it before the page appears to avoid flashes.
+
+### When to use
+
+- Settings panels and account settings.
+
+### How to use
+
+- `<fieldset class="orca-segmented" data-orca-theme-choice>` with a legend and four radio labels `.orca-segmented__item` (values auto, light, dark, paper).
+- orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.
+- A compact top-bar alternative is the theme toggle button (`data-orca-theme-toggle`, see Themes).
+
+#### Example: Theme choice
+
+```django
+<fieldset class="orca-segmented" data-orca-theme-choice>
+  <legend class="orca-label">Theme</legend>
+  <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="auto" checked>Auto</label>
+  <label class="orca-segmented__item">
+    <input type="radio" name="tt-theme" value="light">
+    {% icon "sun" %}
+    Light
+  </label>
+  <label class="orca-segmented__item">
+    <input type="radio" name="tt-theme" value="dark">
+    {% icon "moon" %}
+    Dark
+  </label>
+  <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="paper">Paper</label>
+</fieldset>
+```
+
+**Classes:** `.orca-segmented`, `.orca-segmented__item`
+
+**Principles applied:** Practical UI R11: Visible choices for small sets; Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
+
+**Related:** `themes`
+
+**ORCA guide items covered:** Theme toggle
+
+---
+
+## Email button (with fallback link)
+
+`id: email-fallback` · level: complex components · source: Tangerine
+
+An email button with the address shown and a Copy button, for when no mail app opens.
+
+Built from: `email-button`, `copy-button`
+
+### General description
+
+An email link paired with the visible address and a Copy button. It covers people whose device has no mail app set up.
+
+#### Use cases
+
+- Contact and support pages.
+- Sharing a report by email.
+- Any link that starts an email.
+
+#### When not to use it
+
+- Long conversations; use a contact form or a chat tool.
+- Sensitive details in the link; avoid putting personal data in it.
+
+#### Best practices
+
+- Show the address in plain text.
+- Add a Copy button and confirm when copied.
+- Prefill a clear subject line.
+- Keep personal data out of the link.
+
+### When to use
+
+- Contact and support actions, sharing a report by email.
+
+### How to use
+
+- `<div class="orca-stack">` with the mailto button, then a copy button component holding the address.
+- Prefill the subject with `?subject=` (URL-encoded); never put personal data in the URL.
+
+#### Example: Email support
+
+```django
+<div class="orca-stack" style="align-items: flex-start">
+  <a class="orca-button" href="mailto:support@example.com?subject=Video%20offline">
+    {% icon "mail" %}
+    Email support
+  </a>
+  <div class="orca-copy">
+    <code class="orca-copy__value" id="ef-addr">support@example.com</code>
+    <button class="orca-button orca-button--dense" type="button" data-orca-copy="ef-addr">
+      {% icon "copy" class="orca-icon--copy" %}
+      {% icon "check" class="orca-icon--copied" %}
+      <span data-orca-copy-label>Copy address</span>
+    </button>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-copy`
+
+**Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Peak–end rule: people judge an experience by its peak and its end
+
+**ORCA guide items covered:** Email button (with fallback link)
+
+---
+
+## Collapse toggle
+
+`id: collapse-toggle` · level: complex components · source: ORCA
+
+An icon button that collapses or expands a region and remembers the choice. Its label says what a press will do.
+
+Built from: `icon-button`
+
+### General description
+
+A button that folds a panel or sidebar away and brings it back. It gives people more room for content without removing the panel.
+
+#### Use cases
+
+- Collapsing a sidebar menu down to icons.
+- Hiding a side panel on small screens.
+- Giving more width to a table or editor.
+
+#### When not to use it
+
+- Hiding content people need to finish a task; keep it visible instead.
+- Showing or hiding a short block of text; use an accordion or disclosure.
+
+#### Best practices
+
+- Say what the button will do, and update the label when the state changes.
+- Tell assistive technology whether the region is open with the expanded state.
+- Remember the choice for the next visit.
+- Keep the button in the same spot in both states.
+
+### When to use
+
+- The foot of a collapsible sidebar; side panels that can shrink to a rail.
+
+### How to use
+
+- `<button class="orca-icon-button orca-sidebar__toggle" type="button" aria-controls=… aria-expanded="true" aria-label="Collapse navigation" data-orca-sidebar-toggle>{% icon "chevron-left" %}</button>`.
+- The script flips `aria-expanded`, the label and the chevron, and stores the state.
+
+### Accessibility
+
+- `aria-expanded` and `aria-controls` tell assistive technology what the button changes.
+
+#### Example: Collapse toggle
+
+```django
+<button class="orca-icon-button orca-sidebar__toggle" type="button" aria-controls="ct-demo" aria-expanded="true" aria-label="Collapse navigation" data-orca-sidebar-toggle>
+  {% icon "chevron-left" %}
+</button>
+```
+
+**Classes:** `.orca-sidebar__toggle`
+
+**Principles applied:** Practical UI S04: Reveal secondary information when needed; Postel's law: accept varied input, output reliable and accessible UI
+
+**Related:** `sidebar`
+
+---
+
+## Sidebar
+
+`id: sidebar` · level: complex components · source: Tangerine
+
+Side navigation for an application: grouped section links that collapse to an icon rail, remembered per person.
+
+Built from: `sidebar-link`, `nav-tree`, `collapse-toggle`
+
+### General description
+
+A vertical list of links down the side of an application. It shows the main sections at all times and often collapses to icons.
+
+#### Use cases
+
+- Applications with many sections.
+- Grouping links by area, such as admin.
+- Giving dense screens more room when collapsed.
+
+#### When not to use it
+
+- Sites with only a few sections work with a top bar.
+- On phones, show these links in a drawer instead.
+
+#### Best practices
+
+- Group related links under short headings.
+- Mark the current page.
+- Remember whether the person collapsed it.
+- Give icons text labels or tooltips.
+- Keep the order stable between visits.
+
+### When to use
+
+- Applications with more than about 5 sections.
+
+### How to use
+
+- `<div class="orca-app">` holds `<nav class="orca-sidebar" id=… aria-label="Sections">` and `<main class="orca-app__main">`.
+- Sections: `.orca-sidebar__section` with an optional `.orca-sidebar__label` and side links; `.orca-sidebar__foot` holds the collapse toggle (`data-orca-sidebar-toggle aria-controls=…`).
+- Collapsed (`data-collapsed="true"`): labels are hidden visually but still read by screen readers, and the rail keeps icons. Give each link a `title` for tooltips.
+- The state is remembered per sidebar in `localStorage` under `orca-sidebar:<id>`, so give the sidebar an `id`.
+- For long navigation, put a nav tree in a section: first-level `<summary>`s start with an icon, the section holding the current page is open. Above it, `.orca-sidebar__tools` holds a filter (`data-orca-filter-list`) and Collapse all (`data-orca-tree-toggle`); it stays at the top while the menu scrolls.
+- Collapsed with a nav tree, the rail keeps each section's icon and the tools and pages are hidden; while the pointer or keyboard focus is in it, the whole menu opens over the page without moving it.
+- Below 620px the sidebar hides; put the same links in a drawer opened from the top bar.
+
+#### Example: Sidebar with collapse
+
+```django
+<div class="orca-app" style="min-height: 22rem; border: var(--orca-border-width) solid var(--orca-border)">
+  <nav class="orca-sidebar" id="sb-demo" aria-label="Sections" data-collapsed="false">
+    <div class="orca-sidebar__section">
+      <ul class="orca-side-nav">
+        <li>
+          <a class="orca-side-link" href="#" aria-current="page">
+            {% icon "home" %}
+            <span class="orca-side-link__label">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a class="orca-side-link" href="#">
+            {% icon "snapshot" %}
+            <span class="orca-side-link__label">Videos</span>
+            <span class="orca-count orca-count--neutral">12</span>
+          </a>
+        </li>
+        <li>
+          <a class="orca-side-link" href="#">
+            {% icon "statistics" %}
+            <span class="orca-side-link__label">Reports</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="orca-sidebar__section">
+      <p class="orca-sidebar__label">Admin</p>
+      <ul class="orca-side-nav">
+        <li>
+          <a class="orca-side-link" href="#">
+            {% icon "user" %}
+            <span class="orca-side-link__label">Users</span>
+          </a>
+        </li>
+        <li>
+          <a class="orca-side-link" href="#">
+            {% icon "settings" %}
+            <span class="orca-side-link__label">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="orca-sidebar__foot">
+      <button class="orca-icon-button orca-sidebar__toggle" type="button" aria-controls="sb-demo" aria-expanded="true" aria-label="Collapse navigation" data-orca-sidebar-toggle>
+        {% icon "chevron-left" %}
+      </button>
+    </div>
+  </nav>
+  <main class="orca-app__main">
+    <h1 class="orca-page-title">Dashboard</h1>
+  </main>
+</div>
+```
+
+#### Example: Sidebar with a nav tree
+
+```django
+<div class="orca-app" style="min-height: 26rem; border: var(--orca-border-width) solid var(--orca-border)">
+  <nav class="orca-sidebar" id="sb-tree" aria-label="Sections" data-collapsed="false">
+    <div class="orca-sidebar__tools">
+      <div class="orca-search">
+        {% icon "search" %}
+        <input class="orca-input orca-input--dense" type="search" placeholder="Filter the menu" aria-label="Filter the menu" data-orca-filter-list="sb-tree-list">
+      </div>
+      <button class="orca-icon-button orca-icon-button--dense" type="button" aria-controls="sb-tree-list" aria-label="Collapse all sections" title="Collapse all sections" data-orca-tree-toggle>
+        {% icon "collapse" class="orca-icon--collapse" %}
+        {% icon "expand" class="orca-icon--expand" %}
+      </button>
+    </div>
+    <div class="orca-sidebar__section">
+      <ul class="orca-side-nav">
+        <li>
+          <a class="orca-side-link" href="#" title="Home">
+            {% icon "home" %}
+            <span class="orca-side-link__label">Home</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="orca-sidebar__section">
+      <ul class="orca-nav-tree" id="sb-tree-list">
+        <li>
+          <details open>
+            <summary>
+              {% icon "snapshot" %}
+              Devices
+              <span class="orca-chevron">
+                {% icon "chevron-down" size="xs" %}
+              </span>
+            </summary>
+            <ul>
+              <li>
+                <a href="#" aria-current="page">Videos</a>
+              </li>
+              <li>
+                <a href="#">Media servers</a>
+              </li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>
+              {% icon "settings" %}
+              Settings
+              <span class="orca-chevron">
+                {% icon "chevron-down" size="xs" %}
+              </span>
+            </summary>
+            <ul>
+              <li>
+                <a href="#">Users</a>
+              </li>
+              <li>
+                <a href="#">Roles</a>
+              </li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </div>
+    <div class="orca-sidebar__foot">
+      <button class="orca-icon-button orca-sidebar__toggle" type="button" aria-controls="sb-tree" aria-expanded="true" aria-label="Collapse navigation" data-orca-sidebar-toggle>
+        {% icon "chevron-left" %}
+      </button>
+    </div>
+  </nav>
+  <main class="orca-app__main">
+    <h1 class="orca-page-title">
+      {% icon "snapshot" size="m" %}
+      Videos
+    </h1>
+  </main>
+</div>
+```
+
+**Classes:** `.orca-app`, `.orca-app__main`, `.orca-sidebar`, `.orca-sidebar__section`, `.orca-sidebar__label`, `.orca-sidebar__tools`, `.orca-sidebar__foot`
+
+**Principles applied:** Miller's law: chunk information so working memory is not overloaded; Tesler's law: move unavoidable complexity from the user to the system; Jakob's law: work the way products people already know work
+
+**ORCA guide items covered:** Sidebar
+
+---
+
+## Drawer
+
+`id: drawer` · level: complex components · source: Tangerine
+
+A panel that slides in over the page from one edge, built on the native dialog.
+
+Built from: `dialog`, `form-actions`
+
+### General description
+
+A panel that slides in from the edge of the screen over the page. People can do a task there while still seeing the page behind it.
+
+#### Use cases
+
+- Navigation on phones.
+- Filters and quick settings.
+- Details of a selected row.
+
+#### When not to use it
+
+- Long forms need their own page.
+- A short yes or no question suits a dialog.
+
+#### Best practices
+
+- Trap focus inside while it is open.
+- Close it with Escape, the close button or a click outside.
+- Give it a clear title.
+- Return focus to the button that opened it.
+- Keep its content short.
+
+### When to use
+
+- Navigation on phones, filters, details of a selected row, quick settings.
+
+### When not to use
+
+- Long forms: use a page.
+
+### How to use
+
+- `<dialog class="orca-drawer" id=… aria-labelledby=… data-orca-light-dismiss>` with `.orca-drawer__header` (title + close), `.orca-drawer__body`, `.orca-drawer__footer`.
+- Open with `data-orca-dialog-open="id"`; `--left` for navigation. A click on the backdrop closes it.
+
+#### Example: Details drawer
+
+```django
+<button class="orca-button" type="button" data-orca-dialog-open="dr-demo">Show video details</button>
+<dialog class="orca-drawer" id="dr-demo" aria-labelledby="dr-demo-t" data-orca-light-dismiss>
+  <div class="orca-drawer__header">
+    <h2 class="orca-dialog-title" id="dr-demo-t">Entrance A</h2>
+    <button class="orca-icon-button" type="button" aria-label="Close" data-orca-dialog-close>
+      {% icon "close" %}
+    </button>
+  </div>
+  <div class="orca-drawer__body">
+    <dl class="orca-kv orca-kv--stacked">
+      <div>
+        <dt>Status</dt>
+        <dd>Online</dd>
+      </div>
+      <div>
+        <dt>Today</dt>
+        <dd>4,812 visitors</dd>
+      </div>
+    </dl>
+  </div>
+  <div class="orca-drawer__footer">
+    <a class="orca-button orca-button--primary" href="#">Open video</a>
+    <button class="orca-button" type="button" data-orca-dialog-close>Close</button>
+  </div>
+</dialog>
+```
+
+**Classes:** `.orca-drawer`, `.orca-drawer--left`, `.orca-drawer__header`, `.orca-drawer__body`, `.orca-drawer__footer`
+
+**Principles applied:** Practical UI L14: Reduce travel between related actions; Postel's law: accept varied input, output reliable and accessible UI; Fitts's law: big, close, well-spaced targets are faster and safer
+
+**ORCA guide items covered:** Drawer
+
+---
+
+## Top actions header
+
+`id: top-actions-header` · level: complex components · source: Tangerine
+
+A thin row above a detail or form page with a back link on one side and page actions on the other.
+
+Built from: `back-link`, `record-actions`
+
+### General description
+
+A thin row at the top of a detail or form page with a back link on one side and the page's actions on the other.
+
+#### Use cases
+
+- Detail pages reached from a list.
+- Form pages with Save and Cancel actions.
+- Tablet and phone layouts that need little height.
+
+#### When not to use it
+
+- Pages needing a title and subtitle need a full page head.
+- Navigation between sections belongs in the main navigation.
+
+#### Best practices
+
+- Name the place the back link goes to.
+- Keep the actions few.
+- Put less common actions in a 'More' menu.
+- Label icon-only buttons.
+
+### When to use
+
+- Detail and form pages reached from a list, especially on tablets and phones.
+
+### How to use
+
+- `<div class="orca-top-actions">` with a back link and `.orca-top-actions__end` (record actions).
+
+#### Example: Top actions
+
+```django
+<div class="orca-top-actions">
+  <a class="orca-back-link" href="#">
+    {% icon "chevron-left" size="xs" %}
+    Back to videos
+  </a>
+  <div class="orca-top-actions__end">
+    <a class="orca-button orca-button--dense" href="#">
+      {% icon "edit" %}
+      Edit
+    </a>
+    <button class="orca-icon-button orca-icon-button--dense orca-icon-button--outlined" type="button" aria-label="More actions">
+      {% icon "more" %}
+    </button>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-top-actions`, `.orca-top-actions__end`
+
+**Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI B09: Position multi-step navigation carefully
+
+**ORCA guide items covered:** Top actions header (back link + actions)
+
+---
+
+## Settings panel
+
+`id: settings-panel` · level: complex components · source: Tangerine
+
+Grouped display preferences, theme and density, applied live. ORCA has one appearance; the project sets brand colours.
+
+Built from: `theme-toggle`, `toggle-field`, `settings-toggle`
+
+### General description
+
+A panel where people adjust how the interface looks and behaves, such as theme, density or reduced motion. Changes take effect straight away.
+
+#### Use cases
+
+- Theme and density choices.
+- Accessibility preferences such as reduced motion.
+- Account preferences.
+
+#### When not to use it
+
+- Rarely changed technical settings belong on a settings page.
+- Preferences everyone must share are project settings, not personal ones.
+
+#### Best practices
+
+- Group related options under clear headings.
+- Apply changes at once and show the result.
+- Remember choices for each person.
+- Offer sensible defaults.
+- Use plain labels for each option.
+
+### When to use
+
+- A drawer or popover opened by the settings toggle; an account preferences page.
+
+### How to use
+
+- `<div class="orca-settings-panel">` of `<fieldset class="orca-settings-panel__group">`: the theme toggle (Auto, Light, Dark, Paper), and switches for personal preferences such as reduced motion or compact tables.
+- Apply at once and remember per person. Brand colour, accent and rounding are project settings (brand tokens), not personal: ORCA keeps one shape language.
+
+#### Example: Panel
+
+```django
+<div class="orca-settings-panel" style="max-width: 24rem">
+  <fieldset class="orca-segmented orca-settings-panel__group" data-orca-theme-choice style="flex-direction: row">
+    <legend>Theme</legend>
+    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="auto" checked>Auto</label>
+    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="light">Light</label>
+    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="dark">Dark</label>
+    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="paper">Paper</label>
+  </fieldset>
+  <fieldset class="orca-settings-panel__group">
+    <legend>Tables</legend>
+    <label class="orca-switch">
+      <input type="checkbox" role="switch">
+      <span class="orca-switch__track"></span>
+      <span>Compact rows</span>
+    </label>
+  </fieldset>
+</div>
+```
+
+**Classes:** `.orca-settings-panel`, `.orca-settings-panel__group`
+
+**Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Doherty threshold: respond within 400 ms; show progress for anything slower; Practical UI R14: Checkbox or switch according to timing
+
+**ORCA guide items covered:** Settings panel (appearance, theme, accent, rounding, card shadow)
+
+---
+
+## Filter drawer
+
+`id: filter-drawer` · level: complex components · source: Tangerine
+
+Page filters in a right drawer opened by a Filters button in the page actions, with Show results and Clear all.
+
+Built from: `filter-button`, `dialog`, `filter-panel`
+
+### General description
+
+A drawer that holds a page's filters. A button opens it, people choose filters, and the results update behind it.
+
+#### Use cases
+
+- Filtering lists, tables and galleries.
+- Pages with many filters.
+- Reports and boards.
+
+#### When not to use it
+
+- One or two simple filters can sit above the results.
+- Quick sorting is better as a dropdown.
+
+#### Best practices
+
+- Show the number of applied filters on the button.
+- Use a clear 'Show results' button with the count.
+- List applied filters above the results so they can be removed.
+- Offer 'Clear all'.
+- Open it from the same place on every page.
+
+### When to use
+
+- Every page with filters, at every screen width: lists, tables, galleries, boards and reports.
+
+### When not to use
+
+- A row of filter fields above the results or a side column of filters: both move here.
+- The Filters button in the list header or toolbar: it belongs to the page actions.
+
+### How to use
+
+- The Filters button (filter icon, number of applied filters) is in the page actions: `{% block page_actions %}`, `.orca-page-head__actions`. It has `data-orca-dialog-open="filters"`; put it before the primary action.
+- `<dialog class="orca-drawer" id="filters" data-orca-light-dismiss>` (right side) holding a GET form: header with title and Close, `.orca-drawer__body.orca-filter-panel`, footer with 'Show 11 videos' (primary, the count updates live) and 'Clear all'.
+- Above the results, the `filter-bar` lists the applied filters as removable tags.
+
+#### Example: Filters from the page actions
+
+```django
+<div class="orca-page-head">
+  <div class="orca-page-head__text">
+    <h1 class="orca-page-title">Videos</h1>
+    <p class="orca-page-subtitle">128 videos in the library.</p>
+  </div>
+  <div class="orca-page-head__actions">
+    <button class="orca-button" type="button" data-orca-dialog-open="fd-demo">
+      {% icon "filter" %}
+      Filters
+      <span class="orca-count orca-count--accent" aria-hidden="true">1</span>
+      <span class="orca-sr-only">, 1 active</span>
+    </button>
+    <a class="orca-button orca-button--primary" href="#">
+      {% icon "plus" %}
+      Add video
+    </a>
+  </div>
+</div>
+<dialog class="orca-drawer" id="fd-demo" aria-labelledby="fd-demo-t" data-orca-light-dismiss>
+  <form method="dialog" style="display: contents">
+    <div class="orca-drawer__header">
+      <h2 class="orca-dialog-title" id="fd-demo-t">Filters</h2>
+      <button class="orca-icon-button" type="button" aria-label="Close" data-orca-dialog-close>
+        {% icon "close" %}
+      </button>
+    </div>
+    <div class="orca-drawer__body orca-filter-panel">
+      <fieldset class="orca-filter-panel__group">
+        <legend>Status</legend>
+        <div class="orca-choice-group__items">
+          <label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Published</label>
+          <label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Draft</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="orca-drawer__footer">
+      <button class="orca-button orca-button--primary" type="submit" value="apply">Show 11 videos</button>
+      <button class="orca-button orca-button--ghost" type="reset">Clear all</button>
+    </div>
+  </form>
+</dialog>
+```
+
+### Server code
+
+What your views, forms, URLs or settings provide for this element.
+
+#### Filter form and list view
+
+```python
+# videos/forms.py
+from django import forms
+
+from .models import Album, Video
+
+
+class VideoFilterForm(forms.Form):
+    q = forms.CharField(label="Title contains", required=False)
+    album = forms.ModelChoiceField(Album.objects.all(), required=False, empty_label="Any album")
+    status = forms.MultipleChoiceField(choices=Video.Status.choices, required=False,
+                                       widget=forms.CheckboxSelectMultiple)
+
+
+# videos/views.py
+from django.views.generic import ListView
+
+from orca.mixins import OrcaPageMixin
+
+from .forms import VideoFilterForm
+from .models import Video
+
+
+class VideoList(OrcaPageMixin, ListView):
+    model = Video
+    paginate_by = 25
+    template_name = "orca/generic/list.html"   # or "orca/layouts/simple_data.html"
+    list_columns = ["title", "album", "status", ("Views today", "views_today")]
+    detail_url_name, create_url_name = "video-detail", "video-create"
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        self.filter_form = VideoFilterForm(self.request.GET or None)
+        if self.filter_form.is_valid():
+            data = self.filter_form.cleaned_data
+            if data["q"]:
+                qs = qs.filter(title__icontains=data["q"])
+            if data["album"]:
+                qs = qs.filter(album=data["album"])
+            if data["status"]:
+                qs = qs.filter(status__in=data["status"])
+        return qs
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        # The template puts the Filters button in the page actions and the form in the right drawer.
+        ctx["filter_form"] = self.filter_form
+        data = self.filter_form.cleaned_data if self.filter_form.is_valid() else {}
+        ctx["active_filters"] = sum(1 for value in data.values() if value)
+        return ctx
+```
+
+**Classes:** `.orca-drawer`, `.orca-filter-panel`
+
+**Principles applied:** Practical UI S04: Reveal secondary information when needed; Hick's law: fewer, clearer choices mean faster decisions; Jakob's law: work the way products people already know work; Doherty threshold: respond within 400 ms; show progress for anything slower
+
+**ORCA guide items covered:** Filter drawer
+
+---
+
+## Page landmarks
+
+`id: page-landmarks` · level: complex components · source: ORCA
+
+The regions every page has: skip navigation, the main landmark and a place for dialogs.
+
+Built from: `skip-navigation`, `dialog`
+
+### General description
+
+Page landmarks are the main regions every page has, such as a skip link, the main content and navigation. They let assistive technology jump straight to the content.
+
+#### Use cases
+
+- Letting keyboard users skip repeated navigation.
+- Helping screen-reader users move between regions.
+- Giving dialogs one place to open.
+
+#### When not to use it
+
+- Dividing content for looks only: use plain containers.
+- Multiple main areas: use only one per page.
+
+#### Best practices
+
+- Use one main region per page.
+- Make the skip link the first thing to tab to.
+- Label regions that appear more than once.
+- Use real landmark elements.
+
+### When to use
+
+- Every page: the base layout writes them, so pages never do.
+
+### How to use
+
+- `<body>` starts with the skip navigation; `<main id="main" tabindex="-1">` holds the content; dialogs and drawers go in `{% block modal %}` after `</main>`.
+
+### Accessibility
+
+- One `<main>` per page; dialogs outside it are opened with `showModal()` so the page behind is inert.
+
+#### Example: Landmarks (press Tab inside this example)
+
+```django
+<div style="position: relative; overflow: hidden; border: var(--orca-border-width) solid var(--orca-border)">
+  <a class="orca-skip-link" href="#pl-main">Skip to main content</a>
+  <div id="pl-main" tabindex="-1" style="padding: var(--orca-space-16)">
+    <p class="orca-p">Main content.</p>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-skip-link`
+
+**Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system; Practical UI F01: Design for a diverse audience
+
+**Related:** `base-layout`
+
+---

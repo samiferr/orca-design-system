@@ -55,7 +55,7 @@ add(Component(
     classes=[".orca-icon-button"],
     laws=["doherty", "hick"],
     uses=["icon-button"],
-    examples=[("Remove", """<button class="orca-icon-button" type="button" aria-label="Remove Monday 08:00 to 12:00">{% icon "delete" %}</button>""")],
+    examples=[("Remove", """<button class="orca-icon-button" type="button" aria-label="Remove Monday 08:00 to 12:00" data-orca-remove-row>{% icon "delete" %}</button>""")],
     guide=["Remove-row button"],
 ))
 

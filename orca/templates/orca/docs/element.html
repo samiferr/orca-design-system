@@ -2,7 +2,7 @@
 {% block blog_modifier %}{% if el.preview %} orca-blog--wide{% endif %}{% endblock %}
 {% block page_subtitle %}<p class="orca-p orca-p--lead orca-blog__intro">{{ el.summary|orca_inline_code }}</p>{% endblock %}
 {% block blog_meta %}{{ block.super }}
-<div class="orca-page-head__meta"><code class="orca-code">id: {{ el.id }}</code><span class="orca-badge orca-badge--grey">{{ el.level }}</span><span class="orca-badge orca-badge--subtle orca-badge--info">Source: {{ el.source }}</span></div>{% endblock %}
+<div class="orca-page-head__meta"><code class="orca-code">id: {{ el.id }}</code><a class="orca-badge orca-badge--grey" href="{{ level_url }}">{{ level_title }}</a><span class="orca-badge orca-badge--subtle orca-badge--info">Source: {{ el.source }}</span></div>{% endblock %}
 {% block page %}
 {% if el.about %}<section class="orca-panel" aria-labelledby="about-h">
   <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="about-h">General guidance</h2></div></div>
@@ -81,6 +81,15 @@
     <div class="orca-panel__body"><dl class="orca-kv orca-kv--stacked">
       {% if el.classes %}<div><dt>Classes</dt><dd><span class="orca-row">{% for c in el.classes %}<code class="orca-code">{{ c }}</code>{% endfor %}</span></dd></div>{% endif %}
       {% if el.tokens %}<div><dt>Tokens</dt><dd><span class="orca-row">{% for t in el.tokens %}<code class="orca-code">--orca-{{ t }}</code>{% endfor %}</span></dd></div>{% endif %}
+    </dl></div>
+  </section>{% endif %}
+  {% if needs.js or needs.tags or needs.server %}<section class="orca-panel" aria-labelledby="needs-h">
+    <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="needs-h">What it needs</h2>
+      <p class="orca-panel-header__desc">{% if el.level == "complex" %}A complex component: it needs the script or the Python below to do its job.{% elif el.level == "simple" %}A simple component: HTML and CSS do the job. The script or Python below adds to it, or fills it from your data.{% else %}What this uses beyond HTML and CSS.{% endif %}</p></div></div>
+    <div class="orca-panel__body"><dl class="orca-kv orca-kv--stacked">
+      {% if needs.js %}<div><dt>orca.js hooks</dt><dd><span class="orca-row">{% for attr in needs.js %}<a class="orca-link orca-link--plain" href="{% url 'orca:javascript' %}#{{ attr }}"><code class="orca-code">{{ attr }}</code></a>{% endfor %}</span></dd></div>{% endif %}
+      {% if needs.tags %}<div><dt>Template tags</dt><dd><span class="orca-row">{% for tag in needs.tags %}<code class="orca-code">{{ tag }}</code>{% endfor %}</span></dd></div>{% endif %}
+      {% if needs.server %}<div><dt>Server code</dt><dd><a class="orca-link orca-link--plain" href="#server-h">Views, forms and URLs, ready to copy</a></dd></div>{% endif %}
     </dl></div>
   </section>{% endif %}
   {% if uses or used_by %}<section class="orca-panel" aria-labelledby="uses-h">

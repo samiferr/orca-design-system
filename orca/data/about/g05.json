@@ -431,6 +431,24 @@
    "Show empty values clearly."
   ]
  },
+ "profile-page": {
+  "what": "A profile page shows one person: their name, role and photo, how to reach them, their details and what they did recently.",
+  "uses": [
+   "Your own account page, where you check and edit your details.",
+   "A colleague's or customer's page in a directory.",
+   "Finding how to contact someone."
+  ],
+  "avoid": [
+   "Many settings: use a settings page with a form.",
+   "Comparing several people: use a list or a people grid."
+  ],
+  "practices": [
+   "Put the person's name in the title.",
+   "Keep contact details together and easy to find.",
+   "Show missing details as Not set, not as a blank.",
+   "Show activity newest first, with a time on each entry."
+  ]
+ },
  "generic-form": {
   "what": "A form page is a page whose main job is one form to create or edit a record, with save and cancel actions.",
   "uses": [

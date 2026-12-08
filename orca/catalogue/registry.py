@@ -22,25 +22,23 @@ class Level:
     examples: str
 
 
-# The five ORCA levels. Each level is a group of the level before it, and only of that level:
-# a component groups primitives, a pattern groups components, a template groups patterns,
-# and a page is a template filled with real content. This is the one definition; docs read it from here.
+# The four ORCA levels, from a basic element to a whole page. Each level is built from the levels before it:
+# a simple component from primitives, a complex component from simple components and primitives, a page template
+# from any of them. This is the one definition; docs read it from here. orca/catalogue/levels.py places every element.
 LEVEL_DEFS = (
     Level("primitive", "Primitives", "",
-          "The smallest working pieces and the base styles. A primitive contains no other ORCA element.",
-          "button, input, icon, text style, status mark, token."),
-    Level("component", "Components", "primitive",
-          "A group of primitives with one job.",
-          "form field, search bar, date picker, pagination, stat card, toast."),
-    Level("pattern", "Patterns", "component",
-          "A group of components that forms a recognisable section of a page.",
-          "page head with page actions, filter drawer, sidebar, data table, month calendar."),
-    Level("template", "Templates", "pattern",
-          "A group of patterns arranged into a page layout, with placeholder content.",
-          "app shell, list page, detail page, form page, calendar page."),
-    Level("page", "Pages", "template",
-          "A template filled with real content, including the variations that test it.",
-          "a list page shown empty, overdue, right-to-left and dark."),
+          "Basic elements: the smallest working pieces and the base styles. A primitive contains no other ORCA element.",
+          "button, input, badge, icon, text style, token."),
+    Level("simple", "Simple components", "primitive",
+          "Built from primitives with HTML and CSS: layouts, forms, lists, cards and navigation. They work without script or server code of their own.",
+          "stack and grid layouts, form field, key/value list, breadcrumbs, alert, stat card."),
+    Level("complex", "Complex components", "simple",
+          "Need orca.js, Python data drawn by an ORCA template tag, or server code to do their job: menus, dialogs, tabs, "
+          "editors, data tables, charts, calendars and schedulers.",
+          "dropdown menu, dialog, combobox, data table, bar chart, month calendar, kanban board."),
+    Level("template", "Page templates", "complex",
+          "Ready-to-use Django templates for whole pages. Extend one, fill its blocks and pass your data.",
+          "list view, detail view, user profile, dashboard, sign-in page, calendar page."),
 )
 LEVELS = tuple(level.key for level in LEVEL_DEFS)
 
@@ -216,8 +214,9 @@ def _load() -> None:
         marketing, process, editorial, email, calendar_views, scheduler, event_editing, planning_boards, composites,
     )
     from .templates import layouts, generic, page_types, structure as template_structure, slots  # noqa: F401
-    from . import server_code
+    from . import levels, server_code
 
+    levels.apply(_CATEGORIES, _ELEMENTS, _CATEGORY_LEVEL)
     server_code.attach()
     _attach_about()
 
@@ -235,7 +234,7 @@ def _attach_about() -> None:
 
 
 LEVEL_TITLES = {level.key: level.title for level in LEVEL_DEFS}
-RELEASED_LEVELS = ("primitive", "component", "pattern", "template")
+RELEASED_LEVELS = LEVELS
 
 
 def set_server(element_id: str, items: list[tuple[str, str]]) -> None:

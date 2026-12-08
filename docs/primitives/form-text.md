@@ -4,7 +4,7 @@ The words around a field: label, requirement marker, help and errors. They decid
 
 ## Label
 
-`id: label` · level: primitive · source: Tangerine
+`id: label` · level: primitives · source: Tangerine
 
 A name that stays visible above every field.
 
@@ -71,7 +71,7 @@ A short text above or beside a form field that names what to enter. It tells peo
 
 ## Required marker
 
-`id: required-marker` · level: primitive · source: Tangerine
+`id: required-marker` · level: primitives · source: Tangerine
 
 The word 'required' or 'optional' after a label.
 
@@ -134,7 +134,7 @@ A short note beside a label, such as '(required)' or '(optional)', that tells pe
 
 ## Help text
 
-`id: help-text` · level: primitive · source: Tangerine
+`id: help-text` · level: primitives · source: Tangerine
 
 A hint between label and field that helps people answer correctly.
 
@@ -200,7 +200,7 @@ A short hint placed with a field that explains what to enter, such as a format o
 
 ## Error text
 
-`id: error-text` · level: primitive · source: Tangerine
+`id: error-text` · level: primitives · source: Tangerine
 
 A message above the field that says what is wrong and how to fix it.
 
@@ -271,7 +271,7 @@ A message beside a field that says what is wrong and how to fix it. It helps peo
 
 ## Help icon
 
-`id: help-icon` · level: primitive · source: ORCA
+`id: help-icon` · level: primitives · source: ORCA
 
 A question-mark button that reveals extra explanation in place.
 
@@ -339,7 +339,7 @@ A small question-mark button that reveals extra explanation on demand. It keeps 
 
 ## Error list
 
-`id: error-list` · level: primitive · source: Tangerine
+`id: error-list` · level: primitives · source: Tangerine
 
 An error summary at the top of a form, linking to each invalid field.
 

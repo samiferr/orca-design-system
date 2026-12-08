@@ -9,7 +9,7 @@
       <tr><td><code class="orca-code">AGENTS.md</code></td><td>The hard rules and the decision table. Point your agent's instructions file at it.</td></tr>
       <tr><td><code class="orca-code">python -m orca search &lt;words&gt;</code></td><td>Finding the element for a job by name, guide item or class.</td></tr>
       <tr><td><code class="orca-code">python -m orca show &lt;id&gt;</code></td><td>A general description, then when, when not, how, accessibility, tokens, classes and a working example of one element.</td></tr>
-      <tr><td><code class="orca-code">docs/primitives/*.md</code></td><td>Reading a whole category at once.</td></tr>
+      <tr><td><code class="orca-code">docs/&lt;level&gt;/*.md</code></td><td>Reading a whole category at once. One folder per level: <code class="orca-code">primitives</code>, <code class="orca-code">simple-components</code>, <code class="orca-code">complex-components</code>, <code class="orca-code">page-templates</code>.</td></tr>
       <tr><td><code class="orca-code">docs/catalogue.json</code> or <a class="orca-link orca-link--plain" href="{% url 'orca:catalogue-json' %}">catalogue.json</a></td><td>Tools and retrieval: every element as structured data.</td></tr>
       <tr><td><code class="orca-code">python manage.py orca_lint</code></td><td>Checking the result before it is committed.</td></tr>
     </tbody>
@@ -21,6 +21,7 @@
   <h2 class="orca-section-title">Add ORCA to your agent instructions</h2>
   <div class="orca-code-block"><div class="orca-code-block__head"><span>Markdown</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="ai-agents-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="ai-agents-code-1" data-orca-highlight="markdown"># UI rules (CLAUDE.md, AGENTS.md or your agent's equivalent)
 This project's interface uses the ORCA design system.
+- Start from a page template (`python -m orca list template`); compose components only when none fits.
 - Before writing any UI, run `python -m orca search <what you need>` and `python -m orca show <id>`.
 - Copy the element's example and keep its classes and attributes; change only the content.
 - Use --orca-* tokens for every colour, size, radius, shadow, layer and duration.

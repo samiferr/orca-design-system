@@ -4,7 +4,7 @@ Date, time and schedule inputs. Native pickers come first: people already know t
 
 ## Date input
 
-`id: date-input` · level: primitive · source: ORCA
+`id: date-input` · level: primitives · source: ORCA
 
 A native date field (`type="date"`) with ORCA styling.
 
@@ -70,7 +70,7 @@ A form field for choosing one calendar date, usually with a pop-up calendar pick
 
 ## Time input
 
-`id: time-input` · level: primitive · source: ORCA
+`id: time-input` · level: primitives · source: ORCA
 
 A native time field (`type="time"`).
 
@@ -127,7 +127,7 @@ A form field for entering a time of day, in hours and minutes. Browsers show it 
 
 ## Date-time input
 
-`id: datetime-input` · level: primitive · source: ORCA
+`id: datetime-input` · level: primitives · source: ORCA
 
 A native `datetime-local` field for one moment.
 
@@ -182,7 +182,7 @@ A single form field for choosing a date and a time together. It captures one exa
 
 ## Duration input
 
-`id: duration-input` · level: primitive · source: ORCA
+`id: duration-input` · level: primitives · source: ORCA
 
 Hours and minutes as two short numeric fields with their units.
 
@@ -244,7 +244,7 @@ A form field for entering a length of time, such as hours and minutes. Separate 
 
 ## Timezone select
 
-`id: timezone-select` · level: primitive · source: Tangerine
+`id: timezone-select` · level: primitives · source: Tangerine
 
 A native select of IANA timezones, grouped by region, preselected from context.
 
@@ -301,7 +301,7 @@ A dropdown for choosing a timezone, usually listed by region or city name. It ma
 
 ## Weekday toggle
 
-`id: weekday-toggle` · level: primitive · source: ORCA
+`id: weekday-toggle` · level: primitives · source: ORCA
 
 Seven square toggles for picking days of the week.
 
@@ -396,7 +396,7 @@ A row of seven buttons for choosing days of the week. People switch each day on 
 
 ## Recurrence select
 
-`id: recurrence-select` · level: primitive · source: ORCA
+`id: recurrence-select` · level: primitives · source: ORCA
 
 A select of common repeat rules, with a 'Custom…' option that shows more fields.
 
@@ -457,7 +457,7 @@ A dropdown of common repeat patterns, like daily or weekly, with a custom option
 
 ## Reminder select
 
-`id: reminder-select` · level: primitive · source: ORCA
+`id: reminder-select` · level: primitives · source: ORCA
 
 A select of reminder offsets before an event.
 

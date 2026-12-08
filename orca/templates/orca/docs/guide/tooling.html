@@ -4,6 +4,7 @@
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Command line (no project needed)</h2>
   <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="tooling-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-1" data-orca-highlight="bash">python -m orca list                 # {{ stats.elements }} elements by category
+python -m orca list complex         # one level: primitive, simple, complex or template
 python -m orca list inputs          # one category
 python -m orca show button          # general description, when, how, example
 python -m orca search date          # by name, guide item or class
@@ -36,7 +37,7 @@ python -m http.server --directory site 8000</code></pre></div>
 
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Maintaining ORCA</h2>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="tooling-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-3" data-orca-highlight="bash">python -m orca build                                   # tokens.css, docs/primitives/, catalogue.json
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="tooling-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-3" data-orca-highlight="bash">python -m orca build                                   # tokens.css, docs/&lt;level&gt;/, catalogue.json
 python -m django test tests --settings=tests.settings  # the suite
 python demo/manage.py runserver                        # this site at /orca/</code></pre></div>
   <ul>

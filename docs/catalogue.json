@@ -11,42 +11,35 @@
    "key": "primitive",
    "title": "Primitives",
    "built_from": "",
-   "definition": "The smallest working pieces and the base styles. A primitive contains no other ORCA element.",
-   "examples": "button, input, icon, text style, status mark, token."
+   "definition": "Basic elements: the smallest working pieces and the base styles. A primitive contains no other ORCA element.",
+   "examples": "button, input, badge, icon, text style, token."
   },
   {
-   "key": "component",
-   "title": "Components",
+   "key": "simple",
+   "title": "Simple components",
    "built_from": "primitive",
-   "definition": "A group of primitives with one job.",
-   "examples": "form field, search bar, date picker, pagination, stat card, toast."
+   "definition": "Built from primitives with HTML and CSS: layouts, forms, lists, cards and navigation. They work without script or server code of their own.",
+   "examples": "stack and grid layouts, form field, key/value list, breadcrumbs, alert, stat card."
   },
   {
-   "key": "pattern",
-   "title": "Patterns",
-   "built_from": "component",
-   "definition": "A group of components that forms a recognisable section of a page.",
-   "examples": "page head with page actions, filter drawer, sidebar, data table, month calendar."
+   "key": "complex",
+   "title": "Complex components",
+   "built_from": "simple",
+   "definition": "Need orca.js, Python data drawn by an ORCA template tag, or server code to do their job: menus, dialogs, tabs, editors, data tables, charts, calendars and schedulers.",
+   "examples": "dropdown menu, dialog, combobox, data table, bar chart, month calendar, kanban board."
   },
   {
    "key": "template",
-   "title": "Templates",
-   "built_from": "pattern",
-   "definition": "A group of patterns arranged into a page layout, with placeholder content.",
-   "examples": "app shell, list page, detail page, form page, calendar page."
-  },
-  {
-   "key": "page",
-   "title": "Pages",
-   "built_from": "template",
-   "definition": "A template filled with real content, including the variations that test it.",
-   "examples": "a list page shown empty, overdue, right-to-left and dark."
+   "title": "Page templates",
+   "built_from": "complex",
+   "definition": "Ready-to-use Django templates for whole pages. Extend one, fill its blocks and pass your data.",
+   "examples": "list view, detail view, user profile, dashboard, sign-in page, calendar page."
   }
  ],
  "released_levels": [
   "primitive",
-  "component",
-  "pattern",
+  "simple",
+  "complex",
   "template"
  ],
  "brand_tokens": [
@@ -215,195 +208,189 @@
    "level": "primitive"
   },
   {
-   "key": "forms",
-   "title": "Forms",
-   "intro": "Fields and the small groups around them. A form field holds a label, hint, error and control in a fixed order.",
-   "level": "component"
-  },
-  {
-   "key": "navigation",
-   "title": "Navigation",
-   "intro": "How people move between pages. The current location is marked with aria-current and a shape, not colour alone.",
-   "level": "component"
-  },
-  {
-   "key": "feedback",
-   "title": "Feedback",
-   "intro": "Messages that tell people what happened and what to do next: alerts, callouts, toasts, dialogs, empty states and progress.",
-   "level": "component"
-  },
-  {
-   "key": "component-actions",
-   "title": "Actions",
-   "intro": "Button groups, menus, and the action sets on records and rows.",
-   "level": "component"
-  },
-  {
-   "key": "data-display",
-   "title": "Data display",
-   "intro": "Ways to show records and numbers: stat cards, lists, cards, tables, timelines and small charts.",
-   "level": "component"
-  },
-  {
-   "key": "content-blocks",
-   "title": "Content blocks",
-   "intro": "Reusable blocks for products, people, posts, heroes and media.",
-   "level": "component"
-  },
-  {
-   "key": "identity-controls",
-   "title": "Identity and controls",
-   "intro": "Who is signed in, panel headers, and small controls that personalise the interface.",
-   "level": "component"
-  },
-  {
-   "key": "pickers",
-   "title": "Date and time pickers",
-   "intro": "Native date and time inputs plus shortcuts, ranges, time zones and a month grid. Native comes first: every device already knows how to pick a date.",
-   "level": "component"
-  },
-  {
-   "key": "planning-selectors",
-   "title": "Planning selectors",
-   "intro": "Controls that choose days, repeats, reminders, periods, granularity and calendar views.",
-   "level": "component"
-  },
-  {
-   "key": "calendar-parts",
-   "title": "Calendar parts",
-   "intro": "The building blocks of month, week, day and agenda views. Each gives screen readers the date in words.",
-   "level": "component"
-  },
-  {
-   "key": "schedule-parts",
-   "title": "Schedule parts",
-   "intro": "Rows and messages for opening hours, availability, exceptions, time off and bookings.",
-   "level": "component"
-  },
-  {
-   "key": "plan-items",
-   "title": "Plan items",
-   "intro": "Tasks, milestones, deadlines and reminders, with chips for assignee, due date, status, priority and progress.",
-   "level": "component"
-  },
-  {
-   "key": "docs-site",
-   "title": "Documentation site",
-   "intro": "Components for documenting a design system or API: live examples, code blocks and a navigation tree.",
-   "level": "component"
-  },
-  {
-   "key": "page-frame",
-   "title": "Page frame",
-   "intro": "The parts that surround every page: headers, top bar, sidebar, footer, page head, messages, drawers and filter panels.",
-   "level": "pattern"
-  },
-  {
-   "key": "grids",
-   "title": "Grids and collections",
-   "intro": "One component repeated in a responsive grid or sequence: products, videos, KPIs, a heat map, an event timeline.",
-   "level": "pattern"
-  },
-  {
-   "key": "data-filtering",
-   "title": "Data and filtering",
-   "intro": "Tables, panels and the controls that narrow them: filter bars, list headers, summary tiles, record cards.",
-   "level": "pattern"
-  },
-  {
-   "key": "pattern-forms",
-   "title": "Forms",
-   "intro": "Form sections, stacks and sign-in, plus editors for schedules, zones, properties and rich text.",
-   "level": "pattern"
-  },
-  {
-   "key": "media",
-   "title": "Media",
-   "intro": "Video players, live streams, photo posts and image galleries.",
-   "level": "pattern"
-  },
-  {
-   "key": "records",
-   "title": "Record management",
-   "intro": "Showing and changing one record and its children: detail panels, child tabs, activity, blocked deletes and confirmations.",
-   "level": "pattern"
-  },
-  {
-   "key": "pattern-charts",
-   "title": "Charts",
-   "intro": "Charts drawn by Chart.js in a chart frame, in token colours, each with a text summary and a data table. One template tag, no chart code.",
-   "level": "pattern"
-  },
-  {
-   "key": "marketing-docs",
-   "title": "Marketing and documentation site",
-   "intro": "Sections for a product's public pages and its documentation: hero, features, live tokens, code samples and docs navigation.",
-   "level": "pattern"
-  },
-  {
-   "key": "process",
-   "title": "Process and status",
-   "intro": "Following a long-running job: what is done, what is happening, what failed and what to do next.",
-   "level": "pattern"
-  },
-  {
-   "key": "editorial",
-   "title": "Editorial",
-   "intro": "Blocks for stories and highlighted facts on news, blog and report pages.",
-   "level": "pattern"
-  },
-  {
-   "key": "email",
-   "title": "Email",
-   "intro": "The layout for every transactional email: brand bar, title, text, one action, footer.",
-   "level": "pattern"
-  },
-  {
-   "key": "calendar-views",
-   "title": "Calendar views",
-   "intro": "Server-rendered calendars built from a list of events: month, week, day, multi-day, agenda and year, plus the toolbar, sidebar and legend.",
-   "level": "pattern"
-  },
-  {
-   "key": "scheduler",
-   "title": "Scheduler",
-   "intro": "Setting when people and things are available, and booking time within that.",
-   "level": "pattern"
-  },
-  {
-   "key": "event-editing",
-   "title": "Event editing",
-   "intro": "Creating, viewing and answering events: editor, popover, panel, quick add, reminders, attendees and RSVP.",
-   "level": "pattern"
-  },
-  {
-   "key": "planning-boards",
-   "title": "Planning boards and timelines",
-   "intro": "Show and manage work over time: task lists, boards, Gantt charts, roadmaps, milestones, capacity, deadlines and plan summaries.",
-   "level": "pattern"
-  },
-  {
-   "key": "template-layouts",
+   "key": "simple-layouts",
    "title": "Layouts",
-   "intro": "Whole-page Django templates you extend. Each places patterns in a fixed structure and leaves named blocks for your content. Every ORCA page starts from one of them.",
+   "intro": "Containers that place other elements: stacks, grids, columns and split views. Plain CSS: put any element inside.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-page-frame",
+   "title": "Page frame",
+   "intro": "The fixed parts of a page: site header, top bar, page head with its actions, footer, messages and error messages.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-navigation",
+   "title": "Navigation",
+   "intro": "Links that move between pages and views: primary and utility navigation, breadcrumbs, pagination, back links and view switches.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-forms",
+   "title": "Forms",
+   "intro": "Fields with their labels, help and errors, groups of choices, form sections, the sign-in card and form actions. They post as plain HTML forms; {% orca_field %} writes them from a Django form.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-dates",
+   "title": "Date and time inputs",
+   "intro": "Native date, time and duration inputs, and the period, granularity and calendar-view selectors around them.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-actions",
+   "title": "Actions and controls",
+   "intro": "Groups of buttons, menu items, panel headers, the logo link and the pin control.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-feedback",
+   "title": "Feedback",
+   "intro": "Messages that stay on the page: alerts, callouts, empty and no-data states, status lights, progress with counts and tooltips.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-data",
+   "title": "Data display",
+   "intro": "Values and records: stat cards, key/value lists, lists, cards, timelines, steps, trees and table parts.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-collections",
+   "title": "Collections and filtering",
+   "intro": "Panels, grids of cards, filter bars, list headers, summary tiles, no-results states and record summaries.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-content",
+   "title": "Content and media",
+   "intro": "Headings, heroes, people, posts, products, captioned media, video players and editorial blocks.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-sites",
+   "title": "Marketing and documentation",
+   "intro": "Sections of marketing and documentation pages: hero, feature grid, docs page header, table of contents and nav tree.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-calendar",
+   "title": "Calendar parts",
+   "intro": "The cells, rows, headers, event chips and legends calendars are made of. To draw a whole calendar from events, use a calendar in Complex components.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-scheduling",
+   "title": "Scheduling and events",
+   "intro": "Booking slots, availability legends, conflict warnings, time-off entries, shift and appointment pickers and event summaries.",
+   "level": "simple"
+  },
+  {
+   "key": "simple-planning",
+   "title": "Planning",
+   "intro": "Tasks, milestones, deadlines, status and priority chips, plan cards, roadmaps, task lists and planning summaries.",
+   "level": "simple"
+  },
+  {
+   "key": "complex-frame",
+   "title": "Page frame and navigation",
+   "intro": "A sidebar that collapses and opens on phones, drawers, tab bars, the account menu and the theme settings.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-overlays",
+   "title": "Dialogs and notifications",
+   "intro": "Modal dialogs, confirmations before a destructive action, and toasts. orca.js opens them, moves focus and closes them.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-actions",
+   "title": "Menus and actions",
+   "intro": "Dropdown menus, record and row action menus, and copy buttons.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-forms",
+   "title": "Form controls and editors",
+   "intro": "Controls that need orca.js: dropdown selects, comboboxes, pickers for long lists, one-time codes, repeating rows, rich text and zone editors.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-dates",
+   "title": "Date, time and planning inputs",
+   "intro": "Date and time ranges that keep their order, the timezone selector, the mini calendar, and recurrence, reminder and period selectors.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-data",
+   "title": "Tables and records",
+   "intro": "Data tables with sorting and bulk actions, card lists, tabbed panels, record detail views and their action menus.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-charts",
+   "title": "Charts",
+   "intro": "Charts drawn from plain Python data by one template tag: Chart.js plots, sparklines and donuts in token colours, each with a summary and a data table.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-calendars",
+   "title": "Calendars",
+   "intro": "Month, week, day, agenda and year views rendered on the server from a list of events.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-scheduling",
+   "title": "Scheduling and events",
+   "intro": "Editors for availability, working hours, recurrence, exceptions and time off, the resource scheduler and the event editor.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-planning",
+   "title": "Planning boards",
+   "intro": "The kanban board with drag and drop, the Gantt chart, and planning filters by period.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-media",
+   "title": "Media",
+   "intro": "Players with chapters, live streams, image galleries and carousels.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-docs",
+   "title": "Documentation site",
+   "intro": "Live examples, code blocks and samples with copy buttons, the token panel and the docs sidebar.",
+   "level": "complex"
+  },
+  {
+   "key": "complex-email",
+   "title": "Email",
+   "intro": "The email frame: table layout with inline brand colours, rendered and sent from Django.",
+   "level": "complex"
+  },
+  {
+   "key": "page-ready",
+   "title": "Ready pages for your views",
+   "intro": "Complete pages for Django's class-based views: list, detail, form, confirm, parent and child records, and the user profile. Point your view at the template, pass your data, and the page renders.",
    "level": "template"
   },
   {
    "key": "page-types",
-   "title": "Page-type skeletons",
-   "intro": "App-shell setups for one kind of screen: dashboard, calendar, scheduler, board, timeline, booking, event editor and simple data page. Pass data in the context; override a block only to change a region.",
+   "title": "Pages by type",
+   "intro": "Pages built around one complex component: dashboard, calendar, scheduler, planning board, timeline, booking flow, event editor and simple data page.",
    "level": "template"
   },
   {
-   "key": "structural-layouts",
-   "title": "Structural layouts",
-   "intro": "Layout classes for arranging sections in a page: stacks, grids and splits. They hold patterns, never style them.",
+   "key": "page-layouts",
+   "title": "Page layouts",
+   "intro": "Layouts you extend for every page: base, app shell, sign-in, errors, emails, home, feed, marketing, blog and docs.",
    "level": "template"
   },
   {
-   "key": "template-slots",
-   "title": "Template slots",
-   "intro": "The named blocks that ORCA's layouts offer. A page fills slots instead of rewriting the layout. Each slot lists the layouts that have it and what goes in it.",
+   "key": "page-blocks",
+   "title": "Template blocks",
+   "intro": "The named blocks page templates offer, and what goes in each.",
    "level": "template"
   }
  ],
@@ -10550,7 +10537,7 @@
   {
    "id": "form-field",
    "name": "Form field",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "One control with its label, optional marker, help and error, linked together. For text inputs and selects.",
    "when": [
     "Any single-value field: text, number, email, date, select, textarea."
@@ -10612,7 +10599,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "label",
     "required-marker",
@@ -10658,7 +10645,7 @@
   {
    "id": "toggle-field",
    "name": "Toggle field",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "One checkbox or switch with its label, description and error.",
    "when": [
     "Checkbox: an option saved with the form ('Email me a daily report').",
@@ -10703,7 +10690,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "checkbox",
     "switch",
@@ -10742,7 +10729,7 @@
   {
    "id": "choice-group",
    "name": "Choice group",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "Radios (one answer) or checkboxes (several answers) in a fieldset with a legend, hint and error.",
    "when": [
     "Radios: 2 to about 7 mutually exclusive answers.",
@@ -10789,7 +10776,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "radio",
     "checkbox",
@@ -10828,7 +10815,7 @@
   {
    "id": "search-field",
    "name": "Search field",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "A labelled search input with magnifier, clear button and a live result count.",
    "when": [
     "Filtering a list, table or menu already on the page."
@@ -10866,7 +10853,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "search-input"
    ],
@@ -10902,7 +10889,7 @@
   {
    "id": "search-bar",
    "name": "Search bar",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "A search form: optional scope select, search field and a Search button.",
    "when": [
     "Searching the application or a large collection on the server."
@@ -10935,7 +10922,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "search-input",
     "select",
@@ -10973,7 +10960,7 @@
   {
    "id": "table-toolbar",
    "name": "Table toolbar",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "The row above a table: search, filters and view options on the left, actions on the right, and a bulk-action bar when rows are selected.",
    "when": [
     "Above tables and card lists that span more than one page."
@@ -11010,7 +10997,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "search-input",
     "button",
@@ -11048,7 +11035,7 @@
   {
    "id": "multi-picker",
    "name": "Multi-picker",
-   "category": "forms",
+   "category": "complex-forms",
    "summary": "A dropdown with a filter and a checkbox list, showing the chosen values as removable tags.",
    "when": [
     "Choosing several known items from 10 to a few hundred: videos, sites, people."
@@ -11088,7 +11075,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "checkbox",
     "search-input",
@@ -11126,7 +11113,7 @@
   {
    "id": "language-switcher",
    "name": "Language switcher",
-   "category": "forms",
+   "category": "complex-forms",
    "summary": "A select of languages, each named in its own language, posting to Django's set_language view.",
    "when": [
     "Products in two or more languages; place it in the user menu or footer."
@@ -11163,7 +11150,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "select",
     "button"
@@ -11199,7 +11186,7 @@
   {
    "id": "input-group",
    "name": "Input group",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "An input joined to addons (unit, prefix) or a button that acts on it.",
    "when": [
     "Values with a fixed unit or prefix; a field with one related action (Test, Copy, Generate)."
@@ -11231,7 +11218,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "input-addon",
     "text-input",
@@ -11268,7 +11255,7 @@
   {
    "id": "filter-button",
    "name": "Filter button",
-   "category": "forms",
+   "category": "complex-forms",
    "summary": "A button that opens the filters, showing how many are active.",
    "when": [
     "Lists with more filters than fit in the toolbar."
@@ -11304,7 +11291,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "button",
     "count-badge",
@@ -11342,7 +11329,7 @@
   {
    "id": "dropdown-select",
    "name": "Dropdown select (picker)",
-   "category": "forms",
+   "category": "complex-forms",
    "summary": "A select-style button that opens a listbox whose options can have a description.",
    "when": [
     "5–15 options that need a description or an icon to tell them apart."
@@ -11386,7 +11373,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "select"
    ],
@@ -11422,7 +11409,7 @@
   {
    "id": "combobox",
    "name": "Combobox (autocomplete)",
-   "category": "forms",
+   "category": "complex-forms",
    "summary": "A text input that suggests matching options as people type. The value must be one of them.",
    "when": [
     "Choosing one item from a long known list: a country, a video, a person, a product."
@@ -11467,7 +11454,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "text-input"
    ],
@@ -11503,7 +11490,7 @@
   {
    "id": "auto-suggest",
    "name": "Auto-suggest input",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "A free-text input with browser suggestions from a datalist.",
    "when": [
     "Free text where most answers repeat: a tag, a mounting location, a department."
@@ -11536,7 +11523,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "text-input"
    ],
@@ -11571,7 +11558,7 @@
   {
    "id": "otp-input",
    "name": "OTP input",
-   "category": "forms",
+   "category": "complex-forms",
    "summary": "A one-time-code field: label, digit boxes, hint, error and a resend link.",
    "when": [
     "Verification and two-factor steps."
@@ -11604,7 +11591,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "otp-digit",
     "help-text",
@@ -11642,7 +11629,7 @@
   {
    "id": "rating-input",
    "name": "Rating input",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "One to five stars as a radio group, with the chosen value in words.",
    "when": [
     "Feedback and review forms."
@@ -11675,7 +11662,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "radio",
     "icon"
@@ -11711,7 +11698,7 @@
   {
    "id": "split-date",
    "name": "Split date input",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "Day, month and year as three labelled numeric fields.",
    "when": [
     "Dates people know, far in the past or future: birth date, licence expiry, contract start."
@@ -11747,7 +11734,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "text-input",
     "label"
@@ -11783,7 +11770,7 @@
   {
    "id": "file-field",
    "name": "File input field",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "A labelled drop zone around a native file input that lists chosen files.",
    "when": [
     "Uploading documents, images or imports."
@@ -11824,7 +11811,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "file-input",
     "help-text"
@@ -11861,7 +11848,7 @@
   {
    "id": "form-alert",
    "name": "Form alert",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "A message at the top of a form for errors that belong to no single field.",
    "when": [
     "Non-field errors after submit; conflicts with other records; permission problems."
@@ -11899,7 +11886,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "error-list",
     "callout"
@@ -11936,7 +11923,7 @@
   {
    "id": "form-actions",
    "name": "Form actions",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "The row of buttons that ends a form: the primary action first, then the alternatives.",
    "when": [
     "The end of every form, dialog form and settings section with a Save."
@@ -11972,7 +11959,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "button"
    ],
@@ -12009,7 +11996,7 @@
   {
    "id": "primary-navigation",
    "name": "Primary navigation",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "Top-bar links to the product's main sections.",
    "when": [
     "Products with 2 to about 6 top-level sections."
@@ -12044,7 +12031,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "text-link"
    ],
@@ -12079,7 +12066,7 @@
   {
    "id": "utility-navigation",
    "name": "Utility navigation",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "Help, notifications and the user chip at the end of the top bar.",
    "when": [
     "End of the top bar on every signed-in page."
@@ -12112,7 +12099,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon-button",
     "count-badge",
@@ -12148,7 +12135,7 @@
   {
    "id": "sidebar-link",
    "name": "Sidebar link",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "One sidebar destination: icon, label and optional count.",
    "when": [
     "Every sidebar item."
@@ -12184,7 +12171,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon",
     "count-badge"
@@ -12220,7 +12207,7 @@
   {
    "id": "breadcrumbs",
    "name": "Breadcrumbs",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "The path from the top level down to the current page.",
    "when": [
     "Pages two or more levels deep (Site › Building › Video)."
@@ -12254,7 +12241,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "text-link",
     "chevron-separator"
@@ -12289,7 +12276,7 @@
   {
    "id": "pagination",
    "name": "Pagination",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "Previous, page numbers with gaps, next, and a summary of what is shown.",
    "when": [
     "Lists and tables with more than one page."
@@ -12334,7 +12321,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "pagination-gap",
     "icon"
@@ -12370,7 +12357,7 @@
   {
    "id": "pagination-summary",
    "name": "Pagination summary",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "'Showing 121–140 of 312 videos': which part of the list is on screen.",
    "when": [
     "Above or below any paginated list; alone when there is one page."
@@ -12401,7 +12388,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "tabular-number"
    ],
@@ -12435,7 +12422,7 @@
   {
    "id": "table-pager",
    "name": "Table pager",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "A compact pager under a table: rows per page, range shown, previous and next.",
    "when": [
     "Footers of data tables and table cards."
@@ -12468,7 +12455,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "select",
     "icon-button",
@@ -12505,7 +12492,7 @@
   {
    "id": "tab-bar",
    "name": "Tab bar",
-   "category": "navigation",
+   "category": "complex-frame",
    "summary": "Tabs that switch between views of one object, in place or by page.",
    "when": [
     "2 to about 7 views of one thing: Overview, Zones, Recordings."
@@ -12546,7 +12533,7 @@
    ],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "focus-ring",
     "count-badge",
@@ -12582,7 +12569,7 @@
   {
    "id": "child-tabs",
    "name": "Child tabs (with counts)",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "Page tabs on a parent record, one per kind of child, each with a count.",
    "when": [
     "A parent record's page with lists of children (a site's videos, zones, users)."
@@ -12616,7 +12603,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "count-badge"
    ],
@@ -12650,7 +12637,7 @@
   {
    "id": "bottom-navigation",
    "name": "Bottom navigation bar",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "3 to 5 main sections as icon-and-label buttons fixed to the bottom of phone screens.",
    "when": [
     "Phone layouts with 3 to 5 often-used main sections."
@@ -12686,7 +12673,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon",
     "count-badge"
@@ -12722,7 +12709,7 @@
   {
    "id": "nav-tree",
    "name": "Nav tree",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "Collapsible groups of navigation links for large hierarchies.",
    "when": [
     "Sidebars and documentation with more than about 12 grouped destinations."
@@ -12756,7 +12743,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "chevron",
     "count-badge"
@@ -12791,7 +12778,7 @@
   {
    "id": "back-link",
    "name": "Back link",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "A link to the previous level, above the page title.",
    "when": [
     "Detail and form pages reached from a list; steps of a flow."
@@ -12823,7 +12810,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "text-link",
     "icon"
@@ -12859,7 +12846,7 @@
   {
    "id": "view-toggle",
    "name": "View toggle (cards, table)",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "A segmented control that switches a collection between cards and a table.",
    "when": [
     "Collections where both browsing and comparing are common."
@@ -12893,7 +12880,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "button",
     "icon"
@@ -12928,7 +12915,7 @@
   {
    "id": "settings-toggle",
    "name": "Settings toggle",
-   "category": "navigation",
+   "category": "complex-frame",
    "summary": "An icon button that opens the display settings panel (theme, density).",
    "when": [
     "Top bar or page head of products with display settings."
@@ -12961,7 +12948,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "icon-button"
    ],
@@ -12995,7 +12982,7 @@
   {
    "id": "create-button",
    "name": "Create button (floating on phones)",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "The page's create action: a primary button in the page head that floats on phones.",
    "when": [
     "List pages with one create action (Add video, New report)."
@@ -13027,7 +13014,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "button",
     "fab"
@@ -13063,7 +13050,7 @@
   {
    "id": "alert",
    "name": "Alert",
-   "category": "feedback",
+   "category": "simple-feedback",
    "summary": "A message about an event, in a box with a coloured side bar, icon, title, text and optional actions.",
    "when": [
     "Action results that stay on the page: a failed test, an offline video, a setting saved with a warning.",
@@ -13113,7 +13100,7 @@
    ],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "alert-icon",
     "alert-title",
@@ -13151,7 +13138,7 @@
   {
    "id": "callout",
    "name": "Callout (info, success, warning, danger)",
-   "category": "feedback",
+   "category": "simple-feedback",
    "summary": "A tinted box of guidance that belongs to the page, not to an event.",
    "when": [
     "Stating a consequence before people act ('Deleting a site deletes its videos').",
@@ -13192,7 +13179,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "status-icon"
    ],
@@ -13227,7 +13214,7 @@
   {
    "id": "empty-state",
    "name": "Empty state",
-   "category": "feedback",
+   "category": "simple-feedback",
    "summary": "An illustration, title, explanation and next action shown where a list or page is empty.",
    "when": [
     "First use (no records yet); filters that match nothing; a cleared inbox."
@@ -13261,7 +13248,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "illustration",
     "empty-title",
@@ -13298,7 +13285,7 @@
   {
    "id": "no-data-state",
    "name": "No-data state",
-   "category": "feedback",
+   "category": "simple-feedback",
    "summary": "A compact message in a chart, table or tile with no data for the chosen period.",
    "when": [
     "Charts, KPI tiles and table bodies with no data for the current filters or period."
@@ -13329,7 +13316,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "muted-text"
    ],
@@ -13363,7 +13350,7 @@
   {
    "id": "status-light",
    "name": "Status light",
-   "category": "feedback",
+   "category": "simple-feedback",
    "summary": "A dot, a status word and an optional time: 'Offline since 08:14'.",
    "when": [
     "Device, service or job state in lists, cards and headers."
@@ -13395,7 +13382,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "status-dot",
     "time-label"
@@ -13430,7 +13417,7 @@
   {
    "id": "dialog",
    "name": "Dialog",
-   "category": "feedback",
+   "category": "complex-overlays",
    "summary": "A modal window with a title, body and actions, built on the native <dialog>.",
    "when": [
     "Short focused tasks: rename, confirm, pick an option."
@@ -13473,7 +13460,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "dialog-backdrop",
     "dialog-title",
@@ -13511,7 +13498,7 @@
   {
    "id": "confirm-dialog",
    "name": "Confirm dialog",
-   "category": "feedback",
+   "category": "complex-overlays",
    "summary": "A dialog that names the consequence and action before something irreversible happens.",
    "when": [
     "Deleting, cancelling a run, revoking access: anything that cannot be undone."
@@ -13557,7 +13544,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "dialog-title",
     "button",
@@ -13595,7 +13582,7 @@
   {
    "id": "progress-with-counts",
    "name": "Progress bar with counts",
-   "category": "feedback",
+   "category": "simple-feedback",
    "summary": "A labelled progress bar showing the value and the counts behind it.",
    "when": [
     "Video exports, imports, uploads, batch operations."
@@ -13629,7 +13616,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "progress-bar",
     "tabular-number"
@@ -13664,7 +13651,7 @@
   {
    "id": "toast",
    "name": "Toast",
-   "category": "feedback",
+   "category": "complex-overlays",
    "summary": "A short message that appears in the bottom corner after an action and goes away on its own; several can stack.",
    "when": [
     "Confirmations of completed, low-risk actions: 'Report sent', 'Video disabled. Undo'."
@@ -13706,7 +13693,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "status-icon",
     "button"
@@ -13741,7 +13728,7 @@
   {
    "id": "flash-message",
    "name": "Flash message",
-   "category": "feedback",
+   "category": "simple-feedback",
    "summary": "Django messages shown as dismissible alerts at the top of the next page.",
    "when": [
     "Results of form posts that redirect: created, saved, deleted, failed."
@@ -13779,7 +13766,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "alert"
    ],
@@ -13813,7 +13800,7 @@
   {
    "id": "tooltip",
    "name": "Tooltip",
-   "category": "feedback",
+   "category": "simple-feedback",
    "summary": "A short label that appears on hover and keyboard focus, naming an icon-only control.",
    "when": [
     "Icon-only buttons in toolbars; truncated labels."
@@ -13851,7 +13838,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon-button"
    ],
@@ -13886,7 +13873,7 @@
   {
    "id": "button-group",
    "name": "Button group",
-   "category": "component-actions",
+   "category": "simple-actions",
    "summary": "Related buttons joined into one control, or spaced as a set.",
    "when": [
     "Joined: alternatives on one object (Zoom in, Zoom out, Reset).",
@@ -13921,7 +13908,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "button"
    ],
@@ -13955,7 +13942,7 @@
   {
    "id": "dropdown-menu",
    "name": "Dropdown menu",
-   "category": "component-actions",
+   "category": "complex-actions",
    "summary": "A button that opens a list of actions.",
    "when": [
     "More than two secondary actions on an object; account menus; 'Add' menus with several kinds."
@@ -13998,7 +13985,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "button",
     "dropdown-item"
@@ -14034,7 +14021,7 @@
   {
    "id": "dropdown-item",
    "name": "Dropdown item",
-   "category": "component-actions",
+   "category": "simple-actions",
    "summary": "One action in a menu: icon, label, optional description or shortcut; danger and disabled variants.",
    "when": [
     "Every row of a dropdown menu."
@@ -14070,7 +14057,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon",
     "kbd"
@@ -14106,7 +14093,7 @@
   {
    "id": "copy-button",
    "name": "Copy button",
-   "category": "component-actions",
+   "category": "complex-actions",
    "summary": "A value with a Copy button that confirms 'Copied' in place and for screen readers.",
    "when": [
     "IDs, API keys, addresses, links, commands."
@@ -14140,7 +14127,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "button",
     "code-text"
@@ -14175,7 +14162,7 @@
   {
    "id": "record-actions",
    "name": "Record actions",
-   "category": "component-actions",
+   "category": "complex-actions",
    "summary": "On a record's page: one visible main action and a 'More actions' menu for the rest.",
    "when": [
     "The header of detail pages and cards with several actions."
@@ -14207,7 +14194,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "icon-button",
     "dropdown-menu"
@@ -14243,7 +14230,7 @@
   {
    "id": "row-actions",
    "name": "Row actions",
-   "category": "component-actions",
+   "category": "complex-actions",
    "summary": "Small actions at the end of a table row: one or two ghost buttons and an overflow menu.",
    "when": [
     "The last column of data tables."
@@ -14275,7 +14262,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "icon-button",
     "dropdown-menu"
@@ -14311,7 +14298,7 @@
   {
    "id": "stat-card",
    "name": "Stat card",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "One measured value with its label, icon, change and comparison, optionally with a sparkline.",
    "when": [
     "Dashboards and summary rows: counts, rates, durations."
@@ -14354,12 +14341,11 @@
     }
    ],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "stat-label",
     "delta",
-    "icon",
-    "sparkline"
+    "icon"
    ],
    "template": "",
    "preview": "",
@@ -14392,7 +14378,7 @@
   {
    "id": "key-value-list",
    "name": "Key/value list",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "Properties of a record as label and value pairs.",
    "when": [
     "Detail pages and side panels: a video's address, model, location."
@@ -14425,7 +14411,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "muted-text"
    ],
@@ -14460,7 +14446,7 @@
   {
    "id": "list",
    "name": "List",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A divided list of items with optional visual, text and end detail.",
    "when": [
     "Short collections in panels: recent events, members, files."
@@ -14494,7 +14480,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "list-item"
    ],
@@ -14529,7 +14515,7 @@
   {
    "id": "list-item",
    "name": "List item",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "One row of a list: leading visual, title and description, trailing detail; static, link, button or selected.",
    "when": [
     "Inside a list or a menu of rich options."
@@ -14565,7 +14551,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "avatar",
     "thumbnail",
@@ -14601,7 +14587,7 @@
   {
    "id": "timeline-item",
    "name": "Timeline item",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "One event in a vertical timeline: status dot, title, time and description.",
    "when": [
     "History of a record, a run's steps, an incident log."
@@ -14637,7 +14623,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "status-dot",
     "time-label"
@@ -14672,7 +14658,7 @@
   {
    "id": "sortable-header",
    "name": "Sortable column header",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A table header that sorts its column and shows the direction with an arrow and aria-sort.",
    "when": [
     "Columns people compare: names, counts, dates, status."
@@ -14703,7 +14689,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon"
    ],
@@ -14737,7 +14723,7 @@
   {
    "id": "legend-item",
    "name": "Legend item",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A swatch, series name and optional value that key a chart.",
    "when": [
     "Below or beside every multi-series chart and map."
@@ -14771,7 +14757,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "swatch",
     "chart-dot"
@@ -14806,7 +14792,7 @@
   {
    "id": "zone-row",
    "name": "Zone row",
-   "category": "data-display",
+   "category": "complex-data",
    "summary": "A counting zone in a list: its swatch, name, type, count and actions.",
    "when": [
     "Zone lists beside the zone editor and on video pages."
@@ -14838,7 +14824,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "zone-swatch",
     "badge",
@@ -14874,7 +14860,7 @@
   {
    "id": "line-count-item",
    "name": "Line-count item",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A counting line with people in and out, each with a direction arrow.",
    "when": [
     "Line-crossing counts on video and run pages."
@@ -14906,7 +14892,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "swatch",
     "icon",
@@ -14942,7 +14928,7 @@
   {
    "id": "media-object",
    "name": "Media object",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "An image or avatar beside a block of text.",
    "when": [
     "Comments, notifications, search results, people and product summaries."
@@ -14975,7 +14961,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "thumbnail",
     "avatar"
@@ -15010,7 +14996,7 @@
   {
    "id": "card",
    "name": "Card",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A container for one object: optional media, body and footer. Outlined (default), elevated or filled.",
    "when": [
     "Collections of objects people browse: videos, sites, reports.",
@@ -15053,7 +15039,7 @@
    ],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "card-kicker",
     "card-title",
@@ -15089,7 +15075,7 @@
   {
    "id": "card-footer",
    "name": "Card footer",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "The bottom strip of a card for status and actions.",
    "when": [
     "Cards with a status or one or two actions."
@@ -15121,7 +15107,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "status-dot",
     "icon-button"
@@ -15156,7 +15142,7 @@
   {
    "id": "linked-card",
    "name": "Linked card",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A card whose whole area opens the object, built with one real link on the title.",
    "when": [
     "Cards whose main action is opening the object."
@@ -15188,7 +15174,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "card"
    ],
@@ -15222,7 +15208,7 @@
   {
    "id": "accordion",
    "name": "Accordion",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A stack of sections that open and close, built on details and summary.",
    "when": [
     "FAQs, advanced settings, long lists of grouped details."
@@ -15258,7 +15244,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "chevron"
    ],
@@ -15294,7 +15280,7 @@
   {
    "id": "steps",
    "name": "Steps",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "The steps of a process with done, current and upcoming markers.",
    "when": [
     "Setup flows and multi-step forms of 3 to 6 steps."
@@ -15331,7 +15317,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "step-marker"
    ],
@@ -15366,7 +15352,7 @@
   {
    "id": "tree",
    "name": "Tree",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A hierarchy of items that expand and collapse: sites, buildings, videos.",
    "when": [
     "Browsing a hierarchy of objects, such as locations or folders."
@@ -15401,7 +15387,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "chevron"
    ],
@@ -15435,7 +15421,7 @@
   {
    "id": "avatar-group",
    "name": "Avatar group",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "Overlapping avatars of the people involved, with '+N' for the rest.",
    "when": [
     "Assignees, attendees, members on cards and headers."
@@ -15466,7 +15452,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "avatar"
    ],
@@ -15499,7 +15485,7 @@
   {
    "id": "table-card",
    "name": "Table card",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A panel holding a titled table and its pager.",
    "when": [
     "Tables on dashboards and detail pages."
@@ -15534,7 +15520,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "panel-header",
     "table-pager",
@@ -15571,7 +15557,7 @@
   {
    "id": "property-row",
    "name": "Property row",
-   "category": "data-display",
+   "category": "complex-forms",
    "summary": "An editable key and value pair with a remove button, repeated to edit free-form properties.",
    "when": [
     "Custom properties, labels, HTTP headers, environment values."
@@ -15609,7 +15595,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "text-input",
     "icon-button",
@@ -15645,7 +15631,7 @@
   {
    "id": "activity-entry",
    "name": "Activity entry",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "One audit-log change: what happened, who did it, when, and the before and after values.",
    "when": [
     "Activity feeds and history tabs of records."
@@ -15679,7 +15665,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "avatar",
     "badge",
@@ -15715,7 +15701,7 @@
   {
    "id": "carousel",
    "name": "Carousel",
-   "category": "data-display",
+   "category": "complex-media",
    "summary": "One slide at a time with previous and next buttons, dots and a count.",
    "when": [
     "A few related images: snapshots of an event, product photos."
@@ -15753,7 +15739,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "carousel-dot",
     "icon-button",
@@ -15789,7 +15775,7 @@
   {
    "id": "scroller",
    "name": "Scroller",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A horizontal row that scrolls and snaps, showing part of the next item.",
    "when": [
     "Rows of cards on phones; quick filters; recent items."
@@ -15820,7 +15806,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "card"
    ],
@@ -15854,7 +15840,7 @@
   {
    "id": "sparkline",
    "name": "Sparkline",
-   "category": "data-display",
+   "category": "complex-charts",
    "summary": "A tiny trend line without axes, ending with a dot on the latest value.",
    "when": [
     "Beside a stat value or in a table cell."
@@ -15892,7 +15878,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "stat-value"
    ],
@@ -15926,7 +15912,7 @@
   {
    "id": "donut-chart",
    "name": "Donut chart",
-   "category": "data-display",
+   "category": "complex-charts",
    "summary": "A ring of up to about five shares with the total in the middle and a legend with values.",
    "when": [
     "2 to 5 shares of one total: visitors by entrance, alerts by type."
@@ -15966,7 +15952,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "legend-item"
    ],
@@ -16001,7 +15987,7 @@
   {
    "id": "chart-frame",
    "name": "Chart frame",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "The frame around every chart: title, subtitle, legend, reserved plot area, source line and a data table.",
    "when": [
     "Every chart, whatever draws it (SVG, canvas, a charting library)."
@@ -16037,7 +16023,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "legend-item",
     "no-data-state",
@@ -16075,7 +16061,7 @@
   {
    "id": "product-item",
    "name": "Product item",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "A product tile: square image, name, price and one action.",
    "when": [
     "Product grids and lists in shops and catalogues."
@@ -16111,7 +16097,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "image",
     "button"
@@ -16149,7 +16135,7 @@
   {
    "id": "person-block",
    "name": "Person block",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "Avatar, name and role, optionally with a contact action.",
    "when": [
     "Owners, assignees, contacts, authors."
@@ -16183,7 +16169,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "avatar"
    ],
@@ -16218,7 +16204,7 @@
   {
    "id": "post-block",
    "name": "Block post",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "An article teaser: kicker, headline, excerpt, meta and a thumbnail.",
    "when": [
     "News, release notes, help articles, blog lists."
@@ -16253,7 +16239,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "card-kicker",
     "card-meta",
@@ -16291,7 +16277,7 @@
   {
    "id": "hero",
    "name": "Hero",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "The opening block of a marketing or landing page: kicker, headline, lead, actions and an image.",
    "when": [
     "Marketing, landing and onboarding pages."
@@ -16329,7 +16315,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "heading",
     "button",
@@ -16367,7 +16353,7 @@
   {
    "id": "photo-actions-bar",
    "name": "Photo-actions bar",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "The row under a photo: like, comment and share with counts, and save at the end.",
    "when": [
     "Photo posts, galleries, shared snapshots."
@@ -16399,7 +16385,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon-button",
     "toggle-button"
@@ -16435,7 +16421,7 @@
   {
    "id": "video-card",
    "name": "Video card",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "A video's latest snapshot with its status, name, place and actions.",
    "when": [
     "Video grids on dashboards and video lists."
@@ -16468,7 +16454,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "linked-card",
     "snapshot-image",
@@ -16507,7 +16493,7 @@
   {
    "id": "user-chip",
    "name": "User chip",
-   "category": "identity-controls",
+   "category": "complex-frame",
    "summary": "Avatar, name and role of the signed-in person; opens the account menu.",
    "when": [
     "The end of the top bar."
@@ -16541,7 +16527,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "avatar",
     "dropdown-menu"
@@ -16576,7 +16562,7 @@
   {
    "id": "panel-header",
    "name": "Panel header",
-   "category": "identity-controls",
+   "category": "simple-actions",
    "summary": "A panel's top: title, short description and actions.",
    "when": [
     "Every panel, table card and chart frame."
@@ -16610,7 +16596,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "panel-title",
     "button"
@@ -16645,7 +16631,7 @@
   {
    "id": "pin-control",
    "name": "Pin control",
-   "category": "identity-controls",
+   "category": "simple-actions",
    "summary": "A pin toggle that shows 'Pinned' in words and announces changes.",
    "when": [
     "Detail pages and cards of items that can be pinned to a dashboard or list top."
@@ -16677,7 +16663,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "pin-button"
    ],
@@ -16711,7 +16697,7 @@
   {
    "id": "theme-toggle",
    "name": "Theme toggle",
-   "category": "identity-controls",
+   "category": "complex-frame",
    "summary": "A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser.",
    "when": [
     "Settings panels and account settings."
@@ -16747,7 +16733,7 @@
    ],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "radio"
    ],
@@ -16782,7 +16768,7 @@
   {
    "id": "email-fallback",
    "name": "Email button (with fallback link)",
-   "category": "identity-controls",
+   "category": "complex-frame",
    "summary": "An email button with the address shown and a Copy button, for when no mail app opens.",
    "when": [
     "Contact and support actions, sharing a report by email."
@@ -16813,7 +16799,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "email-button",
     "copy-button"
@@ -16848,7 +16834,7 @@
   {
    "id": "date-picker",
    "name": "Date picker",
-   "category": "pickers",
+   "category": "simple-dates",
    "summary": "A native date input with shortcut buttons for common dates.",
    "when": [
     "One date near today, such as a report, due or start date."
@@ -16892,7 +16878,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "date-input",
     "tag",
@@ -16930,7 +16916,7 @@
   {
    "id": "time-picker",
    "name": "Time picker",
-   "category": "pickers",
+   "category": "simple-dates",
    "summary": "A labelled native time input with a step and its timezone.",
    "when": [
     "Start times, reminder times, opening hours."
@@ -16961,7 +16947,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "time-input",
     "timezone-label"
@@ -16996,7 +16982,7 @@
   {
    "id": "datetime-picker",
    "name": "Date-time picker",
-   "category": "pickers",
+   "category": "simple-dates",
    "summary": "A date field and a time field in one group, with the timezone.",
    "when": [
     "A single moment, such as when a run starts or access expires."
@@ -17027,7 +17013,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "date-input",
     "time-input",
@@ -17063,7 +17049,7 @@
   {
    "id": "date-range-picker",
    "name": "Date-range picker",
-   "category": "pickers",
+   "category": "complex-dates",
    "summary": "Start and end dates with presets, always in order, and the length in days.",
    "when": [
     "Report periods, time off, exceptions, filters."
@@ -17097,7 +17083,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "date-input",
     "preset-buttons"
@@ -17134,7 +17120,7 @@
   {
    "id": "time-range-input",
    "name": "Time-range input (start and end)",
-   "category": "pickers",
+   "category": "complex-dates",
    "summary": "Start and end times with the duration, noting when it ends the next day.",
    "when": [
     "Opening hours, shifts, booking windows."
@@ -17165,7 +17151,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "time-input",
     "duration-label"
@@ -17201,7 +17187,7 @@
   {
    "id": "duration-picker",
    "name": "Duration picker",
-   "category": "pickers",
+   "category": "simple-dates",
    "summary": "Hours and minutes fields with quick choices for common durations.",
    "when": [
     "Meeting lengths, retention, timeouts, reminder offsets."
@@ -17233,7 +17219,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "duration-input",
     "tag"
@@ -17269,7 +17255,7 @@
   {
    "id": "timezone-selector",
    "name": "Timezone selector",
-   "category": "pickers",
+   "category": "complex-dates",
    "summary": "A timezone select with a 'Use my timezone' button and the current offset.",
    "when": [
     "Site, video and profile settings."
@@ -17305,7 +17291,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "timezone-select",
     "button"
@@ -17340,7 +17326,7 @@
   {
    "id": "month-year-switcher",
    "name": "Month and year switcher",
-   "category": "pickers",
+   "category": "simple-dates",
    "summary": "Previous and next buttons around a month select and a year select.",
    "when": [
     "Calendars and reports browsed by month, especially far from today."
@@ -17376,7 +17362,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon-button",
     "select",
@@ -17413,7 +17399,7 @@
   {
    "id": "mini-calendar",
    "name": "Mini calendar",
-   "category": "pickers",
+   "category": "complex-dates",
    "summary": "A server-rendered month grid with today, selected, outside, weekend and holiday days.",
    "when": [
     "Calendar sidebars, date filters, marking days that have events."
@@ -17456,7 +17442,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "day-number",
     "weekday-name",
@@ -17498,7 +17484,7 @@
   {
    "id": "weekday-selector",
    "name": "Weekday selector",
-   "category": "planning-selectors",
+   "category": "simple-dates",
    "summary": "Seven weekday toggles with presets for weekdays, every day and clear.",
    "when": [
     "Repeat on days, opening days, shift patterns."
@@ -17529,7 +17515,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "weekday-toggle",
     "tag"
@@ -17564,7 +17550,7 @@
   {
    "id": "recurrence-selector",
    "name": "Recurrence selector",
-   "category": "planning-selectors",
+   "category": "complex-dates",
    "summary": "A repeat select with common rules and a Custom option that reveals interval, days and end.",
    "when": [
     "Repeating events, runs and reports."
@@ -17596,7 +17582,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "recurrence-select",
     "weekday-toggle",
@@ -17634,7 +17620,7 @@
   {
    "id": "reminder-selector",
    "name": "Reminder selector",
-   "category": "planning-selectors",
+   "category": "complex-dates",
    "summary": "One or more reminder offsets, each removable, with an Add reminder button.",
    "when": [
     "Events, deadlines and tasks with notifications."
@@ -17671,7 +17657,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "reminder-select",
     "add-row-button",
@@ -17708,7 +17694,7 @@
   {
    "id": "period-selector",
    "name": "Period selector",
-   "category": "planning-selectors",
+   "category": "complex-dates",
    "summary": "A segmented choice of Today, This week, This month and Custom, revealing a date range for Custom.",
    "when": [
     "Report and dashboard period filters."
@@ -17741,7 +17727,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "date-range-picker",
     "date-label"
@@ -17777,7 +17763,7 @@
   {
    "id": "granularity-selector",
    "name": "Granularity selector",
-   "category": "planning-selectors",
+   "category": "simple-dates",
    "summary": "A segmented choice of how data is grouped: hour, day, week or month.",
    "when": [
     "Charts and reports with time on one axis."
@@ -17810,7 +17796,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "radio"
    ],
@@ -17845,7 +17831,7 @@
   {
    "id": "calendar-view-switcher",
    "name": "Calendar view switcher",
-   "category": "planning-selectors",
+   "category": "simple-dates",
    "summary": "Day, Week, Month and Agenda views as a segmented control.",
    "when": [
     "Calendar headers."
@@ -17876,7 +17862,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "button"
    ],
@@ -17910,7 +17896,7 @@
   {
    "id": "preset-buttons",
    "name": "Preset buttons",
-   "category": "planning-selectors",
+   "category": "simple-dates",
    "summary": "A row of one-tap choices (Today, Weekdays, This week, Next 7 days) that fill a more detailed control.",
    "when": [
     "Next to date ranges, weekday toggles and durations."
@@ -17941,7 +17927,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "tag"
    ],
@@ -17975,7 +17961,7 @@
   {
    "id": "calendar-navigation",
    "name": "Calendar navigation",
-   "category": "planning-selectors",
+   "category": "simple-dates",
    "summary": "Previous, Today and Next buttons with the visible period's label.",
    "when": [
     "Calendar headers, schedule and report headers that move by period."
@@ -18007,7 +17993,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon-button",
     "button",
@@ -18043,7 +18029,7 @@
   {
    "id": "day-cell",
    "name": "Day cell",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "One day of a month view: day number, up to three events and a '+N more' link.",
    "when": [
     "Month views."
@@ -18084,7 +18070,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "day-number",
     "today-marker",
@@ -18123,7 +18109,7 @@
   {
    "id": "week-header",
    "name": "Week header",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "The week number and its date range, heading a week view.",
    "when": [
     "Week views, sprint and roster pages."
@@ -18154,7 +18140,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "week-number",
     "date-label"
@@ -18189,7 +18175,7 @@
   {
    "id": "weekday-header",
    "name": "Weekday header",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "The row of weekday names above a month or week grid.",
    "when": [
     "Top of month and week grids."
@@ -18220,7 +18206,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "weekday-name"
    ],
@@ -18253,7 +18239,7 @@
   {
    "id": "week-row",
    "name": "Week row",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "One row of a month grid: the week number and seven day cells.",
    "when": [
     "Month views."
@@ -18283,7 +18269,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "day-cell",
     "week-number"
@@ -18316,7 +18302,7 @@
   {
    "id": "hour-row",
    "name": "Hour row",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "One hour of a day or week view: the hour label and two half-hour slots.",
    "when": [
     "Day and week views, resource schedulers."
@@ -18349,7 +18335,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "hour-gridline",
     "time-slot",
@@ -18385,7 +18371,7 @@
   {
    "id": "time-slot",
    "name": "Time slot",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "An empty half-hour in a day view that creates an event when chosen; free, busy or selected.",
    "when": [
     "Day and week views, booking grids."
@@ -18419,7 +18405,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "availability-color"
    ],
@@ -18454,7 +18440,7 @@
   {
    "id": "all-day-row",
    "name": "All-day row",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "The strip above a week view's hours that holds all-day and multi-day bars.",
    "when": [
     "Week and day views."
@@ -18486,7 +18472,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "allday-bar"
    ],
@@ -18519,7 +18505,7 @@
   {
    "id": "event-chip",
    "name": "Event chip",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "A one-line event in a month cell: colour dot, time and title.",
    "when": [
     "Month views and mini lists."
@@ -18553,7 +18539,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "event-dot",
     "time-label"
@@ -18588,7 +18574,7 @@
   {
    "id": "event-card",
    "name": "Event card",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "An event block in a day or week view: title, time, place and its calendar colour edge.",
    "when": [
     "Day and week views; the trigger for an event's detail popover."
@@ -18623,7 +18609,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "event-bar",
     "time-label"
@@ -18660,7 +18646,7 @@
   {
    "id": "agenda-item",
    "name": "Agenda item",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "One event in a list view: time column, colour dot, title and details.",
    "when": [
     "Agenda view, upcoming events panels, phone calendars."
@@ -18696,7 +18682,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "event-dot",
     "time-label",
@@ -18731,7 +18717,7 @@
   {
    "id": "date-badge",
    "name": "Date badge",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "A small calendar-page box with month, day number and weekday.",
    "when": [
     "Beside events in lists, upcoming deadlines, day groups of an agenda."
@@ -18763,7 +18749,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "month-name",
     "day-number",
@@ -18798,7 +18784,7 @@
   {
    "id": "holiday-label",
    "name": "Holiday label",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "The holiday's name on a purple tint with a diamond mark.",
    "when": [
     "Day cells, agenda days and schedules on public holidays and closures."
@@ -18828,7 +18814,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "holiday-marker"
    ],
@@ -18862,7 +18848,7 @@
   {
    "id": "more-events-link",
    "name": "More-events link",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "'+3 more' at the bottom of a crowded day cell; opens that day's full list.",
    "when": [
     "Month cells with more events than fit."
@@ -18892,7 +18878,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "link-action"
    ],
@@ -18925,7 +18911,7 @@
   {
    "id": "calendar-header",
    "name": "Calendar header",
-   "category": "calendar-parts",
+   "category": "simple-calendar",
    "summary": "The month or period title with navigation and the view switcher.",
    "when": [
     "Top of every calendar view."
@@ -18957,7 +18943,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "calendar-navigation",
     "calendar-view-switcher",
@@ -18992,7 +18978,7 @@
   {
    "id": "schedule-row",
    "name": "Schedule row",
-   "category": "schedule-parts",
+   "category": "complex-scheduling",
    "summary": "One line of a weekly schedule: day, start time, end time and a remove button.",
    "when": [
     "Opening hours, working hours, capture schedules."
@@ -19029,7 +19015,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "select",
     "time-input",
@@ -19066,7 +19052,7 @@
   {
    "id": "add-row-button",
    "name": "Add-row button",
-   "category": "schedule-parts",
+   "category": "complex-scheduling",
    "summary": "A ghost button that adds a row to a repeating group and focuses it.",
    "when": [
     "Schedules, reminders, properties, any repeating fields."
@@ -19103,7 +19089,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "button",
     "icon"
@@ -19139,7 +19125,7 @@
   {
    "id": "remove-row-button",
    "name": "Remove-row button",
-   "category": "schedule-parts",
+   "category": "complex-scheduling",
    "summary": "An icon button that removes its row; named after the row and announced when used.",
    "when": [
     "The end of every removable row."
@@ -19162,7 +19148,7 @@
    "examples": [
     {
      "title": "Remove",
-     "html": "<button class=\"orca-icon-button\" type=\"button\" aria-label=\"Remove Monday 08:00 to 12:00\">\n  {% icon \"delete\" %}\n</button>"
+     "html": "<button class=\"orca-icon-button\" type=\"button\" aria-label=\"Remove Monday 08:00 to 12:00\" data-orca-remove-row>\n  {% icon \"delete\" %}\n</button>"
     }
    ],
    "guide": [
@@ -19171,7 +19157,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "icon-button"
    ],
@@ -19205,7 +19191,7 @@
   {
    "id": "availability-legend",
    "name": "Availability legend",
-   "category": "schedule-parts",
+   "category": "simple-scheduling",
    "summary": "The key to the availability marks: free, busy, tentative, not working.",
    "when": [
     "Above schedulers, booking grids and resource rows."
@@ -19234,7 +19220,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "availability-color",
     "legend-item"
@@ -19268,7 +19254,7 @@
   {
    "id": "exception-entry",
    "name": "Exception entry",
-   "category": "schedule-parts",
+   "category": "complex-scheduling",
    "summary": "A one-day override of the usual schedule: date, new hours or Closed, and the reason.",
    "when": [
     "Holidays, special openings, maintenance days."
@@ -19300,7 +19286,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "date-badge",
     "badge",
@@ -19336,7 +19322,7 @@
   {
    "id": "time-off-entry",
    "name": "Time-off entry",
-   "category": "schedule-parts",
+   "category": "simple-scheduling",
    "summary": "A person's absence: who, dates, type and approval status.",
    "when": [
     "Time-off lists, team calendars, roster sidebars."
@@ -19368,7 +19354,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "avatar",
     "date-label",
@@ -19404,7 +19390,7 @@
   {
    "id": "booking-slot",
    "name": "Booking slot",
-   "category": "schedule-parts",
+   "category": "simple-scheduling",
    "summary": "A bookable time as a large button: free, limited ('2 left'), full or chosen.",
    "when": [
     "Appointment and booking flows."
@@ -19439,7 +19425,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "time-label"
    ],
@@ -19474,7 +19460,7 @@
   {
    "id": "conflict-warning",
    "name": "Conflict warning",
-   "category": "schedule-parts",
+   "category": "simple-scheduling",
    "summary": "A caution message naming what the plan conflicts with and how to fix it.",
    "when": [
     "Saving an event, shift or run that clashes with another one."
@@ -19505,7 +19491,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "callout",
     "button"
@@ -19540,7 +19526,7 @@
   {
    "id": "overlap-warning",
    "name": "Overlap warning",
-   "category": "schedule-parts",
+   "category": "complex-scheduling",
    "summary": "An inline message under a schedule row that overlaps another row.",
    "when": [
     "Schedule editors, as rows change (after leaving the field)."
@@ -19571,7 +19557,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "error-text",
     "schedule-row"
@@ -19606,7 +19592,7 @@
   {
    "id": "working-hours-label",
    "name": "Working-hours label",
-   "category": "schedule-parts",
+   "category": "simple-scheduling",
    "summary": "'Open now, closes at 18:00' or 'Closed, opens Monday 08:00', with a status dot.",
    "when": [
     "Site headers, booking pages, contact blocks."
@@ -19638,7 +19624,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "status-dot",
     "time-label"
@@ -19673,7 +19659,7 @@
   {
    "id": "task-item",
    "name": "Task item",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A task row with a checkbox, a title, and chips for assignee, due date and priority.",
    "when": [
     "Task lists, checklists, project and run follow-ups."
@@ -19709,7 +19695,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "checkbox",
     "assignee-chip",
@@ -19747,7 +19733,7 @@
   {
    "id": "subtask-item",
    "name": "Subtask item",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A smaller indented task under its parent, joined by a line.",
    "when": [
     "Breaking a task into steps."
@@ -19777,7 +19763,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "task-item",
     "progress-chip"
@@ -19812,7 +19798,7 @@
   {
    "id": "milestone-item",
    "name": "Milestone item",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A milestone row: diamond marker, name, date and state in words.",
    "when": [
     "Roadmaps, project overviews, milestone timelines."
@@ -19844,7 +19830,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "milestone-marker",
     "date-label",
@@ -19880,7 +19866,7 @@
   {
    "id": "deadline-item",
    "name": "Deadline item",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A deadline row: flag, name, due date and time left or overdue.",
    "when": [
     "Deadline lists, compliance dates, renewals."
@@ -19911,7 +19897,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "deadline-marker",
     "overdue-marker",
@@ -19948,7 +19934,7 @@
   {
    "id": "reminder-item",
    "name": "Reminder item",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A reminder that has come due: bell, text, time and Snooze or Done.",
    "when": [
     "Notification lists, task sidebars."
@@ -19978,7 +19964,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "planning-icons",
     "button",
@@ -20014,7 +20000,7 @@
   {
    "id": "assignee-chip",
    "name": "Assignee chip",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A small avatar and name showing who owns the item.",
    "when": [
     "Tasks, board cards, tickets."
@@ -20045,7 +20031,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "avatar"
    ],
@@ -20079,7 +20065,7 @@
   {
    "id": "due-date-chip",
    "name": "Due-date chip",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A calendar icon and the due date, amber when close, red and bold when overdue.",
    "when": [
     "Tasks, cards, deadlines."
@@ -20112,7 +20098,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "planning-icons",
     "date-label"
@@ -20148,7 +20134,7 @@
   {
    "id": "status-chip",
    "name": "Status chip (planned, in progress, done, overdue)",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A plan item's state, each with its own shape: empty circle, half circle, full circle, square.",
    "when": [
     "Tasks, milestones, runs, requests."
@@ -20182,7 +20168,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "badge"
    ],
@@ -20216,7 +20202,7 @@
   {
    "id": "priority-chip",
    "name": "Priority chip",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A priority marker in chip form, to sit beside other chips.",
    "when": [
     "Tasks and board cards."
@@ -20247,7 +20233,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "priority-marker"
    ],
@@ -20282,7 +20268,7 @@
   {
    "id": "progress-chip",
    "name": "Progress chip",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A tiny bar and a count ('3/5') of finished sub-items.",
    "when": [
     "Tasks with subtasks, checklists, plans."
@@ -20313,7 +20299,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "progress-bar"
    ],
@@ -20347,7 +20333,7 @@
   {
    "id": "gantt-bar",
    "name": "Gantt bar",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A task drawn as a bar on a time grid, with a progress line and milestone diamonds.",
    "when": [
     "Project timelines and roadmaps."
@@ -20384,7 +20370,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "milestone-marker",
     "progress-bar"
@@ -20419,7 +20405,7 @@
   {
    "id": "plan-card",
    "name": "Plan card",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A plan summary: name, period, progress and counts of open, done and late items.",
    "when": [
     "Lists of plans, sprints, projects."
@@ -20450,7 +20436,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "linked-card",
     "progress-with-counts",
@@ -20486,7 +20472,7 @@
   {
    "id": "board-card",
    "name": "Board card",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A card on a kanban board: title, labels, due date, assignee and a drag handle.",
    "when": [
     "Kanban boards and planners."
@@ -20521,7 +20507,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "drag-handle",
     "tag",
@@ -20559,7 +20545,7 @@
   {
    "id": "resource-row",
    "name": "Resource row",
-   "category": "plan-items",
+   "category": "simple-planning",
    "summary": "A person or resource with their workload and a row of day cells showing availability.",
    "when": [
     "Capacity planners, rosters, resource schedulers."
@@ -20593,7 +20579,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "avatar",
     "availability-color"
@@ -20628,7 +20614,7 @@
   {
    "id": "live-example",
    "name": "Live example",
-   "category": "docs-site",
+   "category": "complex-docs",
    "summary": "A rendered example and its source as two tabs.",
    "when": [
     "Design-system documentation, component galleries, internal style guides."
@@ -20659,7 +20645,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "tab-bar",
     "code-block"
@@ -20694,7 +20680,7 @@
   {
    "id": "code-block",
    "name": "Code block",
-   "category": "docs-site",
+   "category": "complex-docs",
    "summary": "Multi-line code with its language and a Copy button.",
    "when": [
     "Commands, configuration and code samples in docs and settings (API keys use the copy button)."
@@ -20742,7 +20728,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "copy-button"
    ],
@@ -20777,7 +20763,7 @@
   {
    "id": "docs-nav-tree",
    "name": "Docs navigation tree",
-   "category": "docs-site",
+   "category": "simple-sites",
    "summary": "A documentation sidebar: an optional filter box and an optional Collapse all button above a tree of sections and pages.",
    "when": [
     "Documentation sites and long help centres (this site uses it)."
@@ -20812,7 +20798,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "nav-tree",
     "search-field"
@@ -20847,7 +20833,7 @@
   {
    "id": "logo-link",
    "name": "Logo link",
-   "category": "identity-controls",
+   "category": "simple-actions",
    "summary": "The product logo as a link to the home page.",
    "when": [
     "Top bar, site header, footer, sign-in card, error pages and emails."
@@ -20884,7 +20870,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "logo"
    ],
@@ -20918,7 +20904,7 @@
   {
    "id": "collapse-toggle",
    "name": "Collapse toggle",
-   "category": "identity-controls",
+   "category": "complex-frame",
    "summary": "An icon button that collapses or expands a region and remembers the choice. Its label says what a press will do.",
    "when": [
     "The foot of a collapsible sidebar; side panels that can shrink to a rail."
@@ -20951,7 +20937,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "complex",
    "uses": [
     "icon-button"
    ],
@@ -20985,7 +20971,7 @@
   {
    "id": "skip-navigation",
    "name": "Skip navigation",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "A skip link and the focusable main area it jumps to.",
    "when": [
     "Every page; the base layout adds it."
@@ -21018,7 +21004,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "skip-link"
    ],
@@ -21053,7 +21039,7 @@
   {
    "id": "link-column",
    "name": "Link column",
-   "category": "navigation",
+   "category": "simple-navigation",
    "summary": "A titled list of links, as in a footer or a site map.",
    "when": [
     "Footer columns, site maps, 'Related' lists at the end of documentation pages."
@@ -21088,7 +21074,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "text-link"
    ],
@@ -21123,7 +21109,7 @@
   {
    "id": "page-heading",
    "name": "Page heading",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "The page title, a one-sentence subtitle and an optional line of facts and status badges.",
    "when": [
     "Inside the page head of application pages and documentation pages."
@@ -21158,7 +21144,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "page-title",
     "page-subtitle",
@@ -21197,7 +21183,7 @@
   {
    "id": "section-heading",
    "name": "Section heading",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "A section title with an optional short introduction.",
    "when": [
     "Form sections, settings groups, documentation sections."
@@ -21228,7 +21214,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "section-title",
     "paragraph"
@@ -21263,7 +21249,7 @@
   {
    "id": "feature-item",
    "name": "Feature item",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "One feature: an icon, a short title and one sentence.",
    "when": [
     "Feature grids on marketing pages; 'What you can do' lists on empty dashboards."
@@ -21298,7 +21284,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon",
     "heading",
@@ -21334,7 +21320,7 @@
   {
    "id": "captioned-media",
    "name": "Captioned media",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "An image or video in a fixed-ratio frame, with a caption or flag on a solid bar.",
    "when": [
     "Photo posts, gallery stages, story images, editors that draw over an image."
@@ -21370,7 +21356,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "media-frame",
     "snapshot-image"
@@ -21406,7 +21392,7 @@
   {
    "id": "thumbnail-strip",
    "name": "Thumbnail strip",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "A row of thumbnail buttons that pick the image shown and mark the current one.",
    "when": [
     "Image galleries and media pickers with up to about twenty items."
@@ -21439,7 +21425,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "thumbnail"
    ],
@@ -21473,7 +21459,7 @@
   {
    "id": "video-player",
    "name": "Video player",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "A native video with a live or recording flag and the current time.",
    "when": [
     "Recorded clips, live streams, tutorials."
@@ -21512,7 +21498,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "video-frame",
     "recording-frame",
@@ -21551,7 +21537,7 @@
   {
    "id": "call-to-action",
    "name": "Call to action",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "The one or two actions a section asks for: a primary button and an optional quieter one.",
    "when": [
     "Site headers, heroes, email frames, empty pages."
@@ -21587,7 +21573,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "button",
     "text-link"
@@ -21623,7 +21609,7 @@
   {
    "id": "fine-print",
    "name": "Fine print",
-   "category": "content-blocks",
+   "category": "simple-content",
    "summary": "Small legal and version text on one line, with policy links.",
    "when": [
     "Footers, email footers, sign-in pages."
@@ -21654,7 +21640,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "small-text",
     "text-link"
@@ -21689,7 +21675,7 @@
   {
    "id": "big-number",
    "name": "Big number",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "One large figure with its statement and source.",
    "when": [
     "Editorial factoids, live counts beside a video, report highlights."
@@ -21726,7 +21712,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "stat-value",
     "small-text"
@@ -21762,7 +21748,7 @@
   {
    "id": "summary-tile",
    "name": "Summary tile",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A count and status word, as a link that filters the list to that status.",
    "when": [
     "Above lists and tables whose records have a status."
@@ -21796,7 +21782,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "stat-value",
     "status-dot"
@@ -21832,7 +21818,7 @@
   {
    "id": "heat-row",
    "name": "Heat-map row",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "One labelled row of heat-map cells, each with its value printed.",
    "when": [
     "Capacity and occupancy heat maps, availability grids."
@@ -21865,7 +21851,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "heat-cell"
    ],
@@ -21899,7 +21885,7 @@
   {
    "id": "column-header",
    "name": "Column header",
-   "category": "data-display",
+   "category": "simple-data",
    "summary": "A board column's title with its card count and, when set, its limit.",
    "when": [
     "Kanban columns, grouped lists."
@@ -21930,7 +21916,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "badge"
    ],
@@ -21964,7 +21950,7 @@
   {
    "id": "row-select",
    "name": "Row selection",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "A checkbox per table row and a select-all checkbox in the header.",
    "when": [
     "Tables that offer bulk actions."
@@ -21999,7 +21985,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "checkbox"
    ],
@@ -22034,7 +22020,7 @@
   {
    "id": "formatting-toolbar",
    "name": "Formatting toolbar",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "A row of toggle icon buttons for bold, italic, lists and links above a text area.",
    "when": [
     "Above a rich text field."
@@ -22066,7 +22052,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "icon-button",
     "divider"
@@ -22101,7 +22087,7 @@
   {
    "id": "applied-filters",
    "name": "Applied filters",
-   "category": "forms",
+   "category": "simple-forms",
    "summary": "Active filters as removable tags, with Clear all and the result count.",
    "when": [
     "Above results while a filter is applied; inside a no-results state."
@@ -22135,7 +22121,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "tag",
     "link-action"
@@ -22171,7 +22157,7 @@
   {
    "id": "card-skeleton",
    "name": "Card skeleton",
-   "category": "feedback",
+   "category": "simple-feedback",
    "summary": "The grey shape of a card (image, title, two lines) while it loads.",
    "when": [
     "Grids and feeds that load cards after the page."
@@ -22207,7 +22193,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "component",
+   "level": "simple",
    "uses": [
     "skeleton"
    ],
@@ -22240,7 +22226,7 @@
   {
    "id": "site-header",
    "name": "Header",
-   "category": "page-frame",
+   "category": "simple-page-frame",
    "summary": "Header of public pages: logo, a few section links and one or two actions, sticky at the top.",
    "when": [
     "Public and marketing pages, documentation sites, sign-in pages."
@@ -22276,7 +22262,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "logo-link",
     "primary-navigation",
@@ -22314,7 +22300,7 @@
   {
    "id": "top-bar",
    "name": "Top bar",
-   "category": "page-frame",
+   "category": "simple-page-frame",
    "summary": "The application's top bar: menu button, logo, main sections, search and user tools.",
    "when": [
     "Every authenticated page of an application."
@@ -22353,7 +22339,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "logo-link",
     "primary-navigation",
@@ -22392,7 +22378,7 @@
   {
    "id": "sidebar",
    "name": "Sidebar",
-   "category": "page-frame",
+   "category": "complex-frame",
    "summary": "Side navigation for an application: grouped section links that collapse to an icon rail, remembered per person.",
    "when": [
     "Applications with more than about 5 sections."
@@ -22439,7 +22425,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "sidebar-link",
     "nav-tree",
@@ -22477,7 +22463,7 @@
   {
    "id": "footer",
    "name": "Footer",
-   "category": "page-frame",
+   "category": "simple-page-frame",
    "summary": "The bottom of public pages: link columns, legal text and version.",
    "when": [
     "Public and documentation sites; a slim version (legal and version only) in applications."
@@ -22511,7 +22497,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "logo-link",
     "link-column",
@@ -22547,7 +22533,7 @@
   {
    "id": "page-head",
    "name": "Page head",
-   "category": "page-frame",
+   "category": "simple-page-frame",
    "summary": "The top of a page's content: breadcrumbs or back link, title, subtitle, meta info and page actions.",
    "when": [
     "The top of every application page."
@@ -22582,7 +22568,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "page-heading",
     "breadcrumbs",
@@ -22619,7 +22605,7 @@
   {
    "id": "messages-region",
    "name": "Messages region",
-   "category": "page-frame",
+   "category": "simple-page-frame",
    "summary": "A region under the page head that shows the result of the last action, announced politely.",
    "when": [
     "Every page, in the base template, between the page head and the content."
@@ -22657,7 +22643,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "flash-message"
    ],
@@ -22693,7 +22679,7 @@
   {
    "id": "drawer",
    "name": "Drawer",
-   "category": "page-frame",
+   "category": "complex-frame",
    "summary": "A panel that slides in over the page from one edge, built on the native dialog.",
    "when": [
     "Navigation on phones, filters, details of a selected row, quick settings."
@@ -22731,7 +22717,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "dialog",
     "form-actions"
@@ -22768,7 +22754,7 @@
   {
    "id": "top-actions-header",
    "name": "Top actions header",
-   "category": "page-frame",
+   "category": "complex-frame",
    "summary": "A thin row above a detail or form page with a back link on one side and page actions on the other.",
    "when": [
     "Detail and form pages reached from a list, especially on tablets and phones."
@@ -22799,7 +22785,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "back-link",
     "record-actions"
@@ -22834,7 +22820,7 @@
   {
    "id": "settings-panel",
    "name": "Settings panel",
-   "category": "page-frame",
+   "category": "complex-frame",
    "summary": "Grouped display preferences, theme and density, applied live. ORCA has one appearance; the project sets brand colours.",
    "when": [
     "A drawer or popover opened by the settings toggle; an account preferences page."
@@ -22867,7 +22853,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "theme-toggle",
     "toggle-field",
@@ -22905,7 +22891,7 @@
   {
    "id": "filter-panel",
    "name": "Filter panel",
-   "category": "page-frame",
+   "category": "simple-page-frame",
    "summary": "Labelled groups of filters with a result count and Clear all: the content of the filter drawer.",
    "when": [
     "Inside the filter drawer of every page with filters."
@@ -22947,7 +22933,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "choice-group",
     "panel-header",
@@ -22985,7 +22971,7 @@
   {
    "id": "filter-drawer",
    "name": "Filter drawer",
-   "category": "page-frame",
+   "category": "complex-frame",
    "summary": "Page filters in a right drawer opened by a Filters button in the page actions, with Show results and Clear all.",
    "when": [
     "Every page with filters, at every screen width: lists, tables, galleries, boards and reports."
@@ -23028,7 +23014,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "filter-button",
     "dialog",
@@ -23067,7 +23053,7 @@
   {
    "id": "product-grid",
    "name": "Product grid",
-   "category": "grids",
+   "category": "simple-collections",
    "summary": "Product items in a responsive grid whose column count adapts to the screen.",
    "when": [
     "Catalogues and shop listings."
@@ -23098,7 +23084,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "product-item",
     "list-header",
@@ -23135,7 +23121,7 @@
   {
    "id": "video-grid",
    "name": "Video grid",
-   "category": "grids",
+   "category": "simple-collections",
    "summary": "Video cards in a grid, pinned videos first, offline videos clearly marked.",
    "when": [
     "Dashboards and video lists in card view."
@@ -23167,7 +23153,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "video-card",
     "view-toggle",
@@ -23204,7 +23190,7 @@
   {
    "id": "kpi-grid",
    "name": "KPI grid",
-   "category": "grids",
+   "category": "simple-collections",
    "summary": "A row of stat cards that summarise current state, each linking to its detail.",
    "when": [
     "The top of dashboards and report pages."
@@ -23236,7 +23222,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "stat-card"
    ],
@@ -23270,7 +23256,7 @@
   {
    "id": "capacity-heat-map",
    "name": "Capacity heat map",
-   "category": "grids",
+   "category": "simple-collections",
    "summary": "Occupancy by weekday and hour as shaded cells with printed values and a scale legend.",
    "when": [
     "Capacity reports, staffing and opening-hours decisions."
@@ -23303,7 +23289,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "heat-row",
     "legend-item"
@@ -23339,7 +23325,7 @@
   {
    "id": "event-timeline",
    "name": "Event timeline",
-   "category": "grids",
+   "category": "simple-collections",
    "summary": "Alerts and events grouped by day, newest first, each with its status, time and snapshot.",
    "when": [
     "Alert lists, audit and incident views, a video's history."
@@ -23371,7 +23357,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "timeline-item",
     "media-object"
@@ -23407,7 +23393,7 @@
   {
    "id": "data-table",
    "name": "Data table",
-   "category": "data-filtering",
+   "category": "complex-data",
    "summary": "A table of records with a toolbar, selectable rows, sortable headers, row actions and a pager; rows become cards on phones.",
    "when": [
     "Lists of records people compare, sort or act on in bulk."
@@ -23453,7 +23439,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "table-toolbar",
     "sortable-header",
@@ -23495,7 +23481,7 @@
   {
    "id": "accuracy-table",
    "name": "Accuracy table",
-   "category": "data-filtering",
+   "category": "simple-collections",
    "summary": "Counted and reference values per video, with the difference and an accuracy bar coloured by threshold.",
    "when": [
     "Validating counts against manual tallies; comparing models or runs."
@@ -23532,7 +23518,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "table-card",
     "progress-with-counts"
@@ -23568,7 +23554,7 @@
   {
    "id": "filter-bar",
    "name": "Filter bar",
-   "category": "data-filtering",
+   "category": "simple-collections",
    "summary": "The row above results showing applied filters as removable tags, the result count and Clear all.",
    "when": [
     "Any list, table, gallery or report with at least one filter applied."
@@ -23609,7 +23595,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "applied-filters"
    ],
@@ -23644,7 +23630,7 @@
   {
    "id": "panel",
    "name": "Panel",
-   "category": "data-filtering",
+   "category": "simple-collections",
    "summary": "A bordered page section with a header, a body and optional footer actions.",
    "when": [
     "Dashboards, detail pages and settings: any self-contained block of content."
@@ -23680,7 +23666,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "panel-header"
    ],
@@ -23715,7 +23701,7 @@
   {
    "id": "tabbed-panel-set",
    "name": "Tabbed panel set",
-   "category": "data-filtering",
+   "category": "complex-data",
    "summary": "One panel whose body switches between related views with tabs.",
    "when": [
     "Today / This week / This month of the same metric; Chart / Table of the same data."
@@ -23753,7 +23739,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "panel",
     "tab-bar"
@@ -23789,7 +23775,7 @@
   {
    "id": "card-list",
    "name": "Card list",
-   "category": "data-filtering",
+   "category": "complex-data",
    "summary": "Records as a vertical list of cards with name, key facts and actions; a phone-friendly alternative to a table.",
    "when": [
     "Phones; lists people browse more than compare; records with long names."
@@ -23825,7 +23811,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "status-light",
     "linked-card",
@@ -23862,7 +23848,7 @@
   {
    "id": "list-header",
    "name": "List header",
-   "category": "data-filtering",
+   "category": "simple-collections",
    "summary": "The bar above a list: title with count, search, view toggle and, for a list panel in a page, its create action.",
    "when": [
     "The top of every list page or list panel."
@@ -23903,7 +23889,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "search-field",
     "view-toggle",
@@ -23940,7 +23926,7 @@
   {
    "id": "summary-tiles",
    "name": "Summary tiles",
-   "category": "data-filtering",
+   "category": "simple-collections",
    "summary": "A row of small counts by status that also act as quick filters.",
    "when": [
     "Above lists with a few meaningful states: online/offline, open/closed, by severity."
@@ -23980,7 +23966,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "summary-tile"
    ],
@@ -24015,7 +24001,7 @@
   {
    "id": "autocomplete-results-table",
    "name": "Autocomplete results table",
-   "category": "data-filtering",
+   "category": "simple-collections",
    "summary": "Search-as-you-type results shown as a compact table with the matched text highlighted.",
    "when": [
     "Searching records by name or code when similar results must be told apart (two 'Entrance A' on different sites)."
@@ -24047,7 +24033,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "search-field",
     "table-card"
@@ -24083,7 +24069,7 @@
   {
    "id": "form-section",
    "name": "Form section",
-   "category": "pattern-forms",
+   "category": "simple-forms",
    "summary": "A titled group of related fields with a short explanation beside them.",
    "when": [
     "Settings pages and long single-page forms."
@@ -24117,7 +24103,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "form-field",
     "section-heading"
@@ -24154,7 +24140,7 @@
   {
    "id": "form-stack",
    "name": "Form stack",
-   "category": "pattern-forms",
+   "category": "simple-forms",
    "summary": "Fields in one column (the default), or two columns for short, closely related fields.",
    "when": [
     "One column: almost every form.",
@@ -24190,7 +24176,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "form-field",
     "form-actions"
@@ -24227,7 +24213,7 @@
   {
    "id": "schedule-editor",
    "name": "Schedule editor",
-   "category": "pattern-forms",
+   "category": "complex-forms",
    "summary": "A weekly schedule of rows (day, start, end) with presets, add and remove, and overlap checks.",
    "when": [
     "Capture schedules, opening hours, alert quiet hours."
@@ -24264,7 +24250,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "add-row-button",
     "overlap-warning",
@@ -24302,7 +24288,7 @@
   {
    "id": "zone-editor",
    "name": "Zone/line editor",
-   "category": "pattern-forms",
+   "category": "complex-forms",
    "summary": "Draw a counting zone by clicking its corners on the video image, with the zone list beside it.",
    "when": [
     "Defining counting zones, lines and excluded areas on a video view."
@@ -24344,7 +24330,7 @@
     }
    ],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "zone-row",
     "captioned-media"
@@ -24381,7 +24367,7 @@
   {
    "id": "login-card",
    "name": "Login card",
-   "category": "pattern-forms",
+   "category": "simple-forms",
    "summary": "The sign-in form: logo, title, email, password, remember me, sign-in button and recovery link.",
    "when": [
     "Sign-in pages (with the auth layout)."
@@ -24417,7 +24403,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "logo-link",
     "form-field",
@@ -24457,7 +24443,7 @@
   {
    "id": "properties-editor",
    "name": "Properties editor",
-   "category": "pattern-forms",
+   "category": "complex-forms",
    "summary": "A list of key and value rows with add and remove, for free-form metadata.",
    "when": [
     "Custom properties, labels, headers, metadata on records."
@@ -24493,7 +24479,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "property-row",
     "add-row-button"
@@ -24529,7 +24515,7 @@
   {
    "id": "rich-text-editor",
    "name": "Rich text editor",
-   "category": "pattern-forms",
+   "category": "complex-forms",
    "summary": "A text area with a small formatting toolbar (bold, italic, lists, link) that saves HTML to a field.",
    "when": [
     "Notes, descriptions and messages that need simple formatting."
@@ -24572,7 +24558,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "form-field",
     "formatting-toolbar"
@@ -24609,7 +24595,7 @@
   {
    "id": "recording-player",
    "name": "Recording player",
-   "category": "media",
+   "category": "complex-media",
    "summary": "A recorded clip with the native player, a timeline of event marks and an event list that jumps to each moment.",
    "when": [
     "Alert details, incident reviews, recorded runs."
@@ -24644,7 +24630,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "video-player"
    ],
@@ -24679,7 +24665,7 @@
   {
    "id": "live-stream-panel",
    "name": "Live stream panel",
-   "category": "media",
+   "category": "simple-content",
    "summary": "A live video view with its state, a live flag and live counts beside it.",
    "when": [
     "Video detail pages and monitoring walls."
@@ -24712,7 +24698,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "panel",
     "video-player",
@@ -24750,7 +24736,7 @@
   {
    "id": "photo-post",
    "name": "Photo post",
-   "category": "media",
+   "category": "simple-content",
    "summary": "A shared photo with its poster, time, actions and caption.",
    "when": [
     "Shared snapshots, community or team feeds."
@@ -24782,7 +24768,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "person-block",
     "captioned-media",
@@ -24817,7 +24803,7 @@
   {
    "id": "image-gallery",
    "name": "Image gallery",
-   "category": "media",
+   "category": "complex-media",
    "summary": "A large main image with a row of thumbnails and a count; clicking a thumbnail swaps the image.",
    "when": [
     "Several snapshots of one event; product photos; before/after views."
@@ -24850,7 +24836,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "captioned-media",
     "thumbnail-strip"
@@ -24885,7 +24871,7 @@
   {
    "id": "detail-panel",
    "name": "Detail panel",
-   "category": "records",
+   "category": "complex-data",
    "summary": "A record's title, status, actions and a table of its properties.",
    "when": [
     "The main panel of a detail page; a side panel for the selected row."
@@ -24918,7 +24904,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "record-actions",
     "key-value-list",
@@ -24955,7 +24941,7 @@
   {
    "id": "parent-child-tabs",
    "name": "Parent record with child tabs",
-   "category": "records",
+   "category": "simple-collections",
    "summary": "A parent record's summary above tabs, one per kind of child, each with its count.",
    "when": [
     "Records that own other records, such as a site's videos, zones and users."
@@ -24988,7 +24974,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "page-head",
     "child-tabs",
@@ -25025,7 +25011,7 @@
   {
    "id": "child-list-tab",
    "name": "Child list tab",
-   "category": "records",
+   "category": "complex-data",
    "summary": "One child tab's content: a list header for the parent, the children's table and an empty state.",
    "when": [
     "Inside parent-with-child-tabs pages."
@@ -25056,7 +25042,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "list-header",
     "data-table",
@@ -25092,7 +25078,7 @@
   {
    "id": "activity-feed",
    "name": "Activity feed",
-   "category": "records",
+   "category": "simple-collections",
    "summary": "Changes to a record or site, grouped by day, each showing who, what, when and the before and after values.",
    "when": [
     "A history tab on records; an audit page for administrators."
@@ -25123,7 +25109,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "activity-entry"
    ],
@@ -25158,7 +25144,7 @@
   {
    "id": "delete-blocked-notice",
    "name": "Delete-blocked notice",
-   "category": "records",
+   "category": "simple-collections",
    "summary": "Why a record cannot be deleted yet, what depends on it and what to do next.",
    "when": [
     "Deleting a record that protected relations still use (Django `ProtectedError`)."
@@ -25190,7 +25176,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "callout",
     "list",
@@ -25227,7 +25213,7 @@
   {
    "id": "confirm-action-panel",
    "name": "Confirm action panel",
-   "category": "records",
+   "category": "complex-data",
    "summary": "A full-page confirmation for serious actions: what will happen, what is kept and a button naming the action.",
    "when": [
     "Deleting a site, revoking a user, stopping all runs; also the fallback for a confirm dialog."
@@ -25261,7 +25247,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "confirm-dialog",
     "form-actions"
@@ -25298,7 +25284,7 @@
   {
    "id": "bar-chart",
    "name": "Bar chart",
-   "category": "pattern-charts",
+   "category": "complex-charts",
    "summary": "Bars comparing values across categories; grouped, stacked or horizontal.",
    "when": [
     "Comparing categories or a few periods, such as visitors per day or alerts per site."
@@ -25345,7 +25331,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "chart-frame"
    ],
@@ -25379,7 +25365,7 @@
   {
    "id": "line-chart",
    "name": "Line chart",
-   "category": "pattern-charts",
+   "category": "complex-charts",
    "summary": "Lines showing how one or more values change over time.",
    "when": [
     "Values over many time points: visitors per hour, accuracy per day."
@@ -25426,7 +25412,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "chart-frame"
    ],
@@ -25460,7 +25446,7 @@
   {
    "id": "pie-chart",
    "name": "Pie chart",
-   "category": "pattern-charts",
+   "category": "complex-charts",
    "summary": "A circle split into shares of one total, with a legend showing each value and percentage.",
    "when": [
     "2–5 shares of one total."
@@ -25505,7 +25491,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "chart-frame"
    ],
@@ -25539,7 +25525,7 @@
   {
    "id": "doughnut-chart",
    "name": "Doughnut chart",
-   "category": "pattern-charts",
+   "category": "complex-charts",
    "summary": "A pie with the total in the middle.",
    "when": [
     "Shares of a total where the total itself matters: visitors today by entrance."
@@ -25584,7 +25570,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "chart-frame"
    ],
@@ -25618,7 +25604,7 @@
   {
    "id": "scatter-chart",
    "name": "Scatter chart",
-   "category": "pattern-charts",
+   "category": "complex-charts",
    "summary": "Points placed by two values to show a relationship.",
    "when": [
     "Two numeric measures per item: dwell time against visits per hour."
@@ -25663,7 +25649,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "chart-frame"
    ],
@@ -25697,7 +25683,7 @@
   {
    "id": "bubble-chart",
    "name": "Bubble chart",
-   "category": "pattern-charts",
+   "category": "complex-charts",
    "summary": "A scatter chart whose point size shows a third value.",
    "when": [
     "Three measures per item, where the third is secondary: sites by dwell, visits and number of videos."
@@ -25742,7 +25728,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "chart-frame"
    ],
@@ -25776,7 +25762,7 @@
   {
    "id": "radar-chart",
    "name": "Radar chart",
-   "category": "pattern-charts",
+   "category": "complex-charts",
    "summary": "Scores on several axes drawn as a polygon, comparing one or two items.",
    "when": [
     "Comparing one or two items across 4–8 scored criteria on the same scale."
@@ -25821,7 +25807,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "chart-frame"
    ],
@@ -25855,7 +25841,7 @@
   {
    "id": "polar-area-chart",
    "name": "Polar area chart",
-   "category": "pattern-charts",
+   "category": "complex-charts",
    "summary": "Equal-angle segments whose radius shows each value.",
    "when": [
     "Cyclic categories or a compact overview of counts by type: alerts by type, visits by weekday."
@@ -25900,7 +25886,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "chart-frame"
    ],
@@ -25934,7 +25920,7 @@
   {
    "id": "marketing-hero",
    "name": "Marketing hero",
-   "category": "marketing-docs",
+   "category": "simple-sites",
    "summary": "The full-width opening band of a landing page: headline, lead, actions, proof points and image, edged with the brand bar.",
    "when": [
     "The top of landing and product pages."
@@ -25967,7 +25953,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "hero"
    ],
@@ -26002,7 +25988,7 @@
   {
    "id": "feature-grid",
    "name": "Feature grid",
-   "category": "marketing-docs",
+   "category": "simple-sites",
    "summary": "Three to six features, each an icon, a short title and one sentence.",
    "when": [
     "Landing pages, product overviews, release highlights."
@@ -26037,7 +26023,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "feature-item"
    ],
@@ -26072,7 +26058,7 @@
   {
    "id": "token-panel",
    "name": "Live design-token panel",
-   "category": "marketing-docs",
+   "category": "complex-docs",
    "summary": "Brand token controls beside a live preview, for trying a brand before setting it.",
    "when": [
     "Design-system documentation; an admin 'branding' page that writes settings."
@@ -26106,7 +26092,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "form-field",
     "live-example"
@@ -26142,7 +26128,7 @@
   {
    "id": "code-samples",
    "name": "Code samples block",
-   "category": "marketing-docs",
+   "category": "complex-docs",
    "summary": "One example in several languages or frameworks, as tabs of code blocks.",
    "when": [
     "API documentation, installation instructions for several platforms."
@@ -26173,7 +26159,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "tab-bar",
     "code-block"
@@ -26208,7 +26194,7 @@
   {
    "id": "docs-page-header",
    "name": "Docs page header",
-   "category": "marketing-docs",
+   "category": "simple-sites",
    "summary": "A documentation page's breadcrumb, title, short introduction and meta (status, source, version).",
    "when": [
     "Every documentation page."
@@ -26239,7 +26225,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "breadcrumbs",
     "page-heading"
@@ -26274,7 +26260,7 @@
   {
    "id": "docs-sidebar",
    "name": "Docs sidebar tree",
-   "category": "marketing-docs",
+   "category": "complex-docs",
    "summary": "The documentation sidebar: an optional filter box and an optional Collapse all button over grouped, collapsible page links, with the current page open.",
    "when": [
     "Documentation sites. This site puts the filter and tree inside the sidebar pattern so they collapse to a rail."
@@ -26305,7 +26291,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "docs-nav-tree",
     "drawer"
@@ -26340,7 +26326,7 @@
   {
    "id": "table-of-contents",
    "name": "Table of contents",
-   "category": "marketing-docs",
+   "category": "simple-sites",
    "summary": "An \"On this page\" list of a long page's sections, marking the one being read.",
    "when": [
     "Long pages with several sections: documentation, articles, guides, release notes. On the Blog page, put it in the right-hand column."
@@ -26383,7 +26369,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "nav-tree"
    ],
@@ -26417,7 +26403,7 @@
   {
    "id": "capture-run-progress",
    "name": "Video export progress",
-   "category": "process",
+   "category": "complex-data",
    "summary": "A running job's progress: overall bar with counts and time left, the steps, and each video's state.",
    "when": [
     "Video exports, imports, bulk updates: anything running longer than ~10 seconds."
@@ -26451,7 +26437,7 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "progress-with-counts",
     "steps",
@@ -26489,7 +26475,7 @@
   {
    "id": "story-feature",
    "name": "Story feature",
-   "category": "editorial",
+   "category": "simple-content",
    "summary": "A featured article: large image, kicker, headline, lead and meta, side by side on wide screens.",
    "when": [
     "The top story of a news, blog or release-notes page."
@@ -26522,7 +26508,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "captioned-media",
     "post-block"
@@ -26558,7 +26544,7 @@
   {
    "id": "factoid",
    "name": "Factoid",
-   "category": "editorial",
+   "category": "simple-content",
    "summary": "One striking number with a short statement and its source.",
    "when": [
     "Reports, case studies and landing pages to highlight one result."
@@ -26594,7 +26580,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "big-number"
    ],
@@ -26630,7 +26616,7 @@
   {
    "id": "email-frame",
    "name": "Email frame",
-   "category": "email",
+   "category": "complex-email",
    "summary": "A table-based email layout with inline styles in the brand's colours, one action and a copyable link.",
    "when": [
     "Every transactional email: welcome, password reset, alert, report."
@@ -26670,7 +26656,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "logo-link",
     "call-to-action",
@@ -26707,7 +26693,7 @@
   {
    "id": "month-calendar",
    "name": "Month calendar",
-   "category": "calendar-views",
+   "category": "complex-calendars",
    "summary": "Weeks of day cells showing each day's events, '+N more' when a day overflows, and a count dot on phones.",
    "when": [
     "Planning across weeks: bookings, rotas, events, deadlines."
@@ -26752,7 +26738,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "calendar-header",
     "weekday-header",
@@ -26789,7 +26775,7 @@
   {
    "id": "week-view",
    "name": "Week view",
-   "category": "calendar-views",
+   "category": "complex-calendars",
    "summary": "Seven day columns on an hour grid, with events placed by time, an all-day row and a current-time line.",
    "when": [
     "Scheduling within a week: meetings, installs, shifts."
@@ -26837,7 +26823,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "week-header",
     "all-day-row",
@@ -26876,7 +26862,7 @@
   {
    "id": "day-view",
    "name": "Day view",
-   "category": "calendar-views",
+   "category": "complex-calendars",
    "summary": "One day on the hour grid, with full detail; the phone default.",
    "when": [
     "Phones; a person's or a room's day; dense days."
@@ -26914,7 +26900,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "hour-row",
     "event-card",
@@ -26950,7 +26936,7 @@
   {
    "id": "agenda-view",
    "name": "Agenda view",
-   "category": "calendar-views",
+   "category": "complex-calendars",
    "summary": "Upcoming events listed by day with times, colours and places; readable on any screen.",
    "when": [
     "Phones, 'what's next' panels, printing, and a screen-reader friendly alternative to grids."
@@ -26988,7 +26974,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "agenda-item",
     "empty-state"
@@ -27023,7 +27009,7 @@
   {
    "id": "year-view",
    "name": "Year view",
-   "category": "calendar-views",
+   "category": "complex-calendars",
    "summary": "Twelve small months with event days marked, to see the year at a glance and jump to any day.",
    "when": [
     "Holiday planning, annual schedules, picking dates far ahead."
@@ -27059,7 +27045,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "mini-calendar"
    ],
@@ -27093,7 +27079,7 @@
   {
    "id": "multi-day-view",
    "name": "Multi-day view",
-   "category": "calendar-views",
+   "category": "complex-calendars",
    "summary": "A chosen number of days (such as three) on the hour grid, between the day and week views.",
    "when": [
     "Tablets, side panels, 'today and the next two days'."
@@ -27129,7 +27115,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "week-header",
     "all-day-row",
@@ -27165,7 +27151,7 @@
   {
    "id": "calendar-toolbar",
    "name": "Calendar toolbar",
-   "category": "calendar-views",
+   "category": "simple-calendar",
    "summary": "The bar above a calendar view: previous, Today, next, period title, view switcher and create button.",
    "when": [
     "Above every month, week, day, agenda and year view."
@@ -27199,7 +27185,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "calendar-header",
     "create-button"
@@ -27234,7 +27220,7 @@
   {
    "id": "mini-calendar-sidebar",
    "name": "Mini-calendar sidebar",
-   "category": "calendar-views",
+   "category": "complex-calendars",
    "summary": "A calendar sidebar with a create button, a mini calendar to jump to any date, and the legend.",
    "when": [
     "Full calendar pages with several calendars or long-range navigation."
@@ -27271,7 +27257,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "mini-calendar",
     "create-button"
@@ -27306,7 +27292,7 @@
   {
    "id": "calendar-legend",
    "name": "Calendar legend",
-   "category": "calendar-views",
+   "category": "simple-calendar",
    "summary": "A list of calendars, each a coloured checkbox that shows or hides its events.",
    "when": [
     "Any calendar mixing events from several sources, people or types."
@@ -27337,7 +27323,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "choice-group",
     "legend-item"
@@ -27372,7 +27358,7 @@
   {
    "id": "weekly-availability-editor",
    "name": "Weekly availability editor",
-   "category": "scheduler",
+   "category": "complex-scheduling",
    "summary": "Each weekday with an open switch and one or more time spans, to set opening hours or availability.",
    "when": [
     "Opening hours of a site, a person's availability, video recording schedules."
@@ -27416,7 +27402,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "add-row-button",
     "toggle-field",
@@ -27454,7 +27440,7 @@
   {
    "id": "working-hours-editor",
    "name": "Working-hours editor",
-   "category": "scheduler",
+   "category": "complex-scheduling",
    "summary": "A compact editor for regular hours: working days, one start and end time, a break and the timezone.",
    "when": [
     "Standard hours of a person or team, or any days that share the same hours."
@@ -27487,7 +27473,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "weekday-selector",
     "time-range-input",
@@ -27524,7 +27510,7 @@
   {
    "id": "recurrence-editor",
    "name": "Recurrence editor",
-   "category": "scheduler",
+   "category": "complex-scheduling",
    "summary": "Repeat rules for an event or task: frequency, interval, days, end and a plain-language summary.",
    "when": [
     "Events, reminders, tasks and reports that repeat."
@@ -27556,7 +27542,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "recurrence-selector",
     "weekday-selector",
@@ -27595,7 +27581,7 @@
   {
    "id": "exception-editor",
    "name": "Exception and holiday editor",
-   "category": "scheduler",
+   "category": "complex-scheduling",
    "summary": "A list of dates that differ from regular hours (closed or short days), with a form to add one.",
    "when": [
     "Public holidays, closures, special opening hours for a site or person."
@@ -27626,7 +27612,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "exception-entry",
     "date-picker",
@@ -27664,7 +27650,7 @@
   {
    "id": "time-off-editor",
    "name": "Time-off editor",
-   "category": "scheduler",
+   "category": "complex-scheduling",
    "summary": "A time-off request form (type, dates, half days, note) beside the person's balance and existing requests.",
    "when": [
     "Holiday, sick leave and training requests; approving them."
@@ -27700,7 +27686,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "date-range-picker",
     "time-off-entry",
@@ -27736,13 +27722,14 @@
   {
    "id": "resource-scheduler",
    "name": "Resource scheduler",
-   "category": "scheduler",
+   "category": "complex-scheduling",
    "summary": "Resources (people, rooms, videos) as rows on a time scale, with bookings as bars.",
    "when": [
     "Assigning installers, rooms or vehicles; seeing a team's day."
    ],
    "how": [
-    "`<div class=\"orca-scheduler\" style=\"--orca-cols: 10\">`: a corner and `.orca-scheduler__scale` of hours, then per resource `.orca-scheduler__who` and `.orca-scheduler__lane` with event cards placed by `--orca-start` and `--orca-span` (percentages of the day).",
+    "From your data: `{% orca_scheduler resources start_hour=8 end_hour=18 %}` places every booking; resources are `[{\"name\", \"bookings\": [events]}]`.",
+    "By hand: `<div class=\"orca-scheduler\" style=\"--orca-cols: 10\">`: a corner and `.orca-scheduler__scale` of hours, then per resource `.orca-scheduler__who` and `.orca-scheduler__lane` with event cards placed by `--orca-start` and `--orca-span` (percentages of the day).",
     "Compute the percentages in the view: `(start - day_start) / (day_end - day_start)`; wrap in `.orca-table-wrap` to scroll on phones."
    ],
    "avoid": [],
@@ -27769,9 +27756,14 @@
     "Resource scheduler (resources by time)"
    ],
    "related": [],
-   "server": [],
+   "server": [
+    {
+     "title": "View",
+     "python": "# bookings/views.py\nimport datetime as dt\n\nfrom django.utils import timezone\nfrom django.views.generic import TemplateView\n\nfrom .models import Booking, Room\n\n\nclass Scheduler(TemplateView):\n    template_name = \"orca/layouts/scheduler.html\"\n\n    def get_context_data(self, **kwargs):\n        ctx = super().get_context_data(**kwargs)\n        today = timezone.localdate()\n        day = dt.date.fromisoformat(self.request.GET.get(\"day\", today.isoformat()))\n        bookings = Booking.objects.filter(starts_at__date=day)\n        # One row per resource; its bookings are events (title, start, end, status, url).\n        ctx[\"resources\"] = [{\"name\": room.name, \"url\": room.get_absolute_url(),\n                             \"bookings\": [{\"title\": b.title, \"start\": b.starts_at, \"end\": b.ends_at, \"status\": b.status}\n                                          for b in bookings if b.room_id == room.pk]}\n                            for room in Room.objects.all()]\n        ctx.update(title=\"Rooms\", start_hour=8, end_hour=18, period_title=day.strftime(\"%A %-d %B\"),\n                   prev_url=f\"?day={day - dt.timedelta(days=1)}\", next_url=f\"?day={day + dt.timedelta(days=1)}\",\n                   today_url=f\"?day={today}\")\n        return ctx\n"
+    }
+   ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "event-card",
     "resource-row",
@@ -27807,7 +27799,7 @@
   {
    "id": "shift-planner",
    "name": "Shift planner",
-   "category": "scheduler",
+   "category": "simple-scheduling",
    "summary": "A roster table of people by day, with shifts in each cell, weekly totals and over-hours highlighted.",
    "when": [
     "Weekly staff rotas, on-call schedules."
@@ -27840,7 +27832,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "resource-row"
    ],
@@ -27874,7 +27866,7 @@
   {
    "id": "booking-slot-picker",
    "name": "Booking slot picker",
-   "category": "scheduler",
+   "category": "simple-scheduling",
    "summary": "A date strip and the free slots on the chosen date, grouped by part of day.",
    "when": [
     "Visitors booking a fixed-length visit, call or calibration slot."
@@ -27908,7 +27900,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "booking-slot",
     "button-group"
@@ -27944,7 +27936,7 @@
   {
    "id": "appointment-picker",
    "name": "Appointment picker",
-   "category": "scheduler",
+   "category": "simple-scheduling",
    "summary": "Booking in steps: service and person, then date and time, then confirm, with a running summary.",
    "when": [
     "Bookings that depend on a service type, duration or staff member."
@@ -27977,7 +27969,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "steps",
     "booking-slot",
@@ -28013,7 +28005,7 @@
   {
    "id": "conflict-resolver",
    "name": "Conflict resolver",
-   "category": "scheduler",
+   "category": "simple-scheduling",
    "summary": "Shows two clashing bookings side by side, with what conflicts and clear choices to resolve it.",
    "when": [
     "Saving an event that overlaps another for the same person or room; importing schedules."
@@ -28047,7 +28039,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "conflict-warning",
     "event-card",
@@ -28084,7 +28076,7 @@
   {
    "id": "event-editor",
    "name": "Event editor",
-   "category": "event-editing",
+   "category": "complex-scheduling",
    "summary": "The full event form: title, date and time (or all day), repeat, place, people, reminders, calendar and notes.",
    "when": [
     "Creating or editing an event in full, on its own page or in a drawer."
@@ -28121,7 +28113,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "form-stack",
     "datetime-picker",
@@ -28162,7 +28154,7 @@
   {
    "id": "event-popover",
    "name": "Event detail popover",
-   "category": "event-editing",
+   "category": "simple-scheduling",
    "summary": "A small card over the calendar when an event is clicked, showing title, time, place, people and quick actions.",
    "when": [
     "Clicking an event in month, week or day views on wide screens."
@@ -28200,7 +28192,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "event-chip",
     "panel-header",
@@ -28237,7 +28229,7 @@
   {
    "id": "event-detail-panel",
    "name": "Event detail panel",
-   "category": "event-editing",
+   "category": "complex-scheduling",
    "summary": "An event's full details in a panel or page: title, status, time, place, description, attendees and actions.",
    "when": [
     "Opening an event on phones, from notifications or from lists; a drawer beside the calendar."
@@ -28267,7 +28259,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "key-value-list",
     "attendee-list",
@@ -28304,7 +28296,7 @@
   {
    "id": "quick-add-event",
    "name": "Quick-add event",
-   "category": "event-editing",
+   "category": "simple-scheduling",
    "summary": "One text field that creates an event from a sentence ('Audit Friday 10:00 at North building') and shows what it understood before saving.",
    "when": [
     "Fast entry at the top of a calendar or task list; command palettes."
@@ -28337,7 +28329,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "input-group"
    ],
@@ -28371,7 +28363,7 @@
   {
    "id": "reminder-manager",
    "name": "Reminder manager",
-   "category": "event-editing",
+   "category": "complex-scheduling",
    "summary": "The list of upcoming reminders with Snooze and Done, and the defaults for new events.",
    "when": [
     "A reminders page or panel; notification settings for events."
@@ -28403,7 +28395,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "reminder-item",
     "reminder-selector"
@@ -28439,7 +28431,7 @@
   {
    "id": "attendee-list",
    "name": "Attendee list",
-   "category": "event-editing",
+   "category": "complex-scheduling",
    "summary": "Invitees with their answers, a summary count and controls to add or remove people.",
    "when": [
     "Event editor and event detail panel."
@@ -28473,7 +28465,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "list-item",
     "multi-picker",
@@ -28509,7 +28501,7 @@
   {
    "id": "invitation-response-bar",
    "name": "Invitation response bar",
-   "category": "event-editing",
+   "category": "simple-scheduling",
    "summary": "A bar on an invitation asking 'Going?' with Yes, Maybe and No buttons, showing the current answer.",
    "when": [
     "On an event the viewer is invited to: detail panel, popover, invitation email landing page."
@@ -28541,7 +28533,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "button-group",
     "choice-group"
@@ -28576,7 +28568,7 @@
   {
    "id": "task-list",
    "name": "Task list",
-   "category": "planning-boards",
+   "category": "simple-planning",
    "summary": "Tasks grouped by status or due date, each with checkbox, assignee, due date and status, plus a row to add more.",
    "when": [
     "Personal and team to-dos, and tasks tied to one record (a video's maintenance)."
@@ -28610,7 +28602,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "task-item",
     "status-chip"
@@ -28647,7 +28639,7 @@
   {
    "id": "kanban-board",
    "name": "Kanban board",
-   "category": "planning-boards",
+   "category": "complex-planning",
    "summary": "Status columns of cards that move by drag and drop or a 'Move to' menu, with work-in-progress limits.",
    "when": [
     "Team workflows with a few stages, such as installation jobs or support tickets."
@@ -28693,7 +28685,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "board-card",
     "column-header",
@@ -28731,13 +28723,14 @@
   {
    "id": "gantt-chart",
    "name": "Gantt chart",
-   "category": "planning-boards",
+   "category": "complex-planning",
    "summary": "Task bars on a time scale, showing progress, dependencies, milestones and a today line.",
    "when": [
     "Projects with dated, dependent tasks, such as rollouts and installations."
    ],
    "how": [
-    "`<div class=\"orca-gantt-chart\" style=\"--orca-cols: 7\">` with `.orca-gantt-chart__scale` (label column then period labels, `is-today`), then the Gantt rows, and `.orca-gantt-chart__today` with `--orca-at` (0–1) inside the gantt.",
+    "From your data: `{% orca_gantt rows start=start days=7 today=today label=\"Installation plan\" %}` computes every position; rows are `[{\"label\", \"start\", \"end\", \"progress\", \"state\", \"milestone\", \"url\"}]`.",
+    "By hand: `<div class=\"orca-gantt-chart\" style=\"--orca-cols: 7\">` with `.orca-gantt-chart__scale` (label column then period labels, `is-today`), then the Gantt rows, and `.orca-gantt-chart__today` with `--orca-at` (0–1) inside the gantt.",
     "Compute the `--orca-start` and `--orca-span` percentages in the view. Late bars get the late modifier and the word 'Late'."
    ],
    "avoid": [
@@ -28764,9 +28757,14 @@
     "Gantt chart"
    ],
    "related": [],
-   "server": [],
+   "server": [
+    {
+     "title": "View",
+     "python": "# projects/views.py\nimport datetime as dt\n\nfrom django.utils import timezone\nfrom django.views.generic import TemplateView\n\nfrom .models import Task\n\n\nclass Timeline(TemplateView):\n    template_name = \"orca/layouts/timeline.html\"\n\n    def get_context_data(self, **kwargs):\n        ctx = super().get_context_data(**kwargs)\n        today = timezone.localdate()\n        start = dt.date.fromisoformat(self.request.GET.get(\"start\", (today - dt.timedelta(days=today.weekday())).isoformat()))\n        # Rows: label, start, end (dates, end included), progress 0–100, state \"done\" or \"late\", url, milestone.\n        ctx[\"rows\"] = [{\"label\": t.title, \"start\": t.starts_on, \"end\": t.due_on, \"progress\": t.progress,\n                        \"state\": \"done\" if t.done else (\"late\" if t.due_on < today else \"\"), \"url\": t.get_absolute_url()}\n                       for t in Task.objects.filter(due_on__gte=start)]\n        ctx.update(title=\"Timeline\", start=start, days=14, today=today,\n                   period_title=f\"{start:%-d %b} – {start + dt.timedelta(days=13):%-d %b %Y}\",\n                   prev_url=f\"?start={start - dt.timedelta(days=14)}\", next_url=f\"?start={start + dt.timedelta(days=14)}\",\n                   today_url=\"?\")\n        return ctx\n"
+    }
+   ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "gantt-bar",
     "milestone-item"
@@ -28802,7 +28800,7 @@
   {
    "id": "roadmap",
    "name": "Roadmap",
-   "category": "planning-boards",
+   "category": "simple-planning",
    "summary": "Lanes of themes or teams across quarters or months, with each item in its planned period.",
    "when": [
     "Product and rollout plans shared with stakeholders."
@@ -28838,7 +28836,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "gantt-bar"
    ],
@@ -28873,7 +28871,7 @@
   {
    "id": "milestone-timeline",
    "name": "Milestone timeline",
-   "category": "planning-boards",
+   "category": "simple-planning",
    "summary": "Key dates on one line: reached, next and upcoming milestones with their dates.",
    "when": [
     "Project overviews, status reports, onboarding journeys."
@@ -28905,7 +28903,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "milestone-item"
    ],
@@ -28939,7 +28937,7 @@
   {
    "id": "period-overview",
    "name": "Sprint or period overview",
-   "category": "planning-boards",
+   "category": "complex-planning",
    "summary": "A sprint or period at a glance: dates, days left, goal, progress, plan summary and open work.",
    "when": [
     "Sprint pages, monthly plans, campaign periods."
@@ -28969,7 +28967,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "summary-tiles",
     "planning-summary",
@@ -29007,7 +29005,7 @@
   {
    "id": "capacity-planner",
    "name": "Capacity planner",
-   "category": "planning-boards",
+   "category": "simple-planning",
    "summary": "One row per person showing booked hours per day against capacity, with totals and over-allocation flagged.",
    "when": [
     "Assigning tasks or shifts, weekly planning meetings."
@@ -29039,7 +29037,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "resource-row",
     "availability-legend"
@@ -29074,7 +29072,7 @@
   {
    "id": "deadline-list",
    "name": "Deadline list",
-   "category": "planning-boards",
+   "category": "simple-planning",
    "summary": "Deadlines grouped as Overdue, This week and Later, each with its date and time left.",
    "when": [
     "Dashboards, record sidebars, compliance and renewal tracking."
@@ -29106,7 +29104,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "deadline-item"
    ],
@@ -29140,7 +29138,7 @@
   {
    "id": "planning-summary",
    "name": "Planning summary",
-   "category": "planning-boards",
+   "category": "simple-planning",
    "summary": "Paired bars comparing planned with done for each team, person or category, with the numbers.",
    "when": [
     "Sprint reviews, monthly reports, period overviews."
@@ -29175,7 +29173,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "legend-item"
    ],
@@ -29209,7 +29207,7 @@
   {
    "id": "plan-filter-bar",
    "name": "Plan filter bar",
-   "category": "planning-boards",
+   "category": "complex-planning",
    "summary": "A bar above a plan showing the period, applied assignee and status filters as removable chips, and the result count.",
    "when": [
     "Above task lists, boards, Gantt charts and deadline lists."
@@ -29241,7 +29239,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "filter-bar",
     "period-selector"
@@ -29276,7 +29274,7 @@
   {
    "id": "date-range-filter-bar",
    "name": "Date-range filter bar",
-   "category": "planning-boards",
+   "category": "complex-planning",
    "summary": "A period filter for reports and plans: quick presets or a custom from–to range, with the chosen dates shown.",
    "when": [
     "Above charts, reports, plan views and exports."
@@ -29313,7 +29311,7 @@
     }
    ],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "date-range-picker",
     "filter-bar"
@@ -29348,7 +29346,7 @@
   {
    "id": "page-landmarks",
    "name": "Page landmarks",
-   "category": "page-frame",
+   "category": "complex-frame",
    "summary": "The regions every page has: skip navigation, the main landmark and a place for dialogs.",
    "when": [
     "Every page: the base layout writes them, so pages never do."
@@ -29381,7 +29379,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "complex",
    "uses": [
     "skip-navigation",
     "dialog"
@@ -29417,7 +29415,7 @@
   {
    "id": "error-message",
    "name": "Error message",
-   "category": "page-frame",
+   "category": "simple-page-frame",
    "summary": "What an error page says: the code, what happened in plain words, what to do, and a way back.",
    "when": [
     "403, 404 and 500 pages; a section that cannot load at all."
@@ -29451,7 +29449,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "empty-state",
     "logo-link",
@@ -29488,7 +29486,7 @@
   {
    "id": "card-grid",
    "name": "Card grid",
-   "category": "grids",
+   "category": "simple-collections",
    "summary": "Cards for records, products or people in as many equal columns as fit.",
    "when": [
     "Collections people browse: records, products, people."
@@ -29522,7 +29520,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "linked-card",
     "person-block"
@@ -29557,7 +29555,7 @@
   {
    "id": "loading-placeholder",
    "name": "Loading placeholder",
-   "category": "grids",
+   "category": "simple-collections",
    "summary": "Placeholder cards shaped like the content while a grid or feed loads, announced to screen readers.",
    "when": [
     "Grids and feeds that load after the page, or load more on scroll."
@@ -29587,7 +29585,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "card-skeleton"
    ],
@@ -29620,7 +29618,7 @@
   {
    "id": "no-results",
    "name": "No results",
-   "category": "data-filtering",
+   "category": "simple-collections",
    "summary": "What a list, table or feed shows when empty: the empty state, plus the applied filters when filters hide everything.",
    "when": [
     "Every list, table, grid and feed, for the empty and the filtered-empty cases."
@@ -29652,7 +29650,7 @@
    ],
    "server": [],
    "source": "ORCA",
-   "level": "pattern",
+   "level": "simple",
    "uses": [
     "empty-state",
     "applied-filters"
@@ -29688,7 +29686,7 @@
   {
    "id": "base-layout",
    "name": "Base layout",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "The root every ORCA page extends: the html element (language, theme, density), the head with styles and theme setup, the skip link, and slots for body, modal and scripts.",
    "when": [
     "Only for pages without ORCA chrome (a print view, an embed); otherwise extend the app shell, auth, error, marketing or docs layout."
@@ -29772,7 +29770,7 @@
   {
    "id": "app-shell",
    "name": "App shell",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "The application frame: top bar with brand, sidebar that collapses to a rail (a drawer on phones), and a main column with breadcrumbs, title, subtitle, actions, messages and content.",
    "when": [
     "Every signed-in page of an application: lists, details, forms, dashboards, calendars."
@@ -29887,7 +29885,7 @@
   {
    "id": "auth-layout",
    "name": "Auth layout",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "A centred card for sign-in, password reset and other pages shown before sign-in.",
    "when": [
     "Sign in, sign out, password reset and change, locked-out and invitation pages."
@@ -29984,7 +29982,7 @@
   {
    "id": "email-layout",
    "name": "Email layout",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "The frame of every transactional email: brand bar, title, paragraphs, one action with its link printed, and footer, with inline colours.",
    "when": [
     "Every email the project sends."
@@ -30065,7 +30063,7 @@
   {
    "id": "error-layouts",
    "name": "Error layouts",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "403, 404 and 500 pages: logo, illustration, error code, a plain explanation and a next step.",
    "when": [
     "Your project's `templates/403.html`, `404.html` and `500.html`."
@@ -30155,7 +30153,7 @@
   {
    "id": "homepage-template",
    "name": "Homepage template",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "The page after sign-in: a greeting, a stat grid, a main column for what changed and an aside of shortcuts.",
    "when": [
     "The start page of an application."
@@ -30265,7 +30263,7 @@
   {
    "id": "feed-skeleton",
    "name": "Feed skeleton",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "A centred column of posts, with skeleton posts while more load and an empty state when there are none.",
    "when": [
     "Photo feeds, update feeds and timelines."
@@ -30379,7 +30377,7 @@
   {
    "id": "person-block-grid",
    "name": "Person-block grid",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "A grid of people cards: avatar, name, role and a contact action.",
    "when": [
     "Team pages, members of a site or project, directories."
@@ -30487,7 +30485,7 @@
   {
    "id": "marketing-layout",
    "name": "Marketing page layout",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "The public site frame: site header with navigation and actions, full-width sections, and a footer with link columns.",
    "when": [
     "Landing, product, pricing and other public pages."
@@ -30587,7 +30585,7 @@
   {
    "id": "blog-layout",
    "name": "Blog page layout",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "A long-form reading page: breadcrumbs, title, introduction, version and last update, sections in a measured reading column, and an \"On this page\" column on the right.",
    "when": [
     "Articles, guides, documentation, release notes, case studies and policies: any page of mostly text sections."
@@ -30712,7 +30710,7 @@
   {
    "id": "docs-layout",
    "name": "Docs page layout",
-   "category": "template-layouts",
+   "category": "page-layouts",
    "summary": "The Blog page with a documentation sidebar: a filter and a page tree on the left, the reading column and \"On this page\" on the right.",
    "when": [
     "Product documentation, help centres, internal handbooks."
@@ -30828,7 +30826,7 @@
   {
    "id": "generic-list",
    "name": "Generic list template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "A ListView page: title and Add button, optional filter panel, list header with count and search, a table that becomes cards on phones, pagination and empty states.",
    "when": [
     "Any ListView: records people find, compare and open."
@@ -30960,7 +30958,7 @@
   {
    "id": "generic-detail",
    "name": "Generic detail template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list.",
    "when": [
     "Any DetailView: one record with its properties."
@@ -31073,9 +31071,137 @@
    ]
   },
   {
+   "id": "profile-page",
+   "name": "User profile template",
+   "category": "page-ready",
+   "summary": "A person's profile page: name and role as the title, avatar and contact details at the side, and tabs for their details and recent activity. Edit profile sits in the page actions.",
+   "when": [
+    "The signed-in user's own profile (My account).",
+    "A colleague's or customer's page in a people directory."
+   ],
+   "how": [
+    "Extend it: `{% extends \"orca/generic/profile.html\" %}`, then fill only the blocks you need.",
+    "Point a `DetailView` (or a `TemplateView` for the signed-in user) at the template and pass `profile`, `details` and `activity`.",
+    "Add tabs with `extra_tabs` and `extra_panels`; replace the side panel with `profile_summary`, or a tab's content with `profile_details` or `profile_activity`."
+   ],
+   "avoid": [
+    "Settings with many options: use the settings panel and a form page instead of growing the profile."
+   ],
+   "a11y": [],
+   "tokens": [],
+   "classes": [],
+   "laws": [
+    "L01",
+    "jakob",
+    "miller",
+    "restorff"
+   ],
+   "examples": [
+    {
+     "title": "Child template",
+     "html": "{% extends \"orca/generic/profile.html\" %}"
+    }
+   ],
+   "guide": [],
+   "related": [],
+   "server": [
+    {
+     "title": "Views",
+     "python": "# accounts/views.py\nfrom django.contrib.auth import get_user_model\nfrom django.contrib.auth.mixins import LoginRequiredMixin\nfrom django.urls import reverse\nfrom django.utils.formats import date_format\nfrom django.views.generic import DetailView, TemplateView\n\n\ndef profile_context(person, can_edit=False):\n    \"\"\"What orca/generic/profile.html shows, from a user and their related records.\"\"\"\n    extra = getattr(person, \"profile\", None)   # your own one-to-one model, if you have one\n    return {\n        \"profile\": {\"name\": person.get_full_name() or person.get_username(), \"email\": person.email,\n                    \"role\": getattr(extra, \"job_title\", \"\"), \"avatar_url\": getattr(extra, \"avatar_url\", \"\")},\n        \"contact\": [{\"label\": \"Phone\", \"value\": getattr(extra, \"phone\", \"\")},\n                    {\"label\": \"Time zone\", \"value\": getattr(extra, \"time_zone\", \"\")}],\n        \"details\": [{\"label\": \"Username\", \"value\": person.get_username()},\n                    {\"label\": \"Joined\", \"value\": date_format(person.date_joined, \"j M Y\")},\n                    {\"label\": \"Last sign-in\", \"value\": person.last_login and date_format(person.last_login, \"j M Y, H:i\")}],\n        \"activity\": [{\"text\": str(entry), \"when\": date_format(entry.created, \"j M, H:i\"), \"datetime\": entry.created.isoformat()}\n                     for entry in person.activity.order_by(\"-created\")[:20]] if hasattr(person, \"activity\") else [],\n        \"update_url\": reverse(\"account-edit\") if can_edit else \"\",\n    }\n\n\nclass MyProfile(LoginRequiredMixin, TemplateView):\n    template_name = \"orca/generic/profile.html\"\n\n    def get_context_data(self, **kwargs):\n        return super().get_context_data(**kwargs, **profile_context(self.request.user, can_edit=True),\n                                        breadcrumbs=[(\"My account\", \"\")])\n\n\nclass PersonProfile(LoginRequiredMixin, DetailView):\n    template_name = \"orca/generic/profile.html\"\n    model = get_user_model()\n    context_object_name = \"person\"\n\n    def get_context_data(self, **kwargs):\n        ctx = super().get_context_data(**kwargs)\n        ctx.update(profile_context(self.object), breadcrumbs=[(\"People\", reverse(\"people\")), (str(self.object), \"\")])\n        return ctx\n"
+    },
+    {
+     "title": "URLs",
+     "python": "# accounts/urls.py\nfrom django.urls import path\n\nfrom . import views\n\nurlpatterns = [\n    path(\"account/\", views.MyProfile.as_view(), name=\"account\"),\n    path(\"people/<int:pk>/\", views.PersonProfile.as_view(), name=\"person\"),\n]\n"
+    }
+   ],
+   "source": "ORCA",
+   "level": "template",
+   "uses": [
+    "app-shell",
+    "key-value-list",
+    "tab-bar",
+    "timeline-item"
+   ],
+   "template": "orca/generic/profile.html",
+   "preview": "profile-page",
+   "blocks": [
+    "title",
+    "title_suffix",
+    "head",
+    "theme_bootstrap",
+    "extra_head",
+    "body_class",
+    "skip_link",
+    "body",
+    "modal",
+    "scripts",
+    "extra_scripts",
+    "top_bar",
+    "brand",
+    "top_nav",
+    "top_bar_end",
+    "sidebar",
+    "sidebar_nav",
+    "sidebar_extra",
+    "page_head",
+    "breadcrumbs",
+    "page_title",
+    "page_subtitle",
+    "page_actions",
+    "messages",
+    "content",
+    "footer",
+    "profile_actions",
+    "profile_summary",
+    "profile_tabs",
+    "profile_details",
+    "profile_activity",
+    "extra_tabs",
+    "extra_panels",
+    "profile_extra"
+   ],
+   "context": [
+    "`title`: the page title (also the browser tab, followed by the brand name).",
+    "`subtitle`: one sentence under the title.",
+    "`breadcrumbs`: a list of `(label, url)`; the current page comes last with an empty url.",
+    "`nav`: sidebar sections, each `{\"label\": …, \"items\": [{\"label\", \"url\", \"icon\", \"count\", \"current\"}]}`.",
+    "`user`: the top bar shows the user chip when signed in.",
+    "`messages`: Django messages appear under the page head automatically.",
+    "`profile`: `{\"name\", \"role\", \"email\", \"avatar_url\"}` (any object with those attributes works, a user model included).",
+    "`contact`: `[{\"label\", \"value\"}]` shown under the avatar (phone, location, time zone).",
+    "`details`: `[{\"label\", \"value\"}]` for the Details tab; an empty value shows *Not set*.",
+    "`activity`: `[{\"text\", \"when\", \"datetime\", \"detail\"}]`, newest first.",
+    "`update_url`: shows Edit profile."
+   ],
+   "about": {
+    "what": "A profile page shows one person: their name, role and photo, how to reach them, their details and what they did recently.",
+    "uses": [
+     "Your own account page, where you check and edit your details.",
+     "A colleague's or customer's page in a directory.",
+     "Finding how to contact someone."
+    ],
+    "avoid": [
+     "Many settings: use a settings page with a form.",
+     "Comparing several people: use a list or a people grid."
+    ],
+    "practices": [
+     "Put the person's name in the title.",
+     "Keep contact details together and easy to find.",
+     "Show missing details as Not set, not as a blank.",
+     "Show activity newest first, with a time on each entry."
+    ]
+   },
+   "law_names": [
+    "Practical UI L01: Group related information",
+    "Jakob's law: work the way products people already know work",
+    "Miller's law: chunk information so working memory is not overloaded",
+    "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly"
+   ]
+  },
+  {
    "id": "generic-form",
    "name": "Generic form template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel.",
    "when": [
     "Any CreateView or UpdateView; any page whose main job is one form."
@@ -31189,7 +31315,7 @@
   {
    "id": "generic-confirm-delete",
    "name": "Generic confirm (delete) template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "A DeleteView confirmation: what will be deleted, what is kept, a danger button and Cancel; or, if other records still use it, why it cannot be deleted yet.",
    "when": [
     "Any DeleteView; any page confirming a destructive action."
@@ -31304,7 +31430,7 @@
   {
    "id": "generic-confirm-action",
    "name": "Generic confirm-action template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "A confirmation page for a consequential action other than delete: archive, send, disable, run.",
    "when": [
     "Actions with wide effects that need a second look: send to everyone, disable a site, start a long run."
@@ -31412,7 +31538,7 @@
   {
    "id": "parent-base",
    "name": "Parent base template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "The frame shared by a parent record's pages: title and actions, optional summary stats, and tabs for the overview and each child list.",
    "when": [
     "Records that own other records: a site and its videos, a project and its tasks."
@@ -31526,7 +31652,7 @@
   {
    "id": "parent-detail",
    "name": "Parent detail template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "The parent's Overview tab: its fields as a key–value list, with room for more overview panels.",
    "when": [
     "The first tab of a parent record."
@@ -31640,7 +31766,7 @@
   {
    "id": "parent-child-list",
    "name": "Parent-child list template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent.",
    "when": [
     "Each child tab of a parent record. The four parent-child templates (list, detail, form, confirm) make up its pages."
@@ -31758,7 +31884,7 @@
   {
    "id": "parent-child-detail",
    "name": "Parent-child detail template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields.",
    "when": [
     "Opening a child record without leaving its parent."
@@ -31873,7 +31999,7 @@
   {
    "id": "parent-child-form",
    "name": "Parent-child form template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "Create or edit a child inside its parent's tab, with a heading that names the parent.",
    "when": [
     "Adding and editing child records."
@@ -31988,7 +32114,7 @@
   {
    "id": "parent-child-confirm",
    "name": "Parent-child confirm template",
-   "category": "template-layouts",
+   "category": "page-ready",
    "summary": "Confirm removing a child from its parent, or explain what blocks it.",
    "when": [
     "Deleting a child record from inside its parent."
@@ -32994,7 +33120,7 @@
   {
    "id": "vertical-stack",
    "name": "Vertical stack",
-   "category": "structural-layouts",
+   "category": "simple-layouts",
    "summary": "Sections stacked with one spacing step between them, in tight and loose variants.",
    "when": [
     "The main column of almost every page; the sections of a side panel."
@@ -33027,7 +33153,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "template",
+   "level": "simple",
    "uses": [
     "panel"
    ],
@@ -33060,7 +33186,7 @@
   {
    "id": "stat-grid",
    "name": "Stat grid",
-   "category": "structural-layouts",
+   "category": "simple-layouts",
    "summary": "Stat cards in equal columns that wrap, each at least 12rem wide.",
    "when": [
     "Headline numbers at the top of a dashboard or a parent record."
@@ -33090,7 +33216,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "template",
+   "level": "simple",
    "uses": [
     "kpi-grid"
    ],
@@ -33124,7 +33250,7 @@
   {
    "id": "card-grid-layout",
    "name": "Card grid",
-   "category": "structural-layouts",
+   "category": "simple-layouts",
    "summary": "Cards in as many equal columns as fit, at least 15rem wide.",
    "when": [
     "Collections browsed by picture or title: videos, products, people, plans."
@@ -33156,7 +33282,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "template",
+   "level": "simple",
    "uses": [
     "card-grid"
    ],
@@ -33190,7 +33316,7 @@
   {
    "id": "two-column-grid",
    "name": "Two-column grid",
-   "category": "structural-layouts",
+   "category": "simple-layouts",
    "summary": "Two equal columns from 1036px, one column below.",
    "when": [
     "Pairs of charts or panels of the same importance."
@@ -33220,7 +33346,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "template",
+   "level": "simple",
    "uses": [
     "panel"
    ],
@@ -33254,7 +33380,7 @@
   {
    "id": "split-layout",
    "name": "Split (main + aside)",
-   "category": "structural-layouts",
+   "category": "simple-layouts",
    "summary": "A main column and a 20rem aside (at the end by default; start and wider variants) that drops below on narrow screens.",
    "when": [
     "A form with help or conflicts beside it, a record with related items, a booking with its summary."
@@ -33286,7 +33412,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "template",
+   "level": "simple",
    "uses": [
     "panel"
    ],
@@ -33320,7 +33446,7 @@
   {
    "id": "media-split",
    "name": "Media split",
-   "category": "structural-layouts",
+   "category": "simple-layouts",
    "summary": "The live picture in two thirds, details and actions in one third; the picture stays in view as the details scroll.",
    "when": [
     "Video, zone and recording pages; any media with its settings."
@@ -33352,9 +33478,9 @@
    "related": [],
    "server": [],
    "source": "Tangerine",
-   "level": "template",
+   "level": "simple",
    "uses": [
-    "recording-player",
+    "captioned-media",
     "panel"
    ],
    "template": "",
@@ -33387,7 +33513,7 @@
   {
    "id": "form-grid",
    "name": "Form grid",
-   "category": "structural-layouts",
+   "category": "simple-layouts",
    "summary": "Short fields side by side in as many 16rem columns as fit; long fields span the full width.",
    "when": [
     "Settings pages with many short fields; address and connection details."
@@ -33421,7 +33547,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "template",
+   "level": "simple",
    "uses": [
     "form-section"
    ],
@@ -33456,7 +33582,7 @@
   {
    "id": "narrow-form",
    "name": "Narrow form",
-   "category": "structural-layouts",
+   "category": "simple-layouts",
    "summary": "One column of fields at most 36rem wide.",
    "when": [
     "Every ordinary form: create, edit, settings, sign-up."
@@ -33486,7 +33612,7 @@
    "related": [],
    "server": [],
    "source": "ORCA",
-   "level": "template",
+   "level": "simple",
    "uses": [
     "form-stack"
    ],
@@ -33520,7 +33646,7 @@
   {
    "id": "slot-title",
    "name": "Title",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The text of the browser tab, before ` · Brand`.",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -33582,7 +33708,7 @@
   {
    "id": "slot-page-title",
    "name": "Page title",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The page's one h1, in the page head.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates), auth and error layouts."
@@ -33645,7 +33771,7 @@
   {
    "id": "slot-page-subtitle",
    "name": "Page subtitle",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "One sentence under the title: what the page is for or covers.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates)."
@@ -33706,7 +33832,7 @@
   {
    "id": "slot-page-actions",
    "name": "Page actions",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The page's buttons at the end of the page head: one primary action, few others.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates)."
@@ -33769,7 +33895,7 @@
   {
    "id": "slot-breadcrumbs",
    "name": "Breadcrumbs",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The trail of parent pages above the title.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates) and the docs layout."
@@ -33832,7 +33958,7 @@
   {
    "id": "slot-content",
    "name": "Content",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The page's own content, inside the main landmark.",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -33895,7 +34021,7 @@
   {
    "id": "slot-scripts",
    "name": "Scripts",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "Script tags at the end of the body, for scripts loaded on every page.",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -33956,7 +34082,7 @@
   {
    "id": "slot-head",
    "name": "Head",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "ORCA's stylesheets, brand values, favicon and script (`orca_head`).",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -34017,7 +34143,7 @@
   {
    "id": "slot-body-class",
    "name": "Body class",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "Classes on the body element, for page-wide styling.",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -34078,7 +34204,7 @@
   {
    "id": "slot-sidebar",
    "name": "Sidebar",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The whole sidebar: navigation, extra content and the collapse toggle.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates) and the docs layout."
@@ -34141,7 +34267,7 @@
   {
    "id": "slot-top-bar",
    "name": "Top bar",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The bar at the top of the page: menu button, brand, top navigation and the user's controls.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates), the marketing and docs layouts."
@@ -34202,7 +34328,7 @@
   {
    "id": "slot-brand",
    "name": "Brand",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The logo or wordmark, from `settings.ORCA['BRAND']`.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates), auth, error, marketing and docs layouts."
@@ -34265,7 +34391,7 @@
   {
    "id": "slot-sidebar-extra",
    "name": "Sidebar extra",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "Content under the sidebar navigation: a site switcher, plan meter or help link.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates) and the docs layout."
@@ -34326,7 +34452,7 @@
   {
    "id": "slot-sidebar-nav",
    "name": "Sidebar navigation",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The navigation sections of the sidebar.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates) and the docs layout."
@@ -34389,7 +34515,7 @@
   {
    "id": "slot-filter-panel",
    "name": "Filter panel",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "A right drawer for filters, opened by the Filters button in the page actions.",
    "when": [
     "Pages built on the generic list, planning board and simple data page templates."
@@ -34452,7 +34578,7 @@
   {
    "id": "slot-body",
    "name": "Body",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "Everything inside the body element except the skip link, modal and scripts.",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -34513,7 +34639,7 @@
   {
    "id": "slot-modal",
    "name": "Modal",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "Dialogs and drawers, placed after the page so they open above it.",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -34574,7 +34700,7 @@
   {
    "id": "slot-footer",
    "name": "Footer",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "Legal and help links on public pages, a version line in applications.",
    "when": [
     "Pages built on the app shell and every template built on it (generic, parent-child and page-type templates), auth, marketing and docs layouts."
@@ -34635,7 +34761,7 @@
   {
    "id": "slot-extra-head",
    "name": "Extra head",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "Page-specific head content: a stylesheet, meta tags, preloads.",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -34696,7 +34822,7 @@
   {
    "id": "slot-extra-scripts",
    "name": "Extra scripts",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "One page's scripts, after the site-wide ones.",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -34757,7 +34883,7 @@
   {
    "id": "slot-theme-bootstrap",
    "name": "Theme bootstrap",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The inline script that applies the reader's saved theme before the page paints.",
    "when": [
     "Pages built on every layout (from orca/layouts/base.html)."
@@ -34818,7 +34944,7 @@
   {
    "id": "slot-list-actions",
    "name": "List actions",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The buttons of a list page: Add first, then exports or bulk tools.",
    "when": [
     "Pages built on the generic list, parent-child list and simple data page templates."
@@ -34881,7 +35007,7 @@
   {
    "id": "slot-detail-actions",
    "name": "Detail actions",
-   "category": "template-slots",
+   "category": "page-blocks",
    "summary": "The buttons of a record: Edit, then other actions, Delete last and quieter.",
    "when": [
     "Pages built on the generic detail, parent and parent-child detail templates."

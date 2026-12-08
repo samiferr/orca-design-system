@@ -993,6 +993,58 @@ class DocsPage(TemplateView):
 ''')],
     "generic-list": [("Views", GENERIC_VIEWS), ("URLs", GENERIC_URLS), ("Filters (optional)", FILTERS)],
     "generic-detail": [("Views", GENERIC_VIEWS), ("URLs", GENERIC_URLS)],
+    "profile-page": [("Views", '''# accounts/views.py
+from django.contrib.auth import get_user_model
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.urls import reverse
+from django.utils.formats import date_format
+from django.views.generic import DetailView, TemplateView
+
+
+def profile_context(person, can_edit=False):
+    """What orca/generic/profile.html shows, from a user and their related records."""
+    extra = getattr(person, "profile", None)   # your own one-to-one model, if you have one
+    return {
+        "profile": {"name": person.get_full_name() or person.get_username(), "email": person.email,
+                    "role": getattr(extra, "job_title", ""), "avatar_url": getattr(extra, "avatar_url", "")},
+        "contact": [{"label": "Phone", "value": getattr(extra, "phone", "")},
+                    {"label": "Time zone", "value": getattr(extra, "time_zone", "")}],
+        "details": [{"label": "Username", "value": person.get_username()},
+                    {"label": "Joined", "value": date_format(person.date_joined, "j M Y")},
+                    {"label": "Last sign-in", "value": person.last_login and date_format(person.last_login, "j M Y, H:i")}],
+        "activity": [{"text": str(entry), "when": date_format(entry.created, "j M, H:i"), "datetime": entry.created.isoformat()}
+                     for entry in person.activity.order_by("-created")[:20]] if hasattr(person, "activity") else [],
+        "update_url": reverse("account-edit") if can_edit else "",
+    }
+
+
+class MyProfile(LoginRequiredMixin, TemplateView):
+    template_name = "orca/generic/profile.html"
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(**kwargs, **profile_context(self.request.user, can_edit=True),
+                                        breadcrumbs=[("My account", "")])
+
+
+class PersonProfile(LoginRequiredMixin, DetailView):
+    template_name = "orca/generic/profile.html"
+    model = get_user_model()
+    context_object_name = "person"
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx.update(profile_context(self.object), breadcrumbs=[("People", reverse("people")), (str(self.object), "")])
+        return ctx
+'''), ("URLs", '''# accounts/urls.py
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("account/", views.MyProfile.as_view(), name="account"),
+    path("people/<int:pk>/", views.PersonProfile.as_view(), name="person"),
+]
+''')],
     "generic-form": [("Views", GENERIC_VIEWS), ("URLs", GENERIC_URLS)],
     "generic-confirm-delete": [("Views", GENERIC_VIEWS), ("URLs", GENERIC_URLS)],
     "generic-confirm-action": [("View", '''# videos/views.py
@@ -1194,6 +1246,11 @@ class EventEdit(OrcaPageMixin, UpdateView):
                                                   'template_name = "orca/layouts/simple_data.html"')),
                          ("Summary tiles", TILES)],
 })
+
+
+# The scheduler and the Gantt chart are drawn by the views of the pages built around them.
+SERVER["resource-scheduler"] = SERVER["scheduler-page"]
+SERVER["gantt-chart"] = SERVER["timeline-page"]
 
 
 def attach() -> None:

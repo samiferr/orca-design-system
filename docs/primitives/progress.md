@@ -4,7 +4,7 @@ Feedback while something takes time. Respond within 400 ms; show progress for lo
 
 ## Progress bar
 
-`id: progress-bar` · level: primitive · source: Tangerine
+`id: progress-bar` · level: primitives · source: Tangerine
 
 A 3px (or 8px large) track with a fill: determinate with a value, indeterminate without.
 
@@ -83,7 +83,7 @@ A progress bar is a horizontal track that fills to show how much of a task is do
 
 ## Progress ring
 
-`id: progress-ring` · level: primitive · source: ORCA
+`id: progress-ring` · level: primitives · source: ORCA
 
 A circular track and indicator with the value in the middle.
 
@@ -155,7 +155,7 @@ A progress ring is a circular indicator that fills to show a percentage, often w
 
 ## Spinner
 
-`id: spinner` · level: primitive · source: Tangerine
+`id: spinner` · level: primitives · source: Tangerine
 
 A small rotating ring for short, unknown waits.
 
@@ -222,7 +222,7 @@ A spinner is a small rotating icon showing that something is loading when the wa
 
 ## Skeleton
 
-`id: skeleton` · level: primitive · source: ORCA
+`id: skeleton` · level: primitives · source: ORCA
 
 Grey placeholder blocks that hold the shape of content while it loads.
 

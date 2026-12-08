@@ -4,7 +4,7 @@ Images, frames and graphics. Reserve their space, describe them, and keep text r
 
 ## Image
 
-`id: image` · level: primitive · source: Tangerine
+`id: image` · level: primitives · source: Tangerine
 
 A record's main content image, plain or bordered.
 
@@ -64,7 +64,7 @@ A picture that carries content, such as a product photo or plan. It needs a text
 
 ## Thumbnail image
 
-`id: thumbnail` · level: primitive · source: Tangerine
+`id: thumbnail` · level: primitives · source: Tangerine
 
 A small square preview (48 or 96px) cropped to fill.
 
@@ -120,7 +120,7 @@ A small cropped preview of an image, used to recognise an item quickly in lists,
 
 ## Hero image
 
-`id: hero-image` · level: primitive · source: Tangerine
+`id: hero-image` · level: primitives · source: Tangerine
 
 A wide image (21:9, 4:3 on phones) heading a marketing or landing page.
 
@@ -178,7 +178,7 @@ A large, wide image at the top of a page that sets its mood or subject. It is co
 
 ## Aspect-ratio frame
 
-`id: media-frame` · level: primitive · source: Tangerine
+`id: media-frame` · level: primitives · source: Tangerine
 
 A fixed-ratio box that holds an image, video, map or chart and reserves its space.
 
@@ -235,7 +235,7 @@ A box that holds a fixed shape, such as 16:9 or square, for an image, video, map
 
 ## Snapshot image
 
-`id: snapshot-image` · level: primitive · source: ORCA
+`id: snapshot-image` · level: primitives · source: ORCA
 
 A video still in a 16:9 frame, with its source and capture time on a solid caption bar.
 
@@ -299,7 +299,7 @@ A still picture taken from a video or camera, shown with where it came from and 
 
 ## Recording frame
 
-`id: recording-frame` · level: primitive · source: ORCA
+`id: recording-frame` · level: primitives · source: ORCA
 
 A video or stream frame marked recording or live with a red outline and a worded flag.
 
@@ -355,7 +355,7 @@ A video or stream frame that clearly shows it is being recorded or is live. It u
 
 ## Video frame
 
-`id: video-frame` · level: primitive · source: Tangerine
+`id: video-frame` · level: primitives · source: Tangerine
 
 A native `<video>` with controls inside an aspect-ratio frame.
 
@@ -412,7 +412,7 @@ A video player with standard controls inside a fixed-shape box. It plays recorde
 
 ## Illustration (empty, search, error)
 
-`id: illustration` · level: primitive · source: Tangerine
+`id: illustration` · level: primitives · source: Tangerine
 
 Simple token-coloured line illustrations for empty, no-result and error states.
 
@@ -474,7 +474,7 @@ A simple drawing used to add friendliness to a page, usually for an empty, no-re
 
 ## QR code
 
-`id: qr-code` · level: primitive · source: ORCA
+`id: qr-code` · level: primitives · source: ORCA
 
 A frame for a server-generated QR code: white quiet zone, black modules, encoded text below.
 
@@ -533,7 +533,7 @@ A square barcode that a phone camera can scan to open a link or read a code. It 
 
 ## Barcode
 
-`id: barcode` · level: primitive · source: ORCA
+`id: barcode` · level: primitives · source: ORCA
 
 A frame for a server-generated 1D barcode with its human-readable digits below.
 

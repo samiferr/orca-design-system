@@ -4,7 +4,7 @@ The small marks that make up charts, legends, zones and heat maps. Every colour 
 
 ## Swatch
 
-`id: swatch` · level: primitive · source: Tangerine
+`id: swatch` · level: primitives · source: Tangerine
 
 A small colour square that keys a legend entry or shows a chosen colour.
 
@@ -64,7 +64,7 @@ A small square of colour that stands for a series or a chosen colour. It links a
 
 ## Zone swatch
 
-`id: zone-swatch` · level: primitive · source: ORCA
+`id: zone-swatch` · level: primitives · source: ORCA
 
 A mark that matches a region drawn on an image or video: coloured outline, light fill, hatched when excluded.
 
@@ -120,7 +120,7 @@ A small mark that copies how a region is drawn on an image or video, so a list e
 
 ## Dot (chart marker)
 
-`id: chart-dot` · level: primitive · source: Tangerine
+`id: chart-dot` · level: primitives · source: Tangerine
 
 A data-point marker: round, square, diamond or ring, coloured by series.
 
@@ -178,7 +178,7 @@ A small shape that marks a data point on a chart or in a legend, such as a circl
 
 ## Heat-map cell
 
-`id: heat-cell` · level: primitive · source: Tangerine
+`id: heat-cell` · level: primitives · source: Tangerine
 
 A cell shaded on a 6-step sequential scale, with its value printed inside.
 
