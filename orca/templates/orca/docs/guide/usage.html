@@ -1,6 +1,18 @@
 {% extends "orca/docs/guide/_base.html" %}{% load orca %}
-{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">ORCA builds a page from four layers of ready-made parts, from a single button to a whole screen, plus CSS tokens and JavaScript utilities for advanced users. Start at the highest layer that fits what you are building and drop down a layer only when you need to.</p>{% endblock %}
+{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">Find the UI design pattern that best matches what you need, use it as its docs say and override the design where you need to. When none fits, compose your own pattern from components, and write a component from primitives when one is missing.</p>{% endblock %}
 {% block article %}
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="start">
+  <h2 class="orca-section-title" id="start">Where to start</h2>
+  {% include "orca/docs/guide/_usage_flow.html" %}
+  <ol>
+    <li><strong>Find the UI design pattern that best matches your need.</strong> Look through the <a class="orca-link orca-link--plain" href="#screens">whole screens</a> and the <a class="orca-link orca-link--plain" href="{% url 'orca:patterns' %}">patterns</a>, then follow its docs: extend its template or copy its example, and fill in your content.</li>
+    <li><strong>Override the design as needed.</strong> Set your brand, fill or replace the template's blocks and add layout CSS with tokens. See <a class="orca-link orca-link--plain" href="#override">Override the design</a>.</li>
+    <li><strong>No pattern fits? Create your own.</strong> Write a new template that extends a layout and composes existing components. See <a class="orca-link orca-link--plain" href="#own-pattern">Create your own pattern</a>.</li>
+    <li><strong>A component is missing? Write your own</strong> from primitives, and use it in your pattern. See <a class="orca-link orca-link--plain" href="#own-component">Write your own component</a>.</li>
+    <li><strong>Check your templates</strong> with <code class="orca-code">python manage.py orca_lint</code> and fix every finding.</li>
+  </ol>
+</section>
+
 <section class="orca-vstack orca-vstack--tight" aria-labelledby="layers">
   <h2 class="orca-section-title" id="layers">What ORCA is made of</h2>
   <div class="orca-table-wrap"><table class="orca-table">
@@ -36,6 +48,29 @@
   {% include "orca/docs/_live_example.html" with ex=examples.components key="usage-ex-2" %}
   <p class="orca-p">Use a component as a whole, not its parts one by one. The help text sits between the label and the field and is linked with <code class="orca-code">aria-describedby</code>, so screen readers read it with the field. Each component's page lists the primitives it is built from and says when to choose a different one.</p>
   <p class="orca-row"><a class="orca-button" href="{% url 'orca:components' %}">Browse {{ stats.components }} components</a></p>
+
+  <h3 class="orca-h5" id="own-component">Write your own component</h3>
+  <p class="orca-p">When no component does the job, build one from primitives. Search first: <code class="orca-code">python -m orca search meter</code> finds the progress track and the text styles this meter is made of. Then keep it in one include, so every page shows the same markup.</p>
+  {% include "orca/docs/_live_example.html" with ex=examples.own_component key="usage-ex-5" %}
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/components/usage_meter.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-6">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-6" data-orca-highlight="django">{% verbatim %}{# A component of your own, made of ORCA primitives #}
+&lt;div class="orca-stack"&gt;
+  &lt;div class="orca-row" style="justify-content: space-between"&gt;
+    &lt;span id="{{ id }}-label"&gt;{{ label }}&lt;/span&gt;
+    &lt;span class="orca-num orca-muted"&gt;{{ used }} of {{ limit }}&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;span class="orca-progress-track" role="meter" aria-labelledby="{{ id }}-label"
+        aria-valuenow="{{ used }}" aria-valuemin="0" aria-valuemax="{{ limit }}"&gt;
+    &lt;span class="orca-progress-fill" style="--orca-value: {% widthratio used limit 100 %}%"&gt;&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;
+
+{# Use it on any page #}
+{% include "components/usage_meter.html" with id="uploads" label="Uploads this month" used=8 limit=10 %}{% endverbatim %}</code></pre></div>
+  <ul>
+    <li>Use only primitives and tokens. If you need a class of your own, give it your own name, such as <code class="orca-code">usage-meter</code>. Never invent an <code class="orca-code">orca-*</code> class.</li>
+    <li>The primitives' rules still hold: a visible label, a word next to every status colour and full keyboard use.</li>
+    <li>When the same markup keeps coming from Python data, turn the include into an inclusion tag.</li>
+  </ul>
 </section>
 
 <section class="orca-vstack orca-vstack--tight" aria-labelledby="django-templates">
@@ -119,6 +154,47 @@
 {% block content %}
   {# the content from the example above #}
 {% endblock %}{% endverbatim %}</code></pre></div>
+</section>
+
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="customise">
+  <h2 class="orca-section-title" id="customise">Make it yours</h2>
+
+  <h3 class="orca-h5" id="override">Override the design</h3>
+  <p class="orca-p">A pattern is a starting point, not a cage. Change what your product needs, in these places only, so every page stays consistent and every theme keeps working:</p>
+  <ul>
+    <li><strong>Brand.</strong> Colour, accent, logo, favicon and fonts in <code class="orca-code">settings.ORCA["BRAND"]</code>; a tighter layout with <code class="orca-code">ORCA["DENSITY"] = "dense"</code>. The <a class="orca-link orca-link--plain" href="{% url 'orca:guide' 'brand-generator' %}">brand generator</a> writes the settings for you.</li>
+    <li><strong>Blocks.</strong> Fill or replace any block of the template you extend. <code class="orca-code">{% templatetag openvariable %} block.super {% templatetag closevariable %}</code> keeps ORCA's content and adds yours to it.</li>
+    <li><strong>Layout CSS.</strong> Your own rules for placement and spacing, with every value taken from a <a class="orca-link orca-link--plain" href="#css-tokens">token</a>.</li>
+  </ul>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/videos/video_list.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-7">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-7" data-orca-highlight="django">{% verbatim %}{% extends "orca/generic/list.html" %}
+{% block list_actions %}
+  &lt;a class="orca-button" href="{% url 'video-export' %}"&gt;Export&lt;/a&gt;
+  {{ block.super }}
+{% endblock %}{% endverbatim %}</code></pre></div>
+  <p class="orca-p">This list page keeps ORCA's Filters and Add buttons and adds a secondary Export action before them. Do not redefine tokens other than the brand ones, restyle ORCA's classes or add a second primary button: those are the changes that make screens drift apart.</p>
+
+  <h3 class="orca-h5" id="own-pattern">Create your own pattern</h3>
+  <p class="orca-p">When no screen matches, write a new template. Extend a layout, then compose components inside its blocks: panels, key/value lists, tables, stat cards, and your own components where ORCA has none. Name it after what it shows, and reuse it wherever that screen appears.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/billing/plan.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-8">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-8" data-orca-highlight="django">{% verbatim %}{# A pattern of your own: a new template made of ORCA components #}
+{% extends "orca/layouts/app.html" %}
+{% load orca %}
+{% block page_title %}Plan and billing{% endblock %}
+{% block page_actions %}&lt;a class="orca-button orca-button--primary" href="{% url 'plan-change' %}"&gt;Change plan&lt;/a&gt;{% endblock %}
+{% block content %}
+&lt;section class="orca-panel" aria-labelledby="plan-h"&gt;
+  &lt;div class="orca-panel-header"&gt;&lt;div class="orca-panel-header__text"&gt;
+    &lt;h2 class="orca-panel-title" id="plan-h"&gt;Current plan&lt;/h2&gt;
+  &lt;/div&gt;&lt;/div&gt;
+  &lt;div class="orca-panel__body orca-stack"&gt;
+    &lt;dl class="orca-kv"&gt;
+      &lt;div&gt;&lt;dt&gt;Plan&lt;/dt&gt;&lt;dd&gt;{{ plan.name }}&lt;/dd&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;dt&gt;Renews on&lt;/dt&gt;&lt;dd&gt;{{ plan.renews_on|date:"j F Y" }}&lt;/dd&gt;&lt;/div&gt;
+    &lt;/dl&gt;
+    {% include "components/usage_meter.html" with id="uploads" label="Uploads this month" used=plan.uploads limit=plan.upload_limit %}
+  &lt;/div&gt;
+&lt;/section&gt;
+{% endblock %}{% endverbatim %}</code></pre></div>
+  <p class="orca-p">This page is built from a <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'panel' %}">panel</a>, a <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'key-value-list' %}">key/value list</a> and the <a class="orca-link orca-link--plain" href="#own-component">usage meter</a> written above. It has one primary action, in the page actions.</p>
 </section>
 
 <section class="orca-vstack orca-vstack--tight" aria-labelledby="advanced">

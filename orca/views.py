@@ -86,6 +86,15 @@ USAGE_EXAMPLES = [
     </div>
   </div>
 </div>"""),
+    ("own_component", "A component of your own: a usage meter", """<div class="orca-stack" style="max-width: 20rem">
+  <div class="orca-row" style="justify-content: space-between">
+    <span id="usage-meter-label">Uploads this month</span>
+    <span class="orca-num orca-muted">8 of 10</span>
+  </div>
+  <span class="orca-progress-track" role="meter" aria-labelledby="usage-meter-label" aria-valuenow="8" aria-valuemin="0" aria-valuemax="10">
+    <span class="orca-progress-fill" style="--orca-value: 80%"></span>
+  </span>
+</div>"""),
     ("javascript", "A toast and a copy button", """<div class="orca-row">
   <button class="orca-button" type="button" data-orca-toast="Video saved">Show a toast</button>
   <code class="orca-code" id="usage-key">orca_3f9a2c</code>

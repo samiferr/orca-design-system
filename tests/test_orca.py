@@ -225,8 +225,9 @@ class TemplateTagTests(SimpleTestCase):
         self.assertNotIn("localStorage", self.render("{% orca_head %}"))
 
     def test_density(self):
-        self.assertNotIn("data-density", self.render("{% orca_html_attrs %}"))
-        self.assertIn('data-density="dense"', self.render('{% orca_html_attrs density="dense" %}'))
+        with self.settings(ORCA={}):  # the default, whatever the demo project sets
+            self.assertNotIn("data-density", self.render("{% orca_html_attrs %}"))
+            self.assertIn('data-density="dense"', self.render('{% orca_html_attrs density="dense" %}'))
         with self.settings(ORCA={"DENSITY": "dense"}):
             self.assertIn('data-density="dense"', self.render("{% orca_html_attrs %}"))
             self.assertNotIn("data-density", self.render('{% orca_html_attrs density="comfortable" %}'))

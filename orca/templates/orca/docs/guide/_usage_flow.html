@@ -1,0 +1,65 @@
+{# The usage logic of ORCA as a flowchart. Inline SVG drawn in ORCA tokens, so it follows the theme. The text after it says the same. #}
+<figure class="orca-vstack orca-vstack--tight">
+<svg viewBox="0 0 770 660" role="img" aria-labelledby="flow-title flow-desc" style="width: 100%; height: auto; max-width: 48rem">
+  <title id="flow-title">How to build a screen with ORCA</title>
+  <desc id="flow-desc">Start from what you need to build. If a UI design pattern matches it, use that pattern by following its docs, and override the design as needed with brand settings, template blocks and token CSS. If none matches, create your own pattern as a new template made of components. If a component is missing, write your own from primitives and use it in your pattern. Either way, check your templates with orca_lint before you ship.</desc>
+  <defs>
+    <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--orca-text-muted)"/>
+    </marker>
+  </defs>
+
+  <g style="fill: none; stroke: var(--orca-text-muted); stroke-width: 1.5" marker-end="url(#flow-arrow)">
+    <path d="M380 60 V86"/>
+    <path d="M210 148 H150 V248"/>
+    <path d="M550 148 H610 V248"/>
+    <path d="M150 314 V348"/>
+    <path d="M610 314 V344"/>
+    <path d="M610 446 V478"/>
+    <path d="M490 512 H450 V282 H488"/>
+    <path d="M150 414 V622 H228"/>
+    <path d="M730 396 H750 V622 H532"/>
+  </g>
+
+  <g style="font: var(--orca-type-detail); fill: var(--orca-text-muted)">
+    <text x="196" y="138" text-anchor="end">Yes</text>
+    <text x="564" y="138">No</text>
+    <text x="620" y="468">Yes</text>
+    <text x="736" y="386">No</text>
+    <text x="442" y="404" text-anchor="end">then use it</text>
+  </g>
+
+  <g style="font: var(--orca-type-body-strong)" text-anchor="middle">
+    <rect x="230" y="16" width="300" height="44" rx="22" style="fill: var(--orca-brand); stroke: none"/>
+    <text x="380" y="43" style="fill: var(--orca-brand-on)">What do you need to build?</text>
+
+    <path d="M380 88 L550 148 L380 208 L210 148 z" style="fill: var(--orca-bg-stat); stroke: var(--orca-border-strong); stroke-width: 1.5"/>
+    <text x="380" y="143" style="fill: var(--orca-text)">Does a UI design</text>
+    <text x="380" y="163" style="fill: var(--orca-text)">pattern match it?</text>
+
+    <rect x="30" y="250" width="240" height="64" style="fill: var(--orca-bg-panel); stroke: var(--orca-border-strong); stroke-width: 1.5"/>
+    <text x="150" y="276" style="fill: var(--orca-text)">Use that pattern</text>
+    <text x="150" y="298" style="font: var(--orca-type-detail); fill: var(--orca-text-muted)">Follow its docs, copy its example</text>
+
+    <rect x="30" y="350" width="240" height="64" style="fill: var(--orca-bg-panel); stroke: var(--orca-border-strong); stroke-width: 1.5"/>
+    <text x="150" y="376" style="fill: var(--orca-text)">Override the design as needed</text>
+    <text x="150" y="398" style="font: var(--orca-type-detail); fill: var(--orca-text-muted)">Brand settings, blocks, token CSS</text>
+
+    <rect x="490" y="250" width="240" height="64" style="fill: var(--orca-bg-panel); stroke: var(--orca-border-strong); stroke-width: 1.5"/>
+    <text x="610" y="276" style="fill: var(--orca-text)">Create your own pattern</text>
+    <text x="610" y="298" style="font: var(--orca-type-detail); fill: var(--orca-text-muted)">A new template made of components</text>
+
+    <path d="M610 346 L730 396 L610 446 L490 396 z" style="fill: var(--orca-bg-stat); stroke: var(--orca-border-strong); stroke-width: 1.5"/>
+    <text x="610" y="391" style="fill: var(--orca-text)">Is a component</text>
+    <text x="610" y="411" style="fill: var(--orca-text)">missing?</text>
+
+    <rect x="490" y="480" width="240" height="64" style="fill: var(--orca-bg-panel); stroke: var(--orca-border-strong); stroke-width: 1.5"/>
+    <text x="610" y="506" style="fill: var(--orca-text)">Write your own component</text>
+    <text x="610" y="528" style="font: var(--orca-type-detail); fill: var(--orca-text-muted)">Built from primitives</text>
+
+    <rect x="230" y="600" width="300" height="44" rx="22" style="fill: var(--orca-brand); stroke: none"/>
+    <text x="380" y="627" style="fill: var(--orca-brand-on)">Check with orca_lint, then ship</text>
+  </g>
+</svg>
+<figcaption class="orca-small orca-muted">Start at the top. Most screens end on the left: an existing pattern with your brand.</figcaption>
+</figure>
