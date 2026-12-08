@@ -20,6 +20,11 @@ USE_TZ = True
 TIME_ZONE = "Europe/Paris"
 
 ORCA = {
-    "BRAND": {"name": "ORCA"},
-    "THEME": "auto",
+    "BRAND": {
+        "name": "ORCA",
+        "color": "#1a7f4b",
+    },
+    "THEME": "auto",       # auto, light, dark or paper
+    "DENSITY": "dense",    # or "comfortable"
+    "DOCS_ENABLED": True,  # serve this documentation in your project
 }
