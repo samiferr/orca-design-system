@@ -1,0 +1,68 @@
+{% extends "orca/docs/base.html" %}{% load orca %}
+{# Generated from orca/javascript.py: every data-orca-* attribute orca.js reads, the window.ORCA functions and the events. #}
+{% block blog_modifier %} orca-blog--wide{% endblock %}
+{% block page_subtitle %}<p class="orca-p orca-p--lead orca-blog__intro">Everything <code class="orca-code">orca.js</code> does: {{ hook_count }} data attributes, {{ api|length }} functions and {{ events|length }} events. For advanced users: ORCA's examples and template tags already write these attributes for you.</p>{% endblock %}
+{% block page %}
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="js-how">
+  <h2 class="orca-section-title" id="js-how">How the script works</h2>
+  <ul>
+    <li><strong>Opt-in.</strong> The script acts only on markup that asks with a <code class="orca-code">data-orca-*</code> attribute. Nothing else on the page is touched.</li>
+    <li><strong>Optional.</strong> Every element works without it, or falls back to a plain form, link or native control.</li>
+    <li><strong>Loaded for you.</strong> <code class="orca-code">{% templatetag openblock %} orca_head {% templatetag closeblock %}</code> adds it with <code class="orca-code">defer</code>. Leave it out with <code class="orca-code">{% templatetag openblock %} orca_head script=False {% templatetag closeblock %}</code>.</li>
+    <li><strong>No build step.</strong> One plain file and no dependencies. Chart.js and highlight.js are bundled with ORCA and load only on pages with a chart or code.</li>
+    <li><strong>Accessible by default.</strong> Opened lists and dialogs return focus to their trigger, keyboard support follows the WAI-ARIA patterns, and results are announced in a status region.</li>
+  </ul>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>HTML</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="js-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="js-code-1" data-orca-highlight="xml">&lt;button class="orca-button" type="button" data-orca-dialog-open="delete-video"&gt;Delete video&lt;/button&gt;
+
+&lt;dialog class="orca-dialog" id="delete-video" aria-labelledby="delete-video-title"&gt;
+  &lt;form method="post" action="/videos/12/delete/"&gt;
+    …
+    &lt;button class="orca-button orca-button--danger" type="submit"&gt;Delete video&lt;/button&gt;
+    &lt;button class="orca-button" type="button" data-orca-dialog-close&gt;Cancel&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre></div>
+</section>
+
+{% for item in groups %}{% with g=item.group %}
+<section class="orca-table-card" aria-labelledby="js-{{ g.key }}">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="js-{{ g.key }}">{{ g.title }}</h2><p class="orca-panel-header__desc">{{ g.intro }}</p></div></div>
+  <div class="orca-table-wrap"><table class="orca-table">
+    <thead><tr><th scope="col">Attribute</th><th scope="col">Put it on</th><th scope="col">What it does</th><th scope="col">Seen in</th></tr></thead>
+    <tbody>{% for row in item.hooks %}<tr id="{{ row.name }}">
+      <td><code class="orca-code">{{ row.hook.attr }}</code></td>
+      <td class="orca-small">{{ row.hook.on }}</td>
+      <td class="orca-small">{{ row.hook.does }}{% if row.hook.extra %}<br><span class="orca-muted">Also reads: {% for x in row.hook.extra %}<code class="orca-code">{{ x }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}</span>{% endif %}</td>
+      <td class="orca-small">{% for el in row.seen_in %}<a class="orca-link orca-link--plain" href="{% url 'orca:element' el.id %}">{{ el.name }}</a>{% if not forloop.last %}<br>{% endif %}{% empty %}<span class="orca-muted">Written by ORCA's layouts or tags</span>{% endfor %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endwith %}{% endfor %}
+
+<section class="orca-table-card" aria-labelledby="js-api">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="js-api">Functions</h2><p class="orca-panel-header__desc">Available on <code class="orca-code">window.ORCA</code> once the script has loaded.</p></div></div>
+  <div class="orca-table-wrap"><table class="orca-table">
+    <thead><tr><th scope="col">Function</th><th scope="col">What it does</th></tr></thead>
+    <tbody>{% for sig, does in api %}<tr><td><code class="orca-code">{{ sig }}</code></td><td class="orca-small">{{ does }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="orca-panel__body">
+    <div class="orca-code-block"><div class="orca-code-block__head"><span>JavaScript</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="js-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="js-code-2" data-orca-highlight="javascript">ORCA.toast("Video archived", {
+  tone: "positive",
+  action: { label: "Undo", onClick: restoreVideo },  // your own function
+});</code></pre></div>
+  </div>
+</section>
+
+<section class="orca-table-card" aria-labelledby="js-events">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="js-events">Events</h2><p class="orca-panel-header__desc">Listen for these to save what the person changed.</p></div></div>
+  <div class="orca-table-wrap"><table class="orca-table">
+    <thead><tr><th scope="col">Event</th><th scope="col">Fired on</th><th scope="col">Detail</th></tr></thead>
+    <tbody>{% for name, on, detail in events %}<tr><td><code class="orca-code">{{ name }}</code></td><td class="orca-small">{{ on }}</td><td class="orca-small">{{ detail }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="orca-panel__body">
+    <div class="orca-code-block"><div class="orca-code-block__head"><span>JavaScript</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="js-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="js-code-3" data-orca-highlight="javascript">document.addEventListener("orca:moved", (event) =&gt; {
+  const { id, to } = event.detail;
+  saveTaskColumn(id, to);  // your own function: send the move to the server
+});</code></pre></div>
+  </div>
+</section>
+{% endblock %}

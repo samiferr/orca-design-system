@@ -12,6 +12,7 @@
   {% for lvl in levels %}<li><a href="{% url lvl.url %}"{% if page == lvl.title|lower or el.level == lvl.key %} aria-current="page"{% endif %}>{{ lvl.title }}</a></li>{% endfor %}
   <li><a href="{% url 'orca:tokens' %}"{% if page == "tokens" %} aria-current="page"{% endif %}>Tokens</a></li>
   <li><a href="{% url 'orca:icons' %}"{% if page == "icons" %} aria-current="page"{% endif %}>Icons</a></li>
+  <li><a href="{% url 'orca:javascript' %}"{% if page == "javascript" %} aria-current="page"{% endif %}>JavaScript</a></li>
 </ul></nav>
 <button class="orca-icon-button orca-icon-button--dense" type="button" data-orca-theme-toggle aria-label="Change theme">{% icon "sun" %}</button>{% endblock %}
 
@@ -34,6 +35,7 @@
     <li><details open><summary>{% icon "devtools" %}Reference<span class="orca-chevron">{% icon "chevron-down" size="xs" %}</span></summary><ul>
       <li><a href="{% url 'orca:tokens' %}"{% if page == "tokens" %} aria-current="page"{% endif %}>Tokens</a></li>
       <li><a href="{% url 'orca:icons' %}"{% if page == "icons" %} aria-current="page"{% endif %}>Icons</a></li>
+      <li><a href="{% url 'orca:javascript' %}"{% if page == "javascript" %} aria-current="page"{% endif %}>JavaScript</a></li>
       <li><a href="{% url 'orca:catalogue-json' %}">Catalogue JSON</a></li>
     </ul></details></li>
   </ul>

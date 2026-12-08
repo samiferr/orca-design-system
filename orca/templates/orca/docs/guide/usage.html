@@ -1,102 +1,154 @@
 {% extends "orca/docs/guide/_base.html" %}{% load orca %}
-{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">ORCA is plain HTML with <code class="orca-code">orca-*</code> classes, a handful of template tags and an optional script. Look an element up, copy its example, adapt the content.</p>{% endblock %}
+{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">ORCA builds a page from four layers of ready-made parts, from a single button to a whole screen, plus CSS tokens and JavaScript utilities for advanced users. Start at the highest layer that fits what you are building and drop down a layer only when you need to.</p>{% endblock %}
 {% block article %}
-<section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">The working loop</h2>
-  <ol>
-    <li>Find the element for the job on the <a class="orca-link orca-link--plain" href="{% url 'orca:index' %}">primitives</a> pages, or with <code class="orca-code">python -m orca search &lt;words&gt;</code>.</li>
-    <li>Read its <strong>when not to use</strong> first: it usually names the element you need instead.</li>
-    <li>Copy the example template, then replace the content. Keep the classes, attributes and structure.</li>
-    <li>Run <code class="orca-code">python manage.py orca_lint</code> before you commit.</li>
-  </ol>
-</section>
-
-<section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Template tags</h2>
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="layers">
+  <h2 class="orca-section-title" id="layers">What ORCA is made of</h2>
   <div class="orca-table-wrap"><table class="orca-table">
-    <thead><tr><th scope="col">Tag</th><th scope="col">Output</th></tr></thead>
+    <thead><tr><th scope="col">You need</th><th scope="col">Start with</th><th scope="col">For example</th></tr></thead>
     <tbody>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_head {% templatetag closeblock %}</code></td><td>Stylesheets, brand values, theme restore, favicon, script. Arguments: <code class="orca-code">script=False</code>, <code class="orca-code">theme_restore=False</code>.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_html_attrs "fr" {% templatetag closeblock %}</code></td><td><code class="orca-code">lang</code>, a fixed <code class="orca-code">data-theme</code> and <code class="orca-code">data-density</code> for the <code class="orca-code">&lt;html&gt;</code> element. <code class="orca-code">density="dense"</code> overrides the setting for one template.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} icon "search" {% templatetag closeblock %}</code></td><td>Decorative inline SVG. <code class="orca-code">size="xs|s|m|l|xl"</code>; <code class="orca-code">label="…"</code> only when the icon stands alone.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} status_icon "negative" {% templatetag closeblock %}</code></td><td>The status glyph in its colour: positive, caution, negative, info, neutral.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_logo {% templatetag closeblock %}</code></td><td>Your logo, or the product name as a wordmark. <code class="orca-code">href=""</code> for no link, <code class="orca-code">size="lg"</code>.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_illustration "empty" {% templatetag closeblock %}</code></td><td>Empty, search or error illustration in token colours.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_timezone_options current {% templatetag closeblock %}</code></td><td>Every IANA timezone as grouped <code class="orca-code">&lt;option&gt;</code> elements.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_brand "name" {% templatetag closeblock %}</code></td><td>One brand value from your settings.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_field form.name {% templatetag closeblock %}</code></td><td>A complete <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'form-field' %}">form field</a> for any Django widget. Options: <code class="orca-code">switch=True</code>, <code class="orca-code">width="w8"</code>, <code class="orca-code">label</code>, <code class="orca-code">help_text</code>, <code class="orca-code">hide_label=True</code>, <code class="orca-code">horizontal=True</code>.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_form_errors form {% templatetag closeblock %}</code></td><td>Non-field errors as a <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'form-alert' %}">form alert</a> and a linked summary when two or more fields are invalid.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_messages {% templatetag closeblock %}</code></td><td>Django messages as <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'flash-message' %}">flash messages</a>.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_pagination page_obj noun="videos" {% templatetag closeblock %}</code></td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'pagination' %}">Pagination</a> with gaps and a summary, keeping the other query parameters.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_mini_calendar month selected=day url="/day/{date}/" {% templatetag closeblock %}</code></td><td>A <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'mini-calendar' %}">month grid</a> starting on the locale's first weekday.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_sparkline values {% templatetag closeblock %}</code>, <code class="orca-code">{% templatetag openblock %} orca_donut segments {% templatetag closeblock %}</code></td><td>Small charts as inline SVG with text alternatives.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_chart "bar" data title="…" {% templatetag closeblock %}</code></td><td>A <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'bar-chart' %}">chart pattern</a> drawn by Chart.js with legend, summary and data table. Kinds: bar, line, area, pie, doughnut, scatter, bubble, radar, polar; <code class="orca-code">stacked=True</code>, <code class="orca-code">horizontal=True</code>, <code class="orca-code">unit="%"</code>.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_month_calendar events month=month today=today {% templatetag closeblock %}</code></td><td>A <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'month-calendar' %}">month calendar</a> from a list of event dicts (title, start, end, all_day, color, url, location, status).</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_week_view events start=day days=7 {% templatetag closeblock %}</code></td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'week-view' %}">Week</a>, multi-day (<code class="orca-code">days=3</code>) or <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'day-view' %}">day</a> (<code class="orca-code">days=1</code>) time grid with overlaps side by side and a now line.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} orca_agenda events start=day days=7 {% templatetag closeblock %}</code>, <code class="orca-code">{% templatetag openblock %} orca_year_view year=2026 events=events {% templatetag closeblock %}</code></td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'agenda-view' %}">Agenda</a> and <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'year-view' %}">year</a> views.</td></tr>
-      <tr><td><code class="orca-code">{% templatetag openblock %} extends "orca/email/base.html" {% templatetag closeblock %}</code></td><td>The <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'email-frame' %}">email frame</a>: table layout with your brand colours written inline. <code class="orca-code">{% templatetag openblock %} orca_email_colors as c {% templatetag closeblock %}</code> gives the hex values.</td></tr>
+      <tr><td>A whole screen: sign-in, profile, list, dashboard</td><td><a class="orca-link orca-link--plain" href="#screens">UI design patterns</a></td><td>Login page</td></tr>
+      <tr><td>A page layout, or markup written from a Django form</td><td><a class="orca-link orca-link--plain" href="#django-templates">Django templates</a></td><td><code class="orca-code">{% templatetag openblock %} orca_field form.email {% templatetag closeblock %}</code></td></tr>
+      <tr><td>A unit that does one job</td><td><a class="orca-link orca-link--plain" href="#components">Components</a> ({{ stats.components }})</td><td>Form field, dialog, tab bar</td></tr>
+      <tr><td>One building block</td><td><a class="orca-link orca-link--plain" href="#primitives">Primitives</a> ({{ stats.primitives }})</td><td>Button, input, badge</td></tr>
+      <tr><td>A value for your own CSS</td><td><a class="orca-link orca-link--plain" href="#css-tokens">CSS tokens</a> <span class="orca-badge orca-badge--grey">Advanced</span></td><td><code class="orca-code">var(--orca-space-24)</code></td></tr>
+      <tr><td>Behaviour on your own markup</td><td><a class="orca-link orca-link--plain" href="#javascript-utilities">JavaScript utilities</a> <span class="orca-badge orca-badge--grey">Advanced</span></td><td><code class="orca-code">data-orca-copy</code></td></tr>
     </tbody>
   </table></div>
-  <h3 class="orca-panel-title">Filters</h3>
+  <p class="orca-p">Each layer is built only from the layers below it, and every element page lists what it is built from. To find an element by name, filter the sidebar or run <code class="orca-code">python -m orca search &lt;words&gt;</code>.</p>
+</section>
+
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="primitives">
+  <h2 class="orca-section-title" id="primitives">1. Primitives</h2>
+  <p class="orca-p">Primitives are the smallest pieces: buttons, inputs, badges, icons and text styles. Each one is a plain HTML element with an <code class="orca-code">orca-*</code> class, so it works in any template and needs no Python.</p>
+  {% include "orca/docs/_live_example.html" with ex=examples.primitives key="usage-ex-1" %}
   <ul>
-    <li><code class="orca-code">{% templatetag openvariable %} minutes|orca_duration {% templatetag closevariable %}</code>: 90 becomes “1 h 30 min”. Accepts an integer of minutes or a <code class="orca-code">timedelta</code>.</li>
-    <li><code class="orca-code">{% templatetag openvariable %} user.get_full_name|orca_initials {% templatetag closevariable %}</code>: “Ada Lovelace” becomes “AL”.</li>
+    <li>Copy the example from the element's page, keep its classes and attributes, and change only the words.</li>
+    <li>Every <code class="orca-code">&lt;button&gt;</code> has a <code class="orca-code">type</code>, and a screen has one primary button.</li>
+    <li>Show status with a word and an icon, never colour alone.</li>
+    <li>Primitives set no outer margins. Space them with <code class="orca-code">.orca-stack</code> (a column) and <code class="orca-code">.orca-row</code> (a wrapping row).</li>
   </ul>
+  <p class="orca-row"><a class="orca-button" href="{% url 'orca:index' %}">Browse {{ stats.primitives }} primitives</a></p>
 </section>
 
-<section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">A form field, start to finish</h2>
-  <p class="orca-p">Label above the field, help between label and field, error above the field, all linked with <code class="orca-code">aria-describedby</code>.</p>
-  <div class="orca-panel"><div class="orca-panel__body orca-vstack orca-vstack--tight">
-    <label class="orca-label" for="u-video">Video address</label>
-    <p class="orca-help" id="u-video-help">Starts with https://. Copy it from the video's Share menu.</p>
-    <p class="orca-error" id="u-video-error">{% icon "error" %}<span>Enter an address that starts with https://, for example https://media.example.com/v/4821.</span></p>
-    <input class="orca-input" id="u-video" name="video_url" value="media.example.com/v/4821" aria-invalid="true" aria-describedby="u-video-error u-video-help">
-    <div class="orca-form-actions"><button class="orca-button orca-button--primary" type="submit">Save video</button><button class="orca-button" type="button">Cancel</button></div>
-  </div></div>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Django template</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-1" data-orca-highlight="django">{% verbatim %}<label class="orca-label" for="video-url">Video address</label>
-<p class="orca-help" id="video-url-help">Starts with https://. Copy it from the video's Share menu.</p>
-{% if form.video_url.errors %}
-<p class="orca-error" id="video-url-error">{% icon "error" %}<span>{{ form.video_url.errors.0 }}</span></p>
-{% endif %}
-<input class="orca-input" id="video-url" name="video_url" value="{{ form.video_url.value|default:'' }}"
-       {% if form.video_url.errors %}aria-invalid="true" aria-describedby="video-url-error video-url-help"{% else %}aria-describedby="video-url-help"{% endif %}>{% endverbatim %}</code></pre></div>
-  <p class="orca-p">With a Django form, <code class="orca-code">{% templatetag openblock %} orca_field form.video_url {% templatetag closeblock %}</code> writes exactly this markup, for any widget.</p>
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="components">
+  <h2 class="orca-section-title" id="components">2. Components</h2>
+  <p class="orca-p">Components group a few primitives into one unit with one job. A form field joins a label, help text, an input and its error. Other components include dialogs, tab bars, menus, stat cards, date pickers and toasts.</p>
+  {% include "orca/docs/_live_example.html" with ex=examples.components key="usage-ex-2" %}
+  <p class="orca-p">Use a component as a whole, not its parts one by one. The help text sits between the label and the field and is linked with <code class="orca-code">aria-describedby</code>, so screen readers read it with the field. Each component's page lists the primitives it is built from and says when to choose a different one.</p>
+  <p class="orca-row"><a class="orca-button" href="{% url 'orca:components' %}">Browse {{ stats.components }} components</a></p>
 </section>
 
-<section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Layout helpers</h2>
-  <p class="orca-p">Primitives set no outer margins. Space them with <code class="orca-code">.orca-stack</code> (a column with an 8px gap) and <code class="orca-code">.orca-row</code> (a wrapping row; <code class="orca-code">.orca-row--16</code> for 16px), or with spacing tokens in your own CSS, such as <code class="orca-code">gap: var(--orca-space-24)</code>.</p>
-</section>
-
-<section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Optional script behaviours</h2>
-  <p class="orca-p"><code class="orca-code">orca.js</code> only acts on markup that asks for it with a data attribute. Every primitive works without it.</p>
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="django-templates">
+  <h2 class="orca-section-title" id="django-templates">3. Django templates</h2>
+  <p class="orca-p">This is where ORCA becomes a Django app. You extend a layout instead of writing the page skeleton yourself, and template tags write the markup of fields, errors, messages and pagination from your Django objects.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/videos/video_form.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-1" data-orca-highlight="django">{% verbatim %}{% extends "orca/layouts/app.html" %}
+{% load orca %}
+{% block page_title %}Edit video{% endblock %}
+{% block content %}
+&lt;div class="orca-narrow-form"&gt;
+  &lt;form class="orca-form-stack" method="post" novalidate&gt;{% csrf_token %}
+    {% orca_form_errors form %}
+    {% orca_field form.name %}
+    {% orca_field form.site %}
+    {% orca_field form.alerts switch=True %}
+    &lt;div class="orca-form-actions"&gt;
+      &lt;button class="orca-button orca-button--primary" type="submit"&gt;Save video&lt;/button&gt;
+      &lt;a class="orca-button" href="{% url 'video-list' %}"&gt;Cancel&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+{% endblock %}{% endverbatim %}</code></pre></div>
+  <dl class="orca-kv">
+    <div><dt>Layouts</dt><dd>Pages you extend: <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'base-layout' %}">base</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'app-shell' %}">app shell</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'auth-layout' %}">auth</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'error-layouts' %}">errors</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'marketing-layout' %}">marketing</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'blog-layout' %}">blog</a> and <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'docs-layout' %}">docs</a>.</dd></div>
+    <div><dt>Generic templates</dt><dd>Ready pages for class-based views: <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'generic-list' %}">list</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'generic-detail' %}">detail</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'generic-form' %}">form</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'generic-confirm-delete' %}">confirm delete</a> and parent–child pages. The form above is what <code class="orca-code">orca/generic/form.html</code> renders for any <code class="orca-code">UpdateView</code>.</dd></div>
+    <div><dt>Slots</dt><dd>The named blocks you fill: <code class="orca-code">page_title</code>, <code class="orca-code">page_actions</code>, <code class="orca-code">content</code>, <code class="orca-code">sidebar_nav</code> and more. Each is listed under <a class="orca-link orca-link--plain" href="{% url 'orca:templates' %}#cat-template-slots">Template slots</a>.</dd></div>
+  </dl>
   <div class="orca-table-wrap"><table class="orca-table">
-    <thead><tr><th scope="col">Attribute</th><th scope="col">Behaviour</th></tr></thead>
+    <thead><tr><th scope="col">Tag</th><th scope="col">Writes</th></tr></thead>
     <tbody>
-      <tr><td><code class="orca-code">data-orca-clear</code></td><td>Search clear button empties its input and returns focus.</td></tr>
-      <tr><td><code class="orca-code">data-orca-step="-1"</code></td><td>Number stepper buttons, respecting <code class="orca-code">min</code>, <code class="orca-code">max</code> and <code class="orca-code">step</code>.</td></tr>
-      <tr><td><code class="orca-code">data-orca-otp</code></td><td>OTP boxes advance, go back on Backspace, and spread a pasted code.</td></tr>
-      <tr><td><code class="orca-code">data-orca-toggle</code></td><td>Flips <code class="orca-code">aria-pressed</code>; optional <code class="orca-code">data-orca-label-on</code> / <code class="orca-code">-off</code>.</td></tr>
-      <tr><td><code class="orca-code">data-orca-theme-toggle</code></td><td>Cycles light, dark and paper and remembers the choice.</td></tr>
-      <tr><td><code class="orca-code">data-orca-countdown</code></td><td>Live countdown to the time in its <code class="orca-code">datetime</code> attribute.</td></tr>
-      <tr><td><code class="orca-code">data-orca-copy="id"</code></td><td>Copies the text of the element with that id, says “Copied” and turns its copy icon into a check mark.</td></tr>
-      <tr><td><code class="orca-code">data-orca-highlight="lang"</code></td><td>Colours the code with highlight.js (loaded on demand) in the theme’s code colours; leave the value empty to detect the language.</td></tr>
-      <tr><td><code class="orca-code">data-orca-menu</code>, <code class="orca-code">data-orca-listbox</code>, <code class="orca-code">data-orca-combobox</code></td><td>Menus, dropdown selects and comboboxes: opening, arrow keys, Escape, focus return.</td></tr>
-      <tr><td><code class="orca-code">data-orca-tabs</code></td><td>Tab lists: arrow keys, Home, End, panel switching.</td></tr>
-      <tr><td><code class="orca-code">data-orca-dialog-open="id"</code>, <code class="orca-code">data-orca-confirm="…"</code></td><td>Open native dialogs; ask before submitting a form.</td></tr>
-      <tr><td><code class="orca-code">ORCA.toast("…")</code>, <code class="orca-code">data-orca-toast</code>, <code class="orca-code">data-orca-dismiss</code></td><td>Toasts and dismissible alerts.</td></tr>
-      <tr><td><code class="orca-code">data-orca-disclose</code>, <code class="orca-code">data-orca-reveal</code></td><td>Show or hide a panel from a button, or from a select value.</td></tr>
-      <tr><td><code class="orca-code">data-orca-set-date</code>, <code class="orca-code">data-orca-range</code>, <code class="orca-code">data-orca-detect-tz</code>, <code class="orca-code">data-orca-weekdays</code></td><td>Date shortcuts, ordered ranges with their length, browser timezone, weekday presets.</td></tr>
-      <tr><td><code class="orca-code">data-orca-add-row</code>, <code class="orca-code">data-orca-remove-row</code></td><td>Repeating rows from a <code class="orca-code">&lt;template&gt;</code>; Django formsets supported.</td></tr>
-      <tr><td><code class="orca-code">data-orca-carousel</code>, <code class="orca-code">data-orca-filter-list</code>, <code class="orca-code">data-orca-file-list</code>, <code class="orca-code">data-orca-autosubmit</code>, <code class="orca-code">data-orca-theme-choice</code></td><td>Carousel controls, filtering a list as you type, listing chosen files, submitting on change, choosing the theme.</td></tr>
+      <tr><td><code class="orca-code">{% templatetag openblock %} orca_head {% templatetag closeblock %}</code>, <code class="orca-code">{% templatetag openblock %} orca_html_attrs {% templatetag closeblock %}</code></td><td>Stylesheets, brand values, theme and script; the <code class="orca-code">lang</code>, theme and density of <code class="orca-code">&lt;html&gt;</code>. The layouts already call both.</td></tr>
+      <tr><td><code class="orca-code">{% templatetag openblock %} orca_field form.x {% templatetag closeblock %}</code></td><td>A <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'form-field' %}">form field</a> for any widget. <code class="orca-code">switch=True</code> for settings that apply at once.</td></tr>
+      <tr><td><code class="orca-code">{% templatetag openblock %} orca_form_errors form {% templatetag closeblock %}</code></td><td>The <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'form-alert' %}">form alert</a> and an error summary that links to each invalid field.</td></tr>
+      <tr><td><code class="orca-code">{% templatetag openblock %} orca_messages {% templatetag closeblock %}</code></td><td>Django messages as <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'flash-message' %}">flash messages</a>.</td></tr>
+      <tr><td><code class="orca-code">{% templatetag openblock %} orca_pagination page_obj noun="videos" {% templatetag closeblock %}</code></td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'pagination' %}">Pagination</a> with a summary, keeping the other query parameters.</td></tr>
+      <tr><td><code class="orca-code">{% templatetag openblock %} icon "search" {% templatetag closeblock %}</code></td><td>An <a class="orca-link orca-link--plain" href="{% url 'orca:icons' %}">ORCA icon</a> as inline SVG.</td></tr>
+      <tr><td><code class="orca-code">{% templatetag openblock %} orca_chart "bar" data {% templatetag closeblock %}</code></td><td>A <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'bar-chart' %}">chart</a> from plain data, with legend and data table.</td></tr>
+      <tr><td><code class="orca-code">{% templatetag openblock %} orca_month_calendar events {% templatetag closeblock %}</code></td><td>A <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'month-calendar' %}">calendar</a> from a list of events; also week, day, agenda and year views.</td></tr>
     </tbody>
   </table></div>
+  <p class="orca-p">Every tag, with its arguments, is documented on the page of the element it renders.</p>
+  <p class="orca-row"><a class="orca-button" href="{% url 'orca:templates' %}">Browse {{ stats.templates }} templates</a></p>
 </section>
 
-<section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Your own CSS</h2>
-  <p class="orca-p">ORCA's rules live in cascade layers (<code class="orca-code">orca.tokens</code>, <code class="orca-code">orca.base</code>, <code class="orca-code">orca.primitives</code>, <code class="orca-code">orca.utilities</code>), so any unlayered rule of yours wins without <code class="orca-code">!important</code>. Use that for layout only: take every colour, size, radius, shadow, layer and duration from a <code class="orca-code">--orca-*</code> token, and never redefine any token except the brand ones.</p>
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="screens">
+  <h2 class="orca-section-title" id="screens">4. UI design patterns: whole screens</h2>
+  <p class="orca-p">Most screens in an app are one of a few kinds people already know. Start from the matching screen below rather than assembling it yourself: each one already combines the right layout, components and primitives, and has a live preview.</p>
+  <div class="orca-table-wrap"><table class="orca-table">
+    <thead><tr><th scope="col">Screen</th><th scope="col">Start from</th></tr></thead>
+    <tbody>
+      <tr><td>Login, sign-up, password reset</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'auth-layout' %}">Auth layout</a> with the <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'login-card' %}">login card</a></td></tr>
+      <tr><td>Profile</td><td><a class="orca-link orca-link--plain" href="#profile-page">Recipe below</a>: app shell, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'person-block' %}">person block</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'tab-bar' %}">tab bar</a> and <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'key-value-list' %}">key/value list</a></td></tr>
+      <tr><td>Settings</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'generic-form' %}">Generic form</a> with <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'form-section' %}">form sections</a> and <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'toggle-field' %}">switches</a></td></tr>
+      <tr><td>List of records with filters</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'generic-list' %}">Generic list</a> with the <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'filter-drawer' %}">filter drawer</a></td></tr>
+      <tr><td>Record detail, edit, delete</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'generic-detail' %}">Generic detail</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'generic-form' %}">form</a> and <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'generic-confirm-delete' %}">confirm delete</a>; <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'parent-detail' %}">parent detail</a> for a record with child tabs</td></tr>
+      <tr><td>Dashboard</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'dashboard' %}">Dashboard</a></td></tr>
+      <tr><td>Calendar, scheduler, planning board</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'calendar-page' %}">Calendar page</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'scheduler-page' %}">scheduler page</a>, <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'planning-board-page' %}">planning board page</a></td></tr>
+      <tr><td>Error pages (403, 404, 500)</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'error-layouts' %}">Error layouts</a></td></tr>
+      <tr><td>Landing page</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'marketing-layout' %}">Marketing layout</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="orca-h5" id="login-page">Login page</h3>
+  <p class="orca-p">Django's <code class="orca-code">LoginView</code> renders <code class="orca-code">registration/login.html</code>. Extend the auth layout there: it writes the logo, title, every field of the form, errors and the Sign in button. You add only the links.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/registration/login.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-2" data-orca-highlight="django">{% verbatim %}{% extends "orca/layouts/auth.html" %}
+{% block form_extra %}
+  &lt;a class="orca-link orca-small" href="{% url 'password_reset' %}"&gt;Forgot your password?&lt;/a&gt;
+{% endblock %}
+{% block footer %}
+  &lt;p class="orca-login__foot"&gt;No account? Ask your administrator.&lt;/p&gt;
+{% endblock %}{% endverbatim %}</code></pre></div>
+  <p class="orca-p">For sign-up or password reset, extend the same layout and set the <code class="orca-code">page_title</code> and <code class="orca-code">submit_label</code> blocks. See the <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'auth-layout' %}">auth layout</a> preview.</p>
+
+  <h3 class="orca-h5" id="profile-page">Profile page</h3>
+  <p class="orca-p">ORCA has no profile template of its own: a profile is a detail page about a person. Put the person block at the top, a tab bar for each view of the person, and their details as a key/value list.</p>
+  {% include "orca/docs/_live_example.html" with ex=examples.profile key="usage-ex-3" %}
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/accounts/profile.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-3" data-orca-highlight="django">{% verbatim %}{% extends "orca/layouts/app.html" %}
+{% load orca %}
+{% block page_title %}Your profile{% endblock %}
+{% block page_actions %}&lt;a class="orca-button orca-button--primary" href="{% url 'profile-edit' %}"&gt;Edit profile&lt;/a&gt;{% endblock %}
+{% block content %}
+  {# the content from the example above #}
+{% endblock %}{% endverbatim %}</code></pre></div>
+</section>
+
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="advanced">
+  <h2 class="orca-section-title" id="advanced">For advanced users</h2>
+  <div class="orca-callout">{% icon "info" %}<p class="orca-callout__title">Most projects never need this section</p><p class="orca-callout__body">The four layers above already use the tokens and the script. Read on when you write CSS of your own or add behaviour to markup ORCA does not provide.</p></div>
+
+  <h3 class="orca-h5" id="css-tokens">CSS tokens</h3>
+  <p class="orca-p">Tokens are CSS custom properties that hold every value ORCA uses: colours, spacing, type, borders, radii, shadows, layers and motion. Each colour has a value for every theme, so CSS written with tokens follows light, dark and paper without changes. Use them for layout CSS of your own.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>static/css/videos.css</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-4">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-4" data-orca-highlight="css">.video-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--orca-space-16);
+  padding: var(--orca-space-24);
+  background: var(--orca-bg-panel);
+  border: 1px solid var(--orca-border);
+  box-shadow: var(--orca-shadow-card);
+  color: var(--orca-text);
+  transition: opacity var(--orca-duration-fast);
+}</code></pre></div>
+  <ul>
+    <li>Take every colour, size, radius, shadow, layer and duration from a token. <code class="orca-code">orca_lint</code> reports hard-coded values.</li>
+    <li>Read tokens; never redefine them. Only the brand tokens change, and only through <code class="orca-code">settings.ORCA["BRAND"]</code>.</li>
+    <li>ORCA's rules sit in cascade layers, so an unlayered rule of yours wins without <code class="orca-code">!important</code>.</li>
+  </ul>
+  <p class="orca-row"><a class="orca-button" href="{% url 'orca:tokens' %}">Full token reference</a></p>
+
+  <h3 class="orca-h5" id="javascript-utilities">JavaScript utilities</h3>
+  <p class="orca-p"><code class="orca-code">orca.js</code> adds behaviour only where markup asks for it with a <code class="orca-code">data-orca-*</code> attribute: keyboard support for menus and tabs, dialogs, confirmations, toasts, copy buttons, date helpers and more. Every element works without it. Try the two buttons below.</p>
+  {% include "orca/docs/_live_example.html" with ex=examples.javascript key="usage-ex-4" %}
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>JavaScript</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-5">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-5" data-orca-highlight="javascript">ORCA.toast("Report sent", { tone: "positive" });</code></pre></div>
+  <p class="orca-row"><a class="orca-button" href="{% url 'orca:javascript' %}">Full JavaScript reference</a></p>
 </section>
 {% endblock %}

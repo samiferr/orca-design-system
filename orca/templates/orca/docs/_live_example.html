@@ -1,0 +1,11 @@
+{% load orca %}{# One live example: a Preview tab with the rendered snippet and a Code tab to copy. Context: ex (title, html, rendered), key (unique id). #}
+<div class="orca-live-example">
+  <div class="orca-tabs__list" role="tablist" aria-label="{{ ex.title }}" data-orca-tabs>
+    <button class="orca-tab" role="tab" type="button" id="{{ key }}-tp" aria-controls="{{ key }}-pp" aria-selected="true">Preview</button>
+    <button class="orca-tab" role="tab" type="button" id="{{ key }}-tc" aria-controls="{{ key }}-pc" aria-selected="false" tabindex="-1">Code</button>
+  </div>
+  <div class="orca-tabs__panel" role="tabpanel" id="{{ key }}-pp" aria-labelledby="{{ key }}-tp" tabindex="0">{{ ex.rendered }}</div>
+  <div class="orca-tabs__panel orca-tabs__panel--code" role="tabpanel" id="{{ key }}-pc" aria-labelledby="{{ key }}-tc" tabindex="0" hidden>
+    <div class="orca-code-block"><div class="orca-code-block__head"><span>Django template</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="{{ key }}-code">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre class="orca-scroll"><code id="{{ key }}-code" data-orca-highlight="django">{{ ex.html }}</code></pre></div>
+  </div>
+</div>

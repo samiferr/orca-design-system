@@ -35,6 +35,7 @@ def pages() -> dict[str, str]:
         reverse("orca:templates"): "templates.html",
         reverse("orca:tokens"): "tokens.html",
         reverse("orca:icons"): "icons.html",
+        reverse("orca:javascript"): "javascript.html",
         reverse("orca:catalogue-json"): "catalogue.json",
     }
     for slug, _, _ in views.GUIDE:

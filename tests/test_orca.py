@@ -254,9 +254,30 @@ class TemplateTagTests(SimpleTestCase):
 
 class DocsSiteTests(SimpleTestCase):
     def test_pages(self):
-        for name in ("index", "components", "patterns", "templates", "tokens", "icons", "catalogue-json"):
+        for name in ("index", "components", "patterns", "templates", "tokens", "icons", "javascript", "catalogue-json"):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(f"orca:{name}")).status_code, 200)
+
+    def test_javascript_reference_documents_every_hook(self):
+        """Every data-orca-* attribute orca.js reads is on the JavaScript page, and the page names nothing the script lacks."""
+        from orca.javascript import attributes
+
+        script = set(re.findall(r"data-orca-[a-z-]+", (ROOT / "orca/static/orca/js/orca.js").read_text()))
+        self.assertEqual(script - attributes(), set(), "document these attributes in orca/javascript.py")
+        self.assertEqual(attributes() - script, set(), "orca.js no longer reads these attributes")
+        html = self.client.get(reverse("orca:javascript")).content.decode()
+        for name in script:
+            self.assertIn(name, html)
+        for fn in ("ORCA.toast", "ORCA.confirm", "ORCA.drawCharts", "orca:moved"):
+            self.assertIn(fn, html)
+
+    def test_usage_page_covers_every_part_and_links_the_references(self):
+        html = self.client.get(reverse("orca:guide", args=["usage"])).content.decode()
+        for anchor in ("primitives", "components", "django-templates", "screens", "css-tokens", "javascript-utilities", "profile-page", "login-page"):
+            self.assertIn(f'id="{anchor}"', html)
+        self.assertIn(f'href="{reverse("orca:tokens")}"', html)
+        self.assertIn(f'href="{reverse("orca:javascript")}"', html)
+        self.assertNotIn("orca-error", html, "every live example renders")
 
     def test_root_opens_the_first_guide_page(self):
         """There is no overview page: the site root redirects to Installation, and no page links to an Overview."""
@@ -270,7 +291,7 @@ class DocsSiteTests(SimpleTestCase):
         from orca import __released__, __version__
         from orca.views import GUIDE
 
-        urls = [reverse(f"orca:{n}") for n in ("index", "components", "patterns", "templates", "tokens", "icons")]
+        urls = [reverse(f"orca:{n}") for n in ("index", "components", "patterns", "templates", "tokens", "icons", "javascript")]
         urls += [reverse("orca:guide", args=[slug]) for slug, _, _ in GUIDE] + [reverse("orca:element", args=["button"])]
         for url in urls:
             with self.subTest(url=url):
@@ -331,7 +352,7 @@ class DocsSiteTests(SimpleTestCase):
             self.assertContains(res, reverse("orca:element", args=[el.id]))
 
     def test_static_export_has_no_broken_links(self):
-        from orca.site import export
+        from orca.site import _PRE, export
 
         with tempfile.TemporaryDirectory() as d:
             export(d, fragment_index=True)
@@ -342,7 +363,7 @@ class DocsSiteTests(SimpleTestCase):
             self.assertIn('href="guide-installation.html"', index, "the root page leads to the first guide page")
             broken = []
             for page in root.glob("*.html"):
-                html = page.read_text()
+                html = _PRE.sub("", page.read_text())  # code samples are text, as in the export: their links are not followed
                 self.assertNotIn('href="/orca/', html)
                 for target in re.findall(r'(?:href|src)="([^"#?]+)', html):
                     if ":" not in target and not target.startswith("/") and not (root / target).exists():

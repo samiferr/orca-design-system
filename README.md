@@ -73,7 +73,7 @@ ORCA = {
 
 The documentation website is generated from the package itself: ten guide pages (installation, usage,
 brand and themes, brand generator, AI agents, principles, accessibility, localization, tooling, roadmap), one page per element with
-live examples, and the token and icon references.
+live examples, and the token, icon and JavaScript references.
 
 ```python
 # serve it inside your project, with your brand

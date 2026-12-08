@@ -14,7 +14,7 @@ from django.urls import reverse
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 
-from . import __released__, __version__, icons, tokens
+from . import __released__, __version__, icons, javascript as js_reference, tokens
 from .catalogue import registry
 from .catalogue.format import format_example
 from .catalogue.guide import LEVELS
@@ -30,7 +30,7 @@ PRELUDE = "{% load orca static %}"
 # Guide pages, in reading order: (slug, title, one-line summary)
 GUIDE = [
     ("installation", "Installation", "Install the package, add the app and load ORCA in your base template."),
-    ("usage", "Usage", "Template tags, filters, the page skeleton and the optional script behaviours."),
+    ("usage", "Usage", "The parts ORCA is made of, from primitives to whole screens, and when to use each."),
     ("brand-and-themes", "Brand and themes", "The brand tokens a project may change, and the light, dark and paper themes."),
     ("brand-generator", "Brand generator", "Try a brand colour, theme and density on this page, then copy the ORCA settings into your project."),
     ("ai-agents", "For AI agents", "How coding agents look elements up, the hard rules they follow and how their output is checked."),
@@ -45,6 +45,53 @@ GUIDE_TITLES = {slug: title for slug, title, _ in GUIDE}
 GUIDE_ICONS = {"installation": "repository", "usage": "code", "brand-and-themes": "sun", "brand-generator": "settings", "ai-agents": "generative-ai",
                "principles": "book", "accessibility": "show", "localization": "website", "tooling": "devtools", "roadmap": "map"}
 LEVEL_ICONS = {"primitive": "grid", "component": "cluster-host", "pattern": "blueprint", "template": "folder"}
+
+
+# Live examples of the Usage guide page: (key, title, template). Rendered with ORCA's tags, shown with their code.
+USAGE_EXAMPLES = [
+    ("primitives", "A button and a status badge", """<div class="orca-row">
+  <button class="orca-button orca-button--primary" type="submit">Save video</button>
+  <button class="orca-button" type="button">Cancel</button>
+  <span class="orca-badge orca-badge--subtle orca-badge--positive">{% icon "success" %}Online</span>
+</div>"""),
+    ("components", "A form field", """<div class="orca-field" style="max-width: 24rem">
+  <label class="orca-label" for="usage-email">Email address</label>
+  <p class="orca-help" id="usage-email-help">We send the monthly report here.</p>
+  <input class="orca-input" id="usage-email" name="email" type="email" autocomplete="email" aria-describedby="usage-email-help">
+</div>"""),
+    ("profile", "Profile page content", """<div class="orca-vstack">
+  <div class="orca-person">
+    <span class="orca-avatar" aria-hidden="true">AL</span>
+    <span class="orca-person__text">
+      <span class="orca-person__name">Ada Lovelace</span>
+      <span class="orca-person__role">Site manager, North building</span>
+    </span>
+    <a class="orca-icon-button" href="#" aria-label="Email Ada Lovelace">{% icon "mail" %}</a>
+  </div>
+  <div class="orca-tabs">
+    <div class="orca-tabs__list" role="tablist" aria-label="Profile" data-orca-tabs>
+      <button class="orca-tab" role="tab" type="button" id="usage-pt-1" aria-controls="usage-pp-1" aria-selected="true">Details</button>
+      <button class="orca-tab" role="tab" type="button" id="usage-pt-2" aria-controls="usage-pp-2" aria-selected="false">Activity</button>
+    </div>
+    <div class="orca-tabs__panel" role="tabpanel" id="usage-pp-1" aria-labelledby="usage-pt-1" tabindex="0">
+      <dl class="orca-kv" style="max-width: 30rem">
+        <div><dt>Email</dt><dd>ada@acme.com</dd></div>
+        <div><dt>Role</dt><dd>Site manager</dd></div>
+        <div><dt>Time zone</dt><dd>Europe/London</dd></div>
+        <div><dt>Phone</dt><dd class="orca-muted">Not set</dd></div>
+      </dl>
+    </div>
+    <div class="orca-tabs__panel" role="tabpanel" id="usage-pp-2" aria-labelledby="usage-pt-2" tabindex="0" hidden>
+      <p class="orca-p">Signed in 2 hours ago from London.</p>
+    </div>
+  </div>
+</div>"""),
+    ("javascript", "A toast and a copy button", """<div class="orca-row">
+  <button class="orca-button" type="button" data-orca-toast="Video saved">Show a toast</button>
+  <code class="orca-code" id="usage-key">orca_3f9a2c</code>
+  <button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-key"><span data-orca-copy-label>Copy key</span></button>
+</div>"""),
+]
 
 
 def render_snippet(html: str) -> str:
@@ -175,6 +222,9 @@ def guide(request, slug):
                                for lvl in registry.RELEASED_LEVELS])
     if slug == "tooling":
         extra.update(stats=_stats())
+    if slug == "usage":
+        extra.update(stats=_stats(), examples={k: {"title": t, "html": format_example(h), "rendered": mark_safe(render_snippet(h))}
+                                               for k, t, h in USAGE_EXAMPLES})
     index = [s for s, _, _ in GUIDE].index(slug)
     extra["prev"] = GUIDE[index - 1] if index > 0 else None
     extra["next"] = GUIDE[index + 1] if index + 1 < len(GUIDE) else None
@@ -219,6 +269,22 @@ def icon_list(request):
     _guard()
     items = [(name, mark_safe(icons.svg(name, size="m"))) for name in icons.names()]
     return render(request, "orca/docs/icons.html", _ctx("icons", title="Icons", kicker="Reference", items=items, aliases=sorted(icons.ALIASES.items())))
+
+
+def javascript(request):
+    """The reference of orca.js: every data attribute, the window.ORCA functions and the events, with the elements that use each."""
+    _guard()
+    examples = [(el, " ".join(h for _, h in el.example_list())) for el in registry.all_elements()]
+
+    def seen_in(attr: str) -> list:
+        return [el for el, html in examples if attr in html][:3]
+
+    groups = [{"group": g, "hooks": [{"hook": h, "name": h.attr.split("=")[0], "seen_in": seen_in(h.attr.split("=")[0])} for h in g.hooks]}
+              for g in js_reference.GROUPS]
+    return render(request, "orca/docs/javascript.html", _ctx(
+        "javascript", title="JavaScript", kicker="Reference", groups=groups, api=js_reference.API, events=js_reference.EVENTS,
+        hook_count=len(js_reference.attributes()),
+    ))
 
 
 def catalogue_json(request):
