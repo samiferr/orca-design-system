@@ -10,7 +10,7 @@ Sections stacked with one spacing step between them, in tight and loose variants
 
 Built from: `panel`
 
-Composition: Sections stacked with one spacing step between them, in tight and loose variants. Vertical stack is a simple component composed of 1 simple component: Panel. Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+Composition: Sections stacked with one spacing step between them, in tight and loose variants. Vertical stack is a simple component composed of 1 simple component: Panel. Panel comes one or more times (1..*). Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -30,10 +30,14 @@ classDiagram
   class n4["Button"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
   n1 *-- "1" n2
   n2 *-- "1" n3
-  n2 *-- "1" n4
+  n2 *-- "0..*" n4
+  n2 *-- "0..1" n5
 ```
 
 ### General description
@@ -71,12 +75,24 @@ A layout that places sections one under another with even gaps between them.
 ```django
 <div class="orca-vstack">
   <section class="orca-panel" aria-label="Section one">
-    <p class="orca-panel-title">Section one</p>
-    <div class="orca-skeleton orca-skeleton--text"></div>
+    <div class="orca-panel-header">
+      <div class="orca-panel-header__text">
+        <h2 class="orca-panel-title">Section one</h2>
+      </div>
+    </div>
+    <div class="orca-panel__body">
+      <div class="orca-skeleton orca-skeleton--text"></div>
+    </div>
   </section>
   <section class="orca-panel" aria-label="Section two">
-    <p class="orca-panel-title">Section two</p>
-    <div class="orca-skeleton orca-skeleton--text"></div>
+    <div class="orca-panel-header">
+      <div class="orca-panel-header__text">
+        <h2 class="orca-panel-title">Section two</h2>
+      </div>
+    </div>
+    <div class="orca-panel__body">
+      <div class="orca-skeleton orca-skeleton--text"></div>
+    </div>
   </section>
 </div>
 ```
@@ -95,9 +111,9 @@ A layout that places sections one under another with even gaps between them.
 
 Stat cards in equal columns that wrap, each at least 12rem wide.
 
-Built from: `kpi-grid`
+Built from: `stat-card`
 
-Composition: Stat cards in equal columns that wrap, each at least 12rem wide. Stat grid is a simple component composed of 1 simple component: KPI grid. KPI grid is itself composed of Stat card. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+Composition: Stat cards in equal columns that wrap, each at least 12rem wide. Stat grid is a simple component composed of 1 simple component: Stat card. Stat card comes one or more times (1..*). Stat card is itself composed of Stat label, Delta (up, down, flat), Icon and Stat value. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -105,26 +121,26 @@ classDiagram
   class n0["Stat grid"] {
     <<simple component>>
   }
-  class n1["KPI grid"] {
+  class n1["Stat card"] {
     <<simple component>>
   }
-  class n2["Stat card"] {
-    <<simple component>>
-  }
-  class n3["Stat label"] {
+  class n2["Stat label"] {
     <<primitive>>
   }
-  class n4["Delta (up, down, flat)"] {
+  class n3["Delta (up, down, flat)"] {
     <<primitive>>
   }
-  class n5["Icon"] {
+  class n4["Icon"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  class n5["Stat value"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
   n1 *-- "1" n2
-  n2 *-- "1" n3
-  n2 *-- "1" n4
-  n2 *-- "1" n5
+  n1 *-- "0..1" n3
+  n1 *-- "1..*" n4
+  n1 *-- "1" n5
 ```
 
 ### General description
@@ -207,7 +223,7 @@ Cards in as many equal columns as fit, at least 15rem wide.
 
 Built from: `card-grid`
 
-Composition: Cards in as many equal columns as fit, at least 15rem wide. Card grid is a simple component composed of 1 simple component: Card grid. Card grid is itself composed of Linked card and Person block. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+Composition: Cards in as many equal columns as fit, at least 15rem wide. Card grid is a simple component composed of 1 simple component: Card grid. Card grid is itself composed of Card. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -218,35 +234,23 @@ classDiagram
   class n1["Card grid"] {
     <<simple component>>
   }
-  class n2["Linked card"] {
+  class n2["Card"] {
     <<simple component>>
   }
-  class n3["Card"] {
-    <<simple component>>
-  }
-  class n4["Card kicker"] {
+  class n3["Card kicker"] {
     <<primitive>>
   }
-  class n5["Card title"] {
+  class n4["Card title"] {
     <<primitive>>
   }
-  class n6["Card meta"] {
-    <<primitive>>
-  }
-  class n7["Person block"] {
-    <<simple component>>
-  }
-  class n8["Avatar"] {
+  class n5["Card meta"] {
     <<primitive>>
   }
   n0 *-- "1" n1
   n1 *-- "1" n2
-  n2 *-- "1" n3
-  n3 *-- "1" n4
-  n3 *-- "1" n5
-  n3 *-- "1" n6
-  n1 *-- "1" n7
-  n7 *-- "1" n8
+  n2 *-- "0..1" n3
+  n2 *-- "1" n4
+  n2 *-- "0..1" n5
 ```
 
 ### General description
@@ -330,7 +334,7 @@ Two equal columns from 1036px, one column below.
 
 Built from: `panel`
 
-Composition: Two equal columns from 1036px, one column below. Two-column grid is a simple component composed of 1 simple component: Panel. Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+Composition: Two equal columns from 1036px, one column below. Two-column grid is a simple component composed of 1 simple component: Panel. Panel comes one or more times (1..*). Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -350,10 +354,14 @@ classDiagram
   class n4["Button"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
   n1 *-- "1" n2
   n2 *-- "1" n3
-  n2 *-- "1" n4
+  n2 *-- "0..*" n4
+  n2 *-- "0..1" n5
 ```
 
 ### General description
@@ -391,12 +399,24 @@ A layout with two equal columns that stack into one on narrow screens.
 ```django
 <div class="orca-two-col">
   <section class="orca-panel" aria-label="Left">
-    <p class="orca-panel-title">Left</p>
-    <div class="orca-skeleton orca-skeleton--text"></div>
+    <div class="orca-panel-header">
+      <div class="orca-panel-header__text">
+        <h2 class="orca-panel-title">Left</h2>
+      </div>
+    </div>
+    <div class="orca-panel__body">
+      <div class="orca-skeleton orca-skeleton--text"></div>
+    </div>
   </section>
   <section class="orca-panel" aria-label="Right">
-    <p class="orca-panel-title">Right</p>
-    <div class="orca-skeleton orca-skeleton--text"></div>
+    <div class="orca-panel-header">
+      <div class="orca-panel-header__text">
+        <h2 class="orca-panel-title">Right</h2>
+      </div>
+    </div>
+    <div class="orca-panel__body">
+      <div class="orca-skeleton orca-skeleton--text"></div>
+    </div>
   </section>
 </div>
 ```
@@ -417,7 +437,7 @@ A main column and a 20rem aside (at the end by default; start and wider variants
 
 Built from: `panel`
 
-Composition: A main column and a 20rem aside (at the end by default; start and wider variants) that drops below on narrow screens. Split (main + aside) is a simple component composed of 1 simple component: Panel. Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+Composition: A main column and a 20rem aside (at the end by default; start and wider variants) that drops below on narrow screens. Split (main + aside) is a simple component composed of 1 simple component: Panel. Panel comes one or more times (1..*). Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -437,10 +457,14 @@ classDiagram
   class n4["Button"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
   n1 *-- "1" n2
   n2 *-- "1" n3
-  n2 *-- "1" n4
+  n2 *-- "0..*" n4
+  n2 *-- "0..1" n5
 ```
 
 ### General description
@@ -478,13 +502,25 @@ A page layout with a wide main column and a narrower side column beside it. The 
 ```django
 <div class="orca-split">
   <section class="orca-panel" aria-label="Main">
-    <p class="orca-panel-title">Main</p>
-    <div class="orca-skeleton orca-skeleton--text"></div>
+    <div class="orca-panel-header">
+      <div class="orca-panel-header__text">
+        <h2 class="orca-panel-title">Main</h2>
+      </div>
+    </div>
+    <div class="orca-panel__body">
+      <div class="orca-skeleton orca-skeleton--text"></div>
+    </div>
   </section>
   <aside>
     <section class="orca-panel" aria-label="Aside">
-      <p class="orca-panel-title">Aside</p>
-      <div class="orca-skeleton orca-skeleton--text"></div>
+      <div class="orca-panel-header">
+        <div class="orca-panel-header__text">
+          <h2 class="orca-panel-title">Aside</h2>
+        </div>
+      </div>
+      <div class="orca-panel__body">
+        <div class="orca-skeleton orca-skeleton--text"></div>
+      </div>
     </section>
   </aside>
 </div>
@@ -504,9 +540,9 @@ A page layout with a wide main column and a narrower side column beside it. The 
 
 The live picture in two thirds, details and actions in one third; the picture stays in view as the details scroll.
 
-Built from: `captioned-media`, `panel`
+Built from: `aspect-ratio`, `panel`
 
-Composition: The live picture in two thirds, details and actions in one third; the picture stays in view as the details scroll. Media split is a simple component composed of 2 simple components: Captioned media and Panel. Captioned media is itself composed of Aspect-ratio frame and Snapshot image. Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+Composition: The live picture in two thirds, details and actions in one third; the picture stays in view as the details scroll. Media split is a simple component composed of 2 parts: Aspect-ratio utilities and Panel. Panel comes one or more times (1..*); every other part is there exactly once (1). Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -514,34 +550,30 @@ classDiagram
   class n0["Media split"] {
     <<simple component>>
   }
-  class n1["Captioned media"] {
-    <<simple component>>
-  }
-  class n2["Aspect-ratio frame"] {
+  class n1["Aspect-ratio utilities"] {
     <<primitive>>
   }
-  class n3["Snapshot image"] {
-    <<primitive>>
-  }
-  class n4["Panel"] {
+  class n2["Panel"] {
     <<simple component>>
   }
-  class n5["Panel header"] {
+  class n3["Panel header"] {
     <<simple component>>
   }
-  class n6["Panel title"] {
+  class n4["Panel title"] {
     <<primitive>>
   }
-  class n7["Button"] {
+  class n5["Button"] {
+    <<primitive>>
+  }
+  class n6["Icon"] {
     <<primitive>>
   }
   n0 *-- "1" n1
-  n1 *-- "1" n2
-  n1 *-- "1" n3
-  n0 *-- "1" n4
-  n4 *-- "1" n5
-  n5 *-- "1" n6
-  n5 *-- "1" n7
+  n0 *-- "1..*" n2
+  n2 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "0..*" n5
+  n3 *-- "0..1" n6
 ```
 
 ### General description
@@ -583,12 +615,24 @@ A layout that shows a large picture or video beside its details and controls. Th
   </div>
   <div class="orca-media-split__side">
     <section class="orca-panel" aria-label="Status">
-      <p class="orca-panel-title">Status</p>
-      <div class="orca-skeleton orca-skeleton--text"></div>
+      <div class="orca-panel-header">
+        <div class="orca-panel-header__text">
+          <h2 class="orca-panel-title">Status</h2>
+        </div>
+      </div>
+      <div class="orca-panel__body">
+        <div class="orca-skeleton orca-skeleton--text"></div>
+      </div>
     </section>
     <section class="orca-panel" aria-label="Settings">
-      <p class="orca-panel-title">Settings</p>
-      <div class="orca-skeleton orca-skeleton--text"></div>
+      <div class="orca-panel-header">
+        <div class="orca-panel-header__text">
+          <h2 class="orca-panel-title">Settings</h2>
+        </div>
+      </div>
+      <div class="orca-panel__body">
+        <div class="orca-skeleton orca-skeleton--text"></div>
+      </div>
     </section>
   </div>
 </div>
@@ -608,9 +652,9 @@ A layout that shows a large picture or video beside its details and controls. Th
 
 Short fields side by side in as many 16rem columns as fit; long fields span the full width.
 
-Built from: `form-section`
+Built from: `form-field`
 
-Composition: Short fields side by side in as many 16rem columns as fit; long fields span the full width. Form grid is a simple component composed of 1 simple component: Form section. Form section is itself composed of Form field and Section heading. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 10 distinct primitives.
+Composition: Short fields side by side in as many 16rem columns as fit; long fields span the full width. Form grid is a simple component composed of 1 simple component: Form field. Form field comes one or more times (1..*). Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 8 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -618,58 +662,42 @@ classDiagram
   class n0["Form grid"] {
     <<simple component>>
   }
-  class n1["Form section"] {
+  class n1["Form field"] {
     <<simple component>>
   }
-  class n2["Form field"] {
-    <<simple component>>
-  }
-  class n3["Label"] {
+  class n2["Label"] {
     <<primitive>>
   }
-  class n4["Required marker"] {
+  class n3["Required marker"] {
     <<primitive>>
   }
-  class n5["Help text"] {
+  class n4["Help text"] {
     <<primitive>>
   }
-  class n6["Error text"] {
+  class n5["Error text"] {
     <<primitive>>
   }
-  class n7["Text input"] {
+  class n6["Text input"] {
     <<primitive>>
   }
-  class n8["Select (native)"] {
+  class n7["Select (native)"] {
     <<primitive>>
   }
-  class n9["Textarea"] {
+  class n8["Textarea"] {
     <<primitive>>
   }
-  class n10["Colour input"] {
+  class n9["Icon"] {
     <<primitive>>
   }
-  class n11["Section heading"] {
-    <<simple component>>
-  }
-  class n12["Section title"] {
-    <<primitive>>
-  }
-  class n13["Paragraph"] {
-    <<primitive>>
-  }
-  n0 *-- "1" n1
+  n0 *-- "1..*" n1
   n1 *-- "1" n2
-  n2 *-- "1" n3
-  n2 *-- "1" n4
-  n2 *-- "1" n5
-  n2 *-- "1" n6
-  n2 *-- "1" n7
-  n2 *-- "1" n8
-  n2 *-- "1" n9
-  n2 *-- "1" n10
-  n1 *-- "1" n11
-  n11 *-- "1" n12
-  n11 *-- "1" n13
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..1" n5
+  n1 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n1 *-- "0..1" n8
+  n1 *-- "0..1" n9
 ```
 
 ### General description
@@ -741,7 +769,7 @@ One column of fields at most 36rem wide.
 
 Built from: `form-stack`
 
-Composition: One column of fields at most 36rem wide. Narrow form is a simple component composed of 1 simple component: Form stack. Form stack is itself composed of Form field and Form actions. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 9 distinct primitives.
+Composition: One column of fields at most 36rem wide. Narrow form is a simple component composed of 1 simple component: Form stack. Form stack is itself composed of Form field. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 8 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -776,27 +804,19 @@ classDiagram
   class n9["Textarea"] {
     <<primitive>>
   }
-  class n10["Colour input"] {
-    <<primitive>>
-  }
-  class n11["Form actions"] {
-    <<simple component>>
-  }
-  class n12["Button"] {
+  class n10["Icon"] {
     <<primitive>>
   }
   n0 *-- "1" n1
-  n1 *-- "1" n2
+  n1 *-- "1..*" n2
   n2 *-- "1" n3
-  n2 *-- "1" n4
-  n2 *-- "1" n5
-  n2 *-- "1" n6
-  n2 *-- "1" n7
-  n2 *-- "1" n8
-  n2 *-- "1" n9
-  n2 *-- "1" n10
-  n1 *-- "1" n11
-  n11 *-- "1" n12
+  n2 *-- "0..1" n4
+  n2 *-- "0..1" n5
+  n2 *-- "0..1" n6
+  n2 *-- "0..1" n7
+  n2 *-- "0..1" n8
+  n2 *-- "0..1" n9
+  n2 *-- "0..1" n10
 ```
 
 ### General description

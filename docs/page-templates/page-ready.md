@@ -8,9 +8,9 @@ Complete pages for Django's class-based views: list, detail, form, confirm, pare
 
 A ListView page: title and Add button, optional filter panel, list header with count and search, a table that becomes cards on phones, pagination and empty states.
 
-Built from: `app-shell`, `list-header`, `data-table`, `filter-drawer`, `no-results`
+Built from: `app-shell`, `list-header`, `data-table`, `filter-drawer`, `no-results`, `form-field`, `pagination`, `vertical-stack`
 
-Composition: A ListView page: title and Add button, optional filter panel, list header with count and search, a table that becomes cards on phones, pagination and empty states. Generic list template is a page template composed of 5 components: App shell, List header, Data table, Filter drawer and No results. Select a component to open its own composition.
+Composition: A ListView page: title and Add button, optional filter panel, list header with count and search, a table that becomes cards on phones, pagination and empty states. Generic list template is a page template composed of 8 components: App shell, List header, Data table, Filter drawer, No results, Form field, Pagination and Vertical stack. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -33,11 +33,23 @@ classDiagram
   class n5["No results"] {
     <<simple component>>
   }
+  class n6["Form field"] {
+    <<simple component>>
+  }
+  class n7["Pagination"] {
+    <<simple component>>
+  }
+  class n8["Vertical stack"] {
+    <<simple component>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
   n0 *-- "1" n3
   n0 *-- "1" n4
   n0 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n0 *-- "1" n8
 ```
 
 ### General description
@@ -256,9 +268,9 @@ class VideoList(OrcaPageMixin, ListView):
 
 A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list.
 
-Built from: `app-shell`, `detail-panel`
+Built from: `app-shell`, `detail-panel`, `vertical-stack`, `paragraph`
 
-Composition: A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list. Generic detail template is a page template composed of 2 components: App shell and Detail panel. Select a component to open its own composition.
+Composition: A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list. Generic detail template is a page template composed of 4 components: App shell, Detail panel, Vertical stack and Paragraph. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -272,8 +284,16 @@ classDiagram
   class n2["Detail panel"] {
     <<complex component>>
   }
+  class n3["Vertical stack"] {
+    <<simple component>>
+  }
+  class n4["Paragraph"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -437,9 +457,9 @@ urlpatterns = [
 
 A person's profile page: name and role as the title, avatar and contact details at the side, and tabs for their details and recent activity. Edit profile sits in the page actions.
 
-Built from: `app-shell`, `key-value-list`, `tab-bar`, `timeline-item`
+Built from: `app-shell`, `key-value-list`, `tab-bar`, `timeline-item`, `split-layout`, `vertical-stack`
 
-Composition: A person's profile page: name and role as the title, avatar and contact details at the side, and tabs for their details and recent activity. Edit profile sits in the page actions. User profile template is a page template composed of 4 components: App shell, Key/value list, Tab bar and Timeline item. Select a component to open its own composition.
+Composition: A person's profile page: name and role as the title, avatar and contact details at the side, and tabs for their details and recent activity. Edit profile sits in the page actions. User profile template is a page template composed of 6 components: App shell, Key/value list, Tab bar, Timeline item, Split (main + aside) and Vertical stack. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -459,10 +479,18 @@ classDiagram
   class n4["Timeline item"] {
     <<simple component>>
   }
+  class n5["Split (main + aside)"] {
+    <<simple component>>
+  }
+  class n6["Vertical stack"] {
+    <<simple component>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
   n0 *-- "1" n3
   n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
 ```
 
 ### General description
@@ -601,9 +629,9 @@ urlpatterns = [
 
 A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel.
 
-Built from: `app-shell`, `narrow-form`
+Built from: `app-shell`, `narrow-form`, `checkbox`, `form-actions`
 
-Composition: A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel. Generic form template is a page template composed of 2 components: App shell and Narrow form. Select a component to open its own composition.
+Composition: A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel. Generic form template is a page template composed of 4 components: App shell, Narrow form, Checkbox and Form actions. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -617,8 +645,16 @@ classDiagram
   class n2["Narrow form"] {
     <<simple component>>
   }
+  class n3["Checkbox"] {
+    <<primitive>>
+  }
+  class n4["Form actions"] {
+    <<simple component>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -775,9 +811,9 @@ urlpatterns = [
 
 A DeleteView confirmation: what will be deleted, what is kept, a danger button and Cancel; or, if other records still use it, why it cannot be deleted yet.
 
-Built from: `app-shell`, `confirm-action-panel`, `delete-blocked-notice`
+Built from: `app-shell`, `confirm-action-panel`, `delete-blocked-notice`, `narrow-form`
 
-Composition: A DeleteView confirmation: what will be deleted, what is kept, a danger button and Cancel; or, if other records still use it, why it cannot be deleted yet. Generic confirm (delete) template is a page template composed of 3 components: App shell, Confirm action panel and Delete-blocked notice. Select a component to open its own composition.
+Composition: A DeleteView confirmation: what will be deleted, what is kept, a danger button and Cancel; or, if other records still use it, why it cannot be deleted yet. Generic confirm (delete) template is a page template composed of 4 components: App shell, Confirm action panel, Delete-blocked notice and Narrow form. Confirm action panel and Delete-blocked notice are optional (0..1); every other part is there exactly once (1). Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -789,14 +825,18 @@ classDiagram
     <<page template>>
   }
   class n2["Confirm action panel"] {
-    <<complex component>>
+    <<simple component>>
   }
   class n3["Delete-blocked notice"] {
     <<simple component>>
   }
+  class n4["Narrow form"] {
+    <<simple component>>
+  }
   n0 *-- "1" n1
-  n0 *-- "1" n2
-  n0 *-- "1" n3
+  n0 *-- "0..1" n2
+  n0 *-- "0..1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -953,9 +993,9 @@ urlpatterns = [
 
 A confirmation page for a consequential action other than delete: archive, send, disable, run.
 
-Built from: `app-shell`, `confirm-action-panel`
+Built from: `app-shell`, `confirm-action-panel`, `narrow-form`
 
-Composition: A confirmation page for a consequential action other than delete: archive, send, disable, run. Generic confirm-action template is a page template composed of 2 components: App shell and Confirm action panel. Select a component to open its own composition.
+Composition: A confirmation page for a consequential action other than delete: archive, send, disable, run. Generic confirm-action template is a page template composed of 3 components: App shell, Confirm action panel and Narrow form. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -967,10 +1007,14 @@ classDiagram
     <<page template>>
   }
   class n2["Confirm action panel"] {
-    <<complex component>>
+    <<simple component>>
+  }
+  class n3["Narrow form"] {
+    <<simple component>>
   }
   n0 *-- "1" n1
   n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -1076,9 +1120,9 @@ class ArchiveAlbum(FormView):
 
 The frame shared by a parent record's pages: title and actions, optional summary stats, and tabs for the overview and each child list.
 
-Built from: `parent-child-tabs`
+Built from: `app-shell`, `parent-child-tabs`
 
-Composition: The frame shared by a parent record's pages: title and actions, optional summary stats, and tabs for the overview and each child list. Parent base template is a page template composed of 1 component: Parent record with child tabs. Select a component to open its own composition.
+Composition: The frame shared by a parent record's pages: title and actions, optional summary stats, and tabs for the overview and each child list. Parent base template is a page template composed of 2 components: App shell and Parent record with child tabs. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1086,10 +1130,14 @@ classDiagram
   class n0["Parent base template"] {
     <<page template>>
   }
-  class n1["Parent record with child tabs"] {
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Parent record with child tabs"] {
     <<simple component>>
   }
   n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1145,11 +1193,9 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 ```django
 {% extends "orca/generic/parent_base.html" %}
 {% block child_content %}
-  <section class="orca-panel" aria-label="Tab content">
-    <div class="orca-skeleton orca-skeleton--title" style="max-width: 14rem"></div>
-    <div class="orca-skeleton orca-skeleton--text"></div>
-    <div class="orca-skeleton orca-skeleton--text" style="max-width: 60%"></div>
-  </section>
+  <div style="display: grid; place-items: center; min-height: 12rem; padding: var(--orca-space-24); border: 2px dashed var(--orca-border-strong); color: var(--orca-text-muted); font: var(--orca-type-body); text-align: center">
+    <p style="margin: 0">Tab content: fill the <code>child_content</code> block.</p>
+  </div>
 {% endblock %}
 ```
 
@@ -1221,9 +1267,9 @@ class AlbumVideos(AlbumTabs, ListView):
 
 The parent's Overview tab: its fields as a key–value list, with room for more overview panels.
 
-Built from: `parent-base`, `detail-panel`
+Built from: `parent-base`, `detail-panel`, `vertical-stack`
 
-Composition: The parent's Overview tab: its fields as a key–value list, with room for more overview panels. Parent detail template is a page template composed of 2 components: Parent base template and Detail panel. Select a component to open its own composition.
+Composition: The parent's Overview tab: its fields as a key–value list, with room for more overview panels. Parent detail template is a page template composed of 3 components: Parent base template, Detail panel and Vertical stack. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1237,8 +1283,12 @@ classDiagram
   class n2["Detail panel"] {
     <<complex component>>
   }
+  class n3["Vertical stack"] {
+    <<simple component>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -1361,9 +1411,9 @@ class AlbumVideos(AlbumTabs, ListView):
 
 A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent.
 
-Built from: `parent-base`, `child-list-tab`
+Built from: `parent-base`, `child-list-tab`, `pagination`, `vertical-stack`, `data-table`
 
-Composition: A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent. Parent-child list template is a page template composed of 2 components: Parent base template and Child list tab. Select a component to open its own composition.
+Composition: A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent. Parent-child list template is a page template composed of 5 components: Parent base template, Child list tab, Pagination, Vertical stack and Data table. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1375,10 +1425,22 @@ classDiagram
     <<page template>>
   }
   class n2["Child list tab"] {
+    <<simple component>>
+  }
+  class n3["Pagination"] {
+    <<simple component>>
+  }
+  class n4["Vertical stack"] {
+    <<simple component>>
+  }
+  class n5["Data table"] {
     <<complex component>>
   }
   n0 *-- "1" n1
   n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description
@@ -1503,9 +1565,9 @@ class AlbumVideos(AlbumTabs, ListView):
 
 One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields.
 
-Built from: `parent-base`, `top-actions-header`, `detail-panel`
+Built from: `parent-base`, `top-actions-header`, `detail-panel`, `vertical-stack`
 
-Composition: One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields. Parent-child detail template is a page template composed of 3 components: Parent base template, Top actions header and Detail panel. Select a component to open its own composition.
+Composition: One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields. Parent-child detail template is a page template composed of 4 components: Parent base template, Top actions header, Detail panel and Vertical stack. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1522,9 +1584,13 @@ classDiagram
   class n3["Detail panel"] {
     <<complex component>>
   }
+  class n4["Vertical stack"] {
+    <<simple component>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
   n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -1648,9 +1714,9 @@ class AlbumVideos(AlbumTabs, ListView):
 
 Create or edit a child inside its parent's tab, with a heading that names the parent.
 
-Built from: `parent-base`, `form-stack`
+Built from: `parent-base`, `checkbox`, `section-title`, `narrow-form`, `form-actions`
 
-Composition: Create or edit a child inside its parent's tab, with a heading that names the parent. Parent-child form template is a page template composed of 2 components: Parent base template and Form stack. Select a component to open its own composition.
+Composition: Create or edit a child inside its parent's tab, with a heading that names the parent. Parent-child form template is a page template composed of 5 components: Parent base template, Checkbox, Section title, Narrow form and Form actions. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1661,11 +1727,23 @@ classDiagram
   class n1["Parent base template"] {
     <<page template>>
   }
-  class n2["Form stack"] {
+  class n2["Checkbox"] {
+    <<primitive>>
+  }
+  class n3["Section title"] {
+    <<primitive>>
+  }
+  class n4["Narrow form"] {
+    <<simple component>>
+  }
+  class n5["Form actions"] {
     <<simple component>>
   }
   n0 *-- "1" n1
   n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description
@@ -1789,9 +1867,9 @@ class AlbumVideos(AlbumTabs, ListView):
 
 Confirm removing a child from its parent, or explain what blocks it.
 
-Built from: `parent-base`, `confirm-action-panel`, `delete-blocked-notice`
+Built from: `parent-base`, `confirm-action-panel`, `delete-blocked-notice`, `narrow-form`
 
-Composition: Confirm removing a child from its parent, or explain what blocks it. Parent-child confirm template is a page template composed of 3 components: Parent base template, Confirm action panel and Delete-blocked notice. Select a component to open its own composition.
+Composition: Confirm removing a child from its parent, or explain what blocks it. Parent-child confirm template is a page template composed of 4 components: Parent base template, Confirm action panel, Delete-blocked notice and Narrow form. Confirm action panel and Delete-blocked notice are optional (0..1); every other part is there exactly once (1). Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1803,14 +1881,18 @@ classDiagram
     <<page template>>
   }
   class n2["Confirm action panel"] {
-    <<complex component>>
+    <<simple component>>
   }
   class n3["Delete-blocked notice"] {
     <<simple component>>
   }
+  class n4["Narrow form"] {
+    <<simple component>>
+  }
   n0 *-- "1" n1
-  n0 *-- "1" n2
-  n0 *-- "1" n3
+  n0 *-- "0..1" n2
+  n0 *-- "0..1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description

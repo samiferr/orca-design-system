@@ -94,7 +94,7 @@
   </section>{% endif %}
   {% if composition %}<section class="orca-panel" aria-labelledby="comp-h">
     <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="comp-h">Composition</h2>
-      <p class="orca-panel-header__desc">A UML 2 class diagram. Each line with a filled diamond is a composition: the class at the diamond is made of the class at the other end, <code class="orca-code">1</code> of each. Select a class to open it.</p></div></div>
+      <p class="orca-panel-header__desc">A UML 2 class diagram. Each line with a filled diamond is a composition: the class at the diamond is made of the class at the other end. The number by the part says how many the examples show: <code class="orca-code">1</code> exactly one, <code class="orca-code">0..1</code> optional, <code class="orca-code">1..*</code> one or more, <code class="orca-code">0..*</code> any number. Select a class to open it.</p></div></div>
     <div class="orca-panel__body orca-vstack orca-vstack--tight">
       <p class="orca-p">{{ composition_text }}</p>
       <div class="orca-scroll" tabindex="0" role="region" aria-label="Composition diagram of {{ el.name }}">{{ composition }}</div>

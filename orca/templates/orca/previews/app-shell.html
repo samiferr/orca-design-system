@@ -1,6 +1,3 @@
 {% extends "orca/layouts/app.html" %}{% load orca %}
 {% block page_actions %}<button class="orca-button" type="button">Secondary action</button><a class="orca-button orca-button--primary orca-create" href="#">{% icon "plus" %}Main action</a>{% endblock %}
-{% block content %}<div class="orca-vstack">
-  <section class="orca-panel" aria-label="Section"><div class="orca-skeleton orca-skeleton--title" style="max-width: 16rem"></div><div class="orca-skeleton orca-skeleton--text"></div><div class="orca-skeleton orca-skeleton--text" style="max-width: 70%"></div></section>
-  <div class="orca-two-col"><section class="orca-panel" aria-label="Section"><div class="orca-skeleton orca-aspect-16x9"></div></section><section class="orca-panel" aria-label="Section"><div class="orca-skeleton orca-aspect-16x9"></div></section></div>
-</div>{% endblock %}
+{% block content %}<div style="display: grid; place-items: center; min-height: 20rem; padding: var(--orca-space-24); border: 2px dashed var(--orca-border-strong); color: var(--orca-text-muted); font: var(--orca-type-body); text-align: center"><p style="margin: 0">Page content: fill the <code>content</code> block.</p></div>{% endblock %}

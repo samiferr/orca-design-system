@@ -8,24 +8,6 @@ C = category(
 )
 
 add(Component(
-    "primary-navigation", "Primary navigation", C,
-    "Top-bar links to the product's main sections.",
-    why="A short, always-visible set of sections in the familiar top position lets people know where they are and where they can go (Jakob's law); the 3px bar marks the current section without colour alone (C03).",
-    when=["Products with 2 to about 6 top-level sections."],
-    avoid=["More sections: use the sidebar."],
-    how=["`<nav aria-label=\"Main\"><ul class=\"orca-topnav\">` with links; the current link gets `aria-current=\"page\"` (or `\"true\"` for a section).",
-         "Use nouns people know ('Videos', 'Reports'). Icons are optional, never alone.",
-         "Below 1036px, move the links into the sidebar drawer (pattern level)."],
-    classes=[".orca-topnav"],
-    laws=["jakob", "C03", "hick"],
-    uses=["text-link"],
-    examples=[("Top-bar links", """<nav aria-label="Main"><ul class="orca-topnav" style="min-height: var(--orca-nav-height)">
-  <li><a href="#" aria-current="page">Dashboard</a></li><li><a href="#">Videos</a></li><li><a href="#">Reports</a></li><li><a href="#">Alerts</a></li>
-</ul></nav>""")],
-    guide=["Primary navigation"],
-))
-
-add(Component(
     "utility-navigation", "Utility navigation", C,
     "Help, notifications and the user chip at the end of the top bar.",
     why="Account and help live in the top-right corner of almost every product (Jakob's law); grouping them separates personal tools from sections (Miller's law).",
@@ -34,12 +16,19 @@ add(Component(
          "Use dense icon buttons on desktop; they grow to 44px on touch."],
     classes=[".orca-utility-nav"],
     laws=["jakob", "miller"],
-    uses=["icon-button", "count-badge", "avatar"],
+    uses=["icon-button", "count-badge", "user-chip"],
     related=["user-chip"],
     examples=[("Utility links", """<ul class="orca-utility-nav">
   <li><a class="orca-icon-button" href="#" aria-label="Help">{% icon "help" %}</a></li>
   <li><a class="orca-icon-button orca-has-count" href="#" aria-label="Notifications, 3 unread">{% icon "notifications" %}<span class="orca-count" aria-hidden="true">3</span></a></li>
-  <li><button class="orca-user-chip" type="button" aria-haspopup="menu" aria-expanded="false"><span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span><span class="orca-user-chip__text"><span class="orca-user-chip__name">Ada Lovelace</span><span class="orca-user-chip__role">Administrator</span></span></button></li>
+  <li><div class="orca-anchor">
+    <button class="orca-user-chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="un-menu" data-orca-menu><span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span><span class="orca-user-chip__text"><span class="orca-user-chip__name">Ada Lovelace</span><span class="orca-user-chip__role">Administrator</span></span>{% icon "chevron-down" size="xs" %}</button>
+    <ul class="orca-popover orca-popover--end" role="menu" id="un-menu" hidden>
+      <li role="none"><a class="orca-menu__item" role="menuitem" href="#">{% icon "user" %}Profile</a></li>
+      <li role="separator" class="orca-menu__separator"></li>
+      <li role="none"><a class="orca-menu__item" role="menuitem" href="#">{% icon "log-out" %}Sign out</a></li>
+    </ul>
+  </div></li>
 </ul>""")],
     guide=["Utility navigation"],
 ))
@@ -75,9 +64,9 @@ add(Component(
          "On phones, show only the parent as a back link when space is short."],
     classes=[".orca-breadcrumbs"],
     laws=["jakob", "postel"],
-    uses=["text-link", "chevron-separator"],
+    uses=["text-link"],
     examples=[("Breadcrumbs", """<nav class="orca-breadcrumbs" aria-label="Breadcrumb"><ol>
-  <li><a href="#">Sites</a></li><li><a href="#">North building</a></li><li><span aria-current="page">Entrance A</span></li>
+  <li><a class="orca-link" href="#">Sites</a></li><li><a class="orca-link" href="#">North building</a></li><li><span aria-current="page">Entrance A</span></li>
 </ol></nav>""")],
     guide=["Breadcrumbs"],
 ))
@@ -115,7 +104,7 @@ add(Component(
     classes=[".orca-pagination-summary"],
     laws=["miller", "W11"],
     uses=["tabular-number"],
-    examples=[("Summary", """<p class="orca-pagination-summary">Showing 121–140 of 312 videos</p>""")],
+    examples=[("Summary", """<p class="orca-pagination-summary">Showing <span class="orca-num">121–140</span> of <span class="orca-num">312</span> videos</p>""")],
     guide=["Pagination summary"],
 ))
 
@@ -128,10 +117,14 @@ add(Component(
          "Disable previous on the first page and next on the last. Keep page sizes small so pages load fast."],
     classes=[".orca-table-pager", ".orca-table-pager__nav"],
     laws=["L14", "tesler", "doherty"],
-    uses=["select", "icon-button", "pagination-summary"],
+    uses=["select", "icon-button", "pagination-summary", "icon"],
     examples=[("Pager", """<div class="orca-table-pager" style="border: var(--orca-border-width) solid var(--orca-border)">
   <label>Rows per page <select class="orca-select orca-select--dense"><option>20</option><option selected>50</option><option>100</option></select></label>
-  <span class="orca-num">51–100 of 312</span>
+  <span class="orca-pagination-summary"><span class="orca-num">51–100</span> of <span class="orca-num">312</span></span>
+  <span class="orca-table-pager__nav"><a class="orca-icon-button orca-icon-button--dense" href="#" aria-label="Previous page">{% icon "chevron-left" %}</a><a class="orca-icon-button orca-icon-button--dense" href="#" aria-label="Next page">{% icon "chevron-right" %}</a></span>
+</div>"""),
+              ("Without page sizes", """<div class="orca-table-pager" style="border: var(--orca-border-width) solid var(--orca-border)">
+  <span class="orca-pagination-summary"><span class="orca-num">51–100</span> of <span class="orca-num">312</span></span>
   <span class="orca-table-pager__nav"><a class="orca-icon-button orca-icon-button--dense" href="#" aria-label="Previous page">{% icon "chevron-left" %}</a><a class="orca-icon-button orca-icon-button--dense" href="#" aria-label="Next page">{% icon "chevron-right" %}</a></span>
 </div>""")],
     guide=["Table pager"],
@@ -148,17 +141,18 @@ add(Component(
          "orca.js adds arrow keys, Home and End. On narrow screens the list scrolls sideways."],
     classes=[".orca-tabs", ".orca-tabs__list", ".orca-tab", ".orca-tabs__panel", ".orca-tabs--brand"],
     laws=["miller", "jakob"],
-    uses=["focus-ring", "count-badge", "text-link"],
+    uses=["count-badge"],
     examples=[("In-page tabs", """<div class="orca-tabs">
   <div class="orca-tabs__list" role="tablist" aria-label="Video" data-orca-tabs>
     <button class="orca-tab" role="tab" type="button" id="tb-1" aria-controls="tp-1" aria-selected="true">Overview</button>
-    <button class="orca-tab" role="tab" type="button" id="tb-2" aria-controls="tp-2" aria-selected="false">Zones</button>
+    <button class="orca-tab" role="tab" type="button" id="tb-2" aria-controls="tp-2" aria-selected="false">Zones<span class="orca-count orca-count--neutral">2</span></button>
     <button class="orca-tab" role="tab" type="button" id="tb-3" aria-controls="tp-3" aria-selected="false">Recordings</button>
   </div>
   <div class="orca-tabs__panel" role="tabpanel" id="tp-1" aria-labelledby="tb-1" tabindex="0"><p class="orca-p">Counting since 3 March. 12,480 people this week.</p></div>
   <div class="orca-tabs__panel" role="tabpanel" id="tp-2" aria-labelledby="tb-2" tabindex="0" hidden><p class="orca-p">2 zones: Door line, Staff area.</p></div>
   <div class="orca-tabs__panel" role="tabpanel" id="tp-3" aria-labelledby="tb-3" tabindex="0" hidden><p class="orca-p">No recordings in the last 24 hours.</p></div>
-</div>""")],
+</div>"""),
+              ("Tabs by page", """<nav class="orca-tabs__list" aria-label="North building"><a class="orca-tab" href="#" aria-current="page">Overview</a><a class="orca-tab" href="#">Videos</a><a class="orca-tab" href="#">Zones</a></nav>""")],
     guide=["Tab bar"], source="Tangerine",
     related=["child-tabs"],
 ))
@@ -212,7 +206,7 @@ add(Component(
          "Nest a second level of details without icons for sub-sections; avoid a third."],
     classes=[".orca-nav-tree"],
     laws=["miller", "S04"],
-    uses=["chevron", "count-badge"],
+    uses=["chevron", "count-badge", "icon"],
     examples=[("Tree", """<nav aria-label="Settings" style="max-width: 16rem"><ul class="orca-nav-tree">
   <li><details open><summary>{% icon "settings" %}Organisation<span class="orca-count orca-count--neutral">3</span><span class="orca-chevron">{% icon "chevron-down" size="xs" %}</span></summary>
     <ul><li><a href="#">Profile</a></li><li><a href="#" aria-current="page">Users</a></li><li><a href="#">Billing</a></li></ul></details></li>
@@ -231,7 +225,7 @@ add(Component(
          "Name the destination ('Back to videos'), not just 'Back'. Link to the real parent, not `history.back()`, so it works from a shared link."],
     classes=[".orca-back-link"],
     laws=["jakob", "B09", "W14"],
-    uses=["text-link", "icon"],
+    uses=["icon"],
     examples=[("Back link", """<a class="orca-back-link" href="#">{% icon "chevron-left" size="xs" %}Back to videos</a>""")],
     guide=["Back link"],
 ))
@@ -246,7 +240,7 @@ add(Component(
          "Remember the choice per user; default to cards on phones."],
     classes=[".orca-segmented", ".orca-segmented__item", ".orca-segmented--dense"],
     laws=["tesler", "R11"],
-    uses=["button", "icon"],
+    uses=["segmented-control", "icon"],
     examples=[("View toggle", """<nav class="orca-segmented orca-segmented--dense" aria-label="View">
   <a class="orca-segmented__item" href="#" aria-current="page">{% icon "grid" %}Cards</a>
   <a class="orca-segmented__item" href="#">{% icon "list" %}Table</a>
@@ -263,7 +257,7 @@ add(Component(
          "The panel is a separate pattern (settings panel) and can hold the theme toggle."],
     classes=[".orca-icon-button"],
     laws=["hick", "S04"],
-    uses=["icon-button"],
+    uses=["icon-button", "icon"],
     related=["theme-toggle"],
     examples=[("Settings toggle", """<button class="orca-icon-button orca-icon-button--outlined" type="button" aria-label="Display settings" aria-expanded="false" aria-controls="st-panel" data-orca-disclose>{% icon "sliders" %}</button>
 <div id="st-panel" hidden style="margin-top: var(--orca-space-8); padding: var(--orca-space-16); max-width: 22rem" class="orca-elevation-2">
@@ -283,7 +277,7 @@ add(Component(
          "Below 620px it floats at the bottom right (respecting safe areas). Add 5rem of bottom padding so it never covers the last row."],
     classes=[".orca-create"],
     laws=["fitts", "restorff", "B03"],
-    uses=["button", "fab"],
+    uses=["button", "icon"],
     examples=[("Create button", """<a class="orca-button orca-button--primary orca-create orca-create--static" href="#">{% icon "plus" %}Add video</a>""")],
     guide=["Create button (floating on phones)"],
 ))

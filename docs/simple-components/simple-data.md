@@ -6,11 +6,11 @@ Values and records: stat cards, key/value lists, lists, cards, timelines, steps,
 
 `id: stat-card` · level: simple components · source: Tangerine
 
-One measured value with its label, icon, change and comparison, optionally with a sparkline.
+One measured value with its label, icon, change and comparison.
 
-Built from: `stat-label`, `delta`, `icon`
+Built from: `stat-label`, `delta`, `icon`, `stat-value`
 
-Composition: One measured value with its label, icon, change and comparison, optionally with a sparkline. Stat card is a simple component composed of 3 primitives: Stat label, Delta (up, down, flat) and Icon. It is simple because HTML and CSS are enough to do its job.
+Composition: One measured value with its label, icon, change and comparison. Stat card is a simple component composed of 4 primitives: Stat label, Delta (up, down, flat), Icon and Stat value. Delta (up, down, flat) is optional (0..1); Icon comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -27,9 +27,13 @@ classDiagram
   class n3["Icon"] {
     <<primitive>>
   }
+  class n4["Stat value"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
-  n0 *-- "1" n2
-  n0 *-- "1" n3
+  n0 *-- "0..1" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -64,7 +68,7 @@ A small panel that shows one key number with a label and often a comparison, suc
 
 ### How to use
 
-- `<div class="orca-stat-card">` with `.orca-stat-card__head` (`<span class="orca-stat-card__icon" aria-hidden="true">{% icon "user" %}</span>` then `orca-stat-label`: the icon sits left of the label, muted, with no background), `orca-stat-value`, then `.orca-stat-card__foot` with a delta and the comparison period; optional `{% orca_sparkline values %}`.
+- `<div class="orca-stat-card">` with `.orca-stat-card__head` (`<span class="orca-stat-card__icon" aria-hidden="true">{% icon "user" %}</span>` then `orca-stat-label`: the icon sits left of the label, muted, with no background), `orca-stat-value`, then `.orca-stat-card__foot` with a delta and the comparison period. A trend line under the value is a sparkline, a complex component of its own (it needs orca.js).
 - The icon shows what is measured (people, time, videos, accuracy), never trend or status; it is decorative because the label says it. Use one icon per card, different on each card of a grid. In templates, pass `icon` with each stat.
 - Make the whole card a link (`<a class="orca-stat-card">`) when it leads to the detail.
 
@@ -87,7 +91,6 @@ A small panel that shows one key number with a label and often a comparison, suc
       </span>
       vs last Friday
     </div>
-    {% orca_sparkline "820,940,1200,1100,1480,1620,1540" "Visitors per hour today, rising" %}
   </div>
   <a class="orca-stat-card" href="#">
     <div class="orca-stat-card__head">
@@ -152,9 +155,9 @@ ctx["hourly"] = [per_hour.get(h, 0) for h in range(8, 20)]
 
 Properties of a record as label and value pairs.
 
-Built from: `muted-text`
+Built from: `muted-text`, `code-text`
 
-Composition: Properties of a record as label and value pairs. Key/value list is a simple component composed of 1 primitive: Muted text. It is simple because HTML and CSS are enough to do its job.
+Composition: Properties of a record as label and value pairs. Key/value list is a simple component composed of 2 primitives: Muted text and Code text. Muted text and Code text are optional (0..1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -165,7 +168,11 @@ classDiagram
   class n1["Muted text"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  class n2["Code text"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n0 *-- "0..1" n2
 ```
 
 ### General description
@@ -224,6 +231,21 @@ A list of labelled facts about one item, with each name paired with its value. I
 </dl>
 ```
 
+#### Example: All values set
+
+```django
+<dl class="orca-kv orca-kv--stacked" style="max-width: 16rem">
+  <div>
+    <dt>Owner</dt>
+    <dd>Ada Lovelace</dd>
+  </div>
+  <div>
+    <dt>Created</dt>
+    <dd>6 November 2026</dd>
+  </div>
+</dl>
+```
+
 **Classes:** `.orca-kv`, `.orca-kv--stacked`
 
 **Principles applied:** Practical UI L12: Give text a stable alignment anchor; Miller's law: chunk information so working memory is not overloaded; Practical UI L15: Design for long and unusual content
@@ -240,7 +262,7 @@ A divided list of items with optional visual, text and end detail.
 
 Built from: `list-item`
 
-Composition: A divided list of items with optional visual, text and end detail. List is a simple component composed of 1 simple component: List item. List item is itself composed of Avatar, Thumbnail image and Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+Composition: A divided list of items with optional visual, text and end detail. List is a simple component composed of 1 simple component: List item. List item comes one or more times (1..*). List item is itself composed of Avatar, Thumbnail image and Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -260,10 +282,10 @@ classDiagram
   class n4["Icon"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n1 *-- "1" n2
-  n1 *-- "1" n3
-  n1 *-- "1" n4
+  n0 *-- "1..*" n1
+  n1 *-- "0..1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "0..*" n4
 ```
 
 ### General description
@@ -344,7 +366,7 @@ One row of a list: leading visual, title and description, trailing detail; stati
 
 Built from: `avatar`, `thumbnail`, `icon`
 
-Composition: One row of a list: leading visual, title and description, trailing detail; static, link, button or selected. List item is a simple component composed of 3 primitives: Avatar, Thumbnail image and Icon. It is simple because HTML and CSS are enough to do its job.
+Composition: One row of a list: leading visual, title and description, trailing detail; static, link, button or selected. List item is a simple component composed of 3 primitives: Avatar, Thumbnail image and Icon. Avatar and Thumbnail image are optional (0..1); Icon can appear any number of times, or not at all (0..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -361,9 +383,9 @@ classDiagram
   class n3["Icon"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n0 *-- "1" n2
-  n0 *-- "1" n3
+  n0 *-- "0..1" n1
+  n0 *-- "0..1" n2
+  n0 *-- "0..*" n3
 ```
 
 ### General description
@@ -401,6 +423,25 @@ A single row in a list, usually with a small visual, a title, a short descriptio
 
 ```django
 <ul class="orca-list" style="max-width: 26rem">
+  <li>
+    <span class="orca-list-item">
+      <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
+      <span class="orca-list-item__text">
+        <span class="orca-list-item__title">Ada Lovelace</span>
+        <span class="orca-list-item__desc">Administrator</span>
+      </span>
+      <span class="orca-list-item__end">Active today</span>
+    </span>
+  </li>
+  <li>
+    <span class="orca-list-item">
+      <img class="orca-thumb" src="{% static "orca/img/sample-street.svg" %}" alt="">
+      <span class="orca-list-item__text">
+        <span class="orca-list-item__title">Harbour at dusk</span>
+        <span class="orca-list-item__desc">Video · 4 min</span>
+      </span>
+    </span>
+  </li>
   <li>
     <span class="orca-list-item">
       {% icon "file" size="m" %}
@@ -497,7 +538,7 @@ One event on a vertical timeline, shown with a marker, a title, a time and a sho
     <div>
       <div class="orca-timeline__head">
         <span class="orca-timeline__title">Run finished</span>
-        <time class="orca-timeline__time" datetime="2026-11-06T09:12">09:12</time>
+        <time class="orca-timeline__time orca-time" datetime="2026-11-06T09:12">09:12</time>
       </div>
       <p class="orca-timeline__desc">118 of 120 shots taken.</p>
     </div>
@@ -507,7 +548,7 @@ One event on a vertical timeline, shown with a marker, a title, a time and a sho
     <div>
       <div class="orca-timeline__head">
         <span class="orca-timeline__title">2 shots failed</span>
-        <time class="orca-timeline__time" datetime="2026-11-06T08:40">08:40</time>
+        <time class="orca-timeline__time orca-time" datetime="2026-11-06T08:40">08:40</time>
       </div>
       <p class="orca-timeline__desc">Loading dock did not answer.</p>
     </div>
@@ -517,7 +558,7 @@ One event on a vertical timeline, shown with a marker, a title, a time and a sho
     <div>
       <div class="orca-timeline__head">
         <span class="orca-timeline__title">Run started</span>
-        <time class="orca-timeline__time" datetime="2026-11-06T08:00">08:00</time>
+        <time class="orca-timeline__time orca-time" datetime="2026-11-06T08:00">08:00</time>
       </div>
     </div>
   </li>
@@ -642,7 +683,7 @@ A swatch, series name and optional value that key a chart.
 
 Built from: `swatch`, `chart-dot`
 
-Composition: A swatch, series name and optional value that key a chart. Legend item is a simple component composed of 2 primitives: Swatch and Dot (chart marker). It is simple because HTML and CSS are enough to do its job.
+Composition: A swatch, series name and optional value that key a chart. Legend item is a simple component composed of 2 primitives: Swatch and Dot (chart marker). Swatch and Dot (chart marker) are optional (0..1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -656,8 +697,8 @@ classDiagram
   class n2["Dot (chart marker)"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n0 *-- "1" n2
+  n0 *-- "0..1" n1
+  n0 *-- "0..1" n2
 ```
 
 ### General description
@@ -698,6 +739,7 @@ A small colour swatch beside a name that explains what a colour or line in a cha
   <li class="orca-legend__item"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-1)"></span>Entrance A<span class="orca-legend__value">1,204</span></li>
   <li class="orca-legend__item"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-2)"></span>Entrance B<span class="orca-legend__value">980</span></li>
   <li class="orca-legend__item"><span class="orca-swatch orca-swatch--line" style="--orca-swatch: var(--orca-chart-3)"></span>Target<span class="orca-legend__value">1,000</span></li>
+  <li class="orca-legend__item"><span class="orca-mark-dot orca-mark-dot--diamond" style="--orca-swatch: var(--orca-chart-4)"></span>Exit count<span class="orca-legend__value">312</span></li>
 </ul>
 ```
 
@@ -709,15 +751,126 @@ A small colour swatch beside a name that explains what a colour or line in a cha
 
 ---
 
+## Zone row
+
+`id: zone-row` · level: simple components · source: ORCA
+
+A counting zone in a list: its swatch, name, type, count and actions.
+
+Built from: `zone-swatch`, `badge`, `muted-text`, `tabular-number`, `icon`, `icon-button`
+
+Composition: A counting zone in a list: its swatch, name, type, count and actions. Zone row is a simple component composed of 6 primitives: Zone swatch, Badge, Muted text, Tabular number, Icon and Icon button. Badge, Muted text and Tabular number are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Zone row"] {
+    <<simple component>>
+  }
+  class n1["Zone swatch"] {
+    <<primitive>>
+  }
+  class n2["Badge"] {
+    <<primitive>>
+  }
+  class n3["Muted text"] {
+    <<primitive>>
+  }
+  class n4["Tabular number"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..1" n2
+  n0 *-- "0..1" n3
+  n0 *-- "0..1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+```
+
+### General description
+
+A row in a list of areas drawn on a video or image, showing the area's colour, name, type, count and actions. It ties the list to the shapes on screen.
+
+#### Use cases
+
+- Listing the counting areas of a camera view.
+- Managing regions drawn on a map or floor plan.
+- Showing a count for each named area.
+
+#### When not to use it
+
+- Generic lists of records; use a standard list item.
+- Comparing many numbers per area; use a table.
+
+#### Best practices
+
+- Match the row's colour to the area shown on the image.
+- State the area type in words, not just by colour or pattern.
+- Align counts to the right with consistent number formatting.
+- Give each action a clear accessible name that includes the area.
+
+### When to use
+
+- Zone lists beside the zone editor and on video pages.
+
+### How to use
+
+- `<div class="orca-zone-row">` with a zone swatch, `.orca-zone-row__name` (name + type badge), `.orca-zone-row__count` and row actions.
+
+#### Example: Zones
+
+```django
+<div style="max-width: 30rem">
+  <div class="orca-zone-row">
+    <span class="orca-zone-swatch" style="--orca-zone: var(--orca-teal-500)"></span>
+    <span class="orca-zone-row__name">Door line <span class="orca-badge orca-badge--grey">Count</span></span>
+    <span class="orca-zone-row__count orca-num">1,204</span>
+    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Door line">
+      {% icon "edit" %}
+    </button>
+  </div>
+  <div class="orca-zone-row">
+    <span class="orca-zone-swatch orca-zone-swatch--exclude" style="--orca-zone: var(--orca-orange-500)"></span>
+    <span class="orca-zone-row__name">Staff area <span class="orca-badge orca-badge--grey">Excluded</span></span>
+    <span class="orca-zone-row__count orca-muted">–</span>
+    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Staff area">
+      {% icon "edit" %}
+    </button>
+  </div>
+  <div class="orca-zone-row">
+    <span class="orca-zone-swatch" style="--orca-zone: var(--orca-chart-3)"></span>
+    <span class="orca-zone-row__name">Queue</span>
+    <span class="orca-zone-row__count orca-num">38</span>
+    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Queue">
+      {% icon "edit" %}
+    </button>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-zone-row`, `.orca-zone-row__name`, `.orca-zone-row__count`
+
+**Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
+
+**ORCA guide items covered:** Zone row
+
+---
+
 ## Line-count item
 
 `id: line-count-item` · level: simple components · source: ORCA
 
 A counting line with people in and out, each with a direction arrow.
 
-Built from: `swatch`, `icon`, `tabular-number`
+Built from: `swatch`, `icon`, `tabular-number`, `sr-only`
 
-Composition: A counting line with people in and out, each with a direction arrow. Line-count item is a simple component composed of 3 primitives: Swatch, Icon and Tabular number. It is simple because HTML and CSS are enough to do its job.
+Composition: A counting line with people in and out, each with a direction arrow. Line-count item is a simple component composed of 4 primitives: Swatch, Icon, Tabular number and Screen-reader-only text. Icon, Tabular number and Screen-reader-only text come one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -734,9 +887,13 @@ classDiagram
   class n3["Tabular number"] {
     <<primitive>>
   }
+  class n4["Screen-reader-only text"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
-  n0 *-- "1" n2
-  n0 *-- "1" n3
+  n0 *-- "1..*" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1..*" n4
 ```
 
 ### General description
@@ -778,12 +935,12 @@ A row that shows how many people or objects crossed a line in each direction, wi
     <span class="orca-line-count__name">Main door</span>
     <span class="orca-line-count__dir">
       {% icon "arrow-down" %}
-      612
+      <span class="orca-num">612</span>
       <span class="orca-sr-only"> in</span>
     </span>
     <span class="orca-line-count__dir">
       {% icon "arrow-up" %}
-      598
+      <span class="orca-num">598</span>
       <span class="orca-sr-only"> out</span>
     </span>
   </div>
@@ -792,12 +949,12 @@ A row that shows how many people or objects crossed a line in each direction, wi
     <span class="orca-line-count__name">Side door</span>
     <span class="orca-line-count__dir">
       {% icon "arrow-down" %}
-      88
+      <span class="orca-num">88</span>
       <span class="orca-sr-only"> in</span>
     </span>
     <span class="orca-line-count__dir">
       {% icon "arrow-up" %}
-      91
+      <span class="orca-num">91</span>
       <span class="orca-sr-only"> out</span>
     </span>
   </div>
@@ -820,7 +977,7 @@ An image or avatar beside a block of text.
 
 Built from: `thumbnail`, `avatar`
 
-Composition: An image or avatar beside a block of text. Media object is a simple component composed of 2 primitives: Thumbnail image and Avatar. It is simple because HTML and CSS are enough to do its job.
+Composition: An image or avatar beside a block of text. Media object is a simple component composed of 2 primitives: Thumbnail image and Avatar. Thumbnail image and Avatar are optional (0..1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -834,8 +991,8 @@ classDiagram
   class n2["Avatar"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n0 *-- "1" n2
+  n0 *-- "0..1" n1
+  n0 *-- "0..1" n2
 ```
 
 ### General description
@@ -879,6 +1036,13 @@ An image, avatar or icon placed beside a block of text. The picture helps people
     <span class="orca-small orca-muted">2 people at the door · 08:14</span>
   </div>
 </div>
+<div class="orca-media orca-media--center" style="max-width: 28rem; margin-top: var(--orca-space-16)">
+  <span class="orca-avatar" aria-hidden="true">AL</span>
+  <div class="orca-media__body">
+    <span class="orca-card-title">Ada Lovelace</span>
+    <span class="orca-small orca-muted">Edited Entrance A · 08:20</span>
+  </div>
+</div>
 ```
 
 **Classes:** `.orca-media`, `.orca-media__body`, `.orca-media--center`
@@ -897,7 +1061,7 @@ A container for one object: optional media, body and footer. Outlined (default),
 
 Built from: `card-kicker`, `card-title`, `card-meta`
 
-Composition: A container for one object: optional media, body and footer. Outlined (default), elevated or filled. Card is a simple component composed of 3 primitives: Card kicker, Card title and Card meta. It is simple because HTML and CSS are enough to do its job.
+Composition: A container for one object: optional media, body and footer. Outlined (default), elevated or filled. Card is a simple component composed of 3 primitives: Card kicker, Card title and Card meta. Card kicker and Card meta are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -914,9 +1078,9 @@ classDiagram
   class n3["Card meta"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  n0 *-- "0..1" n1
   n0 *-- "1" n2
-  n0 *-- "1" n3
+  n0 *-- "0..1" n3
 ```
 
 ### General description
@@ -955,7 +1119,7 @@ A bordered container that groups the information and actions about one item, suc
 - `<article class="orca-card">` with `.orca-card__media` (image in a reserved 16:9 box), `.orca-card__body` (kicker, title, meta, text) and `.orca-card__footer`.
 - Variants: `--elevated`, `--filled`. Lay cards out in `.orca-card-grid`.
 
-#### Example: Three variants
+#### Example: Variants, with and without kicker and meta
 
 ```django
 <ul class="orca-card-grid">
@@ -986,6 +1150,13 @@ A bordered container that groups the information and actions about one item, suc
       </div>
     </article>
   </li>
+  <li>
+    <article class="orca-card">
+      <div class="orca-card__body">
+        <h3 class="orca-card-title">Loading dock</h3>
+      </div>
+    </article>
+  </li>
 </ul>
 ```
 
@@ -1005,9 +1176,9 @@ A bordered container that groups the information and actions about one item, suc
 
 The bottom strip of a card for status and actions.
 
-Built from: `status-dot`, `icon-button`
+Built from: `status-dot`, `icon-button`, `icon`, `pin-button`, `small-text`
 
-Composition: The bottom strip of a card for status and actions. Card footer is a simple component composed of 2 primitives: Status dot and Icon button. It is simple because HTML and CSS are enough to do its job.
+Composition: The bottom strip of a card for status and actions. Card footer is a simple component composed of 5 primitives: Status dot, Icon button, Icon, Pin button and Small text. Icon button and Icon come one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1021,8 +1192,20 @@ classDiagram
   class n2["Icon button"] {
     <<primitive>>
   }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Pin button"] {
+    <<primitive>>
+  }
+  class n5["Small text"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
-  n0 *-- "1" n2
+  n0 *-- "1..*" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description
@@ -1115,9 +1298,9 @@ classDiagram
     <<primitive>>
   }
   n0 *-- "1" n1
-  n1 *-- "1" n2
+  n1 *-- "0..1" n2
   n1 *-- "1" n3
-  n1 *-- "1" n4
+  n1 *-- "0..1" n4
 ```
 
 ### General description
@@ -1161,6 +1344,7 @@ A card where the whole area can be clicked to open the item it describes. It giv
         <img src="{% static "orca/img/sample-street.svg" %}" alt="">
       </div>
       <div class="orca-card__body">
+        <p class="orca-card-kicker">Video</p>
         <h3 class="orca-card-title">
           <a class="orca-card__link" href="#">Entrance A</a>
         </h3>
@@ -1198,9 +1382,9 @@ A card where the whole area can be clicked to open the item it describes. It giv
 
 A stack of sections that open and close, built on details and summary.
 
-Built from: `chevron`
+Built from: `chevron`, `icon`, `paragraph`
 
-Composition: A stack of sections that open and close, built on details and summary. Accordion is a simple component composed of 1 primitive: Accordion chevron. It is simple because HTML and CSS are enough to do its job.
+Composition: A stack of sections that open and close, built on details and summary. Accordion is a simple component composed of 3 primitives: Accordion chevron, Icon and Paragraph. Accordion chevron, Icon and Paragraph come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1211,7 +1395,15 @@ classDiagram
   class n1["Accordion chevron"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Paragraph"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1..*" n3
 ```
 
 ### General description
@@ -1294,9 +1486,9 @@ A stack of headings that each open and close a section of content. People see al
 
 The steps of a process with done, current and upcoming markers.
 
-Built from: `step-marker`
+Built from: `step-marker`, `sr-only`
 
-Composition: The steps of a process with done, current and upcoming markers. Steps is a simple component composed of 1 primitive: Step marker. It is simple because HTML and CSS are enough to do its job.
+Composition: The steps of a process with done, current and upcoming markers. Steps is a simple component composed of 2 primitives: Step marker and Screen-reader-only text. Step marker comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1307,7 +1499,11 @@ classDiagram
   class n1["Step marker"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  class n2["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1378,9 +1574,9 @@ A row or column of numbered stages that shows how far someone has got in a multi
 
 A hierarchy of items that expand and collapse: sites, buildings, videos.
 
-Built from: `chevron`
+Built from: `chevron`, `icon`
 
-Composition: A hierarchy of items that expand and collapse: sites, buildings, videos. Tree is a simple component composed of 1 primitive: Accordion chevron. It is simple because HTML and CSS are enough to do its job.
+Composition: A hierarchy of items that expand and collapse: sites, buildings, videos. Tree is a simple component composed of 2 primitives: Accordion chevron and Icon. Accordion chevron and Icon come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1391,7 +1587,11 @@ classDiagram
   class n1["Accordion chevron"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
 ```
 
 ### General description
@@ -1503,7 +1703,7 @@ Overlapping avatars of the people involved, with '+N' for the rest.
 
 Built from: `avatar`
 
-Composition: Overlapping avatars of the people involved, with '+N' for the rest. Avatar group is a simple component composed of 1 primitive: Avatar. It is simple because HTML and CSS are enough to do its job.
+Composition: Overlapping avatars of the people involved, with '+N' for the rest. Avatar group is a simple component composed of 1 primitive: Avatar. Avatar comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1514,7 +1714,7 @@ classDiagram
   class n1["Avatar"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  n0 *-- "1..*" n1
 ```
 
 ### General description
@@ -1581,9 +1781,9 @@ A cluster of overlapping profile pictures showing the people involved with somet
 
 A panel holding a titled table and its pager.
 
-Built from: `panel-header`, `table-pager`, `sortable-header`
+Built from: `table`, `panel-header`, `table-pager`
 
-Composition: A panel holding a titled table and its pager. Table card is a simple component composed of 3 simple components: Panel header, Table pager and Sortable column header. Panel header is itself composed of Panel title and Button. Table pager is itself composed of Select (native), Icon button and Pagination summary. Sortable column header is itself composed of Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+Composition: A panel holding a titled table and its pager. Table card is a simple component composed of 3 parts: Table, Panel header and Table pager. Panel header is itself composed of Panel title, Button and Icon. Table pager is itself composed of Select (native), Icon button, Pagination summary and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -1591,46 +1791,47 @@ classDiagram
   class n0["Table card"] {
     <<simple component>>
   }
-  class n1["Panel header"] {
+  class n1["Table"] {
+    <<primitive>>
+  }
+  class n2["Panel header"] {
     <<simple component>>
   }
-  class n2["Panel title"] {
+  class n3["Panel title"] {
     <<primitive>>
   }
-  class n3["Button"] {
+  class n4["Button"] {
     <<primitive>>
   }
-  class n4["Table pager"] {
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Table pager"] {
     <<simple component>>
   }
-  class n5["Select (native)"] {
+  class n7["Select (native)"] {
     <<primitive>>
   }
-  class n6["Icon button"] {
+  class n8["Icon button"] {
     <<primitive>>
   }
-  class n7["Pagination summary"] {
+  class n9["Pagination summary"] {
     <<simple component>>
   }
-  class n8["Tabular number"] {
-    <<primitive>>
-  }
-  class n9["Sortable column header"] {
-    <<simple component>>
-  }
-  class n10["Icon"] {
+  class n10["Tabular number"] {
     <<primitive>>
   }
   n0 *-- "1" n1
-  n1 *-- "1" n2
-  n1 *-- "1" n3
-  n0 *-- "1" n4
-  n4 *-- "1" n5
-  n4 *-- "1" n6
-  n4 *-- "1" n7
-  n7 *-- "1" n8
-  n0 *-- "1" n9
-  n9 *-- "1" n10
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "0..*" n4
+  n2 *-- "0..1" n5
+  n0 *-- "1" n6
+  n6 *-- "0..1" n7
+  n6 *-- "1..*" n8
+  n6 *-- "1" n9
+  n9 *-- "1..*" n10
+  n6 *-- "1..*" n5
 ```
 
 ### General description
@@ -1706,7 +1907,7 @@ A framed panel that holds a titled table together with its actions and page cont
     </table>
   </div>
   <div class="orca-table-pager">
-    <span class="orca-num">1–3 of 14</span>
+    <span class="orca-pagination-summary"><span class="orca-num">1–3</span> of <span class="orca-num">14</span></span>
     <span class="orca-table-pager__nav">
       <button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Previous page" disabled>
         {% icon "chevron-left" %}
@@ -1719,7 +1920,7 @@ A framed panel that holds a titled table together with its actions and page cont
 </section>
 ```
 
-**Classes:** `.orca-table-card`, `.orca-table`, `.orca-table-wrap`, `.orca-table--compact`
+**Classes:** `.orca-table-card`
 
 **Principles applied:** Practical UI L01: Group related information; Practical UI L14: Reduce travel between related actions; Practical UI W11: Make numbers scannable
 
@@ -1793,7 +1994,7 @@ One line in a change history that states what happened, who did it, when, and ho
 ```django
 <div class="orca-activity" style="max-width: 34rem">
   <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
-  <div class="orca-activity__head"><span class="orca-badge orca-badge--subtle orca-badge--info">Updated</span><strong>Ada Lovelace</strong> changed Entrance A<time class="orca-activity__time" datetime="2026-11-06T08:14">6 Nov, 08:14</time></div>
+  <div class="orca-activity__head"><span class="orca-badge orca-badge--subtle orca-badge--info">Updated</span><strong>Ada Lovelace</strong> changed Entrance A<time class="orca-activity__time orca-time" datetime="2026-11-06T08:14">6 Nov, 08:14</time></div>
   <dl class="orca-activity__change">
     <dt>Name</dt>
     <dd><del>Front door</del> → <ins>Entrance A</ins></dd>
@@ -1819,7 +2020,7 @@ A horizontal row that scrolls and snaps, showing part of the next item.
 
 Built from: `card`
 
-Composition: A horizontal row that scrolls and snaps, showing part of the next item. Scroller is a simple component composed of 1 simple component: Card. Card is itself composed of Card kicker, Card title and Card meta. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+Composition: A horizontal row that scrolls and snaps, showing part of the next item. Scroller is a simple component composed of 1 simple component: Card. Card comes one or more times (1..*). Card is itself composed of Card kicker, Card title and Card meta. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -1839,10 +2040,10 @@ classDiagram
   class n4["Card meta"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n1 *-- "1" n2
+  n0 *-- "1..*" n1
+  n1 *-- "0..1" n2
   n1 *-- "1" n3
-  n1 *-- "1" n4
+  n1 *-- "0..1" n4
 ```
 
 ### General description
@@ -1915,9 +2116,9 @@ A horizontal row of items that scrolls sideways and snaps into place, with part 
 
 The frame around every chart: title, subtitle, legend, reserved plot area, source line and a data table.
 
-Built from: `legend-item`, `no-data-state`, `panel-title`
+Built from: `legend-item`, `no-data-state`, `panel-title`, `button`, `button-size`, `small-text`, `table`
 
-Composition: The frame around every chart: title, subtitle, legend, reserved plot area, source line and a data table. Chart frame is a simple component composed of 3 parts: Legend item, No-data state and Panel title. Legend item is itself composed of Swatch and Dot (chart marker). No-data state is itself composed of Muted text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+Composition: The frame around every chart: title, subtitle, legend, reserved plot area, source line and a data table. Chart frame is a simple component composed of 7 parts: Legend item, No-data state, Panel title, Button, Button sizes, Small text and Table. Legend item, No-data state, Button and Button sizes are optional (0..1); every other part is there exactly once (1). Legend item is itself composed of Swatch and Dot (chart marker). No-data state is itself composed of Muted text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 8 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -1943,12 +2144,28 @@ classDiagram
   class n6["Panel title"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n1 *-- "1" n2
-  n1 *-- "1" n3
-  n0 *-- "1" n4
+  class n7["Button"] {
+    <<primitive>>
+  }
+  class n8["Button sizes"] {
+    <<primitive>>
+  }
+  class n9["Small text"] {
+    <<primitive>>
+  }
+  class n10["Table"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n1 *-- "0..1" n2
+  n1 *-- "0..1" n3
+  n0 *-- "0..1" n4
   n4 *-- "1" n5
   n0 *-- "1" n6
+  n0 *-- "0..1" n7
+  n0 *-- "0..1" n8
+  n0 *-- "1" n9
+  n0 *-- "1" n10
 ```
 
 ### General description
@@ -2023,6 +2240,52 @@ A consistent wrapper around a chart that gives it a title, subtitle, legend, sou
 </figure>
 ```
 
+#### Example: Frame around a drawn chart, no actions
+
+```django
+<figure class="orca-chart-frame" style="max-width: 36rem">
+  <div class="orca-chart-frame__head">
+    <div>
+      <h3 class="orca-panel-title">Visitors per hour</h3>
+      <p class="orca-small orca-muted">Today, people per hour, Entrance A</p>
+    </div>
+  </div>
+  <div class="orca-chart-frame__plot" style="--orca-ratio: 3 / 1">
+    <svg viewBox="0 0 90 30" preserveAspectRatio="none" role="img" aria-label="Visitors per hour, Entrance A: 412 at 08:00, 236 at 09:00, 318 at 10:00" style="display: block; width: 100%; height: 100%">
+      <rect x="5" y="2" width="20" height="28" fill="var(--orca-chart-1)"/>
+      <rect x="35" y="14" width="20" height="16" fill="var(--orca-chart-1)"/>
+      <rect x="65" y="8" width="20" height="22" fill="var(--orca-chart-1)"/>
+    </svg>
+  </div>
+  <figcaption class="orca-chart-frame__caption">Source: line counts · Europe/Paris</figcaption>
+  <details>
+    <summary>Show data</summary>
+    <table class="orca-table orca-table--compact">
+      <thead>
+        <tr>
+          <th scope="col">Hour</th>
+          <th scope="col" class="is-num">Entrance A</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>08:00</td>
+          <td class="is-num">412</td>
+        </tr>
+        <tr>
+          <td>09:00</td>
+          <td class="is-num">236</td>
+        </tr>
+        <tr>
+          <td>10:00</td>
+          <td class="is-num">318</td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
+</figure>
+```
+
 **Classes:** `.orca-chart-frame`, `.orca-chart-frame__head`, `.orca-chart-frame__plot`, `.orca-chart-frame__caption`
 
 **Principles applied:** Practical UI W04: Lead with the information people seek; Doherty threshold: respond within 400 ms; show progress for anything slower; Postel's law: accept varied input, output reliable and accessible UI; Practical UI C03: Communicate meaning beyond colour
@@ -2037,9 +2300,9 @@ A consistent wrapper around a chart that gives it a title, subtitle, legend, sou
 
 One large figure with its statement and source.
 
-Built from: `stat-value`, `small-text`
+Built from: `tabular-number`
 
-Composition: One large figure with its statement and source. Big number is a simple component composed of 2 primitives: Stat value and Small text. It is simple because HTML and CSS are enough to do its job.
+Composition: One large figure with its statement and source. Big number is a simple component composed of 1 primitive: Tabular number. It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -2047,14 +2310,10 @@ classDiagram
   class n0["Big number"] {
     <<simple component>>
   }
-  class n1["Stat value"] {
-    <<primitive>>
-  }
-  class n2["Small text"] {
+  class n1["Tabular number"] {
     <<primitive>>
   }
   n0 *-- "1" n1
-  n0 *-- "1" n2
 ```
 
 ### General description
@@ -2096,7 +2355,7 @@ One large figure with a short sentence and its source. It makes a single fact st
 
 ```django
 <figure class="orca-factoid" style="margin: 0">
-  <span class="orca-factoid__number">2,480</span>
+  <span class="orca-factoid__number orca-num">2,480</span>
   <figcaption>
     <p class="orca-factoid__text">videos published this year</p>
     <p class="orca-factoid__source">Library, November 2026</p>
@@ -2118,9 +2377,9 @@ One large figure with a short sentence and its source. It makes a single fact st
 
 A count and status word, as a link that filters the list to that status.
 
-Built from: `stat-value`, `status-dot`
+Built from: `tabular-number`, `status-dot`
 
-Composition: A count and status word, as a link that filters the list to that status. Summary tile is a simple component composed of 2 primitives: Stat value and Status dot. It is simple because HTML and CSS are enough to do its job.
+Composition: A count and status word, as a link that filters the list to that status. Summary tile is a simple component composed of 2 primitives: Tabular number and Status dot. It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -2128,7 +2387,7 @@ classDiagram
   class n0["Summary tile"] {
     <<simple component>>
   }
-  class n1["Stat value"] {
+  class n1["Tabular number"] {
     <<primitive>>
   }
   class n2["Status dot"] {
@@ -2173,7 +2432,7 @@ A small tile showing a count and a status, such as '3 offline'. Clicking it filt
 
 ```django
 <a class="orca-summary-tile" href="#" style="max-width: 10rem">
-  <span class="orca-summary-tile__value">10</span>
+  <span class="orca-summary-tile__value orca-num">10</span>
   <span class="orca-summary-tile__label"><span class="orca-dot orca-dot--positive"></span>Published</span>
 </a>
 ```
@@ -2194,7 +2453,7 @@ One labelled row of heat-map cells, each with its value printed.
 
 Built from: `heat-cell`
 
-Composition: One labelled row of heat-map cells, each with its value printed. Heat-map row is a simple component composed of 1 primitive: Heat-map cell. It is simple because HTML and CSS are enough to do its job.
+Composition: One labelled row of heat-map cells, each with its value printed. Heat-map row is a simple component composed of 1 primitive: Heat-map cell. Heat-map cell comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -2205,7 +2464,7 @@ classDiagram
   class n1["Heat-map cell"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  n0 *-- "1..*" n1
 ```
 
 ### General description

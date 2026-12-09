@@ -10,7 +10,7 @@ A rendered example and its source as two tabs.
 
 Built from: `tab-bar`, `code-block`
 
-Composition: A rendered example and its source as two tabs. Live example is a complex component composed of 2 complex components: Tab bar and Code block. Tab bar is itself composed of Focus ring, Count badge and Text link. Code block is itself composed of Copy button. It is complex rather than simple because it needs orca.js (data-orca-tabs) and the complex components Tab bar, Code block and Copy button. Altogether it comes down to 5 distinct primitives.
+Composition: A rendered example and its source as two tabs. Live example is a complex component composed of 2 complex components: Tab bar and Code block. Tab bar comes one or more times (1..*); every other part is there exactly once (1). Tab bar is itself composed of Count badge. Code block is itself composed of Copy button and Icon. It is complex rather than simple because it needs orca.js (data-orca-copy and 2 more) and the complex components Tab bar, Code block and Copy button. Altogether it comes down to 3 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -21,35 +21,27 @@ classDiagram
   class n1["Tab bar"] {
     <<complex component>>
   }
-  class n2["Focus ring"] {
+  class n2["Count badge"] {
     <<primitive>>
   }
-  class n3["Count badge"] {
-    <<primitive>>
-  }
-  class n4["Text link"] {
-    <<primitive>>
-  }
-  class n5["Code block"] {
+  class n3["Code block"] {
     <<complex component>>
   }
-  class n6["Copy button"] {
+  class n4["Copy button"] {
     <<complex component>>
   }
-  class n7["Button"] {
+  class n5["Button"] {
     <<primitive>>
   }
-  class n8["Code text"] {
+  class n6["Icon"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n1 *-- "1" n2
-  n1 *-- "1" n3
-  n1 *-- "1" n4
-  n0 *-- "1" n5
-  n5 *-- "1" n6
-  n6 *-- "1" n7
-  n6 *-- "1" n8
+  n0 *-- "1..*" n1
+  n1 *-- "0..1" n2
+  n0 *-- "1" n3
+  n3 *-- "1..*" n4
+  n4 *-- "1" n5
+  n3 *-- "1..*" n6
 ```
 
 ### General description
@@ -96,7 +88,15 @@ A panel that shows a working example of a piece of interface next to the code th
   </div>
   <div class="orca-tabs__panel orca-tabs__panel--code" role="tabpanel" id="le-p2" aria-labelledby="le-t2" hidden>
     <div class="orca-code-block">
-      <pre><code>&lt;button class="orca-button orca-button--primary" type="button"&gt;Save video&lt;/button&gt;</code></pre>
+      <div class="orca-code-block__head">
+        <span>HTML</span>
+        <button class="orca-button orca-button--sm" type="button" data-orca-copy="le-code">
+          {% icon "copy" class="orca-icon--copy" %}
+          {% icon "check" class="orca-icon--copied" %}
+          <span data-orca-copy-label>Copy</span>
+        </button>
+      </div>
+      <pre><code id="le-code">&lt;button class="orca-button orca-button--primary" type="button"&gt;Save video&lt;/button&gt;</code></pre>
     </div>
   </div>
 </div>
@@ -116,9 +116,9 @@ A panel that shows a working example of a piece of interface next to the code th
 
 Multi-line code with its language and a Copy button.
 
-Built from: `copy-button`
+Built from: `copy-button`, `icon`
 
-Composition: Multi-line code with its language and a Copy button. Code block is a complex component composed of 1 complex component: Copy button. Copy button is itself composed of Button and Code text. It is complex rather than simple because it needs orca.js (data-orca-copy and 2 more) and the complex component Copy button. Altogether it comes down to 2 distinct primitives.
+Composition: Multi-line code with its language and a Copy button. Code block is a complex component composed of 2 parts: Copy button and Icon. Copy button and Icon come one or more times (1..*). Copy button is itself composed of Button. It is complex rather than simple because it needs orca.js (data-orca-copy and 2 more) and the complex component Copy button. Altogether it comes down to 2 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -132,12 +132,12 @@ classDiagram
   class n2["Button"] {
     <<primitive>>
   }
-  class n3["Code text"] {
+  class n3["Icon"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  n0 *-- "1..*" n1
   n1 *-- "1" n2
-  n1 *-- "1" n3
+  n0 *-- "1..*" n3
 ```
 
 ### General description
@@ -207,9 +207,9 @@ A formatted area that shows lines of code or commands in an even-width font, usu
 
 Brand token controls beside a live preview, for trying a brand before setting it.
 
-Built from: `form-field`, `live-example`
+Built from: `form-field`, `badge`, `paragraph`, `switch`, `color-input`, `button`, `text-link`
 
-Composition: Brand token controls beside a live preview, for trying a brand before setting it. Live design-token panel is a complex component composed of 2 parts: Form field and Live example. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. Live example is itself composed of Tab bar and Code block. It is complex rather than simple because it needs orca.js (data-orca-token) and the complex components Live example, Tab bar and 2 more. Altogether it comes down to 13 distinct primitives.
+Composition: Brand token controls beside a live preview, for trying a brand before setting it. Live design-token panel is a complex component composed of 7 parts: Form field, Badge, Paragraph, Switch, Colour input, Button and Text link. Form field and Colour input come one or more times (1..*); every other part is there exactly once (1). Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is complex rather than simple because it needs orca.js (data-orca-token). Altogether it comes down to 14 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -241,54 +241,42 @@ classDiagram
   class n8["Textarea"] {
     <<primitive>>
   }
-  class n9["Colour input"] {
+  class n9["Icon"] {
     <<primitive>>
   }
-  class n10["Live example"] {
-    <<complex component>>
-  }
-  class n11["Tab bar"] {
-    <<complex component>>
-  }
-  class n12["Focus ring"] {
+  class n10["Badge"] {
     <<primitive>>
   }
-  class n13["Count badge"] {
+  class n11["Paragraph"] {
     <<primitive>>
   }
-  class n14["Text link"] {
+  class n12["Switch"] {
     <<primitive>>
   }
-  class n15["Code block"] {
-    <<complex component>>
-  }
-  class n16["Copy button"] {
-    <<complex component>>
-  }
-  class n17["Button"] {
+  class n13["Colour input"] {
     <<primitive>>
   }
-  class n18["Code text"] {
+  class n14["Button"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  class n15["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
   n1 *-- "1" n2
-  n1 *-- "1" n3
-  n1 *-- "1" n4
-  n1 *-- "1" n5
-  n1 *-- "1" n6
-  n1 *-- "1" n7
-  n1 *-- "1" n8
-  n1 *-- "1" n9
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..1" n5
+  n1 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n1 *-- "0..1" n8
+  n1 *-- "0..1" n9
   n0 *-- "1" n10
-  n10 *-- "1" n11
-  n11 *-- "1" n12
-  n11 *-- "1" n13
-  n11 *-- "1" n14
-  n10 *-- "1" n15
-  n15 *-- "1" n16
-  n16 *-- "1" n17
-  n16 *-- "1" n18
+  n0 *-- "1" n11
+  n0 *-- "1" n12
+  n0 *-- "1..*" n13
+  n0 *-- "1" n14
+  n0 *-- "1" n15
 ```
 
 ### General description
@@ -371,7 +359,7 @@ One example in several languages or frameworks, as tabs of code blocks.
 
 Built from: `tab-bar`, `code-block`
 
-Composition: One example in several languages or frameworks, as tabs of code blocks. Code samples block is a complex component composed of 2 complex components: Tab bar and Code block. Tab bar is itself composed of Focus ring, Count badge and Text link. Code block is itself composed of Copy button. It is complex rather than simple because it needs orca.js (data-orca-copy and 2 more) and the complex components Tab bar, Code block and Copy button. Altogether it comes down to 5 distinct primitives.
+Composition: One example in several languages or frameworks, as tabs of code blocks. Code samples block is a complex component composed of 2 complex components: Tab bar and Code block. Tab bar and Code block come one or more times (1..*). Tab bar is itself composed of Count badge. Code block is itself composed of Copy button and Icon. It is complex rather than simple because it needs orca.js (data-orca-copy and 2 more) and the complex components Tab bar, Code block and Copy button. Altogether it comes down to 3 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -382,35 +370,27 @@ classDiagram
   class n1["Tab bar"] {
     <<complex component>>
   }
-  class n2["Focus ring"] {
+  class n2["Count badge"] {
     <<primitive>>
   }
-  class n3["Count badge"] {
-    <<primitive>>
-  }
-  class n4["Text link"] {
-    <<primitive>>
-  }
-  class n5["Code block"] {
+  class n3["Code block"] {
     <<complex component>>
   }
-  class n6["Copy button"] {
+  class n4["Copy button"] {
     <<complex component>>
   }
-  class n7["Button"] {
+  class n5["Button"] {
     <<primitive>>
   }
-  class n8["Code text"] {
+  class n6["Icon"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n1 *-- "1" n2
-  n1 *-- "1" n3
-  n1 *-- "1" n4
-  n0 *-- "1" n5
-  n5 *-- "1" n6
-  n6 *-- "1" n7
-  n6 *-- "1" n8
+  n0 *-- "1..*" n1
+  n1 *-- "0..1" n2
+  n0 *-- "1..*" n3
+  n3 *-- "1..*" n4
+  n4 *-- "1" n5
+  n3 *-- "1..*" n6
 ```
 
 ### General description
@@ -494,9 +474,9 @@ A code samples block shows the same example in several languages or tools, usual
 
 The documentation sidebar: an optional filter box and an optional Collapse all button over grouped, collapsible page links, with the current page open.
 
-Built from: `docs-nav-tree`, `drawer`
+Built from: `docs-nav-tree`
 
-Composition: The documentation sidebar: an optional filter box and an optional Collapse all button over grouped, collapsible page links, with the current page open. Docs sidebar tree is a complex component composed of 2 parts: Docs navigation tree and Drawer. Docs navigation tree is itself composed of Nav tree and Search field. Drawer is itself composed of Dialog and Form actions. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-filter-list and data-orca-tree-toggle) and the complex components Drawer and Dialog. Altogether it comes down to 7 distinct primitives.
+Composition: The documentation sidebar: an optional filter box and an optional Collapse all button over grouped, collapsible page links, with the current page open. Docs sidebar tree is a complex component composed of 1 simple component: Docs navigation tree. Docs navigation tree comes one or more times (1..*). Docs navigation tree is itself composed of Nav tree, Search input, Icon button and Text input. It is complex rather than simple because it needs orca.js (data-orca-filter-list and data-orca-tree-toggle). Altogether it comes down to 6 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -516,47 +496,26 @@ classDiagram
   class n4["Count badge"] {
     <<primitive>>
   }
-  class n5["Search field"] {
-    <<simple component>>
+  class n5["Icon"] {
+    <<primitive>>
   }
   class n6["Search input"] {
     <<primitive>>
   }
-  class n7["Drawer"] {
-    <<complex component>>
-  }
-  class n8["Dialog"] {
-    <<complex component>>
-  }
-  class n9["Dialog backdrop"] {
+  class n7["Icon button"] {
     <<primitive>>
   }
-  class n10["Dialog title"] {
+  class n8["Text input"] {
     <<primitive>>
   }
-  class n11["Button"] {
-    <<primitive>>
-  }
-  class n12["Icon button"] {
-    <<primitive>>
-  }
-  class n13["Form actions"] {
-    <<simple component>>
-  }
-  n0 *-- "1" n1
+  n0 *-- "1..*" n1
   n1 *-- "1" n2
-  n2 *-- "1" n3
-  n2 *-- "1" n4
-  n1 *-- "1" n5
-  n5 *-- "1" n6
-  n0 *-- "1" n7
-  n7 *-- "1" n8
-  n8 *-- "1" n9
-  n8 *-- "1" n10
-  n8 *-- "1" n11
-  n8 *-- "1" n12
-  n7 *-- "1" n13
-  n13 *-- "1" n11
+  n2 *-- "1..*" n3
+  n2 *-- "1..*" n4
+  n2 *-- "1..*" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n1 *-- "1" n8
 ```
 
 ### General description
@@ -628,6 +587,7 @@ A docs sidebar is the navigation column of a documentation site. It lists pages 
         <summary>
           {% icon "blueprint" %}
           Patterns
+          <span class="orca-count orca-count--neutral">2</span>
           <span class="orca-chevron">
             {% icon "chevron-down" size="xs" %}
           </span>

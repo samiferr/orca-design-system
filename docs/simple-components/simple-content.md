@@ -8,9 +8,9 @@ Headings, heroes, people, posts, products, captioned media, video players and ed
 
 A product tile: square image, name, price and one action.
 
-Built from: `image`, `button`
+Built from: `image`, `button`, `sr-only`
 
-Composition: A product tile: square image, name, price and one action. Product item is a simple component composed of 2 primitives: Image and Button. It is simple because HTML and CSS are enough to do its job.
+Composition: A product tile: square image, name, price and one action. Product item is a simple component composed of 3 primitives: Image, Button and Screen-reader-only text. Button and Screen-reader-only text are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -24,8 +24,12 @@ classDiagram
   class n2["Button"] {
     <<primitive>>
   }
+  class n3["Screen-reader-only text"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
-  n0 *-- "1" n2
+  n0 *-- "0..1" n2
+  n0 *-- "0..1" n3
 ```
 
 ### General description
@@ -65,13 +69,22 @@ A tile in a shop or catalogue that shows a product's picture, name, price and a 
 ```django
 <article class="orca-product" style="max-width: 14rem">
   <div class="orca-product__image">
-    <img src="{% static "orca/img/sample-street.svg" %}" alt="">
+    <img class="orca-img" src="{% static "orca/img/sample-street.svg" %}" alt="">
   </div>
   <h3 class="orca-product__name">
     <a href="#">Ring light, 18 inch, dimmable</a>
   </h3>
   <p class="orca-product__price" style="margin: 0">€189<s><span class="orca-sr-only">was </span>€229</s></p>
   <button class="orca-button orca-button--dense" type="button">Add to quote</button>
+</article>
+<article class="orca-product" style="max-width: 14rem; margin-top: var(--orca-space-16)">
+  <div class="orca-product__image">
+    <img class="orca-img" src="{% static "orca/img/sample-floor.svg" %}" alt="">
+  </div>
+  <h3 class="orca-product__name">
+    <a href="#">Wall bracket, white</a>
+  </h3>
+  <p class="orca-product__price" style="margin: 0">€24</p>
 </article>
 ```
 
@@ -89,9 +102,9 @@ A tile in a shop or catalogue that shows a product's picture, name, price and a 
 
 Avatar, name and role, optionally with a contact action.
 
-Built from: `avatar`
+Built from: `avatar`, `icon`, `icon-button`
 
-Composition: Avatar, name and role, optionally with a contact action. Person block is a simple component composed of 1 primitive: Avatar. It is simple because HTML and CSS are enough to do its job.
+Composition: Avatar, name and role, optionally with a contact action. Person block is a simple component composed of 3 primitives: Avatar, Icon and Icon button. Icon and Icon button are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -102,7 +115,15 @@ classDiagram
   class n1["Avatar"] {
     <<primitive>>
   }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Icon button"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
+  n0 *-- "0..1" n2
+  n0 *-- "0..1" n3
 ```
 
 ### General description
@@ -150,6 +171,13 @@ A small block that shows a person's picture, name and role, sometimes with a way
     {% icon "mail" %}
   </a>
 </div>
+<div class="orca-person">
+  <span class="orca-avatar" aria-hidden="true">GH</span>
+  <span class="orca-person__text">
+    <span class="orca-person__name">Grace Hopper</span>
+    <span class="orca-person__role">Visitor</span>
+  </span>
+</div>
 ```
 
 **Classes:** `.orca-person`, `.orca-person__text`, `.orca-person__name`, `.orca-person__role`
@@ -166,9 +194,9 @@ A small block that shows a person's picture, name and role, sometimes with a way
 
 An article teaser: kicker, headline, excerpt, meta and a thumbnail.
 
-Built from: `card-kicker`, `card-meta`, `thumbnail`
+Built from: `card-kicker`, `card-meta`
 
-Composition: An article teaser: kicker, headline, excerpt, meta and a thumbnail. Block post is a simple component composed of 3 primitives: Card kicker, Card meta and Thumbnail image. It is simple because HTML and CSS are enough to do its job.
+Composition: An article teaser: kicker, headline, excerpt, meta and a thumbnail. Block post is a simple component composed of 2 primitives: Card kicker and Card meta. It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -182,12 +210,8 @@ classDiagram
   class n2["Card meta"] {
     <<primitive>>
   }
-  class n3["Thumbnail image"] {
-    <<primitive>>
-  }
   n0 *-- "1" n1
   n0 *-- "1" n2
-  n0 *-- "1" n3
 ```
 
 ### General description
@@ -252,9 +276,9 @@ A short teaser for an article that shows a headline, a few lines of text, detail
 
 The opening block of a marketing or landing page: kicker, headline, lead, actions and an image.
 
-Built from: `heading`, `button`, `hero-image`
+Built from: `button`, `hero-image`, `card-kicker`
 
-Composition: The opening block of a marketing or landing page: kicker, headline, lead, actions and an image. Hero is a simple component composed of 3 primitives: Heading (h1–h6), Button and Hero image. It is simple because HTML and CSS are enough to do its job.
+Composition: The opening block of a marketing or landing page: kicker, headline, lead, actions and an image. Hero is a simple component composed of 3 primitives: Button, Hero image and Card kicker. Button comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -262,16 +286,16 @@ classDiagram
   class n0["Hero"] {
     <<simple component>>
   }
-  class n1["Heading (h1–h6)"] {
+  class n1["Button"] {
     <<primitive>>
   }
-  class n2["Button"] {
+  class n2["Hero image"] {
     <<primitive>>
   }
-  class n3["Hero image"] {
+  class n3["Card kicker"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  n0 *-- "1..*" n1
   n0 *-- "1" n2
   n0 *-- "1" n3
 ```
@@ -326,7 +350,7 @@ The large opening section of a landing page. It states what the product offers a
     </div>
   </div>
   <div class="orca-hero__media">
-    <img src="{% static "orca/img/sample-street.svg" %}" alt="A shop entrance seen from above">
+    <img class="orca-hero-img" src="{% static "orca/img/sample-street.svg" %}" alt="A shop entrance seen from above">
   </div>
 </section>
 ```
@@ -345,9 +369,9 @@ The large opening section of a landing page. It states what the product offers a
 
 The row under a photo: like, comment and share with counts, and save at the end.
 
-Built from: `icon-button`, `toggle-button`
+Built from: `icon-button`, `icon`
 
-Composition: The row under a photo: like, comment and share with counts, and save at the end. Photo-actions bar is a simple component composed of 2 primitives: Icon button and Toggle button (pressed). It is simple because HTML and CSS are enough to do its job.
+Composition: The row under a photo: like, comment and share with counts, and save at the end. Photo-actions bar is a simple component composed of 2 primitives: Icon button and Icon. Icon button and Icon come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -358,11 +382,11 @@ classDiagram
   class n1["Icon button"] {
     <<primitive>>
   }
-  class n2["Toggle button (pressed)"] {
+  class n2["Icon"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n0 *-- "1" n2
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
 ```
 
 ### General description
@@ -431,9 +455,9 @@ A row of small buttons under a photo, such as like, comment and share, often wit
 
 A video's latest snapshot with its status, name, place and actions.
 
-Built from: `linked-card`, `snapshot-image`, `status-light`, `pin-button`
+Built from: `linked-card`, `snapshot-image`, `status-dot`, `pin-button`, `icon`, `aspect-ratio`, `badge`, `icon-button`, `muted-text`, `small-text`, `tabular-number`
 
-Composition: A video's latest snapshot with its status, name, place and actions. Video card is a simple component composed of 4 parts: Linked card, Snapshot image, Status light and Pin button. Linked card is itself composed of Card. Status light is itself composed of Status dot and Time label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+Composition: A video's latest snapshot with its status, name, place and actions. Video card is a simple component composed of 11 parts: Linked card, Snapshot image, Status dot, Pin button, Icon, Aspect-ratio utilities, Badge, Icon button, Muted text, Small text and Tabular number. Snapshot image, Pin button, Icon and 4 more are optional (0..1); Small text comes one or more times (1..*); every other part is there exactly once (1). Linked card is itself composed of Card. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 13 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -459,28 +483,48 @@ classDiagram
   class n6["Snapshot image"] {
     <<primitive>>
   }
-  class n7["Status light"] {
-    <<simple component>>
-  }
-  class n8["Status dot"] {
+  class n7["Status dot"] {
     <<primitive>>
   }
-  class n9["Time label"] {
+  class n8["Pin button"] {
     <<primitive>>
   }
-  class n10["Pin button"] {
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  class n10["Aspect-ratio utilities"] {
+    <<primitive>>
+  }
+  class n11["Badge"] {
+    <<primitive>>
+  }
+  class n12["Icon button"] {
+    <<primitive>>
+  }
+  class n13["Muted text"] {
+    <<primitive>>
+  }
+  class n14["Small text"] {
+    <<primitive>>
+  }
+  class n15["Tabular number"] {
     <<primitive>>
   }
   n0 *-- "1" n1
   n1 *-- "1" n2
-  n2 *-- "1" n3
+  n2 *-- "0..1" n3
   n2 *-- "1" n4
-  n2 *-- "1" n5
-  n0 *-- "1" n6
+  n2 *-- "0..1" n5
+  n0 *-- "0..1" n6
   n0 *-- "1" n7
-  n7 *-- "1" n8
-  n7 *-- "1" n9
+  n0 *-- "0..1" n8
+  n0 *-- "0..1" n9
   n0 *-- "1" n10
+  n0 *-- "0..1" n11
+  n0 *-- "0..1" n12
+  n0 *-- "0..1" n13
+  n0 *-- "1..*" n14
+  n0 *-- "0..1" n15
 ```
 
 ### General description
@@ -564,6 +608,19 @@ A card that shows a video's latest picture with its name, status and quick actio
       </div>
     </article>
   </li>
+  <li>
+    <article class="orca-card orca-card--link orca-video-card">
+      <div class="orca-ratio orca-ratio--16x9">
+        <img src="{% static "orca/img/sample-floor.svg" %}" alt="">
+      </div>
+      <div class="orca-card__body">
+        <h3 class="orca-card-title">
+          <a class="orca-card__link" href="#">Gate 1</a>
+        </h3>
+        <span class="orca-status orca-small"><span class="orca-dot orca-dot--positive"></span>Online · Warehouse</span>
+      </div>
+    </article>
+  </li>
 </ul>
 ```
 
@@ -581,9 +638,9 @@ A card that shows a video's latest picture with its name, status and quick actio
 
 The page title, a one-sentence subtitle and an optional line of facts and status badges.
 
-Built from: `page-title`, `page-subtitle`, `small-text`, `badge`
+Built from: `page-title`, `page-subtitle`, `small-text`, `badge`, `icon`
 
-Composition: The page title, a one-sentence subtitle and an optional line of facts and status badges. Page heading is a simple component composed of 4 primitives: Page title, Page subtitle, Small text and Badge. It is simple because HTML and CSS are enough to do its job.
+Composition: The page title, a one-sentence subtitle and an optional line of facts and status badges. Page heading is a simple component composed of 5 primitives: Page title, Page subtitle, Small text, Badge and Icon. Small text, Badge and Icon are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -603,10 +660,14 @@ classDiagram
   class n4["Badge"] {
     <<primitive>>
   }
+  class n5["Icon"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
-  n0 *-- "1" n3
-  n0 *-- "1" n4
+  n0 *-- "0..1" n3
+  n0 *-- "0..1" n4
+  n0 *-- "0..1" n5
 ```
 
 ### General description
@@ -655,8 +716,17 @@ The block at the top of a page that gives its title, often with a short descript
       {% icon "success" %}
       Published
     </span>
-    <span>Updated 2 minutes ago</span>
+    <span class="orca-small">Updated 2 minutes ago</span>
   </p>
+</div>
+```
+
+#### Example: Title and subtitle
+
+```django
+<div class="orca-page-head__text">
+  <h1 class="orca-page-title">Albums</h1>
+  <p class="orca-page-subtitle">Group videos and images by event.</p>
 </div>
 ```
 
@@ -746,9 +816,9 @@ A title that introduces a section of a page, sometimes with a short intro. It he
 
 One feature: an icon, a short title and one sentence.
 
-Built from: `icon`, `heading`, `paragraph`
+Built from: `icon`
 
-Composition: One feature: an icon, a short title and one sentence. Feature item is a simple component composed of 3 primitives: Icon, Heading (h1–h6) and Paragraph. It is simple because HTML and CSS are enough to do its job.
+Composition: One feature: an icon, a short title and one sentence. Feature item is a simple component composed of 1 primitive: Icon. It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -759,15 +829,7 @@ classDiagram
   class n1["Icon"] {
     <<primitive>>
   }
-  class n2["Heading (h1–h6)"] {
-    <<primitive>>
-  }
-  class n3["Paragraph"] {
-    <<primitive>>
-  }
   n0 *-- "1" n1
-  n0 *-- "1" n2
-  n0 *-- "1" n3
 ```
 
 ### General description
@@ -913,9 +975,9 @@ An image or video shown in a fixed frame, with a caption explaining it. The fixe
 
 A row of thumbnail buttons that pick the image shown and mark the current one.
 
-Built from: `thumbnail`
+Built from: `image`
 
-Composition: A row of thumbnail buttons that pick the image shown and mark the current one. Thumbnail strip is a simple component composed of 1 primitive: Thumbnail image. It is simple because HTML and CSS are enough to do its job.
+Composition: A row of thumbnail buttons that pick the image shown and mark the current one. Thumbnail strip is a simple component composed of 1 primitive: Image. Image comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -923,10 +985,10 @@ classDiagram
   class n0["Thumbnail strip"] {
     <<simple component>>
   }
-  class n1["Thumbnail image"] {
+  class n1["Image"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  n0 *-- "1..*" n1
 ```
 
 ### General description
@@ -969,12 +1031,12 @@ A row of small preview images that people click to choose which large image to s
 <ul class="orca-gallery__thumbs">
   <li>
     <button class="orca-gallery__thumb" type="button" aria-current="true" aria-label="Image 1, street">
-      <img src="{% static "orca/img/sample-street.svg" %}" alt="">
+      <img class="orca-img orca-img--cover" src="{% static "orca/img/sample-street.svg" %}" alt="">
     </button>
   </li>
   <li>
     <button class="orca-gallery__thumb" type="button" aria-label="Image 2, floor plan">
-      <img src="{% static "orca/img/sample-floor.svg" %}" alt="">
+      <img class="orca-img orca-img--cover" src="{% static "orca/img/sample-floor.svg" %}" alt="">
     </button>
   </li>
 </ul>
@@ -994,9 +1056,9 @@ A row of small preview images that people click to choose which large image to s
 
 A native video with a live or recording flag and the current time.
 
-Built from: `video-frame`, `recording-frame`, `time-label`
+Built from: `video-frame`, `recording-frame`, `time-label`, `aspect-ratio`, `status-dot`
 
-Composition: A native video with a live or recording flag and the current time. Video player is a simple component composed of 3 primitives: Video frame, Recording frame and Time label. It is simple because HTML and CSS are enough to do its job.
+Composition: A native video with a live or recording flag and the current time. Video player is a simple component composed of 5 primitives: Video frame, Recording frame, Time label, Aspect-ratio utilities and Status dot. Recording frame, Time label and Status dot are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1013,9 +1075,17 @@ classDiagram
   class n3["Time label"] {
     <<primitive>>
   }
+  class n4["Aspect-ratio utilities"] {
+    <<primitive>>
+  }
+  class n5["Status dot"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
-  n0 *-- "1" n2
-  n0 *-- "1" n3
+  n0 *-- "0..1" n2
+  n0 *-- "0..1" n3
+  n0 *-- "1" n4
+  n0 *-- "0..1" n5
 ```
 
 ### General description
@@ -1060,7 +1130,15 @@ A player that shows a video with play, pause, volume and a progress bar. It can 
 ```django
 <div class="orca-ratio orca-ratio--16x9 orca-frame--recording" style="max-width: 20rem">
   <video class="orca-video" controls preload="none" poster="{% static "orca/img/sample-street.svg" %}" aria-label="Harbour, live"></video>
-  <span class="orca-frame__flag"><span class="orca-dot orca-dot--sm orca-dot--pulse"></span>Live · <time datetime="2026-11-06T08:14">08:14</time></span>
+  <span class="orca-frame__flag"><span class="orca-dot orca-dot--sm orca-dot--pulse"></span>Live · <time class="orca-time" datetime="2026-11-06T08:14">08:14</time></span>
+</div>
+```
+
+#### Example: Recorded clip
+
+```django
+<div class="orca-ratio orca-ratio--16x9" style="max-width: 20rem">
+  <video class="orca-video" controls preload="none" poster="{% static "orca/img/sample-street.svg" %}" aria-label="Entrance A, 08:10 to 08:20"></video>
 </div>
 ```
 
@@ -1078,9 +1156,9 @@ A player that shows a video with play, pause, volume and a progress bar. It can 
 
 The one or two actions a section asks for: a primary button and an optional quieter one.
 
-Built from: `button`, `text-link`
+Built from: `button`
 
-Composition: The one or two actions a section asks for: a primary button and an optional quieter one. Call to action is a simple component composed of 2 primitives: Button and Text link. It is simple because HTML and CSS are enough to do its job.
+Composition: The one or two actions a section asks for: a primary button and an optional quieter one. Call to action is a simple component composed of 1 primitive: Button. Button comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1091,11 +1169,7 @@ classDiagram
   class n1["Button"] {
     <<primitive>>
   }
-  class n2["Text link"] {
-    <<primitive>>
-  }
-  n0 *-- "1" n1
-  n0 *-- "1" n2
+  n0 *-- "1..*" n1
 ```
 
 ### General description
@@ -1156,9 +1230,9 @@ The button or link that asks people to take the next step, such as signing up. A
 
 Small legal and version text on one line, with policy links.
 
-Built from: `small-text`, `text-link`
+Built from: `text-link`
 
-Composition: Small legal and version text on one line, with policy links. Fine print is a simple component composed of 2 primitives: Small text and Text link. It is simple because HTML and CSS are enough to do its job.
+Composition: Small legal and version text on one line, with policy links. Fine print is a simple component composed of 1 primitive: Text link. Text link comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1166,14 +1240,10 @@ classDiagram
   class n0["Fine print"] {
     <<simple component>>
   }
-  class n1["Small text"] {
+  class n1["Text link"] {
     <<primitive>>
   }
-  class n2["Text link"] {
-    <<primitive>>
-  }
-  n0 *-- "1" n1
-  n0 *-- "1" n2
+  n0 *-- "1..*" n1
 ```
 
 ### General description
@@ -1209,7 +1279,7 @@ Small text for legal notes, copyright, version numbers and policy links. It has 
 #### Example: Fine print
 
 ```django
-<p class="orca-footer__legal">© 2026 Acme · <a href="#">Privacy</a> · <a href="#">Terms</a> · Version 0.4.0</p>
+<p class="orca-footer__legal">© 2026 Acme · <a class="orca-link" href="#">Privacy</a> · <a class="orca-link" href="#">Terms</a> · Version 0.4.0</p>
 ```
 
 **Classes:** `.orca-footer__legal`
@@ -1226,9 +1296,9 @@ Small text for legal notes, copyright, version numbers and policy links. It has 
 
 A live video view with its state, a live flag and live counts beside it.
 
-Built from: `panel`, `video-player`, `status-light`, `stat-card`
+Built from: `panel`, `recording-frame`, `status-dot`, `stat-label`, `icon-button`, `small-text`, `stat-value`, `aspect-ratio`
 
-Composition: A live video view with its state, a live flag and live counts beside it. Live stream panel is a simple component composed of 4 simple components: Panel, Video player, Status light and Stat card. Panel is itself composed of Panel header. Video player is itself composed of Video frame, Recording frame and Time label. Status light is itself composed of Status dot and Time label. Stat card adds its own parts, shown in the diagram. Time label is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 9 distinct primitives.
+Composition: A live video view with its state, a live flag and live counts beside it. Live stream panel is a simple component composed of 8 parts: Panel, Recording frame, Status dot, Stat label, Icon button, Small text, Stat value and Aspect-ratio utilities. Status dot, Stat label, Icon button and Stat value come one or more times (1..*); every other part is there exactly once (1). Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 10 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -1248,51 +1318,42 @@ classDiagram
   class n4["Button"] {
     <<primitive>>
   }
-  class n5["Video player"] {
-    <<simple component>>
-  }
-  class n6["Video frame"] {
+  class n5["Icon"] {
     <<primitive>>
   }
-  class n7["Recording frame"] {
+  class n6["Recording frame"] {
     <<primitive>>
   }
-  class n8["Time label"] {
+  class n7["Status dot"] {
     <<primitive>>
   }
-  class n9["Status light"] {
-    <<simple component>>
-  }
-  class n10["Status dot"] {
+  class n8["Stat label"] {
     <<primitive>>
   }
-  class n11["Stat card"] {
-    <<simple component>>
-  }
-  class n12["Stat label"] {
+  class n9["Icon button"] {
     <<primitive>>
   }
-  class n13["Delta (up, down, flat)"] {
+  class n10["Small text"] {
     <<primitive>>
   }
-  class n14["Icon"] {
+  class n11["Stat value"] {
+    <<primitive>>
+  }
+  class n12["Aspect-ratio utilities"] {
     <<primitive>>
   }
   n0 *-- "1" n1
   n1 *-- "1" n2
   n2 *-- "1" n3
-  n2 *-- "1" n4
-  n0 *-- "1" n5
-  n5 *-- "1" n6
-  n5 *-- "1" n7
-  n5 *-- "1" n8
-  n0 *-- "1" n9
-  n9 *-- "1" n10
-  n9 *-- "1" n8
-  n0 *-- "1" n11
-  n11 *-- "1" n12
-  n11 *-- "1" n13
-  n11 *-- "1" n14
+  n2 *-- "0..*" n4
+  n2 *-- "0..1" n5
+  n0 *-- "1" n6
+  n0 *-- "1..*" n7
+  n0 *-- "1..*" n8
+  n0 *-- "1..*" n9
+  n0 *-- "1" n10
+  n0 *-- "1..*" n11
+  n0 *-- "1" n12
 ```
 
 ### General description
@@ -1381,9 +1442,9 @@ A live stream panel shows live video next to its state and current numbers, so o
 
 A shared photo with its poster, time, actions and caption.
 
-Built from: `person-block`, `captioned-media`, `photo-actions-bar`
+Built from: `person-block`, `media-frame`, `photo-actions-bar`
 
-Composition: A shared photo with its poster, time, actions and caption. Photo post is a simple component composed of 3 simple components: Person block, Captioned media and Photo-actions bar. Person block is itself composed of Avatar. Captioned media is itself composed of Aspect-ratio frame and Snapshot image. Photo-actions bar is itself composed of Icon button and Toggle button (pressed). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+Composition: A shared photo with its poster, time, actions and caption. Photo post is a simple component composed of 3 parts: Person block, Aspect-ratio frame and Photo-actions bar. Person block is itself composed of Avatar, Icon and Icon button. Photo-actions bar is itself composed of Icon button and Icon. Icon and Icon button are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -1397,32 +1458,26 @@ classDiagram
   class n2["Avatar"] {
     <<primitive>>
   }
-  class n3["Captioned media"] {
-    <<simple component>>
-  }
-  class n4["Aspect-ratio frame"] {
+  class n3["Icon"] {
     <<primitive>>
   }
-  class n5["Snapshot image"] {
+  class n4["Icon button"] {
+    <<primitive>>
+  }
+  class n5["Aspect-ratio frame"] {
     <<primitive>>
   }
   class n6["Photo-actions bar"] {
     <<simple component>>
   }
-  class n7["Icon button"] {
-    <<primitive>>
-  }
-  class n8["Toggle button (pressed)"] {
-    <<primitive>>
-  }
   n0 *-- "1" n1
   n1 *-- "1" n2
-  n0 *-- "1" n3
-  n3 *-- "1" n4
-  n3 *-- "1" n5
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+  n0 *-- "1" n5
   n0 *-- "1" n6
-  n6 *-- "1" n7
-  n6 *-- "1" n8
+  n6 *-- "1..*" n4
+  n6 *-- "1..*" n3
 ```
 
 ### General description
@@ -1501,9 +1556,9 @@ A photo post is a shared picture with the author, time, actions and caption. It 
 
 A featured article: large image, kicker, headline, lead and meta, side by side on wide screens.
 
-Built from: `captioned-media`, `post-block`
+Built from: `card-kicker`, `card-meta`
 
-Composition: A featured article: large image, kicker, headline, lead and meta, side by side on wide screens. Story feature is a simple component composed of 2 simple components: Captioned media and Block post. Captioned media is itself composed of Aspect-ratio frame and Snapshot image. Block post is itself composed of Card kicker, Card meta and Thumbnail image. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+Composition: A featured article: large image, kicker, headline, lead and meta, side by side on wide screens. Story feature is a simple component composed of 2 primitives: Card kicker and Card meta. It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1511,34 +1566,14 @@ classDiagram
   class n0["Story feature"] {
     <<simple component>>
   }
-  class n1["Captioned media"] {
-    <<simple component>>
-  }
-  class n2["Aspect-ratio frame"] {
+  class n1["Card kicker"] {
     <<primitive>>
   }
-  class n3["Snapshot image"] {
-    <<primitive>>
-  }
-  class n4["Block post"] {
-    <<simple component>>
-  }
-  class n5["Card kicker"] {
-    <<primitive>>
-  }
-  class n6["Card meta"] {
-    <<primitive>>
-  }
-  class n7["Thumbnail image"] {
+  class n2["Card meta"] {
     <<primitive>>
   }
   n0 *-- "1" n1
-  n1 *-- "1" n2
-  n1 *-- "1" n3
-  n0 *-- "1" n4
-  n4 *-- "1" n5
-  n4 *-- "1" n6
-  n4 *-- "1" n7
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1606,7 +1641,7 @@ One striking number with a short statement and its source.
 
 Built from: `big-number`
 
-Composition: One striking number with a short statement and its source. Factoid is a simple component composed of 1 simple component: Big number. Big number is itself composed of Stat value and Small text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+Composition: One striking number with a short statement and its source. Factoid is a simple component composed of 1 simple component: Big number. Big number is itself composed of Tabular number. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 1 distinct primitive.
 
 ```mermaid
 classDiagram
@@ -1617,15 +1652,11 @@ classDiagram
   class n1["Big number"] {
     <<simple component>>
   }
-  class n2["Stat value"] {
-    <<primitive>>
-  }
-  class n3["Small text"] {
+  class n2["Tabular number"] {
     <<primitive>>
   }
   n0 *-- "1" n1
   n1 *-- "1" n2
-  n1 *-- "1" n3
 ```
 
 ### General description
@@ -1667,7 +1698,7 @@ A single large number or fact with a short sentence and its source. It makes one
 
 ```django
 <figure class="orca-factoid" style="margin: 0">
-  <span class="orca-factoid__number">−34%</span>
+  <span class="orca-factoid__number orca-num">−34%</span>
   <figcaption>
     <p class="orca-factoid__text">waiting time at the tills after opening two more at peak</p>
     <p class="orca-factoid__source">North building, October 2026</p>

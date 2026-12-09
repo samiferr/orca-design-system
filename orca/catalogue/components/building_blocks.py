@@ -46,7 +46,7 @@ add(Component(
     a11y=["`aria-expanded` and `aria-controls` tell assistive technology what the button changes."],
     classes=[".orca-sidebar__toggle"],
     laws=["S04", "postel"],
-    uses=["icon-button"],
+    uses=["icon-button", "icon"],
     examples=[("Collapse toggle", """<button class="orca-icon-button orca-sidebar__toggle" type="button" aria-controls="ct-demo" aria-expanded="true" aria-label="Collapse navigation" data-orca-sidebar-toggle>{% icon "chevron-left" %}</button>""")],
     related=["sidebar"],
 ))
@@ -84,7 +84,7 @@ add(Component(
     classes=[".orca-footer__col", ".orca-footer__col-title"],
     laws=["miller", "L01", "W14"],
     uses=["text-link"],
-    examples=[("Link column", """<ul class="orca-footer__col"><li class="orca-footer__col-title">Help</li><li><a href="#">Documentation</a></li><li><a href="#">Contact support</a></li></ul>""")],
+    examples=[("Link column", """<ul class="orca-footer__col"><li class="orca-footer__col-title">Help</li><li><a class="orca-link" href="#">Documentation</a></li><li><a class="orca-link" href="#">Contact support</a></li></ul>""")],
     related=["footer"],
 ))
 
@@ -101,11 +101,15 @@ add(Component(
     a11y=["The title is the page's only `<h1>`."],
     classes=[".orca-page-head__text", ".orca-page-head__meta"],
     laws=["jakob", "W04", "L03"],
-    uses=["page-title", "page-subtitle", "small-text", "badge"],
+    uses=["page-title", "page-subtitle", "small-text", "badge", "icon"],
     examples=[("Page heading", """<div class="orca-page-head__text">
   <h1 class="orca-page-title">Videos</h1>
   <p class="orca-page-subtitle">Every video from North building.</p>
-  <p class="orca-page-head__meta"><span class="orca-badge orca-badge--subtle orca-badge--positive">{% icon "success" %}Published</span><span>Updated 2 minutes ago</span></p>
+  <p class="orca-page-head__meta"><span class="orca-badge orca-badge--subtle orca-badge--positive">{% icon "success" %}Published</span><span class="orca-small">Updated 2 minutes ago</span></p>
+</div>"""),
+              ("Title and subtitle", """<div class="orca-page-head__text">
+  <h1 class="orca-page-title">Albums</h1>
+  <p class="orca-page-subtitle">Group videos and images by event.</p>
 </div>""")],
     related=["page-head", "docs-page-header"],
 ))
@@ -138,7 +142,7 @@ add(Component(
     a11y=["The icon is decorative; the title carries the meaning."],
     classes=[".orca-feature", ".orca-feature__title", ".orca-feature__text"],
     laws=["miller", "W01"],
-    uses=["icon", "heading", "paragraph"],
+    uses=["icon"],
     examples=[("Feature item", """<ul style="list-style: none; margin: 0; padding: 0; max-width: 18rem"><li class="orca-feature">{% icon "notifications" size="l" %}<h3 class="orca-feature__title">Upload alerts</h3><p class="orca-feature__text">Get an email when a video fails to process.</p></li></ul>""")],
     related=["feature-grid"],
 ))
@@ -173,8 +177,8 @@ add(Component(
     a11y=["Each button is named after its image; `aria-current` marks the one shown."],
     classes=[".orca-gallery__thumbs", ".orca-gallery__thumb"],
     laws=["miller", "C03"],
-    uses=["thumbnail"],
-    examples=[("Thumbnails", """<ul class="orca-gallery__thumbs"><li><button class="orca-gallery__thumb" type="button" aria-current="true" aria-label="Image 1, street"><img src="{% static "orca/img/sample-street.svg" %}" alt=""></button></li><li><button class="orca-gallery__thumb" type="button" aria-label="Image 2, floor plan"><img src="{% static "orca/img/sample-floor.svg" %}" alt=""></button></li></ul>""")],
+    uses=["image"],
+    examples=[("Thumbnails", """<ul class="orca-gallery__thumbs"><li><button class="orca-gallery__thumb" type="button" aria-current="true" aria-label="Image 1, street"><img class="orca-img orca-img--cover" src="{% static "orca/img/sample-street.svg" %}" alt=""></button></li><li><button class="orca-gallery__thumb" type="button" aria-label="Image 2, floor plan"><img class="orca-img orca-img--cover" src="{% static "orca/img/sample-floor.svg" %}" alt=""></button></li></ul>""")],
     related=["image-gallery"],
 ))
 
@@ -190,10 +194,13 @@ add(Component(
     a11y=["Add captions for speech; name the video with `aria-label` when no visible title is nearby."],
     classes=[".orca-video", ".orca-frame--recording", ".orca-frame__flag"],
     laws=["jakob", "postel", "restorff", "C03"],
-    uses=["video-frame", "recording-frame", "time-label"],
+    uses=["video-frame", "recording-frame", "time-label", "aspect-ratio", "status-dot"],
     examples=[("Live video", """<div class="orca-ratio orca-ratio--16x9 orca-frame--recording" style="max-width: 20rem">
   <video class="orca-video" controls preload="none" poster="{% static "orca/img/sample-street.svg" %}" aria-label="Harbour, live"></video>
-  <span class="orca-frame__flag"><span class="orca-dot orca-dot--sm orca-dot--pulse"></span>Live · <time datetime="2026-11-06T08:14">08:14</time></span>
+  <span class="orca-frame__flag"><span class="orca-dot orca-dot--sm orca-dot--pulse"></span>Live · <time class="orca-time" datetime="2026-11-06T08:14">08:14</time></span>
+</div>"""),
+              ("Recorded clip", """<div class="orca-ratio orca-ratio--16x9" style="max-width: 20rem">
+  <video class="orca-video" controls preload="none" poster="{% static "orca/img/sample-street.svg" %}" aria-label="Entrance A, 08:10 to 08:20"></video>
 </div>""")],
     related=["recording-player", "live-stream-panel"],
 ))
@@ -209,7 +216,7 @@ add(Component(
          "In emails, use a table-based link button with the address written below it."],
     classes=[".orca-site-header__actions"],
     laws=["B03", "B05", "hick"],
-    uses=["button", "text-link"],
+    uses=["button"],
     examples=[("Call to action", """<div class="orca-site-header__actions"><a class="orca-button orca-button--ghost" href="#">Sign in</a><a class="orca-button orca-button--brand" href="#">Start free trial</a></div>""")],
     related=["site-header", "email-frame", "hero"],
 ))
@@ -223,8 +230,8 @@ add(Component(
     how=["`<p class=\"orca-footer__legal\">© 2026 Acme · <a href=…>Privacy</a> · <a href=…>Terms</a> · Version 0.4.0</p>`."],
     classes=[".orca-footer__legal"],
     laws=["S02", "T13"],
-    uses=["small-text", "text-link"],
-    examples=[("Fine print", """<p class="orca-footer__legal">© 2026 Acme · <a href="#">Privacy</a> · <a href="#">Terms</a> · Version 0.4.0</p>""")],
+    uses=["text-link"],
+    examples=[("Fine print", """<p class="orca-footer__legal">© 2026 Acme · <a class="orca-link" href="#">Privacy</a> · <a class="orca-link" href="#">Terms</a> · Version 0.4.0</p>""")],
     related=["footer", "email-frame"],
 ))
 
@@ -241,8 +248,8 @@ add(Component(
          "Write digits with separators and the sign (W11)."],
     classes=[".orca-factoid", ".orca-factoid__number", ".orca-factoid__text", ".orca-factoid__source"],
     laws=["restorff", "peak-end", "W11"],
-    uses=["stat-value", "small-text"],
-    examples=[("Big number", """<figure class="orca-factoid" style="margin: 0"><span class="orca-factoid__number">2,480</span><figcaption><p class="orca-factoid__text">videos published this year</p><p class="orca-factoid__source">Library, November 2026</p></figcaption></figure>""")],
+    uses=["tabular-number"],
+    examples=[("Big number", """<figure class="orca-factoid" style="margin: 0"><span class="orca-factoid__number orca-num">2,480</span><figcaption><p class="orca-factoid__text">videos published this year</p><p class="orca-factoid__source">Library, November 2026</p></figcaption></figure>""")],
     related=["factoid"],
 ))
 
@@ -257,8 +264,8 @@ add(Component(
          "The tile for the current filter has `aria-current=\"true\"`."],
     classes=[".orca-summary-tile", ".orca-summary-tile__value", ".orca-summary-tile__label"],
     laws=["miller", "fitts", "C03"],
-    uses=["stat-value", "status-dot"],
-    examples=[("Summary tile", """<a class="orca-summary-tile" href="#" style="max-width: 10rem"><span class="orca-summary-tile__value">10</span><span class="orca-summary-tile__label"><span class="orca-dot orca-dot--positive"></span>Published</span></a>""")],
+    uses=["tabular-number", "status-dot"],
+    examples=[("Summary tile", """<a class="orca-summary-tile" href="#" style="max-width: 10rem"><span class="orca-summary-tile__value orca-num">10</span><span class="orca-summary-tile__label"><span class="orca-dot orca-dot--positive"></span>Published</span></a>""")],
     related=["summary-tiles"],
 ))
 
@@ -322,7 +329,7 @@ add(Component(
     a11y=["Arrow keys move between buttons; each has an accessible name."],
     classes=[".orca-richtext__toolbar"],
     laws=["jakob", "F10"],
-    uses=["icon-button", "divider"],
+    uses=["icon-button", "divider", "icon"],
     examples=[("Toolbar", """<div class="orca-richtext__toolbar" role="toolbar" aria-label="Formatting" style="max-width: 20rem"><button class="orca-icon-button orca-icon-button--dense" type="button" aria-pressed="true" aria-label="Bold"><b>B</b></button><button class="orca-icon-button orca-icon-button--dense" type="button" aria-pressed="false" aria-label="Italic"><i>I</i></button><span class="orca-divider orca-divider--vertical" role="separator"></span><button class="orca-icon-button orca-icon-button--dense" type="button" aria-pressed="false" aria-label="Bulleted list">{% icon "list" %}</button></div>""")],
     related=["rich-text-editor"],
 ))
@@ -338,7 +345,7 @@ add(Component(
     a11y=["Each remove button names the filter it removes."],
     classes=[".orca-filter-bar__applied"],
     laws=["S06", "postel", "doherty"],
-    uses=["tag", "link-action"],
+    uses=["tag", "link-action", "icon", "button", "muted-text", "small-text"],
     examples=[("Applied filters", """<div class="orca-filter-bar__applied"><span class="orca-small orca-muted">Filtered by</span><span class="orca-tag"><span class="orca-tag__text">Type: Video</span><button class="orca-tag__remove" type="button" aria-label="Remove filter Type: Video">{% icon "close" %}</button></span><button class="orca-button orca-button--link" type="button">Clear all</button><span class="orca-small orca-muted" role="status">14 videos</span></div>""")],
     related=["filter-bar", "no-results"],
 ))
@@ -357,7 +364,7 @@ add(Component(
     a11y=["Placeholders are hidden from assistive technology; the region's label says what is loading."],
     classes=[".orca-skeleton", ".orca-skeleton--title", ".orca-skeleton--text"],
     laws=["doherty"],
-    uses=["skeleton"],
+    uses=["skeleton", "aspect-ratio"],
     examples=[("Card skeleton", """<div aria-busy="true" aria-label="Loading video" style="max-width: 16rem; padding: var(--orca-space-16); border: var(--orca-border-width) solid var(--orca-border)"><div aria-hidden="true"><div class="orca-skeleton orca-aspect-16x9" style="margin-bottom: var(--orca-space-8)"></div><div class="orca-skeleton orca-skeleton--title"></div><div class="orca-skeleton orca-skeleton--text" style="max-width: 70%"></div></div></div>""")],
     related=["video-grid", "loading-placeholder"],
 ))

@@ -19,7 +19,7 @@ add(Component(
          "Title states the fact; body says what to do. No 'Error:' prefix."],
     classes=[".orca-alert", ".orca-alert--positive", ".orca-alert--caution", ".orca-alert--negative", ".orca-alert--neutral", ".orca-alert__title", ".orca-alert__body", ".orca-alert__actions", ".orca-alert__close"],
     laws=["restorff", "W15", "peak-end", "C03"],
-    uses=["alert-icon", "alert-title", "button"],
+    uses=["button", "icon", "icon-button", "status-icon"],
     examples=[("Tones", """<div class="orca-stack" style="gap: var(--orca-space-12)">
   <div class="orca-alert orca-alert--negative" role="alert">{% status_icon "negative" %}<p class="orca-alert__title">Media server unreachable</p><p class="orca-alert__body">Check that the media server is on and connected, then test again.</p><div class="orca-alert__actions"><button class="orca-button orca-button--dense" type="button">Test again</button></div><button class="orca-icon-button orca-icon-button--dense orca-alert__close" type="button" aria-label="Dismiss" data-orca-dismiss>{% icon "close" %}</button></div>
   <div class="orca-alert orca-alert--positive" role="status">{% status_icon "positive" %}<p class="orca-alert__title">Connection works</p><p class="orca-alert__body">The stream answered in 120 ms.</p></div>
@@ -39,7 +39,7 @@ add(Component(
          "Tones: info (default), positive (success), caution (warning), negative (danger). Danger only for irreversible consequences."],
     classes=[".orca-callout", ".orca-callout--positive", ".orca-callout--caution", ".orca-callout--negative", ".orca-callout__title", ".orca-callout__body"],
     laws=["restorff", "C04", "B13"],
-    uses=["status-icon"],
+    uses=["icon"],
     examples=[("Four tones", """<div class="orca-stack" style="gap: var(--orca-space-12)">
   <div class="orca-callout">{% icon "info" %}<p class="orca-callout__title">Counts update every minute</p><p class="orca-callout__body">Older data is grouped by hour after 30 days.</p></div>
   <div class="orca-callout orca-callout--positive">{% icon "success" %}<p class="orca-callout__title">All videos are online</p></div>
@@ -59,7 +59,7 @@ add(Component(
          "First use: the create action. Filtered: 'Clear filters'. Search: the 'search' illustration and the query in the title."],
     classes=[".orca-empty", ".orca-empty__actions"],
     laws=["peak-end", "tesler"],
-    uses=["illustration", "empty-title", "empty-text", "button"],
+    uses=["illustration", "empty-title", "empty-text", "button", "icon"],
     examples=[("First use and no results", """<div class="orca-row" style="align-items: flex-start; gap: var(--orca-space-32)">
   <div class="orca-empty">{% orca_illustration "empty" %}<h2 class="orca-empty-title">No videos yet</h2><p class="orca-empty-text">Add a video to start counting people at an entrance.</p><div class="orca-empty__actions"><a class="orca-button orca-button--primary" href="#">{% icon "plus" %}Add video</a></div></div>
   <div class="orca-empty">{% orca_illustration "search" %}<h2 class="orca-empty-title">No events match “dock”</h2><p class="orca-empty-text">Check the spelling or clear the filters.</p><div class="orca-empty__actions"><button class="orca-button" type="button">Clear filters</button></div></div>
@@ -77,7 +77,7 @@ add(Component(
     classes=[".orca-no-data"],
     laws=["peak-end", "doherty"],
     uses=["muted-text"],
-    examples=[("In a chart area", """<div class="orca-no-data" role="status" style="max-width: 24rem"><strong>No data for this period</strong>Counting started on 3 March 2026.</div>""")],
+    examples=[("In a chart area", """<div class="orca-no-data" role="status" style="max-width: 24rem"><strong>No data for this period</strong><span class="orca-muted">Counting started on 3 March 2026.</span></div>""")],
     guide=["No-data state"],
 ))
 
@@ -93,7 +93,7 @@ add(Component(
     uses=["status-dot", "time-label"],
     examples=[("Status lights", """<div class="orca-stack">
   <span class="orca-status"><span class="orca-dot orca-dot--positive"></span>Online <span class="orca-status__meta">for 12 days</span></span>
-  <span class="orca-status"><span class="orca-dot orca-dot--negative"></span>Offline <span class="orca-status__meta">since <time datetime="2026-11-06T08:14">08:14</time></span></span>
+  <span class="orca-status"><span class="orca-dot orca-dot--negative"></span>Offline <span class="orca-status__meta">since <time class="orca-time" datetime="2026-11-06T08:14">08:14</time></span></span>
   <span class="orca-status"><span class="orca-dot orca-dot--caution"></span>Degraded <span class="orca-status__meta">2 of 4 streams</span></span>
 </div>""")],
     guide=["Status light"], source="Tangerine",
@@ -111,7 +111,7 @@ add(Component(
     a11y=["Focus moves into the dialog and returns to the opener when it closes."],
     classes=[".orca-dialog", ".orca-dialog__header", ".orca-dialog__body", ".orca-dialog__footer", ".orca-dialog--lg"],
     laws=["restorff", "postel", "B08"],
-    uses=["dialog-backdrop", "dialog-title", "button", "icon-button"],
+    uses=["dialog-backdrop", "dialog-title", "button", "icon-button", "icon"],
     examples=[("Rename dialog", """<button class="orca-button" type="button" data-orca-dialog-open="dl-rename">Rename video</button>
 <dialog class="orca-dialog" id="dl-rename" aria-labelledby="dl-rename-t">
   <form method="dialog">
@@ -158,11 +158,16 @@ add(Component(
          "Update at most once a second; announce completion with a toast or alert."],
     classes=[".orca-progress-counts", ".orca-progress-counts__head", ".orca-progress-counts__value", ".orca-progress-counts__meta"],
     laws=["doherty", "peak-end"],
-    uses=["progress-bar", "tabular-number"],
+    uses=["progress-bar", "tabular-number", "icon", "status-icon"],
     examples=[("Video export", """<div class="orca-progress-counts">
-  <div class="orca-progress-counts__head"><span id="pc-l">Morning video export</span><span class="orca-progress-counts__value">64%</span></div>
+  <div class="orca-progress-counts__head"><span id="pc-l">Morning video export</span><span class="orca-progress-counts__value orca-num">64%</span></div>
   <progress class="orca-progress orca-progress--lg" value="77" max="120" aria-labelledby="pc-l">77 of 120</progress>
   <div class="orca-progress-counts__meta"><span>77 of 120 shots</span><span>About 4 minutes left</span><span class="orca-with-icon">{% status_icon "negative" size="xs" %}2 failed</span></div>
+</div>"""),
+              ("No failures", """<div class="orca-progress-counts">
+  <div class="orca-progress-counts__head"><span id="pc-l2">Evening video export</span><span class="orca-progress-counts__value orca-num">64%</span></div>
+  <progress class="orca-progress orca-progress--lg" value="77" max="120" aria-labelledby="pc-l2">77 of 120</progress>
+  <div class="orca-progress-counts__meta"><span>77 of 120 shots</span><span>About 4 minutes left</span></div>
 </div>""")],
     guide=["Progress bar with counts"],
 ))
@@ -179,7 +184,7 @@ add(Component(
     a11y=["The stack is a polite live region; never move focus to a toast."],
     classes=[".orca-toast-stack", ".orca-toast", ".orca-toast__text", ".orca-toast__actions", ".orca-toast-stack--static"],
     laws=["doherty", "peak-end"],
-    uses=["status-icon", "button"],
+    uses=["button", "icon", "icon-button"],
     examples=[("Static stack and a trigger", """<ol class="orca-toast-stack orca-toast-stack--static" aria-label="Notifications">
   <li class="orca-toast orca-toast--positive">{% icon "success" %}<p class="orca-toast__text">Video disabled</p><div class="orca-toast__actions"><button class="orca-button orca-button--link" type="button">Undo</button><button class="orca-icon-button" type="button" aria-label="Dismiss" data-orca-dismiss>{% icon "close" %}</button></div></li>
   <li class="orca-toast orca-toast--info">{% icon "info" %}<p class="orca-toast__text">Report scheduled for 07:00</p><div class="orca-toast__actions"><button class="orca-icon-button" type="button" aria-label="Dismiss" data-orca-dismiss>{% icon "close" %}</button></div></li>
@@ -216,7 +221,7 @@ add(Component(
          "Text of a few words, sentence case, no full stop."],
     classes=[".orca-tooltip-wrap", ".orca-tooltip", ".orca-tooltip--below"],
     laws=["hick", "B07", "R08"],
-    uses=["icon-button"],
+    uses=["icon-button", "icon"],
     examples=[("Tooltip", """<div style="padding-top: var(--orca-space-32)"><span class="orca-tooltip-wrap"><button class="orca-icon-button orca-icon-button--outlined" type="button" aria-label="Refresh counts">{% icon "restart" %}</button><span class="orca-tooltip" role="tooltip">Refresh counts</span></span></div>""")],
     guide=["Tooltip"],
 ))

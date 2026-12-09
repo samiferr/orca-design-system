@@ -8,9 +8,9 @@ Modal dialogs, confirmations before a destructive action, and toasts. orca.js op
 
 A modal window with a title, body and actions, built on the native <dialog>.
 
-Built from: `dialog-backdrop`, `dialog-title`, `button`, `icon-button`
+Built from: `dialog-backdrop`, `dialog-title`, `button`, `icon-button`, `icon`
 
-Composition: A modal window with a title, body and actions, built on the native <dialog>. Dialog is a complex component composed of 4 primitives: Dialog backdrop, Dialog title, Button and Icon button. It is complex rather than simple because it needs orca.js (data-orca-dialog-close and data-orca-dialog-open).
+Composition: A modal window with a title, body and actions, built on the native <dialog>. Dialog is a complex component composed of 5 primitives: Dialog backdrop, Dialog title, Button, Icon button and Icon. Button comes one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-dialog-close and data-orca-dialog-open).
 
 ```mermaid
 classDiagram
@@ -30,10 +30,14 @@ classDiagram
   class n4["Icon button"] {
     <<primitive>>
   }
+  class n5["Icon"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
-  n0 *-- "1" n3
+  n0 *-- "1..*" n3
   n0 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description
@@ -120,7 +124,7 @@ A dialog that names the consequence and action before something irreversible hap
 
 Built from: `dialog-title`, `button`, `checkbox`
 
-Composition: A dialog that names the consequence and action before something irreversible happens. Confirm dialog is a complex component composed of 3 primitives: Dialog title, Button and Checkbox. It is complex rather than simple because it needs orca.js (data-orca-confirm and 3 more) and server code.
+Composition: A dialog that names the consequence and action before something irreversible happens. Confirm dialog is a complex component composed of 3 primitives: Dialog title, Button and Checkbox. Button comes one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-confirm and 3 more) and server code.
 
 ```mermaid
 classDiagram
@@ -138,7 +142,7 @@ classDiagram
     <<primitive>>
   }
   n0 *-- "1" n1
-  n0 *-- "1" n2
+  n0 *-- "1..*" n2
   n0 *-- "1" n3
 ```
 
@@ -244,9 +248,9 @@ def delete_video(request, pk):
 
 A short message that appears in the bottom corner after an action and goes away on its own; several can stack.
 
-Built from: `status-icon`, `button`
+Built from: `button`, `icon`, `icon-button`
 
-Composition: A short message that appears in the bottom corner after an action and goes away on its own; several can stack. Toast is a complex component composed of 2 primitives: Status icon and Button. It is complex rather than simple because it needs orca.js (data-orca-dismiss and 2 more).
+Composition: A short message that appears in the bottom corner after an action and goes away on its own; several can stack. Toast is a complex component composed of 3 primitives: Button, Icon and Icon button. Button is optional (0..1); Icon comes one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-dismiss and 2 more).
 
 ```mermaid
 classDiagram
@@ -254,14 +258,18 @@ classDiagram
   class n0["Toast"] {
     <<complex component>>
   }
-  class n1["Status icon"] {
+  class n1["Button"] {
     <<primitive>>
   }
-  class n2["Button"] {
+  class n2["Icon"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
-  n0 *-- "1" n2
+  class n3["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1" n3
 ```
 
 ### General description

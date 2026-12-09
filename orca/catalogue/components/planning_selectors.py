@@ -39,7 +39,7 @@ add(Component(
          "Name options with the real day from the start date ('Weekly on Thursday') and summarise the custom rule in words below."],
     classes=[".orca-recurrence__custom"],
     laws=["hick", "S04", "tesler"],
-    uses=["recurrence-select", "weekday-toggle", "number-input", "radio"],
+    uses=["recurrence-select", "weekday-toggle", "choice-group", "muted-text", "small-text", "sr-only", "form-field"],
     examples=[("Recurrence", f"""<div class="orca-field" style="max-width: 30rem">
   <label class="orca-label" for="rs-sel">Repeat</label>
   <select class="orca-select" id="rs-sel" data-orca-reveal="rs-custom" data-orca-reveal-value="custom"><option>Does not repeat</option><option>Daily</option><option>Every weekday (Monday to Friday)</option><option>Weekly on Thursday</option><option value="custom" selected>Custom…</option></select>
@@ -81,10 +81,10 @@ add(Component(
          "Custom shows a date-range picker; always print the resolved dates below ('2–8 November 2026')."],
     classes=[".orca-segmented", ".orca-segmented__item"],
     laws=["hick", "R11", "S04"],
-    uses=["date-range-picker", "date-label"],
+    uses=["segmented-control", "date-label"],
     examples=[("Period", """<div class="orca-stack" style="align-items: flex-start">
   <nav class="orca-segmented" aria-label="Period"><a class="orca-segmented__item" href="#">Today</a><a class="orca-segmented__item" href="#" aria-current="page">This week</a><a class="orca-segmented__item" href="#">This month</a><a class="orca-segmented__item" href="#">Custom</a></nav>
-  <p class="orca-small orca-muted"><time datetime="2026-11-02">2</time>–<time datetime="2026-11-08">8 November 2026</time></p>
+  <p class="orca-small orca-muted"><time class="orca-date" datetime="2026-11-02">2</time>–<time class="orca-date" datetime="2026-11-08">8 November 2026</time></p>
 </div>""")],
     guide=["Period selector"],
 ))
@@ -98,7 +98,7 @@ add(Component(
          "Keep it next to the chart it changes."],
     classes=[".orca-segmented", ".orca-segmented--dense"],
     laws=["tesler", "L14", "B07"],
-    uses=["radio"],
+    uses=["segmented-control", "sr-only"],
     examples=[("Granularity", """<fieldset class="orca-segmented orca-segmented--dense"><legend class="orca-sr-only">Group by</legend>
   <label class="orca-segmented__item"><input type="radio" name="gr" value="hour">Hour</label><label class="orca-segmented__item"><input type="radio" name="gr" value="day" checked>Day</label><label class="orca-segmented__item"><input type="radio" name="gr" value="week">Week</label><label class="orca-segmented__item"><input type="radio" name="gr" value="month">Month</label>
 </fieldset>""")],
@@ -114,7 +114,7 @@ add(Component(
          "On phones default to Agenda; Week becomes 3 days."],
     classes=[".orca-segmented"],
     laws=["jakob", "fitts"],
-    uses=["button"],
+    uses=["segmented-control"],
     examples=[("Views", """<nav class="orca-segmented orca-segmented--dense" aria-label="Calendar view"><a class="orca-segmented__item" href="#">Day</a><a class="orca-segmented__item" href="#" aria-current="page">Week</a><a class="orca-segmented__item" href="#">Month</a><a class="orca-segmented__item" href="#">Agenda</a></nav>""")],
     guide=["Calendar view switcher (day, week, month, agenda)"],
 ))

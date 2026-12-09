@@ -19,12 +19,13 @@ add(Component(
          "Django: one formset row per span; the add-row button clones the empty form."],
     classes=[".orca-schedule", ".orca-schedule-row", ".orca-schedule-row__sep", ".orca-schedule-row--invalid", ".orca-schedule-row__msg"],
     laws=["tesler", "jakob", "postel"],
-    uses=["select", "time-input", "remove-row-button"],
+    uses=["select", "time-input", "remove-row-button", "error-text"],
     examples=[("Opening hours", f"""<div class="orca-schedule" id="sr-list">
   <div class="orca-schedule-row" data-orca-row><select class="orca-select" aria-label="Day">{DAYS}</select><input class="orca-input" type="time" value="08:00" aria-label="Opens"><span class="orca-schedule-row__sep" aria-hidden="true">–</span><input class="orca-input" type="time" value="12:00" aria-label="Closes"><button class="orca-icon-button" type="button" aria-label="Remove Monday 08:00 to 12:00" data-orca-remove-row>{{% icon "delete" %}}</button></div>
   <div class="orca-schedule-row orca-schedule-row--invalid" data-orca-row><select class="orca-select" aria-label="Day">{DAYS}</select><input class="orca-input" type="time" value="13:00" aria-label="Opens" aria-invalid="true" aria-describedby="sr-err"><span class="orca-schedule-row__sep" aria-hidden="true">–</span><input class="orca-input" type="time" value="12:30" aria-label="Closes" aria-invalid="true" aria-describedby="sr-err"><button class="orca-icon-button" type="button" aria-label="Remove Monday 13:00 to 12:30" data-orca-remove-row>{{% icon "delete" %}}</button>
     <p class="orca-error orca-schedule-row__msg" id="sr-err">{{% icon "error" %}}<span>Closing time must be after opening time.</span></p></div>
-</div>""")],
+</div>"""),
+              ("Inside one day: no day select", """<div class="orca-schedule" id="sr-day"><div class="orca-schedule-row" data-orca-row><input class="orca-input" type="time" value="08:00" aria-label="Monday span 1 opens"><span class="orca-schedule-row__sep" aria-hidden="true">–</span><input class="orca-input" type="time" value="12:00" aria-label="Monday span 1 closes"><button class="orca-icon-button" type="button" aria-label="Remove Monday 08:00 to 12:00" data-orca-remove-row>{% icon "delete" %}</button></div></div>""")],
     guide=["Schedule row (day, start, end)"],
 ))
 
@@ -54,7 +55,7 @@ add(Component(
          "Focus moves to the next row; the removal is announced."],
     classes=[".orca-icon-button"],
     laws=["doherty", "hick"],
-    uses=["icon-button"],
+    uses=["icon-button", "icon"],
     examples=[("Remove", """<button class="orca-icon-button" type="button" aria-label="Remove Monday 08:00 to 12:00" data-orca-remove-row>{% icon "delete" %}</button>""")],
     guide=["Remove-row button"],
 ))
@@ -67,7 +68,7 @@ add(Component(
     how=["`<ul class=\"orca-legend\">` of availability marks: `<li><span class=\"orca-avail orca-avail--free\">Free</span></li>` etc."],
     classes=[".orca-legend"],
     laws=["C03"],
-    uses=["availability-color", "legend-item"],
+    uses=["availability-color"],
     examples=[("Legend", """<ul class="orca-legend"><li><span class="orca-avail orca-avail--free">Free</span></li><li><span class="orca-avail orca-avail--busy">Busy</span></li><li><span class="orca-avail orca-avail--tentative">Tentative</span></li><li><span class="orca-avail orca-avail--off">Not working</span></li></ul>""")],
     guide=["Availability legend"],
 ))
@@ -80,10 +81,10 @@ add(Component(
     how=["`<div class=\"orca-exception\">` with a date badge, `.orca-exception__body` (hours or 'Closed' badge + `.orca-exception__meta` reason) and row actions."],
     classes=[".orca-exception", ".orca-exception__body", ".orca-exception__meta"],
     laws=["peak-end", "S06"],
-    uses=["date-badge", "badge", "row-actions"],
+    uses=["date-badge", "badge", "icon", "icon-button"],
     examples=[("Exceptions", """<div style="max-width: 30rem">
-  <div class="orca-exception"><time class="orca-date-badge" datetime="2026-11-11"><span class="orca-date-badge__month">Nov</span><span class="orca-date-badge__day">11</span><span class="orca-date-badge__weekday">Wed</span></time><div class="orca-exception__body"><span><span class="orca-badge orca-badge--grey">Closed</span></span><span class="orca-exception__meta">Armistice Day</span></div><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 11 November">{% icon "edit" %}</button></div>
-  <div class="orca-exception"><time class="orca-date-badge" datetime="2026-12-24"><span class="orca-date-badge__month">Dec</span><span class="orca-date-badge__day">24</span><span class="orca-date-badge__weekday">Thu</span></time><div class="orca-exception__body"><span class="orca-num">08:00–14:00</span><span class="orca-exception__meta">Christmas Eve, short day</span></div><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 24 December">{% icon "edit" %}</button></div>
+  <div class="orca-exception"><time class="orca-date-badge" datetime="2026-11-11"><span class="orca-date-badge__month orca-month-name">Nov</span><span class="orca-date-badge__day orca-day-number">11</span><span class="orca-date-badge__weekday">Wed</span></time><div class="orca-exception__body"><span><span class="orca-badge orca-badge--grey">Closed</span></span><span class="orca-exception__meta">Armistice Day</span></div><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 11 November">{% icon "edit" %}</button></div>
+  <div class="orca-exception"><time class="orca-date-badge" datetime="2026-12-24"><span class="orca-date-badge__month orca-month-name">Dec</span><span class="orca-date-badge__day orca-day-number">24</span><span class="orca-date-badge__weekday">Thu</span></time><div class="orca-exception__body"><span class="orca-num">08:00–14:00</span><span class="orca-exception__meta">Christmas Eve, short day</span></div><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 24 December">{% icon "edit" %}</button></div>
 </div>""")],
     guide=["Exception entry (date override)"],
 ))
@@ -98,8 +99,8 @@ add(Component(
     laws=["miller", "C03"],
     uses=["avatar", "date-label", "status-chip"],
     examples=[("Time off", """<div style="max-width: 32rem">
-  <div class="orca-time-off"><span class="orca-avatar orca-avatar--s" aria-hidden="true">GH</span><div class="orca-time-off__body"><span>Grace Hopper · Holiday</span><span class="orca-time-off__meta"><time datetime="2026-11-16">16</time>–<time datetime="2026-11-20">20 November</time> · 5 days</span></div><span class="orca-chip orca-chip--done">Approved</span></div>
-  <div class="orca-time-off"><span class="orca-avatar orca-avatar--s" aria-hidden="true">AT</span><div class="orca-time-off__body"><span>Alan Turing · Training</span><span class="orca-time-off__meta"><time datetime="2026-11-23">23 November</time> · 1 day</span></div><span class="orca-chip orca-chip--planned">Requested</span></div>
+  <div class="orca-time-off"><span class="orca-avatar orca-avatar--s" aria-hidden="true">GH</span><div class="orca-time-off__body"><span>Grace Hopper · Holiday</span><span class="orca-time-off__meta"><time class="orca-date" datetime="2026-11-16">16</time>–<time class="orca-date" datetime="2026-11-20">20 November</time> · 5 days</span></div><span class="orca-chip orca-chip--done">Approved</span></div>
+  <div class="orca-time-off"><span class="orca-avatar orca-avatar--s" aria-hidden="true">AT</span><div class="orca-time-off__body"><span>Alan Turing · Training</span><span class="orca-time-off__meta"><time class="orca-date" datetime="2026-11-23">23 November</time> · 1 day</span></div><span class="orca-chip orca-chip--planned">Requested</span></div>
 </div>""")],
     guide=["Time-off entry"],
 ))
@@ -115,10 +116,10 @@ add(Component(
     laws=["hick", "C03", "fitts"],
     uses=["time-label"],
     examples=[("Slots", """<ul class="orca-booking-slots" style="max-width: 32rem">
-  <li><button class="orca-booking-slot" type="button" aria-pressed="false">09:00<span class="orca-booking-slot__note">Free</span></button></li>
-  <li><button class="orca-booking-slot" type="button" aria-pressed="true">09:30<span class="orca-booking-slot__note">Your choice</span></button></li>
-  <li><button class="orca-booking-slot orca-booking-slot--limited" type="button" aria-pressed="false">10:00<span class="orca-booking-slot__note">2 left</span></button></li>
-  <li><button class="orca-booking-slot" type="button" disabled>10:30<span class="orca-booking-slot__note">Full</span></button></li>
+  <li><button class="orca-booking-slot" type="button" aria-pressed="false"><span class="orca-time">09:00</span><span class="orca-booking-slot__note">Free</span></button></li>
+  <li><button class="orca-booking-slot" type="button" aria-pressed="true"><span class="orca-time">09:30</span><span class="orca-booking-slot__note">Your choice</span></button></li>
+  <li><button class="orca-booking-slot orca-booking-slot--limited" type="button" aria-pressed="false"><span class="orca-time">10:00</span><span class="orca-booking-slot__note">2 left</span></button></li>
+  <li><button class="orca-booking-slot" type="button" disabled><span class="orca-time">10:30</span><span class="orca-booking-slot__note">Full</span></button></li>
 </ul>""")],
     guide=["Booking slot"],
 ))
@@ -146,8 +147,8 @@ add(Component(
          "Link it with `aria-describedby` from both time inputs."],
     classes=[".orca-schedule-row__msg"],
     laws=["R21", "W15"],
-    uses=["error-text", "schedule-row"],
-    examples=[("Overlap", """<p class="orca-error">{% icon "error" %}<span>Overlaps Monday 08:00–12:00. Change the start or remove one of the rows.</span></p>""")],
+    uses=["error-text", "icon"],
+    examples=[("Overlap", """<p class="orca-error orca-schedule-row__msg">{% icon "error" %}<span>Overlaps Monday 08:00–12:00. Change the start or remove one of the rows.</span></p>""")],
     guide=["Overlap warning"],
 ))
 
@@ -161,6 +162,6 @@ add(Component(
     classes=[".orca-working-hours", ".orca-working-hours__state"],
     laws=["tesler", "C03"],
     uses=["status-dot", "time-label"],
-    examples=[("Open and closed", """<div class="orca-stack"><span class="orca-working-hours"><span class="orca-dot orca-dot--positive"></span><span class="orca-working-hours__state">Open</span>closes at <time datetime="18:00">18:00</time></span><span class="orca-working-hours"><span class="orca-dot"></span><span class="orca-working-hours__state">Closed</span>opens Monday at <time datetime="08:00">08:00</time></span></div>""")],
+    examples=[("Open and closed", """<div class="orca-stack"><span class="orca-working-hours"><span class="orca-dot orca-dot--positive"></span><span class="orca-working-hours__state">Open</span>closes at <time class="orca-time" datetime="18:00">18:00</time></span><span class="orca-working-hours"><span class="orca-dot"></span><span class="orca-working-hours__state">Closed</span>opens Monday at <time class="orca-time" datetime="08:00">08:00</time></span></div>""")],
     guide=["Working-hours label"],
 ))

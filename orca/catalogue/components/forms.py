@@ -23,13 +23,17 @@ add(Component(
     a11y=["List the error id first in `aria-describedby` so it is read before the hint."],
     classes=[".orca-field", ".orca-fields"],
     laws=["R08", "R09", "R10", "R20", "tesler", "postel"],
-    uses=["label", "required-marker", "help-text", "error-text", "text-input", "select", "textarea", "color-input"],
+    uses=["label", "required-marker", "help-text", "error-text", "text-input", "select", "textarea", "icon"],
     examples=[
         ("Text and select fields", """<div class="orca-fields" style="max-width: 24rem">
   <div class="orca-field">
     <label class="orca-label" for="ff-name">Video name</label>
     <p class="orca-help" id="ff-name-help">Shown on dashboards and in alert emails.</p>
     <input class="orca-input" id="ff-name" name="name" value="Entrance A" aria-describedby="ff-name-help">
+  </div>
+  <div class="orca-field">
+    <label class="orca-label" for="ff-notes">Notes <span class="orca-optional">(optional)</span></label>
+    <textarea class="orca-textarea" id="ff-notes" name="notes" rows="3"></textarea>
   </div>
   <div class="orca-field">
     <label class="orca-label" for="ff-site">Site <span class="orca-optional">(optional)</span></label>
@@ -66,6 +70,7 @@ add(Component(
     examples=[("Checkbox and switch", """<div class="orca-fields">
   <div class="orca-field"><label class="orca-check"><input type="checkbox" name="daily" checked><span class="orca-check__box"></span><span class="orca-check__text">Email me a daily report<span class="orca-check__desc">Sent at 07:00 with yesterday's counts.</span></span></label></div>
   <div class="orca-field"><label class="orca-switch"><input type="checkbox" role="switch" checked aria-describedby="tf-help"><span class="orca-switch__track"></span><span>Video enabled</span></label><p class="orca-help" id="tf-help">Turning it off stops counting immediately.</p></div>
+  <div class="orca-field"><label class="orca-check"><input type="checkbox" name="terms" aria-invalid="true" aria-describedby="tf-err"><span class="orca-check__box"></span><span class="orca-check__text">I accept the terms of use</span></label><p class="orca-error" id="tf-err">Accept the terms of use to continue.</p></div>
 </div>""")],
     guide=["Form field (checkbox)", "Form field (switch)"],
     related=["form-field"],
@@ -84,7 +89,7 @@ add(Component(
     a11y=["Put `aria-describedby` and `aria-invalid` on the fieldset."],
     classes=[".orca-choice-group", ".orca-choice-group__items", ".orca-choice-group--horizontal"],
     laws=["R11", "R01", "hick", "postel"],
-    uses=["radio", "checkbox", "label"],
+    uses=["radio", "checkbox", "label", "help-text"],
     examples=[("Radio group and checkbox group", """<div class="orca-fields">
   <fieldset class="orca-choice-group">
     <legend class="orca-label">Snapshot interval</legend>
@@ -117,7 +122,7 @@ add(Component(
          "For a static list, add `data-orca-filter-list=\"list-id\"` and `data-orca-status=\"count-id\"` to the input."],
     classes=[".orca-search-field", ".orca-search-field__count"],
     laws=["doherty", "jakob", "postel"],
-    uses=["search-input"],
+    uses=["search-input", "icon", "text-input"],
     examples=[("Filtering a list", """<div class="orca-search-field" style="max-width: 20rem">
   <div class="orca-search">{% icon "search" %}<input class="orca-input" type="search" placeholder=" " aria-label="Filter videos" data-orca-filter-list="sf-list" data-orca-status="sf-count"><button class="orca-search__clear" type="button" aria-label="Clear filter" data-orca-clear>{% icon "close" %}</button></div>
   <p class="orca-search-field__count" id="sf-count" role="status">4 shown</p>
@@ -136,7 +141,7 @@ add(Component(
          "Keep the query in the field after submit and in the URL (`?q=`) so results can be shared."],
     classes=[".orca-search-bar"],
     laws=["postel", "hick", "jakob"],
-    uses=["search-input", "select", "button"],
+    uses=["search-input", "select", "button", "icon", "text-input"],
     examples=[("Search bar", """<form class="orca-search-bar" role="search" method="get" style="max-width: 40rem" onsubmit="return false">
   <select class="orca-select" name="scope" aria-label="Search in"><option>All</option><option>Videos</option><option>Events</option></select>
   <div class="orca-search">{% icon "search" %}<input class="orca-input" type="search" name="q" placeholder="Search" aria-label="Search" value="entrance"><button class="orca-search__clear" type="button" aria-label="Clear search" data-orca-clear>{% icon "close" %}</button></div>
@@ -155,7 +160,7 @@ add(Component(
          "Use dense controls (`--dense`) on desktop; they grow to 44px on touch."],
     classes=[".orca-toolbar", ".orca-toolbar__spacer", ".orca-toolbar__selection"],
     laws=["L14", "miller", "hick"],
-    uses=["search-input", "button", "count-badge"],
+    uses=["search-input", "button", "count-badge", "icon", "text-input"],
     examples=[("Toolbar and selection bar", """<div class="orca-stack" style="gap: var(--orca-space-8)">
   <div class="orca-toolbar" role="toolbar" aria-label="Videos">
     <div class="orca-search">{% icon "search" %}<input class="orca-input orca-input--dense" type="search" placeholder="Filter videos" aria-label="Filter videos"></div>
@@ -165,7 +170,8 @@ add(Component(
     <a class="orca-button orca-button--primary orca-button--dense" href="#">{% icon "plus" %}Add video</a>
   </div>
   <div class="orca-toolbar__selection" role="region" aria-label="Selection"><strong>3 selected</strong><button class="orca-button orca-button--dense" type="button">Disable</button><button class="orca-button orca-button--dense" type="button">Move to site</button><button class="orca-button orca-button--link" type="button">Clear selection</button></div>
-</div>""")],
+</div>"""),
+              ("Selection bar only", """<div class="orca-toolbar__selection" role="region" aria-label="Selection"><strong>1 selected</strong><button class="orca-button orca-button--dense" type="button">Disable</button><button class="orca-button orca-button--link" type="button">Clear selection</button></div>""")],
     guide=["Table toolbar"],
     related=["filter-button"],
 ))
@@ -181,7 +187,7 @@ add(Component(
          "Below: `.orca-multipicker__tags` with a removable tag per chosen value. Summary text: '3 videos', not a long list."],
     classes=[".orca-multipicker", ".orca-multipicker__panel", ".orca-multipicker__list", ".orca-multipicker__foot", ".orca-multipicker__tags", ".orca-picker-btn"],
     laws=["R12", "S06", "hick"],
-    uses=["checkbox", "search-input", "tag"],
+    uses=["checkbox", "search-input", "tag", "icon", "button", "text-input", "button-size", "link-action", "popover"],
     examples=[("Multi-picker", """<div style="max-width: 20rem">
   <p class="orca-label" id="mp-label">Videos</p>
   <details class="orca-multipicker" open>
@@ -211,7 +217,7 @@ add(Component(
          "Add `lang` to each option so screen readers pronounce names correctly."],
     classes=[".orca-row"],
     laws=["jakob", "postel"],
-    uses=["select", "button"],
+    uses=["select", "button", "icon", "label", "sr-only"],
     examples=[("Language switcher", """<form class="orca-row" method="post" action="#" onsubmit="return false">
   <label class="orca-label" for="lang" style="margin: 0">{% icon "website" %} <span class="orca-sr-only">Language</span></label>
   <select class="orca-select orca-select--dense" id="lang" name="language" style="width: auto" data-orca-autosubmit>
@@ -249,7 +255,7 @@ add(Component(
          "Also show active filters as removable tags with a Clear all link."],
     classes=[".orca-button", ".orca-count--accent"],
     laws=["S04", "hick", "S06"],
-    uses=["button", "count-badge", "icon"],
+    uses=["button", "count-badge", "icon", "sr-only"],
     examples=[("Filter button with panel", """<button class="orca-button" type="button" aria-expanded="false" aria-controls="fb-panel" data-orca-disclose>{% icon "filter" %}Filters<span class="orca-count orca-count--accent" aria-hidden="true">2</span><span class="orca-sr-only">, 2 active</span></button>
 <div id="fb-panel" hidden style="margin-top: var(--orca-space-8); padding: var(--orca-space-16); background: var(--orca-bg-alt)">
   <label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Online only</label>
@@ -270,7 +276,7 @@ add(Component(
     a11y=["Name the button by its visible label and value: `aria-labelledby=\"label-id value-id\"`."],
     classes=[".orca-picker-btn", ".orca-picker-btn__value", ".orca-popover", ".orca-option", ".orca-option__text", ".orca-option__desc", ".orca-anchor"],
     laws=["jakob", "R12", "hick"],
-    uses=["select"],
+    uses=["popover", "icon", "label"],
     examples=[("Role picker", """<div class="orca-anchor orca-anchor--block" data-orca-listbox-wrap style="max-width: 20rem">
   <span class="orca-label" id="dd-label">Role</span>
   <button class="orca-picker-btn" type="button" data-orca-listbox aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-list" aria-labelledby="dd-label dd-value"><span class="orca-picker-btn__value" id="dd-value">Viewer</span>{% icon "chevron-down" %}</button>
@@ -298,7 +304,7 @@ add(Component(
     a11y=["Keyboard: Down opens and moves, Enter picks, Escape closes then clears; focus stays in the input (`aria-activedescendant`)."],
     classes=[".orca-combobox", ".orca-popover", ".orca-option", ".orca-popover__empty"],
     laws=["R12", "hick", "doherty"],
-    uses=["text-input"],
+    uses=["popover", "sr-only", "form-field"],
     examples=[("Country", """<div class="orca-field orca-combobox" data-orca-combobox-wrap style="max-width: 20rem">
   <label class="orca-label" for="cb-in">Country</label>
   <input class="orca-input" id="cb-in" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cb-list" autocomplete="off" data-orca-combobox data-orca-status="cb-status">
@@ -343,10 +349,10 @@ add(Component(
          "Auto-submit on the last digit only if the server answers in under a second."],
     classes=[".orca-choice-group", ".orca-row"],
     laws=["peak-end", "tesler", "postel"],
-    uses=["otp-digit", "help-text", "countdown-label"],
+    uses=["otp-digit", "help-text", "countdown-label", "button", "text-input", "label", "link-action", "small-text"],
     examples=[("Verification code", """<fieldset class="orca-choice-group" aria-describedby="otp-help">
   <legend class="orca-label">Verification code</legend>
-  <p class="orca-help" id="otp-help">We sent a 6-digit code to a••••@acme.com. It expires in 10 minutes.</p>
+  <p class="orca-help" id="otp-help">We sent a 6-digit code to a••••@acme.com. It expires in <span class="orca-countdown" role="timer">9:41</span>.</p>
   <div class="orca-row" data-orca-otp>{% for i in "123456" %}<input class="orca-input orca-otp-digit" inputmode="numeric" maxlength="1" aria-label="Digit {{ i }} of 6"{% if forloop.first %} autocomplete="one-time-code"{% endif %}>{% endfor %}</div>
   <p class="orca-small">Didn't get it? <button class="orca-button orca-button--link" type="button">Send a new code</button></p>
 </fieldset>""")],
@@ -362,7 +368,7 @@ add(Component(
          "Show the value in words in `.orca-rating__value`."],
     classes=[".orca-rating", ".orca-rating-wrap", ".orca-rating__value"],
     laws=["jakob", "C03"],
-    uses=["radio", "icon"],
+    uses=["icon", "label", "sr-only"],
     examples=[("Rating", """<fieldset class="orca-rating-wrap">
   <legend class="orca-label">How easy was the setup?</legend>
   <div class="orca-rating">{% for n in "54321" %}<input type="radio" name="rate" id="rate-{{ n }}" value="{{ n }}"{% if n == "4" %} checked{% endif %}><label for="rate-{{ n }}">{% icon "star" %}<span class="orca-sr-only">{{ n }} star{% if n != "1" %}s{% endif %}</span></label>{% endfor %}</div>
@@ -381,7 +387,7 @@ add(Component(
          "Order the parts as the locale writes dates; validate the whole date on the server and give one error for the group."],
     classes=[".orca-split-date", ".orca-split-date__parts", ".orca-split-date__part", ".orca-split-date__part--year"],
     laws=["postel", "R06"],
-    uses=["text-input", "label"],
+    uses=["text-input", "label", "help-text"],
     examples=[("Licence expiry", """<fieldset class="orca-split-date" aria-describedby="sd-help">
   <legend class="orca-label">Licence expiry date</legend>
   <p class="orca-help" id="sd-help">For example, 27 3 2027</p>
@@ -404,7 +410,7 @@ add(Component(
          "Check type and size again on the server; show upload progress with progress-bar-with-counts."],
     classes=[".orca-dropzone", ".orca-dropzone__title", ".orca-dropzone__hint", ".orca-file-list"],
     laws=["fitts", "peak-end", "R08"],
-    uses=["file-input", "help-text"],
+    uses=["help-text", "icon"],
     examples=[("Drop zone", """<div class="orca-field" style="max-width: 28rem">
   <label class="orca-label" for="fz">Floor plan</label>
   <p class="orca-help" id="fz-help">PNG or JPG, up to 10 MB.</p>
@@ -424,7 +430,7 @@ add(Component(
          "Markup: `<div class=\"orca-callout orca-callout--negative\" role=\"alert\">` with the error icon, a title that states the problem and a body that says what to do."],
     classes=[".orca-callout", ".orca-callout--negative"],
     laws=["W15", "peak-end", "R20"],
-    uses=["error-list", "callout"],
+    uses=["callout"],
     examples=[("Non-field error", """<div class="orca-callout orca-callout--negative" role="alert">{% icon "error" %}<p class="orca-callout__title">This run overlaps “Morning check”</p><p class="orca-callout__body">Choose a start after 10:00 or stop the other run first.</p></div>""")],
     guide=["Form alert (non-field errors)"],
 ))

@@ -26,14 +26,14 @@ add(Pattern(
          "Long tables: set `--orca-table-max: 32rem` on the wrapper for a scrolling body with a sticky header."],
     classes=[".orca-data-table", ".orca-table--cards", ".orca-table__select", ".orca-table__name", ".orca-table__empty"],
     laws=["miller", "L14", "W11", "postel"],
-    uses=["table-toolbar", "sortable-header", "row-actions", "table-pager", "row-select", "status-light"],
+    uses=["table-toolbar", "sortable-header", "row-actions", "table-pager", "row-select", "status-dot", "sr-only", "table"],
     examples=[("Videos", """<div class="orca-data-table">
   <div class="orca-toolbar__selection" role="region" aria-label="Selection"><strong>1 selected</strong><button class="orca-button orca-button--dense" type="button">Disable</button><button class="orca-button orca-button--link" type="button">Clear selection</button></div>
   <div class="orca-table-wrap"><table class="orca-table orca-table--cards"><caption class="orca-sr-only">Videos, sorted by name</caption>
     <thead><tr><th scope="col" class="orca-table__select"><label class="orca-check"><input type="checkbox" aria-label="Select all videos"><span class="orca-check__box"></span></label></th>
       <th scope="col" aria-sort="ascending"><a class="orca-sort" href="#">Video{% icon "arrow-up" %}</a></th><th scope="col">Site</th><th scope="col">Status</th><th scope="col" class="is-num"><a class="orca-sort" href="#">Today{% icon "arrow-up" %}</a></th><th scope="col">Last seen</th><th scope="col"><span class="orca-sr-only">Actions</span></th></tr></thead>
     <tbody>""" + ROWS + """</tbody></table></div>
-  <div class="orca-table-pager"><span class="orca-num">1–5 of 12</span><span class="orca-table-pager__nav"><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Previous page" disabled>{% icon "chevron-left" %}</button><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Next page">{% icon "chevron-right" %}</button></span></div>
+  <div class="orca-table-pager"><span class="orca-pagination-summary"><span class="orca-num">1–5</span> of <span class="orca-num">12</span></span><span class="orca-table-pager__nav"><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Previous page" disabled>{% icon "chevron-left" %}</button><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Next page">{% icon "chevron-right" %}</button></span></div>
 </div>""")],
     guide=["Data table"], source="Tangerine",
 ))
@@ -47,7 +47,7 @@ add(Pattern(
          "Explain the thresholds in the caption or help text."],
     classes=[".orca-accuracy", ".orca-accuracy__bar", ".orca-accuracy--caution", ".orca-accuracy--negative", ".orca-diff--up", ".orca-diff--down"],
     laws=["tesler", "C03", "W11"],
-    uses=["table-card", "progress-with-counts"],
+    uses=["table", "muted-text", "small-text"],
     examples=[("Accuracy", """<div class="orca-table-wrap"><table class="orca-table"><caption class="orca-small orca-muted" style="text-align: start; padding-bottom: var(--orca-space-8)">Good from 95%, check below 95%, poor below 90%.</caption>
   <thead><tr><th scope="col">Video</th><th scope="col" class="is-num">Counted</th><th scope="col" class="is-num">Reference</th><th scope="col" class="is-num">Difference</th><th scope="col">Accuracy</th></tr></thead>
   <tbody><tr><td>Entrance A</td><td class="is-num">4,812</td><td class="is-num">4,920</td><td class="is-num orca-diff--down">−108</td><td><span class="orca-accuracy"><span class="orca-accuracy__bar" style="--orca-value: 97.8%"><span></span></span>97.8%</span></td></tr>
@@ -71,7 +71,8 @@ add(Pattern(
     uses=["applied-filters"],
     examples=[("Applied filters", """<div class="orca-filter-bar">
   <div class="orca-filter-bar__applied"><span class="orca-small orca-muted">Filtered by</span><span class="orca-tag"><span class="orca-tag__text">Album: Summer 2026</span><button class="orca-tag__remove" type="button" aria-label="Remove filter Album: Summer 2026">{% icon "close" %}</button></span><span class="orca-tag"><span class="orca-tag__text">Type: Video</span><button class="orca-tag__remove" type="button" aria-label="Remove filter Type: Video">{% icon "close" %}</button></span><button class="orca-button orca-button--link" type="button">Clear all</button><span class="orca-small orca-muted" role="status">14 videos</span></div>
-</div>""")],
+</div>"""),
+              ("Nothing applied yet", """<div class="orca-filter-bar"><p class="orca-small orca-muted" style="margin: 0">No filters applied. Use Filters to narrow the list.</p></div>""")],
     guide=["Filter bar"], source="Tangerine",
 ))
 
@@ -121,7 +122,7 @@ add(Pattern(
          "Offer it as the 'Cards' side of the view toggle, or use `orca-table--cards` to switch automatically."],
     classes=[".orca-card-list", ".orca-record-card", ".orca-record-card__title", ".orca-record-card__meta", ".orca-record-card__end"],
     laws=["fitts", "postel", "miller"],
-    uses=["status-light", "linked-card", "record-actions"],
+    uses=["status-dot", "tabular-number", "icon", "icon-button"],
     examples=[("Record cards", """<ul class="orca-card-list" style="max-width: 32rem">{% for c in sample.videos|slice:":3" %}<li class="orca-record-card"><span class="orca-dot orca-dot--{{ c.status }}" aria-hidden="true"></span><h3 class="orca-record-card__title"><a href="#">{{ c.name }}</a></h3>
   <div class="orca-record-card__end"><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="More actions for {{ c.name }}">{% icon "more" %}</button></div>
   <p class="orca-record-card__meta"><span>{{ c.status_text }}</span><span>{{ c.site }}</span><span class="orca-num">{{ c.today }} today</span></p></li>{% endfor %}</ul>""")],
@@ -138,11 +139,13 @@ add(Pattern(
          "On phones the tools take the full width under the title."],
     classes=[".orca-list-header", ".orca-list-header__title", ".orca-list-header__count", ".orca-list-header__tools"],
     laws=["jakob", "L14", "doherty"],
-    uses=["search-field", "view-toggle", "create-button"],
+    uses=["search-input", "view-toggle", "create-button", "text-input"],
     examples=[("List header", """<div class="orca-list-header"><h2 class="orca-list-header__title">Videos <span class="orca-list-header__count">12</span></h2>
   <div class="orca-list-header__tools"><div class="orca-search">{% icon "search" %}<input class="orca-input orca-input--dense" type="search" placeholder=" " aria-label="Search videos"><button class="orca-search__clear" type="button" aria-label="Clear search" data-orca-clear>{% icon "close" %}</button></div>
     <nav class="orca-segmented orca-segmented--dense orca-segmented--icons" aria-label="View"><a class="orca-segmented__item" href="#" aria-current="page" aria-label="Cards">{% icon "grid" %}</a><a class="orca-segmented__item" href="#" aria-label="Table">{% icon "list" %}</a></nav>
-    <a class="orca-button orca-button--primary orca-button--dense orca-create orca-create--static" href="#">{% icon "plus" %}Add video</a></div></div>""")],
+    <a class="orca-button orca-button--primary orca-button--dense orca-create orca-create--static" href="#">{% icon "plus" %}Add video</a></div></div>"""),
+              ("Title and create action only", """<div class="orca-list-header"><h2 class="orca-list-header__title">Users <span class="orca-list-header__count">4</span></h2>
+  <div class="orca-list-header__tools"><a class="orca-button orca-button--primary orca-button--dense orca-create orca-create--static" href="#">{% icon "plus" %}Add user</a></div></div>""")],
     guide=["List header (search + filter + create)"], source="Tangerine",
 ))
 
@@ -157,10 +160,10 @@ add(Pattern(
     laws=["miller", "fitts", "tesler"],
     uses=["summary-tile"],
     examples=[("Tiles", """<ul class="orca-summary-tiles">
-  <li><a class="orca-summary-tile" href="#" aria-current="true"><span class="orca-summary-tile__value">12</span><span class="orca-summary-tile__label">All videos</span></a></li>
-  <li><a class="orca-summary-tile" href="#"><span class="orca-summary-tile__value">10</span><span class="orca-summary-tile__label"><span class="orca-dot orca-dot--positive"></span>Online</span></a></li>
-  <li><a class="orca-summary-tile" href="#"><span class="orca-summary-tile__value">1</span><span class="orca-summary-tile__label"><span class="orca-dot orca-dot--caution"></span>Degraded</span></a></li>
-  <li><a class="orca-summary-tile" href="#"><span class="orca-summary-tile__value">1</span><span class="orca-summary-tile__label"><span class="orca-dot orca-dot--negative"></span>Offline</span></a></li>
+  <li><a class="orca-summary-tile" href="#" aria-current="true"><span class="orca-summary-tile__value orca-num">12</span><span class="orca-summary-tile__label">All videos</span></a></li>
+  <li><a class="orca-summary-tile" href="#"><span class="orca-summary-tile__value orca-num">10</span><span class="orca-summary-tile__label"><span class="orca-dot orca-dot--positive"></span>Online</span></a></li>
+  <li><a class="orca-summary-tile" href="#"><span class="orca-summary-tile__value orca-num">1</span><span class="orca-summary-tile__label"><span class="orca-dot orca-dot--caution"></span>Degraded</span></a></li>
+  <li><a class="orca-summary-tile" href="#"><span class="orca-summary-tile__value orca-num">1</span><span class="orca-summary-tile__label"><span class="orca-dot orca-dot--negative"></span>Offline</span></a></li>
 </ul>""")],
     guide=["Summary tiles"], source="Tangerine",
 ))
@@ -174,7 +177,7 @@ add(Pattern(
          "At most 10 rows, then 'Show all 37 results'. Announce the count in a status element."],
     classes=[".orca-results-table"],
     laws=["miller", "R12", "doherty"],
-    uses=["search-field", "table-card"],
+    uses=["search-field", "table", "text-link"],
     examples=[("Results", """<div class="orca-search-field" style="max-width: 32rem"><div class="orca-search">{% icon "search" %}<input class="orca-input" type="search" value="entr" aria-label="Search videos" aria-describedby="art-count"></div><p class="orca-search-field__count" id="art-count" role="status">2 results</p></div>
 <div class="orca-table-wrap" style="max-width: 32rem"><table class="orca-table orca-table--compact orca-results-table"><thead><tr><th scope="col">Video</th><th scope="col">Site</th><th scope="col">Status</th></tr></thead>
   <tbody><tr><td><a class="orca-link orca-link--plain" href="#"><mark>Entr</mark>ance A</a></td><td>North building</td><td>Online</td></tr><tr><td><a class="orca-link orca-link--plain" href="#"><mark>Entr</mark>ance B</a></td><td>North building</td><td>Online</td></tr></tbody></table></div>""")],

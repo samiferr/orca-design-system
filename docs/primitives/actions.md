@@ -576,3 +576,62 @@ A large round or pill-shaped button that floats above the page, usually at the b
 **ORCA guide items covered:** Floating action button (FAB); Extended FAB
 
 ---
+
+## Segmented control
+
+`id: segmented-control` · level: primitives · source: Tangerine
+
+Two to five joined options, one of them current: links, pressed buttons or radios that look alike.
+
+### General description
+
+A segmented control joins two to five options into one row, with exactly one current, so people see every choice at once.
+
+#### Use cases
+
+- Switching between views of the same content.
+- Choosing a period or grouping.
+- Choosing a setting with few values.
+
+#### When not to use it
+
+- More than five options: use a select.
+- Triggering actions: use buttons.
+
+#### Best practices
+
+- Keep labels to one or two words.
+- Mark the current option clearly.
+- Use it for choices that apply at once.
+
+### When to use
+
+- Switching between a few views, periods or settings that apply at once.
+
+### When not to use
+
+- More than five options: use a select.
+- Actions that do something: use buttons.
+
+### How to use
+
+- `<nav class="orca-segmented">` of `<a class="orca-segmented__item" aria-current="page">`, a group of `<button aria-pressed>`, or radios inside `<fieldset class="orca-segmented">` labels.
+- `--dense` matches dense controls; `--icons` for icon-and-label items.
+
+#### Example: Segmented control
+
+```django
+<nav class="orca-segmented" aria-label="Period">
+  <a class="orca-segmented__item" href="#" aria-current="page">Day</a>
+  <a class="orca-segmented__item" href="#">Week</a>
+  <a class="orca-segmented__item" href="#">Month</a>
+</nav>
+```
+
+**Classes:** `.orca-segmented`, `.orca-segmented__item`, `.orca-segmented--dense`, `.orca-segmented--icons`
+
+**Tokens:** `--orca-border`, `--orca-bg-hover`, `--orca-control-md`, `--orca-control-dense`
+
+**Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI R11: Visible choices for small sets
+
+---

@@ -6,7 +6,9 @@ primitives and draws the result in UML 2 notation:
 - the diagram sits in a frame whose label reads ``class Composition of <element>``;
 - every element is a class, with its level as a stereotype («primitive», «simple component», «complex component»,
   «page template») above its name;
-- "built from" is a composition: a solid line with a filled diamond on the whole, and the multiplicity ``1`` on the part.
+- "built from" is a composition: a solid line with a filled diamond on the whole, and the part's multiplicity at the part
+  end: ``1`` (always there once), ``0..1`` (optional), ``1..*`` (one or more) or ``0..*`` (any number). Multiplicities
+  are read from the element's examples (see ``anatomy.multiplicity``), so the diagram says what the example shows.
 
 A class is drawn once. A part used by several wholes has one composition line from each of them; an instance still belongs
 to one whole, which is what composition means. Lines are orthogonal and routed around the classes in between.
@@ -20,14 +22,16 @@ from django.urls import reverse
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 
+from . import anatomy
 from .catalogue import levels, registry
 
 NODE_H = 40  # a class: two lines of text, a stereotype and a name
-SLOT = 14  # vertical room for one composition line on the side of a class
+SLOT = 16  # vertical room for one composition line on the side of a class
 DIAMOND_W, DIAMOND_H = 14, 9
 GAP_Y = 12
 MIN_GAP = 64
 STEP = 6  # distance between two parallel connector channels
+LABEL_ROOM = 38  # room left of a part for its multiplicity: no connector channel runs there
 CHAR = 7.2  # approximate width of one character of the text, in px
 PAD = 12
 DIRECT_LIMIT = 12  # parts named one by one in the paragraph; more are counted
@@ -126,6 +130,22 @@ def explain(element_id: str) -> str:
     plural = noun + ("s" if len(direct) != 1 else "")
     out = [_sentence(el.summary),
            f"{el.name} is {kind} composed of {len(direct)} {plural}: {_join([p.name for p in direct], DIRECT_LIMIT)}."]
+
+    counted = {"0..1": [], "1..*": [], "0..*": []}
+    for p in direct:
+        counted.get(anatomy.multiplicity(element_id, p.id), []).append(p.name)
+    said = []
+    if counted["0..1"]:
+        said.append(f"{_join(counted['0..1'], 4)} {'is' if len(counted['0..1']) == 1 else 'are'} optional (0..1)")
+    if counted["1..*"]:
+        said.append(f"{_join(counted['1..*'], 4)} {'comes' if len(counted['1..*']) == 1 else 'come'} one or more times (1..*)")
+    if counted["0..*"]:
+        said.append(f"{_join(counted['0..*'], 4)} can appear any number of times, or not at all (0..*)")
+    if said:
+        text = "; ".join(said)
+        if sum(map(len, counted.values())) < len(direct):
+            text += "; every other part is there exactly once (1)"
+        out.append(text[0].upper() + text[1:] + ".")
 
     nested = [p for p in direct if p.uses and el.level != "template"]
     for p in nested[:3]:
@@ -253,7 +273,7 @@ def svg(element_id: str):
     gap = {}
     for c in range(last_col):
         crossing = sum(1 for a, _ in steps if nodes[a]["col"] == c)
-        gap[c] = max(MIN_GAP, 40 + STEP * crossing)
+        gap[c] = max(MIN_GAP, LABEL_ROOM + DIAMOND_W + 16 + STEP * crossing)
     left, x = {}, PAD
     for c in range(last_col + 1):
         left[c] = x
@@ -278,7 +298,7 @@ def svg(element_id: str):
     channel: dict[tuple[str, str], float] = {}
     for c in range(last_col):
         in_gap = [s for s in steps if nodes[s[0]]["col"] == c]
-        x_max = right(c) + gap[c] - 22
+        x_max = right(c) + gap[c] - LABEL_ROOM
         x_min = right(c) + DIAMOND_W + 8
         total = 0
         groups: dict[str, list[tuple[str, str]]] = {}
@@ -313,7 +333,7 @@ def svg(element_id: str):
             cx = channel[(a, b)]
             pts += [(cx, ya), (cx, yb), (left[nb["col"]], yb)]
             if not nb["dummy"]:
-                mult.append((left[nb["col"]] - 5, yb - 4))
+                mult.append((left[nb["col"]] - 5, yb - 4, anatomy.multiplicity(chain[0], chain[-1])))
         whole = nodes[chain[0]]
         diamonds.append((right(whole["col"]), leave[(chain[0], chain[1])]))
         path = [pts[0]]
@@ -345,7 +365,7 @@ def svg(element_id: str):
     diamond_svg = "".join(
         f'<polygon points="{dx:.1f},{dy:.1f} {dx + DIAMOND_W / 2:.1f},{dy - DIAMOND_H / 2:.1f} {dx + DIAMOND_W:.1f},{dy:.1f} {dx + DIAMOND_W / 2:.1f},{dy + DIAMOND_H / 2:.1f}"/>'
         for dx, dy in diamonds)
-    mult_svg = "".join(f'<text x="{mx:.1f}" y="{my:.1f}" text-anchor="end">1</text>' for mx, my in mult)
+    mult_svg = "".join(f'<text x="{mx:.1f}" y="{my:.1f}" text-anchor="end">{m}</text>' for mx, my, m in mult)
     primitive_count = len(primitives(element_id))
     return mark_safe(
         f'<svg viewBox="0 0 {max(width, label_w + 8):.0f} {height:.0f}" width="{max(width, label_w + 8):.0f}" height="{height:.0f}" role="img" '
@@ -365,7 +385,7 @@ def svg(element_id: str):
 # ---------------------------------------------------------------- the Markdown docs
 
 def mermaid(element_id: str) -> str:
-    """The composition as a Mermaid class diagram, for the Markdown docs. Compositions are ``*--`` with multiplicity 1."""
+    """The composition as a Mermaid class diagram, for the Markdown docs. Compositions are ``*--`` with the part's multiplicity."""
     order, edges = _graph(element_id)
     if not edges:
         return ""
@@ -377,5 +397,5 @@ def mermaid(element_id: str) -> str:
         lines.append(f"    <<{STEREOTYPE[e.level]}>>")
         lines.append("  }")
     for whole, part in edges:
-        lines.append(f'  {ids[whole]} *-- "1" {ids[part]}')
+        lines.append(f'  {ids[whole]} *-- "{anatomy.multiplicity(whole, part)}" {ids[part]}')
     return "\n".join(lines)

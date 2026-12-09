@@ -272,6 +272,162 @@ A mark on calendar days that are public holidays or closure days, often with the
 
 ---
 
+## Holiday label
+
+`id: holiday-label` · level: primitives · source: ORCA
+
+The holiday's name on a purple tint with a diamond mark.
+
+### General description
+
+A short label naming a public holiday or closure on a calendar day.
+
+#### Use cases
+
+- Marking public holidays in a month view.
+- Explaining why a site or office is closed.
+- Showing closures in schedules.
+
+#### When not to use it
+
+- Personal events: use an event chip.
+- Normal working days: show nothing extra.
+
+#### Best practices
+
+- Use the holiday's name, not just a colour.
+- Add a mark or pattern so it is not colour-only.
+- Say clearly when the place is closed.
+- Keep the label short enough to fit the cell.
+
+### When to use
+
+- Day cells, agenda days and schedules on public holidays and closures.
+
+### How to use
+
+- `<span class="orca-holiday-label">Armistice Day</span>`; add '(closed)' when the site is closed.
+
+#### Example: Holiday
+
+```django
+<span class="orca-holiday-label">Armistice Day (closed)</span>
+```
+
+**Classes:** `.orca-holiday-label`
+
+**Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI C03: Communicate meaning beyond colour
+
+**ORCA guide items covered:** Holiday label
+
+---
+
+## More-events link
+
+`id: more-events-link` · level: primitives · source: ORCA
+
+'+3 more' at the bottom of a crowded day cell; opens that day's full list.
+
+### General description
+
+A short link such as '+3 more' that shows when a calendar day has more events than fit.
+
+#### Use cases
+
+- Crowded cells in a month calendar.
+- Opening the full list of one day.
+- Showing that events are hidden, not missing.
+
+#### When not to use it
+
+- Days with space: show all events directly.
+
+#### Best practices
+
+- Show the exact number of hidden events.
+- Open a popover or the day view with the full list.
+- Give the link a spoken name that includes the date.
+- Make it big enough to tap on phones.
+
+### When to use
+
+- Month cells with more events than fit.
+
+### How to use
+
+- `<button class="orca-more-link" type="button" aria-label="3 more events on 6 November">+3 more</button>` opening a popover or the day view.
+
+#### Example: Link
+
+```django
+<button class="orca-more-link" type="button" aria-label="3 more events on 6 November">+3 more</button>
+```
+
+**Classes:** `.orca-more-link`
+
+**Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI S06: Make essential content visible or discoverable
+
+**ORCA guide items covered:** More-events link ("+3 more")
+
+---
+
+## Time slot
+
+`id: time-slot` · level: primitives · source: ORCA
+
+An empty half-hour in a day view that creates an event when chosen; free, busy or selected.
+
+### General description
+
+A block of time, often half an hour, in a schedule. People pick it to book or add an event.
+
+#### Use cases
+
+- Booking an appointment at a free time.
+- Adding an event by clicking where it should go.
+- Showing which times are free or busy.
+
+#### When not to use it
+
+- Picking a date only: use a date picker.
+- Long events: show them as event blocks across the slots.
+
+#### Best practices
+
+- Make every free slot large enough to tap.
+- Show busy and selected slots without relying on colour alone.
+- Name each slot with its date and time for screen readers.
+- Reveal hints on hover or focus to keep the grid calm.
+
+### When to use
+
+- Day and week views, booking grids.
+
+### How to use
+
+- `<button class="orca-slot" type="button" aria-label="Add event at 09:30, Friday 6 November">` with a `.orca-slot__hint`; busy slots are spans with `--busy`; chosen slots use `aria-pressed="true"`.
+- Keep slots at least 24px high; snap new events to the slot.
+
+#### Example: Slots
+
+```django
+<div style="max-width: 16rem; border: var(--orca-hairline) solid var(--orca-border-weak)">
+  <button class="orca-slot" type="button" aria-label="Add event at 09:00">
+    <span class="orca-slot__hint">+ Add event</span>
+  </button>
+  <span class="orca-slot orca-slot--busy">Busy</span>
+  <button class="orca-slot" type="button" aria-pressed="true" aria-label="10:00, selected">10:00 selected</button>
+</div>
+```
+
+**Classes:** `.orca-slot`, `.orca-slot__hint`, `.orca-slot--busy`
+
+**Principles applied:** Practical UI F03: Reduce the total effort of a task; Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI C03: Communicate meaning beyond colour
+
+**ORCA guide items covered:** Time slot
+
+---
+
 ## Event dot
 
 `id: event-dot` · level: primitives · source: ORCA

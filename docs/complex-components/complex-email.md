@@ -10,7 +10,7 @@ A table-based email layout with inline styles in the brand's colours, one action
 
 Built from: `logo-link`, `call-to-action`, `fine-print`
 
-Composition: A table-based email layout with inline styles in the brand's colours, one action and a copyable link. Email frame is a complex component composed of 3 simple components: Logo link, Call to action and Fine print. Logo link is itself composed of Logo. Call to action is itself composed of Button and Text link. Fine print is itself composed of Small text and Text link. Text link is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the orca_email_colors and orca_email_preview template tags to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+Composition: A table-based email layout with inline styles in the brand's colours, one action and a copyable link. Email frame is a complex component composed of 3 simple components: Logo link, Call to action and Fine print. Logo link, Call to action and Fine print are optional (0..1). Logo link is itself composed of Logo. Call to action is itself composed of Button. Fine print is itself composed of Text link. It is complex rather than simple because it needs the orca_email_colors and orca_email_preview template tags to draw it from your data and server code. Altogether it comes down to 3 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -30,23 +30,18 @@ classDiagram
   class n4["Button"] {
     <<primitive>>
   }
-  class n5["Text link"] {
-    <<primitive>>
-  }
-  class n6["Fine print"] {
+  class n5["Fine print"] {
     <<simple component>>
   }
-  class n7["Small text"] {
+  class n6["Text link"] {
     <<primitive>>
   }
-  n0 *-- "1" n1
+  n0 *-- "0..1" n1
   n1 *-- "1" n2
-  n0 *-- "1" n3
-  n3 *-- "1" n4
-  n3 *-- "1" n5
-  n0 *-- "1" n6
-  n6 *-- "1" n7
-  n6 *-- "1" n5
+  n0 *-- "0..1" n3
+  n3 *-- "1..*" n4
+  n0 *-- "0..1" n5
+  n5 *-- "1..*" n6
 ```
 
 ### General description

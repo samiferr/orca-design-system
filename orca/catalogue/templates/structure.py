@@ -9,7 +9,8 @@ C = category(
     level="template",
 )
 
-PANEL = '<section class="orca-panel" aria-label="{0}"><p class="orca-panel-title">{0}</p><div class="orca-skeleton orca-skeleton--text"></div></section>'
+PANEL = ('<section class="orca-panel" aria-label="{0}"><div class="orca-panel-header"><div class="orca-panel-header__text">'
+         '<h2 class="orca-panel-title">{0}</h2></div></div><div class="orca-panel__body"><div class="orca-skeleton orca-skeleton--text"></div></div></section>')
 
 add(Template(
     "vertical-stack", "Vertical stack", C,
@@ -29,7 +30,7 @@ add(Template(
     why="Equal tiles in a row are compared at a glance (Miller's law); a minimum width keeps every number readable on any screen (Practical UI L11).",
     when=["Headline numbers at the top of a dashboard or a parent record."],
     how=["`<div class=\"orca-stat-grid\">` of stat cards; keep to 3–6 cards."],
-    laws=["miller", "L11"], uses=["kpi-grid"], classes=[".orca-stat-grid"],
+    laws=["miller", "L11"], uses=["stat-card"], classes=[".orca-stat-grid"],
     examples=[("Stats", '<div class="orca-stat-grid">' + "".join(f'<div class="orca-stat-card"><div class="orca-stat-card__head"><span class="orca-stat-card__icon" aria-hidden="true">{{% icon "statistics" %}}</span><p class="orca-stat-label">Metric {i}</p></div><p class="orca-stat-value">{v}</p></div>' for i, v in ((1, "1,234"), (2, "56"), (3, "98%"))) + "</div>")],
     guide=["Stat grid"],
 ))
@@ -74,7 +75,7 @@ add(Template(
     why="When watching and adjusting at the same time (zones, settings), the picture must stay visible next to the controls (Practical UI L14: less travel between related things).",
     when=["Video, zone and recording pages; any media with its settings."],
     how=["`<div class=\"orca-media-split\">` with `.orca-media-split__media` (the player or snapshot) and `.orca-media-split__side` (panels)."],
-    laws=["L14", "L01"], uses=["captioned-media", "panel"], classes=[".orca-media-split", ".orca-media-split__media", ".orca-media-split__side"], source="Tangerine",
+    laws=["L14", "L01"], uses=["aspect-ratio", "panel"], classes=[".orca-media-split", ".orca-media-split__media", ".orca-media-split__side"], source="Tangerine",
     examples=[("Media split", '<div class="orca-media-split"><div class="orca-media-split__media"><div class="orca-skeleton orca-aspect-16x9"></div></div><div class="orca-media-split__side">' + PANEL.format("Status") + PANEL.format("Settings") + "</div></div>")],
     guide=["Media split"],
 ))
@@ -86,7 +87,7 @@ add(Template(
     when=["Settings pages with many short fields; address and connection details."],
     avoid=["Ordinary forms: use one column (narrow form)."],
     how=["`<div class=\"orca-form-grid\">` of fields; add `.orca-form-grid__full` to textareas and anything long."],
-    laws=["L01", "R01", "R06"], uses=["form-section"], classes=[".orca-form-grid", ".orca-form-grid__full"],
+    laws=["L01", "R01", "R06"], uses=["form-field"], classes=[".orca-form-grid", ".orca-form-grid__full"],
     examples=[("Connection", '<div class="orca-form-grid"><div class="orca-field"><label class="orca-label" for="fg-h">Host</label><input class="orca-input" id="fg-h"></div><div class="orca-field"><label class="orca-label" for="fg-p">Port</label><input class="orca-input orca-input--w8" id="fg-p" inputmode="numeric"></div><div class="orca-field orca-form-grid__full"><label class="orca-label" for="fg-n">Notes <span class="orca-optional">(optional)</span></label><textarea class="orca-textarea" id="fg-n" rows="2"></textarea></div></div>')],
     guide=["Form grid"],
 ))

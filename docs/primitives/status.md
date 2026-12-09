@@ -372,3 +372,66 @@ A small label for a keyword or category. Tags can be plain, clickable to filter,
 **ORCA guide items covered:** Tag; Selected tag; Removable tag
 
 ---
+
+## Chip
+
+`id: chip` · level: primitives · source: Tangerine
+
+A small outlined capsule holding a short fact about an item: an icon or avatar and a few words.
+
+### General description
+
+A chip is a small outlined capsule that holds one short fact about an item, such as who owns it, when it is due or how far along it is.
+
+#### Use cases
+
+- Attributes of tasks and cards.
+- Owners, due dates and progress counts.
+- Rows of facts under a title.
+
+#### When not to use it
+
+- Status that needs attention: use a badge.
+- Choices people can remove: use a tag.
+
+#### Best practices
+
+- Keep the text to a few words.
+- Put the icon or avatar first.
+- Show several chips in one row.
+- Keep chips quieter than badges.
+
+### When to use
+
+- Attributes of a task, card or row: who, when, how far, how important.
+
+### When not to use
+
+- Status that needs attention: use a badge.
+- Choices people remove: use a tag.
+
+### How to use
+
+- `<span class="orca-chip">` with an icon or avatar first and `.orca-chip__text`; icons inside are extra small.
+
+#### Example: Chips
+
+```django
+<div class="orca-row">
+  <span class="orca-chip">
+    {% icon "calendar" %}
+    <span class="orca-chip__text">12 Nov</span>
+  </span>
+  <span class="orca-chip">
+    <span class="orca-chip__text">3 of 5</span>
+  </span>
+</div>
+```
+
+**Classes:** `.orca-chip`, `.orca-chip__text`
+
+**Tokens:** `--orca-border`, `--orca-type-detail`
+
+**Principles applied:** Miller's law: chunk information so working memory is not overloaded; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
+
+---

@@ -64,7 +64,7 @@ The words around a field: label, requirement marker, help and errors. They decid
 - `help-icon` **Help icon**: A question-mark button that reveals extra explanation in place.
 - `error-list` **Error list**: An error summary at the top of a form, linking to each invalid field.
 
-## [Actions](actions.md) (8)
+## [Actions](actions.md) (9)
 
 Things people press. One primary action per screen; everything else is quieter.
 
@@ -76,6 +76,7 @@ Things people press. One primary action per screen; everything else is quieter.
 - `toggle-button` **Toggle button (pressed)**: A button that stays pressed to show an on state.
 - `icon-button` **Icon button**: A square button with one 16px icon and an accessible name. Quiet, outlined, accent and neutral-fill variants.
 - `fab` **Floating action button (FAB)**: A large floating button for a phone screen's one create action.
+- `segmented-control` **Segmented control**: Two to five joined options, one of them current: links, pressed buttons or radios that look alike.
 
 ## [Inputs](inputs.md) (13)
 
@@ -103,7 +104,7 @@ One icon set, 16px, single ink in currentColor. Icons support words and never re
 - `status-icon` **Status icon**: The four status glyphs (success, warning, error, info), each a distinct shape in its status colour.
 - `icon-set` **Icon set**: The named glyphs: 106 from Vanilla (via Tangerine) plus ORCA glyphs for ideas Vanilla lacks.
 
-## [Status marks and labels](status.md) (5)
+## [Status marks and labels](status.md) (6)
 
 Small marks that show a condition or categorise an item. Status pairs colour with a word and, where it matters, a shape.
 
@@ -112,6 +113,7 @@ Small marks that show a condition or categorise an item. Status pairs colour wit
 - `alert-icon` **Alert icon**: The status glyph at the start of an alert, callout or field message, in its left inset.
 - `count-badge` **Count badge**: A small pill with a number: unread items, pending tasks.
 - `tag` **Tag**: A label for a keyword or category; static, selectable (filter) or removable (chosen value).
+- `chip` **Chip**: A small outlined capsule holding a short fact about an item: an icon or avatar and a few words.
 
 ## [Identity](identity.md) (3)
 
@@ -136,11 +138,12 @@ Images, frames and graphics. Reserve their space, describe them, and keep text r
 - `qr-code` **QR code**: A frame for a server-generated QR code: white quiet zone, black modules, encoded text below.
 - `barcode` **Barcode**: A frame for a server-generated 1D barcode with its human-readable digits below.
 
-## [Structure marks](structure.md) (11)
+## [Structure marks](structure.md) (15)
 
 Marks that organise and connect (rules, separators, focus, markers, backdrops), plus the accessibility helpers every page needs.
 
 - `divider` **Divider**: A horizontal or vertical rule: default, muted, medium and large spacing, labelled, highlight and brand.
+- `table` **Table**: Rows and columns of records: a header row of labels, hairline row separators and right-aligned numbers.
 - `chevron-separator` **Chevron separator**: A small muted chevron between breadcrumb items or path segments.
 - `sr-only` **Screen-reader-only text**: Text that assistive technology reads but the screen does not show.
 - `skip-link` **Skip link**: The first focusable link on a page; it jumps past the navigation to the main content.
@@ -151,6 +154,9 @@ Marks that organise and connect (rules, separators, focus, markers, backdrops), 
 - `pagination-gap` **Pagination gap (ellipsis)**: The ellipsis between page numbers that are not shown.
 - `dialog-backdrop` **Dialog backdrop**: The dimmed layer behind a modal dialog, plus the dialog surface itself.
 - `drawer-backdrop` **Drawer backdrop**: The scrim behind a side drawer; pressing it closes the drawer.
+- `popover` **Popover surface**: A raised surface anchored below a control, holding a menu, options or a short form.
+- `primary-navigation` **Primary navigation**: Top-bar links to the product's main sections.
+- `roadmap` **Roadmap**: Lanes of themes or teams across quarters or months, with each item in its planned period.
 
 ## [Progress](progress.md) (4)
 
@@ -199,7 +205,7 @@ How dates, times and durations are written: machine-readable (`<time datetime>`)
 - `duration-label` **Duration label**: A length of time: '45 min', '1 h 30 min', '3 d'.
 - `countdown-label` **Countdown label**: Time left until a moment, updating live.
 
-## [Planning marks](planning-marks.md) (17)
+## [Planning marks](planning-marks.md) (20)
 
 Marks for calendars, schedules and timelines. Each state pairs colour with a shape, pattern or word.
 
@@ -208,6 +214,9 @@ Marks for calendars, schedules and timelines. Each state pairs colour with a sha
 - `outside-day-marker` **Out-of-month day marker**: Days of the previous or next month shown muted.
 - `weekend-marker` **Weekend marker**: A faint tint behind weekend days and columns.
 - `holiday-marker` **Holiday marker**: A purple tint and underline on holidays and closed days, plus the holiday's name.
+- `holiday-label` **Holiday label**: The holiday's name on a purple tint with a diamond mark.
+- `more-events-link` **More-events link**: '+3 more' at the bottom of a crowded day cell; opens that day's full list.
+- `time-slot` **Time slot**: An empty half-hour in a day view that creates an event when chosen; free, busy or selected.
 - `event-dot` **Event dot**: A small dot showing a day has events, or marking an event's calendar.
 - `event-bar` **Event bar**: A timed event: a tinted bar with a 3px leading edge in the calendar colour.
 - `allday-bar` **All-day bar**: A solid bar for all-day and multi-day events, with arrow ends when it continues.
