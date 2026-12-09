@@ -10,6 +10,27 @@ One control with its label, optional marker, help and error, linked together. Fo
 
 Built from: `label`, `required-marker`, `help-text`, `error-text`, `text-input`, `select`, `textarea`, `color-input`
 
+```mermaid
+graph LR
+  n0["Form field<br/>simple component"]
+  n1("Label<br/>primitive")
+  n2("Required marker<br/>primitive")
+  n3("Help text<br/>primitive")
+  n4("Error text<br/>primitive")
+  n5("Text input<br/>primitive")
+  n6("Select (native)<br/>primitive")
+  n7("Textarea<br/>primitive")
+  n8("Colour input<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+  n0 --> n5
+  n0 --> n6
+  n0 --> n7
+  n0 --> n8
+```
+
 ### General description
 
 A form field pairs one input with its label, hint and error message. It is the basic unit people fill in to give information.
@@ -152,6 +173,19 @@ One checkbox or switch with its label, description and error.
 
 Built from: `checkbox`, `switch`, `help-text`, `error-text`
 
+```mermaid
+graph LR
+  n0["Toggle field<br/>simple component"]
+  n1("Checkbox<br/>primitive")
+  n2("Switch<br/>primitive")
+  n3("Help text<br/>primitive")
+  n4("Error text<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+```
+
 ### General description
 
 A single checkbox or switch with its label and description. It lets people turn one option on or off.
@@ -250,6 +284,17 @@ class NotificationForm(forms.Form):
 Radios (one answer) or checkboxes (several answers) in a fieldset with a legend, hint and error.
 
 Built from: `radio`, `checkbox`, `label`
+
+```mermaid
+graph LR
+  n0["Choice group<br/>simple component"]
+  n1("Radio<br/>primitive")
+  n2("Checkbox<br/>primitive")
+  n3("Label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -352,6 +397,13 @@ A labelled search input with magnifier, clear button and a live result count.
 
 Built from: `search-input`
 
+```mermaid
+graph LR
+  n0["Search field<br/>simple component"]
+  n1("Search input<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A text box for typing a few words to narrow down what is already on the page, with a clear button and a result count.
@@ -436,6 +488,17 @@ A search form: optional scope select, search field and a Search button.
 
 Built from: `search-input`, `select`, `button`
 
+```mermaid
+graph LR
+  n0["Search bar<br/>simple component"]
+  n1("Search input<br/>primitive")
+  n2("Select (native)<br/>primitive")
+  n3("Button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A search form with a text box and a button, sometimes with a menu to limit the search area. People submit it to see results.
@@ -503,6 +566,17 @@ A search form with a text box and a button, sometimes with a menu to limit the s
 The row above a table: search, filters and view options on the left, actions on the right, and a bulk-action bar when rows are selected.
 
 Built from: `search-input`, `button`, `count-badge`
+
+```mermaid
+graph LR
+  n0["Table toolbar<br/>simple component"]
+  n1("Search input<br/>primitive")
+  n2("Button<br/>primitive")
+  n3("Count badge<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -588,6 +662,17 @@ An input joined to addons (unit, prefix) or a button that acts on it.
 
 Built from: `input-addon`, `text-input`, `button`
 
+```mermaid
+graph LR
+  n0["Input group<br/>simple component"]
+  n1("Input addon (prefix, suffix)<br/>primitive")
+  n2("Text input<br/>primitive")
+  n3("Button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A text input joined to a fixed piece of text or a button, such as a unit, a currency sign or an action like Copy.
@@ -658,6 +743,13 @@ A free-text input with browser suggestions from a datalist.
 
 Built from: `text-input`
 
+```mermaid
+graph LR
+  n0["Auto-suggest input<br/>simple component"]
+  n1("Text input<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A free text box that offers common answers from a list while still allowing anything to be typed.
@@ -723,6 +815,15 @@ A free text box that offers common answers from a list while still allowing anyt
 One to five stars as a radio group, with the chosen value in words.
 
 Built from: `radio`, `icon`
+
+```mermaid
+graph LR
+  n0["Rating input<br/>simple component"]
+  n1("Radio<br/>primitive")
+  n2("Icon<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -795,6 +896,15 @@ A row of stars people select to give a score, usually from 1 to 5. It is a quick
 Day, month and year as three labelled numeric fields.
 
 Built from: `text-input`, `label`
+
+```mermaid
+graph LR
+  n0["Split date input<br/>simple component"]
+  n1("Text input<br/>primitive")
+  n2("Label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -870,6 +980,15 @@ Three separate boxes for day, month and year. People type a date they already kn
 A labelled drop zone around a native file input that lists chosen files.
 
 Built from: `file-input`, `help-text`
+
+```mermaid
+graph LR
+  n0["File input field<br/>simple component"]
+  n1("File input<br/>primitive")
+  n2("Help text<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -964,6 +1083,17 @@ A message at the top of a form for errors that belong to no single field.
 
 Built from: `error-list`, `callout`
 
+```mermaid
+graph LR
+  n0["Form alert<br/>simple component"]
+  n1("Error list<br/>primitive")
+  n2["Callout (info, success, warning, danger)<br/>simple component"]
+  n3("Status icon<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+```
+
 ### General description
 
 A message at the top of a form that reports a problem not tied to one field, such as a conflict or permission error.
@@ -1045,6 +1175,13 @@ The row of buttons that ends a form: the primary action first, then the alternat
 
 Built from: `button`
 
+```mermaid
+graph LR
+  n0["Form actions<br/>simple component"]
+  n1("Button<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 The row of buttons at the end of a form, with the main action first and others such as Cancel after it.
@@ -1119,6 +1256,13 @@ The row of buttons at the end of a form, with the main action first and others s
 A checkbox per table row and a select-all checkbox in the header.
 
 Built from: `checkbox`
+
+```mermaid
+graph LR
+  n0["Row selection<br/>simple component"]
+  n1("Checkbox<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -1200,6 +1344,15 @@ A row of toggle icon buttons for bold, italic, lists and links above a text area
 
 Built from: `icon-button`, `divider`
 
+```mermaid
+graph LR
+  n0["Formatting toolbar<br/>simple component"]
+  n1("Icon button<br/>primitive")
+  n2("Divider<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A row of small buttons for formatting text, such as bold, italic, lists and links. It sits above a text area that supports rich text.
@@ -1267,6 +1420,15 @@ Active filters as removable tags, with Clear all and the result count.
 
 Built from: `tag`, `link-action`
 
+```mermaid
+graph LR
+  n0["Applied filters<br/>simple component"]
+  n1("Tag<br/>primitive")
+  n2("Link (tertiary action)<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A row showing which filters are currently active, each as a tag that can be removed. It also gives a way to clear them all and the number of results.
@@ -1332,6 +1494,35 @@ A row showing which filters are currently active, each as a tag that can be remo
 A titled group of related fields with a short explanation beside them.
 
 Built from: `form-field`, `section-heading`
+
+```mermaid
+graph LR
+  n0["Form section<br/>simple component"]
+  n1["Form field<br/>simple component"]
+  n2("Label<br/>primitive")
+  n3("Required marker<br/>primitive")
+  n4("Help text<br/>primitive")
+  n5("Error text<br/>primitive")
+  n6("Text input<br/>primitive")
+  n7("Select (native)<br/>primitive")
+  n8("Textarea<br/>primitive")
+  n9("Colour input<br/>primitive")
+  n10["Section heading<br/>simple component"]
+  n11("Section title<br/>primitive")
+  n12("Paragraph<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n1 --> n6
+  n1 --> n7
+  n1 --> n8
+  n1 --> n9
+  n0 --> n10
+  n10 --> n11
+  n10 --> n12
+```
 
 ### General description
 
@@ -1407,6 +1598,33 @@ A group of related fields under a heading, with a short note about what the grou
 Fields in one column (the default), or two columns for short, closely related fields.
 
 Built from: `form-field`, `form-actions`
+
+```mermaid
+graph LR
+  n0["Form stack<br/>simple component"]
+  n1["Form field<br/>simple component"]
+  n2("Label<br/>primitive")
+  n3("Required marker<br/>primitive")
+  n4("Help text<br/>primitive")
+  n5("Error text<br/>primitive")
+  n6("Text input<br/>primitive")
+  n7("Select (native)<br/>primitive")
+  n8("Textarea<br/>primitive")
+  n9("Colour input<br/>primitive")
+  n10["Form actions<br/>simple component"]
+  n11("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n1 --> n6
+  n1 --> n7
+  n1 --> n8
+  n1 --> n9
+  n0 --> n10
+  n10 --> n11
+```
 
 ### General description
 
@@ -1487,6 +1705,53 @@ A layout that arranges form fields in one column, or in two columns when fields 
 The sign-in form: logo, title, email, password, remember me, sign-in button and recovery link.
 
 Built from: `logo-link`, `form-field`, `toggle-field`, `form-actions`, `form-alert`
+
+```mermaid
+graph LR
+  n0["Login card<br/>simple component"]
+  n1["Logo link<br/>simple component"]
+  n2("Logo<br/>primitive")
+  n3["Form field<br/>simple component"]
+  n4("Label<br/>primitive")
+  n5("Required marker<br/>primitive")
+  n6("Help text<br/>primitive")
+  n7("Error text<br/>primitive")
+  n8("Text input<br/>primitive")
+  n9("Select (native)<br/>primitive")
+  n10("Textarea<br/>primitive")
+  n11("Colour input<br/>primitive")
+  n12["Toggle field<br/>simple component"]
+  n13("Checkbox<br/>primitive")
+  n14("Switch<br/>primitive")
+  n15["Form actions<br/>simple component"]
+  n16("Button<br/>primitive")
+  n17["Form alert<br/>simple component"]
+  n18("Error list<br/>primitive")
+  n19["Callout (info, success, warning, danger)<br/>simple component"]
+  n20("Status icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n3 --> n6
+  n3 --> n7
+  n3 --> n8
+  n3 --> n9
+  n3 --> n10
+  n3 --> n11
+  n0 --> n12
+  n12 --> n13
+  n12 --> n14
+  n12 --> n6
+  n12 --> n7
+  n0 --> n15
+  n15 --> n16
+  n0 --> n17
+  n17 --> n18
+  n17 --> n19
+  n19 --> n20
+```
 
 ### General description
 

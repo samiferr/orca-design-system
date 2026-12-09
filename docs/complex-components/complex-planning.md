@@ -10,6 +10,39 @@ Status columns of cards that move by drag and drop or a 'Move to' menu, with wor
 
 Built from: `board-card`, `column-header`, `dropdown-menu`
 
+```mermaid
+graph LR
+  n0[["Kanban board<br/>complex component"]]
+  n1["Board card<br/>simple component"]
+  n2("Drag handle<br/>primitive")
+  n3("Tag<br/>primitive")
+  n4["Due-date chip<br/>simple component"]
+  n5("Planning icons<br/>primitive")
+  n6("Date label<br/>primitive")
+  n7("Avatar<br/>primitive")
+  n8["Column header<br/>simple component"]
+  n9("Badge<br/>primitive")
+  n10[["Dropdown menu<br/>complex component"]]
+  n11("Button<br/>primitive")
+  n12["Dropdown item<br/>simple component"]
+  n13("Icon<br/>primitive")
+  n14("Keyboard key<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n4 --> n5
+  n4 --> n6
+  n1 --> n7
+  n0 --> n8
+  n8 --> n9
+  n0 --> n10
+  n10 --> n11
+  n10 --> n12
+  n12 --> n13
+  n12 --> n14
+```
+
 ### General description
 
 A board of columns, one per stage of work, with cards that move from left to right as work progresses. It makes the flow of work visible.
@@ -224,6 +257,26 @@ Task bars on a time scale, showing progress, dependencies, milestones and a toda
 
 Built from: `gantt-bar`, `milestone-item`
 
+```mermaid
+graph LR
+  n0[["Gantt chart<br/>complex component"]]
+  n1["Gantt bar<br/>simple component"]
+  n2("Milestone marker<br/>primitive")
+  n3("Progress bar<br/>primitive")
+  n4["Milestone item<br/>simple component"]
+  n5("Date label<br/>primitive")
+  n6["Status chip (planned, in progress, done, overdue)<br/>simple component"]
+  n7("Badge<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n2
+  n4 --> n5
+  n4 --> n6
+  n6 --> n7
+```
+
 ### General description
 
 A chart that shows tasks as horizontal bars along a time scale. It shows when each task starts and ends, how tasks overlap and how far along they are.
@@ -352,6 +405,43 @@ A sprint or period at a glance: dates, days left, goal, progress, plan summary a
 
 Built from: `summary-tiles`, `planning-summary`, `period-selector`, `callout`
 
+```mermaid
+graph LR
+  n0[["Sprint or period overview<br/>complex component"]]
+  n1["Summary tiles<br/>simple component"]
+  n2["Summary tile<br/>simple component"]
+  n3("Stat value<br/>primitive")
+  n4("Status dot<br/>primitive")
+  n5["Planning summary<br/>simple component"]
+  n6["Legend item<br/>simple component"]
+  n7("Swatch<br/>primitive")
+  n8("Dot (chart marker)<br/>primitive")
+  n9[["Period selector<br/>complex component"]]
+  n10[["Date-range picker<br/>complex component"]]
+  n11("Date input<br/>primitive")
+  n12["Preset buttons<br/>simple component"]
+  n13("Tag<br/>primitive")
+  n14("Date label<br/>primitive")
+  n15["Callout (info, success, warning, danger)<br/>simple component"]
+  n16("Status icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n0 --> n5
+  n5 --> n6
+  n6 --> n7
+  n6 --> n8
+  n0 --> n9
+  n9 --> n10
+  n10 --> n11
+  n10 --> n12
+  n12 --> n13
+  n9 --> n14
+  n0 --> n15
+  n15 --> n16
+```
+
 ### General description
 
 A summary page for a sprint, month or other period. It shows the dates, the goal, progress and the work still open.
@@ -436,6 +526,30 @@ A bar above a plan showing the period, applied assignee and status filters as re
 
 Built from: `filter-bar`, `period-selector`
 
+```mermaid
+graph LR
+  n0[["Plan filter bar<br/>complex component"]]
+  n1["Filter bar<br/>simple component"]
+  n2["Applied filters<br/>simple component"]
+  n3("Tag<br/>primitive")
+  n4("Link (tertiary action)<br/>primitive")
+  n5[["Period selector<br/>complex component"]]
+  n6[["Date-range picker<br/>complex component"]]
+  n7("Date input<br/>primitive")
+  n8["Preset buttons<br/>simple component"]
+  n9("Date label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n0 --> n5
+  n5 --> n6
+  n6 --> n7
+  n6 --> n8
+  n8 --> n3
+  n5 --> n9
+```
+
 ### General description
 
 A bar above a plan that shows the period being viewed and the filters applied, with a count of results. It keeps the plan's current view clear.
@@ -505,6 +619,26 @@ A bar above a plan that shows the period being viewed and the filters applied, w
 A period filter for reports and plans: quick presets or a custom from–to range, with the chosen dates shown.
 
 Built from: `date-range-picker`, `filter-bar`
+
+```mermaid
+graph LR
+  n0[["Date-range filter bar<br/>complex component"]]
+  n1[["Date-range picker<br/>complex component"]]
+  n2("Date input<br/>primitive")
+  n3["Preset buttons<br/>simple component"]
+  n4("Tag<br/>primitive")
+  n5["Filter bar<br/>simple component"]
+  n6["Applied filters<br/>simple component"]
+  n7("Link (tertiary action)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n3 --> n4
+  n0 --> n5
+  n5 --> n6
+  n6 --> n4
+  n6 --> n7
+```
 
 ### General description
 

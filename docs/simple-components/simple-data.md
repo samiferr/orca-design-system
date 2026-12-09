@@ -10,6 +10,17 @@ One measured value with its label, icon, change and comparison, optionally with 
 
 Built from: `stat-label`, `delta`, `icon`
 
+```mermaid
+graph LR
+  n0["Stat card<br/>simple component"]
+  n1("Stat label<br/>primitive")
+  n2("Delta (up, down, flat)<br/>primitive")
+  n3("Icon<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A small panel that shows one key number with a label and often a comparison, such as the change since last week. It lets people check a metric at a glance.
@@ -132,6 +143,13 @@ Properties of a record as label and value pairs.
 
 Built from: `muted-text`
 
+```mermaid
+graph LR
+  n0["Key/value list<br/>simple component"]
+  n1("Muted text<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A list of labelled facts about one item, with each name paired with its value. It makes the properties of a record quick to scan.
@@ -203,6 +221,19 @@ A list of labelled facts about one item, with each name paired with its value. I
 A divided list of items with optional visual, text and end detail.
 
 Built from: `list-item`
+
+```mermaid
+graph LR
+  n0["List<br/>simple component"]
+  n1["List item<br/>simple component"]
+  n2("Avatar<br/>primitive")
+  n3("Thumbnail image<br/>primitive")
+  n4("Icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
 
 ### General description
 
@@ -282,6 +313,17 @@ One row of a list: leading visual, title and description, trailing detail; stati
 
 Built from: `avatar`, `thumbnail`, `icon`
 
+```mermaid
+graph LR
+  n0["List item<br/>simple component"]
+  n1("Avatar<br/>primitive")
+  n2("Thumbnail image<br/>primitive")
+  n3("Icon<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A single row in a list, usually with a small visual, a title, a short description and a detail on the right. It can be plain, clickable or selected.
@@ -354,6 +396,15 @@ A single row in a list, usually with a small visual, a title, a short descriptio
 One event in a vertical timeline: status dot, title, time and description.
 
 Built from: `status-dot`, `time-label`
+
+```mermaid
+graph LR
+  n0["Timeline item<br/>simple component"]
+  n1("Status dot<br/>primitive")
+  n2("Time label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -437,6 +488,13 @@ One event on a vertical timeline, shown with a marker, a title, a time and a sho
 A table header that sorts its column and shows the direction with an arrow and aria-sort.
 
 Built from: `icon`
+
+```mermaid
+graph LR
+  n0["Sortable column header<br/>simple component"]
+  n1("Icon<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -526,6 +584,15 @@ A swatch, series name and optional value that key a chart.
 
 Built from: `swatch`, `chart-dot`
 
+```mermaid
+graph LR
+  n0["Legend item<br/>simple component"]
+  n1("Swatch<br/>primitive")
+  n2("Dot (chart marker)<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A small colour swatch beside a name that explains what a colour or line in a chart or map stands for. Together the items form a legend.
@@ -582,6 +649,17 @@ A small colour swatch beside a name that explains what a colour or line in a cha
 A counting line with people in and out, each with a direction arrow.
 
 Built from: `swatch`, `icon`, `tabular-number`
+
+```mermaid
+graph LR
+  n0["Line-count item<br/>simple component"]
+  n1("Swatch<br/>primitive")
+  n2("Icon<br/>primitive")
+  n3("Tabular number<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -664,6 +742,15 @@ An image or avatar beside a block of text.
 
 Built from: `thumbnail`, `avatar`
 
+```mermaid
+graph LR
+  n0["Media object<br/>simple component"]
+  n1("Thumbnail image<br/>primitive")
+  n2("Avatar<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 An image, avatar or icon placed beside a block of text. The picture helps people recognise the item before they read.
@@ -722,6 +809,17 @@ An image, avatar or icon placed beside a block of text. The picture helps people
 A container for one object: optional media, body and footer. Outlined (default), elevated or filled.
 
 Built from: `card-kicker`, `card-title`, `card-meta`
+
+```mermaid
+graph LR
+  n0["Card<br/>simple component"]
+  n1("Card kicker<br/>primitive")
+  n2("Card title<br/>primitive")
+  n3("Card meta<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -811,6 +909,15 @@ The bottom strip of a card for status and actions.
 
 Built from: `status-dot`, `icon-button`
 
+```mermaid
+graph LR
+  n0["Card footer<br/>simple component"]
+  n1("Status dot<br/>primitive")
+  n2("Icon button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 The bottom strip of a card that holds its status and its actions. Keeping them in one place makes every card behave the same way.
@@ -879,6 +986,19 @@ The bottom strip of a card that holds its status and its actions. Keeping them i
 A card whose whole area opens the object, built with one real link on the title.
 
 Built from: `card`
+
+```mermaid
+graph LR
+  n0["Linked card<br/>simple component"]
+  n1["Card<br/>simple component"]
+  n2("Card kicker<br/>primitive")
+  n3("Card title<br/>primitive")
+  n4("Card meta<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
 
 ### General description
 
@@ -959,6 +1079,13 @@ A card where the whole area can be clicked to open the item it describes. It giv
 A stack of sections that open and close, built on details and summary.
 
 Built from: `chevron`
+
+```mermaid
+graph LR
+  n0["Accordion<br/>simple component"]
+  n1("Accordion chevron<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -1042,6 +1169,13 @@ The steps of a process with done, current and upcoming markers.
 
 Built from: `step-marker`
 
+```mermaid
+graph LR
+  n0["Steps<br/>simple component"]
+  n1("Step marker<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A row or column of numbered stages that shows how far someone has got in a multi-step task. Done, current and upcoming steps look different.
@@ -1111,6 +1245,13 @@ A row or column of numbered stages that shows how far someone has got in a multi
 A hierarchy of items that expand and collapse: sites, buildings, videos.
 
 Built from: `chevron`
+
+```mermaid
+graph LR
+  n0["Tree<br/>simple component"]
+  n1("Accordion chevron<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -1221,6 +1362,13 @@ Overlapping avatars of the people involved, with '+N' for the rest.
 
 Built from: `avatar`
 
+```mermaid
+graph LR
+  n0["Avatar group<br/>simple component"]
+  n1("Avatar<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A cluster of overlapping profile pictures showing the people involved with something, with a count for the rest. It shows who is involved without listing everyone.
@@ -1286,6 +1434,31 @@ A cluster of overlapping profile pictures showing the people involved with somet
 A panel holding a titled table and its pager.
 
 Built from: `panel-header`, `table-pager`, `sortable-header`
+
+```mermaid
+graph LR
+  n0["Table card<br/>simple component"]
+  n1["Panel header<br/>simple component"]
+  n2("Panel title<br/>primitive")
+  n3("Button<br/>primitive")
+  n4["Table pager<br/>simple component"]
+  n5("Select (native)<br/>primitive")
+  n6("Icon button<br/>primitive")
+  n7["Pagination summary<br/>simple component"]
+  n8("Tabular number<br/>primitive")
+  n9["Sortable column header<br/>simple component"]
+  n10("Icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n4 --> n7
+  n7 --> n8
+  n0 --> n9
+  n9 --> n10
+```
 
 ### General description
 
@@ -1389,6 +1562,17 @@ One audit-log change: what happened, who did it, when, and the before and after 
 
 Built from: `avatar`, `badge`, `time-label`
 
+```mermaid
+graph LR
+  n0["Activity entry<br/>simple component"]
+  n1("Avatar<br/>primitive")
+  n2("Badge<br/>primitive")
+  n3("Time label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 One line in a change history that states what happened, who did it, when, and how a value changed. It builds trust by showing who changed what.
@@ -1450,6 +1634,19 @@ One line in a change history that states what happened, who did it, when, and ho
 A horizontal row that scrolls and snaps, showing part of the next item.
 
 Built from: `card`
+
+```mermaid
+graph LR
+  n0["Scroller<br/>simple component"]
+  n1["Card<br/>simple component"]
+  n2("Card kicker<br/>primitive")
+  n3("Card title<br/>primitive")
+  n4("Card meta<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
 
 ### General description
 
@@ -1522,6 +1719,23 @@ A horizontal row of items that scrolls sideways and snaps into place, with part 
 The frame around every chart: title, subtitle, legend, reserved plot area, source line and a data table.
 
 Built from: `legend-item`, `no-data-state`, `panel-title`
+
+```mermaid
+graph LR
+  n0["Chart frame<br/>simple component"]
+  n1["Legend item<br/>simple component"]
+  n2("Swatch<br/>primitive")
+  n3("Dot (chart marker)<br/>primitive")
+  n4["No-data state<br/>simple component"]
+  n5("Muted text<br/>primitive")
+  n6("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n0 --> n6
+```
 
 ### General description
 
@@ -1611,6 +1825,15 @@ One large figure with its statement and source.
 
 Built from: `stat-value`, `small-text`
 
+```mermaid
+graph LR
+  n0["Big number<br/>simple component"]
+  n1("Stat value<br/>primitive")
+  n2("Small text<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 One large figure with a short sentence and its source. It makes a single fact stand out.
@@ -1674,6 +1897,15 @@ A count and status word, as a link that filters the list to that status.
 
 Built from: `stat-value`, `status-dot`
 
+```mermaid
+graph LR
+  n0["Summary tile<br/>simple component"]
+  n1("Stat value<br/>primitive")
+  n2("Status dot<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A small tile showing a count and a status, such as '3 offline'. Clicking it filters the list below to those items.
@@ -1729,6 +1961,13 @@ A small tile showing a count and a status, such as '3 offline'. Clicking it filt
 One labelled row of heat-map cells, each with its value printed.
 
 Built from: `heat-cell`
+
+```mermaid
+graph LR
+  n0["Heat-map row<br/>simple component"]
+  n1("Heat-map cell<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -1794,6 +2033,13 @@ One row of a heat map, with a label and coloured cells where shade shows size. I
 A board column's title with its card count and, when set, its limit.
 
 Built from: `badge`
+
+```mermaid
+graph LR
+  n0["Column header<br/>simple component"]
+  n1("Badge<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 

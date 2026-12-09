@@ -10,6 +10,17 @@ A dropdown with a filter and a checkbox list, showing the chosen values as remov
 
 Built from: `checkbox`, `search-input`, `tag`
 
+```mermaid
+graph LR
+  n0[["Multi-picker<br/>complex component"]]
+  n1("Checkbox<br/>primitive")
+  n2("Search input<br/>primitive")
+  n3("Tag<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A dropdown that lets people filter a long list and tick several items. The chosen items appear as tags that can be removed.
@@ -112,6 +123,15 @@ A select of languages, each named in its own language, posting to Django's set_l
 
 Built from: `select`, `button`
 
+```mermaid
+graph LR
+  n0[["Language switcher<br/>complex component"]]
+  n1("Select (native)<br/>primitive")
+  n2("Button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A control that lets people change the language of a site or app. Each language is shown in its own name.
@@ -204,6 +224,17 @@ A button that opens the filters, showing how many are active.
 
 Built from: `button`, `count-badge`, `icon`
 
+```mermaid
+graph LR
+  n0[["Filter button<br/>complex component"]]
+  n1("Button<br/>primitive")
+  n2("Count badge<br/>primitive")
+  n3("Icon<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A button that opens a panel of filters and shows how many are active. It keeps the page simple until filters are needed.
@@ -268,6 +299,13 @@ A button that opens a panel of filters and shows how many are active. It keeps t
 A select-style button that opens a listbox whose options can have a description.
 
 Built from: `select`
+
+```mermaid
+graph LR
+  n0[["Dropdown select (picker)<br/>complex component"]]
+  n1("Select (native)<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -351,6 +389,13 @@ A text input that suggests matching options as people type. The value must be on
 
 Built from: `text-input`
 
+```mermaid
+graph LR
+  n0[["Combobox (autocomplete)<br/>complex component"]]
+  n1("Text input<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A text box that suggests matching options as people type. The final value must be one of the suggestions.
@@ -433,6 +478,17 @@ A one-time-code field: label, digit boxes, hint, error and a resend link.
 
 Built from: `otp-digit`, `help-text`, `countdown-label`
 
+```mermaid
+graph LR
+  n0[["OTP input<br/>complex component"]]
+  n1("OTP digit box<br/>primitive")
+  n2("Help text<br/>primitive")
+  n3("Countdown label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A set of boxes for typing a one-time code, such as a six-digit number sent by text or email to confirm identity.
@@ -495,6 +551,17 @@ A set of boxes for typing a one-time code, such as a six-digit number sent by te
 An editable key and value pair with a remove button, repeated to edit free-form properties.
 
 Built from: `text-input`, `icon-button`, `label`
+
+```mermaid
+graph LR
+  n0[["Property row<br/>complex component"]]
+  n1("Text input<br/>primitive")
+  n2("Icon button<br/>primitive")
+  n3("Label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -618,6 +685,35 @@ def edit_chapters(request, pk):
 A weekly schedule of rows (day, start, end) with presets, add and remove, and overlap checks.
 
 Built from: `add-row-button`, `overlap-warning`, `preset-buttons`
+
+```mermaid
+graph LR
+  n0[["Schedule editor<br/>complex component"]]
+  n1[["Add-row button<br/>complex component"]]
+  n2("Button<br/>primitive")
+  n3("Icon<br/>primitive")
+  n4[["Overlap warning<br/>complex component"]]
+  n5("Error text<br/>primitive")
+  n6[["Schedule row<br/>complex component"]]
+  n7("Select (native)<br/>primitive")
+  n8("Time input<br/>primitive")
+  n9[["Remove-row button<br/>complex component"]]
+  n10("Icon button<br/>primitive")
+  n11["Preset buttons<br/>simple component"]
+  n12("Tag<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n6 --> n7
+  n6 --> n8
+  n6 --> n9
+  n9 --> n10
+  n0 --> n11
+  n11 --> n12
+```
 
 ### General description
 
@@ -762,6 +858,37 @@ Draw a counting zone by clicking its corners on the video image, with the zone l
 
 Built from: `zone-row`, `captioned-media`
 
+```mermaid
+graph LR
+  n0[["Zone/line editor<br/>complex component"]]
+  n1[["Zone row<br/>complex component"]]
+  n2("Zone swatch<br/>primitive")
+  n3("Badge<br/>primitive")
+  n4[["Row actions<br/>complex component"]]
+  n5("Icon button<br/>primitive")
+  n6[["Dropdown menu<br/>complex component"]]
+  n7("Button<br/>primitive")
+  n8["Dropdown item<br/>simple component"]
+  n9("Icon<br/>primitive")
+  n10("Keyboard key<br/>primitive")
+  n11["Captioned media<br/>simple component"]
+  n12("Aspect-ratio frame<br/>primitive")
+  n13("Snapshot image<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n4 --> n5
+  n4 --> n6
+  n6 --> n7
+  n6 --> n8
+  n8 --> n9
+  n8 --> n10
+  n0 --> n11
+  n11 --> n12
+  n11 --> n13
+```
+
 ### General description
 
 A tool for drawing shapes or lines over an image or map by clicking points, next to a list of the shapes drawn.
@@ -872,6 +999,25 @@ class RegionForm(forms.Form):
 A list of key and value rows with add and remove, for free-form metadata.
 
 Built from: `property-row`, `add-row-button`
+
+```mermaid
+graph LR
+  n0[["Properties editor<br/>complex component"]]
+  n1[["Property row<br/>complex component"]]
+  n2("Text input<br/>primitive")
+  n3("Icon button<br/>primitive")
+  n4("Label<br/>primitive")
+  n5[["Add-row button<br/>complex component"]]
+  n6("Button<br/>primitive")
+  n7("Icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+```
 
 ### General description
 
@@ -1001,6 +1147,35 @@ def edit_propertys(request, pk):
 A text area with a small formatting toolbar (bold, italic, lists, link) that saves HTML to a field.
 
 Built from: `form-field`, `formatting-toolbar`
+
+```mermaid
+graph LR
+  n0[["Rich text editor<br/>complex component"]]
+  n1["Form field<br/>simple component"]
+  n2("Label<br/>primitive")
+  n3("Required marker<br/>primitive")
+  n4("Help text<br/>primitive")
+  n5("Error text<br/>primitive")
+  n6("Text input<br/>primitive")
+  n7("Select (native)<br/>primitive")
+  n8("Textarea<br/>primitive")
+  n9("Colour input<br/>primitive")
+  n10["Formatting toolbar<br/>simple component"]
+  n11("Icon button<br/>primitive")
+  n12("Divider<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n1 --> n6
+  n1 --> n7
+  n1 --> n8
+  n1 --> n9
+  n0 --> n10
+  n10 --> n11
+  n10 --> n12
+```
 
 ### General description
 

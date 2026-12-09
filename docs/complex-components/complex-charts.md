@@ -10,6 +10,13 @@ A tiny trend line without axes, ending with a dot on the latest value.
 
 Built from: `stat-value`
 
+```mermaid
+graph LR
+  n0[["Sparkline<br/>complex component"]]
+  n1("Stat value<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A very small line chart with no axes that shows how a value has changed over time. It adds trend context to a number.
@@ -86,6 +93,17 @@ A ring of up to about five shares with the total in the middle and a legend with
 
 Built from: `legend-item`
 
+```mermaid
+graph LR
+  n0[["Donut chart<br/>complex component"]]
+  n1["Legend item<br/>simple component"]
+  n2("Swatch<br/>primitive")
+  n3("Dot (chart marker)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
+
 ### General description
 
 A ring split into segments that shows how parts make up a whole, with the total often in the middle. It works best with only a few parts.
@@ -157,6 +175,25 @@ ctx["by_album"] = list(Video.objects.values_list("album__title").annotate(n=Coun
 Bars comparing values across categories; grouped, stacked or horizontal.
 
 Built from: `chart-frame`
+
+```mermaid
+graph LR
+  n0[["Bar chart<br/>complex component"]]
+  n1["Chart frame<br/>simple component"]
+  n2["Legend item<br/>simple component"]
+  n3("Swatch<br/>primitive")
+  n4("Dot (chart marker)<br/>primitive")
+  n5["No-data state<br/>simple component"]
+  n6("Muted text<br/>primitive")
+  n7("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n1 --> n7
+```
 
 ### General description
 
@@ -261,6 +298,25 @@ class ReportView(TemplateView):
 Lines showing how one or more values change over time.
 
 Built from: `chart-frame`
+
+```mermaid
+graph LR
+  n0[["Line chart<br/>complex component"]]
+  n1["Chart frame<br/>simple component"]
+  n2["Legend item<br/>simple component"]
+  n3("Swatch<br/>primitive")
+  n4("Dot (chart marker)<br/>primitive")
+  n5["No-data state<br/>simple component"]
+  n6("Muted text<br/>primitive")
+  n7("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n1 --> n7
+```
 
 ### General description
 
@@ -369,6 +425,25 @@ A circle split into shares of one total, with a legend showing each value and pe
 
 Built from: `chart-frame`
 
+```mermaid
+graph LR
+  n0[["Pie chart<br/>complex component"]]
+  n1["Chart frame<br/>simple component"]
+  n2["Legend item<br/>simple component"]
+  n3("Swatch<br/>primitive")
+  n4("Dot (chart marker)<br/>primitive")
+  n5["No-data state<br/>simple component"]
+  n6("Muted text<br/>primitive")
+  n7("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n1 --> n7
+```
+
 ### General description
 
 A circle divided into slices that show how a total splits into parts.
@@ -466,6 +541,25 @@ A pie with the total in the middle.
 
 Built from: `chart-frame`
 
+```mermaid
+graph LR
+  n0[["Doughnut chart<br/>complex component"]]
+  n1["Chart frame<br/>simple component"]
+  n2["Legend item<br/>simple component"]
+  n3("Swatch<br/>primitive")
+  n4("Dot (chart marker)<br/>primitive")
+  n5["No-data state<br/>simple component"]
+  n6("Muted text<br/>primitive")
+  n7("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n1 --> n7
+```
+
 ### General description
 
 A pie chart with a hole in the middle, where the total or a key figure can be shown.
@@ -562,6 +656,25 @@ class ReportView(TemplateView):
 Points placed by two values to show a relationship.
 
 Built from: `chart-frame`
+
+```mermaid
+graph LR
+  n0[["Scatter chart<br/>complex component"]]
+  n1["Chart frame<br/>simple component"]
+  n2["Legend item<br/>simple component"]
+  n3("Swatch<br/>primitive")
+  n4("Dot (chart marker)<br/>primitive")
+  n5["No-data state<br/>simple component"]
+  n6("Muted text<br/>primitive")
+  n7("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n1 --> n7
+```
 
 ### General description
 
@@ -663,6 +776,25 @@ A scatter chart whose point size shows a third value.
 
 Built from: `chart-frame`
 
+```mermaid
+graph LR
+  n0[["Bubble chart<br/>complex component"]]
+  n1["Chart frame<br/>simple component"]
+  n2["Legend item<br/>simple component"]
+  n3("Swatch<br/>primitive")
+  n4("Dot (chart marker)<br/>primitive")
+  n5["No-data state<br/>simple component"]
+  n6("Muted text<br/>primitive")
+  n7("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n1 --> n7
+```
+
 ### General description
 
 A scatter chart where the size of each point shows a third value.
@@ -763,6 +895,25 @@ Scores on several axes drawn as a polygon, comparing one or two items.
 
 Built from: `chart-frame`
 
+```mermaid
+graph LR
+  n0[["Radar chart<br/>complex component"]]
+  n1["Chart frame<br/>simple component"]
+  n2["Legend item<br/>simple component"]
+  n3("Swatch<br/>primitive")
+  n4("Dot (chart marker)<br/>primitive")
+  n5["No-data state<br/>simple component"]
+  n6("Muted text<br/>primitive")
+  n7("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n1 --> n7
+```
+
 ### General description
 
 A chart that shows scores on several axes as a polygon, so the shape reveals strengths and gaps.
@@ -860,6 +1011,25 @@ class ReportView(TemplateView):
 Equal-angle segments whose radius shows each value.
 
 Built from: `chart-frame`
+
+```mermaid
+graph LR
+  n0[["Polar area chart<br/>complex component"]]
+  n1["Chart frame<br/>simple component"]
+  n2["Legend item<br/>simple component"]
+  n3("Swatch<br/>primitive")
+  n4("Dot (chart marker)<br/>primitive")
+  n5["No-data state<br/>simple component"]
+  n6("Muted text<br/>primitive")
+  n7("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n1 --> n7
+```
 
 ### General description
 

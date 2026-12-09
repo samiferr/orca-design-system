@@ -10,6 +10,17 @@ Tabs that switch between views of one object, in place or by page.
 
 Built from: `focus-ring`, `count-badge`, `text-link`
 
+```mermaid
+graph LR
+  n0[["Tab bar<br/>complex component"]]
+  n1("Focus ring<br/>primitive")
+  n2("Count badge<br/>primitive")
+  n3("Text link<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A row of labelled tabs that switches between related views of the same content or object, showing one view at a time.
@@ -86,6 +97,13 @@ An icon button that opens the display settings panel (theme, density).
 
 Built from: `icon-button`
 
+```mermaid
+graph LR
+  n0[["Settings toggle<br/>complex component"]]
+  n1("Icon button<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A button, usually an icon, that opens or closes a panel of display or app settings without leaving the page.
@@ -150,6 +168,23 @@ A button, usually an icon, that opens or closes a panel of display or app settin
 Avatar, name and role of the signed-in person; opens the account menu.
 
 Built from: `avatar`, `dropdown-menu`
+
+```mermaid
+graph LR
+  n0[["User chip<br/>complex component"]]
+  n1("Avatar<br/>primitive")
+  n2[["Dropdown menu<br/>complex component"]]
+  n3("Button<br/>primitive")
+  n4["Dropdown item<br/>simple component"]
+  n5("Icon<br/>primitive")
+  n6("Keyboard key<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+  n4 --> n5
+  n4 --> n6
+```
 
 ### General description
 
@@ -234,6 +269,13 @@ A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser
 
 Built from: `radio`
 
+```mermaid
+graph LR
+  n0[["Theme toggle<br/>complex component"]]
+  n1("Radio<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A control to switch the look of an interface between themes such as light and dark. It follows the system setting by default and remembers the choice.
@@ -304,6 +346,19 @@ An email button with the address shown and a Copy button, for when no mail app o
 
 Built from: `email-button`, `copy-button`
 
+```mermaid
+graph LR
+  n0[["Email button (with fallback link)<br/>complex component"]]
+  n1("Email button<br/>primitive")
+  n2[["Copy button<br/>complex component"]]
+  n3("Button<br/>primitive")
+  n4("Code text<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+```
+
 ### General description
 
 An email link paired with the visible address and a Copy button. It covers people whose device has no mail app set up.
@@ -370,6 +425,13 @@ An icon button that collapses or expands a region and remembers the choice. Its 
 
 Built from: `icon-button`
 
+```mermaid
+graph LR
+  n0[["Collapse toggle<br/>complex component"]]
+  n1("Icon button<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A button that folds a panel or sidebar away and brings it back. It gives people more room for content without removing the panel.
@@ -428,6 +490,26 @@ A button that folds a panel or sidebar away and brings it back. It gives people 
 Side navigation for an application: grouped section links that collapse to an icon rail, remembered per person.
 
 Built from: `sidebar-link`, `nav-tree`, `collapse-toggle`
+
+```mermaid
+graph LR
+  n0[["Sidebar<br/>complex component"]]
+  n1["Sidebar link<br/>simple component"]
+  n2("Icon<br/>primitive")
+  n3("Count badge<br/>primitive")
+  n4["Nav tree<br/>simple component"]
+  n5("Accordion chevron<br/>primitive")
+  n6[["Collapse toggle<br/>complex component"]]
+  n7("Icon button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n3
+  n0 --> n6
+  n6 --> n7
+```
 
 ### General description
 
@@ -621,6 +703,24 @@ A panel that slides in over the page from one edge, built on the native dialog.
 
 Built from: `dialog`, `form-actions`
 
+```mermaid
+graph LR
+  n0[["Drawer<br/>complex component"]]
+  n1[["Dialog<br/>complex component"]]
+  n2("Dialog backdrop<br/>primitive")
+  n3("Dialog title<br/>primitive")
+  n4("Button<br/>primitive")
+  n5("Icon button<br/>primitive")
+  n6["Form actions<br/>simple component"]
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n0 --> n6
+  n6 --> n4
+```
+
 ### General description
 
 A panel that slides in from the edge of the screen over the page. People can do a task there while still seeing the page behind it.
@@ -703,6 +803,30 @@ A thin row above a detail or form page with a back link on one side and page act
 
 Built from: `back-link`, `record-actions`
 
+```mermaid
+graph LR
+  n0[["Top actions header<br/>complex component"]]
+  n1["Back link<br/>simple component"]
+  n2("Text link<br/>primitive")
+  n3("Icon<br/>primitive")
+  n4[["Record actions<br/>complex component"]]
+  n5("Icon button<br/>primitive")
+  n6[["Dropdown menu<br/>complex component"]]
+  n7("Button<br/>primitive")
+  n8["Dropdown item<br/>simple component"]
+  n9("Keyboard key<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n6 --> n7
+  n6 --> n8
+  n8 --> n3
+  n8 --> n9
+```
+
 ### General description
 
 A thin row at the top of a detail or form page with a back link on one side and the page's actions on the other.
@@ -768,6 +892,29 @@ A thin row at the top of a detail or form page with a back link on one side and 
 Grouped display preferences, theme and density, applied live. ORCA has one appearance; the project sets brand colours.
 
 Built from: `theme-toggle`, `toggle-field`, `settings-toggle`
+
+```mermaid
+graph LR
+  n0[["Settings panel<br/>complex component"]]
+  n1[["Theme toggle<br/>complex component"]]
+  n2("Radio<br/>primitive")
+  n3["Toggle field<br/>simple component"]
+  n4("Checkbox<br/>primitive")
+  n5("Switch<br/>primitive")
+  n6("Help text<br/>primitive")
+  n7("Error text<br/>primitive")
+  n8[["Settings toggle<br/>complex component"]]
+  n9("Icon button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n3 --> n6
+  n3 --> n7
+  n0 --> n8
+  n8 --> n9
+```
 
 ### General description
 
@@ -838,6 +985,47 @@ A panel where people adjust how the interface looks and behaves, such as theme, 
 Page filters in a right drawer opened by a Filters button in the page actions, with Show results and Clear all.
 
 Built from: `filter-button`, `dialog`, `filter-panel`
+
+```mermaid
+graph LR
+  n0[["Filter drawer<br/>complex component"]]
+  n1[["Filter button<br/>complex component"]]
+  n2("Button<br/>primitive")
+  n3("Count badge<br/>primitive")
+  n4("Icon<br/>primitive")
+  n5[["Dialog<br/>complex component"]]
+  n6("Dialog backdrop<br/>primitive")
+  n7("Dialog title<br/>primitive")
+  n8("Icon button<br/>primitive")
+  n9["Filter panel<br/>simple component"]
+  n10["Choice group<br/>simple component"]
+  n11("Radio<br/>primitive")
+  n12("Checkbox<br/>primitive")
+  n13("Label<br/>primitive")
+  n14["Panel header<br/>simple component"]
+  n15("Panel title<br/>primitive")
+  n16["Search field<br/>simple component"]
+  n17("Search input<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+  n5 --> n2
+  n5 --> n8
+  n0 --> n9
+  n9 --> n10
+  n10 --> n11
+  n10 --> n12
+  n10 --> n13
+  n9 --> n14
+  n14 --> n15
+  n14 --> n2
+  n9 --> n16
+  n16 --> n17
+```
 
 ### General description
 
@@ -996,6 +1184,25 @@ class VideoList(OrcaPageMixin, ListView):
 The regions every page has: skip navigation, the main landmark and a place for dialogs.
 
 Built from: `skip-navigation`, `dialog`
+
+```mermaid
+graph LR
+  n0[["Page landmarks<br/>complex component"]]
+  n1["Skip navigation<br/>simple component"]
+  n2("Skip link<br/>primitive")
+  n3[["Dialog<br/>complex component"]]
+  n4("Dialog backdrop<br/>primitive")
+  n5("Dialog title<br/>primitive")
+  n6("Button<br/>primitive")
+  n7("Icon button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n3 --> n6
+  n3 --> n7
+```
 
 ### General description
 

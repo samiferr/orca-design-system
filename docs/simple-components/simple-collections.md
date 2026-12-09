@@ -10,6 +10,38 @@ Product items in a responsive grid whose column count adapts to the screen.
 
 Built from: `product-item`, `list-header`, `pagination`
 
+```mermaid
+graph LR
+  n0["Product grid<br/>simple component"]
+  n1["Product item<br/>simple component"]
+  n2("Image<br/>primitive")
+  n3("Button<br/>primitive")
+  n4["List header<br/>simple component"]
+  n5["Search field<br/>simple component"]
+  n6("Search input<br/>primitive")
+  n7["View toggle (cards, table)<br/>simple component"]
+  n8("Icon<br/>primitive")
+  n9["Create button (floating on phones)<br/>simple component"]
+  n10("Floating action button (FAB)<br/>primitive")
+  n11["Pagination<br/>simple component"]
+  n12("Pagination gap (ellipsis)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n5 --> n6
+  n4 --> n7
+  n7 --> n3
+  n7 --> n8
+  n4 --> n9
+  n9 --> n3
+  n9 --> n10
+  n0 --> n11
+  n11 --> n12
+  n11 --> n8
+```
+
 ### General description
 
 A grid of product tiles, each with a picture, name and price. The number of columns adapts to the screen.
@@ -77,6 +109,43 @@ A grid of product tiles, each with a picture, name and price. The number of colu
 Video cards in a grid, pinned videos first, offline videos clearly marked.
 
 Built from: `video-card`, `view-toggle`, `card-skeleton`
+
+```mermaid
+graph LR
+  n0["Video grid<br/>simple component"]
+  n1["Video card<br/>simple component"]
+  n2["Linked card<br/>simple component"]
+  n3["Card<br/>simple component"]
+  n4("Card kicker<br/>primitive")
+  n5("Card title<br/>primitive")
+  n6("Card meta<br/>primitive")
+  n7("Snapshot image<br/>primitive")
+  n8["Status light<br/>simple component"]
+  n9("Status dot<br/>primitive")
+  n10("Time label<br/>primitive")
+  n11("Pin button<br/>primitive")
+  n12["View toggle (cards, table)<br/>simple component"]
+  n13("Button<br/>primitive")
+  n14("Icon<br/>primitive")
+  n15["Card skeleton<br/>simple component"]
+  n16("Skeleton<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4
+  n3 --> n5
+  n3 --> n6
+  n1 --> n7
+  n1 --> n8
+  n8 --> n9
+  n8 --> n10
+  n1 --> n11
+  n0 --> n12
+  n12 --> n13
+  n12 --> n14
+  n0 --> n15
+  n15 --> n16
+```
 
 ### General description
 
@@ -151,6 +220,19 @@ A grid of video cards showing a preview image, name and status for each video or
 A row of stat cards that summarise current state, each linking to its detail.
 
 Built from: `stat-card`
+
+```mermaid
+graph LR
+  n0["KPI grid<br/>simple component"]
+  n1["Stat card<br/>simple component"]
+  n2("Stat label<br/>primitive")
+  n3("Delta (up, down, flat)<br/>primitive")
+  n4("Icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
 
 ### General description
 
@@ -260,6 +342,21 @@ Occupancy by weekday and hour as shaded cells with printed values and a scale le
 
 Built from: `heat-row`, `legend-item`
 
+```mermaid
+graph LR
+  n0["Capacity heat map<br/>simple component"]
+  n1["Heat-map row<br/>simple component"]
+  n2("Heat-map cell<br/>primitive")
+  n3["Legend item<br/>simple component"]
+  n4("Swatch<br/>primitive")
+  n5("Dot (chart marker)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+```
+
 ### General description
 
 A table of shaded cells showing how busy something is across days and hours. Darker cells mean higher values.
@@ -358,6 +455,23 @@ Alerts and events grouped by day, newest first, each with its status, time and s
 
 Built from: `timeline-item`, `media-object`
 
+```mermaid
+graph LR
+  n0["Event timeline<br/>simple component"]
+  n1["Timeline item<br/>simple component"]
+  n2("Status dot<br/>primitive")
+  n3("Time label<br/>primitive")
+  n4["Media object<br/>simple component"]
+  n5("Thumbnail image<br/>primitive")
+  n6("Avatar<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+```
+
 ### General description
 
 A list of events in time order, grouped by day, with markers showing the sequence and type of each event.
@@ -451,6 +565,38 @@ A list of events in time order, grouped by day, with markers showing the sequenc
 Counted and reference values per video, with the difference and an accuracy bar coloured by threshold.
 
 Built from: `table-card`, `progress-with-counts`
+
+```mermaid
+graph LR
+  n0["Accuracy table<br/>simple component"]
+  n1["Table card<br/>simple component"]
+  n2["Panel header<br/>simple component"]
+  n3("Panel title<br/>primitive")
+  n4("Button<br/>primitive")
+  n5["Table pager<br/>simple component"]
+  n6("Select (native)<br/>primitive")
+  n7("Icon button<br/>primitive")
+  n8["Pagination summary<br/>simple component"]
+  n9("Tabular number<br/>primitive")
+  n10["Sortable column header<br/>simple component"]
+  n11("Icon<br/>primitive")
+  n12["Progress bar with counts<br/>simple component"]
+  n13("Progress bar<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n5 --> n7
+  n5 --> n8
+  n8 --> n9
+  n1 --> n10
+  n10 --> n11
+  n0 --> n12
+  n12 --> n13
+  n12 --> n9
+```
 
 ### General description
 
@@ -546,6 +692,17 @@ A table comparing a measured value with a reference value, showing the differenc
 The row above results showing applied filters as removable tags, the result count and Clear all.
 
 Built from: `applied-filters`
+
+```mermaid
+graph LR
+  n0["Filter bar<br/>simple component"]
+  n1["Applied filters<br/>simple component"]
+  n2("Tag<br/>primitive")
+  n3("Link (tertiary action)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
 
 ### General description
 
@@ -681,6 +838,17 @@ A bordered page section with a header, a body and optional footer actions.
 
 Built from: `panel-header`
 
+```mermaid
+graph LR
+  n0["Panel<br/>simple component"]
+  n1["Panel header<br/>simple component"]
+  n2("Panel title<br/>primitive")
+  n3("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
+
 ### General description
 
 A bordered section of a page with a header and a body, grouping related content into one clearly labelled block. It may have actions in a footer.
@@ -759,6 +927,26 @@ A bordered section of a page with a header and a body, grouping related content 
 The bar above a list: title with count, search, view toggle and, for a list panel in a page, its create action.
 
 Built from: `search-field`, `view-toggle`, `create-button`
+
+```mermaid
+graph LR
+  n0["List header<br/>simple component"]
+  n1["Search field<br/>simple component"]
+  n2("Search input<br/>primitive")
+  n3["View toggle (cards, table)<br/>simple component"]
+  n4("Button<br/>primitive")
+  n5("Icon<br/>primitive")
+  n6["Create button (floating on phones)<br/>simple component"]
+  n7("Floating action button (FAB)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n0 --> n6
+  n6 --> n4
+  n6 --> n7
+```
 
 ### General description
 
@@ -860,6 +1048,17 @@ class VideoList(ListView):
 A row of small counts by status that also act as quick filters.
 
 Built from: `summary-tile`
+
+```mermaid
+graph LR
+  n0["Summary tiles<br/>simple component"]
+  n1["Summary tile<br/>simple component"]
+  n2("Stat value<br/>primitive")
+  n3("Status dot<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
 
 ### General description
 
@@ -971,6 +1170,37 @@ Search-as-you-type results shown as a compact table with the matched text highli
 
 Built from: `search-field`, `table-card`
 
+```mermaid
+graph LR
+  n0["Autocomplete results table<br/>simple component"]
+  n1["Search field<br/>simple component"]
+  n2("Search input<br/>primitive")
+  n3["Table card<br/>simple component"]
+  n4["Panel header<br/>simple component"]
+  n5("Panel title<br/>primitive")
+  n6("Button<br/>primitive")
+  n7["Table pager<br/>simple component"]
+  n8("Select (native)<br/>primitive")
+  n9("Icon button<br/>primitive")
+  n10["Pagination summary<br/>simple component"]
+  n11("Tabular number<br/>primitive")
+  n12["Sortable column header<br/>simple component"]
+  n13("Icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n4 --> n5
+  n4 --> n6
+  n3 --> n7
+  n7 --> n8
+  n7 --> n9
+  n7 --> n10
+  n10 --> n11
+  n3 --> n12
+  n12 --> n13
+```
+
 ### General description
 
 Search results shown as you type, in a compact table with the matching text highlighted. Several attributes per result help people tell them apart.
@@ -1056,6 +1286,47 @@ Search results shown as you type, in a compact table with the matching text high
 A parent record's summary above tabs, one per kind of child, each with its count.
 
 Built from: `page-head`, `child-tabs`, `stat-card`
+
+```mermaid
+graph LR
+  n0["Parent record with child tabs<br/>simple component"]
+  n1["Page head<br/>simple component"]
+  n2["Page heading<br/>simple component"]
+  n3("Page title<br/>primitive")
+  n4("Page subtitle<br/>primitive")
+  n5("Small text<br/>primitive")
+  n6("Badge<br/>primitive")
+  n7["Breadcrumbs<br/>simple component"]
+  n8("Text link<br/>primitive")
+  n9("Chevron separator<br/>primitive")
+  n10["Create button (floating on phones)<br/>simple component"]
+  n11("Button<br/>primitive")
+  n12("Floating action button (FAB)<br/>primitive")
+  n13["Child tabs (with counts)<br/>simple component"]
+  n14("Count badge<br/>primitive")
+  n15["Stat card<br/>simple component"]
+  n16("Stat label<br/>primitive")
+  n17("Delta (up, down, flat)<br/>primitive")
+  n18("Icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n2 --> n6
+  n1 --> n7
+  n7 --> n8
+  n7 --> n9
+  n1 --> n10
+  n10 --> n11
+  n10 --> n12
+  n0 --> n13
+  n13 --> n14
+  n0 --> n15
+  n15 --> n16
+  n15 --> n17
+  n15 --> n18
+```
 
 ### General description
 
@@ -1149,6 +1420,19 @@ Changes to a record or site, grouped by day, each showing who, what, when and th
 
 Built from: `activity-entry`
 
+```mermaid
+graph LR
+  n0["Activity feed<br/>simple component"]
+  n1["Activity entry<br/>simple component"]
+  n2("Avatar<br/>primitive")
+  n3("Badge<br/>primitive")
+  n4("Time label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
+
 ### General description
 
 A timeline of changes to a record, showing who did what and when. It builds trust and helps explain why something looks different.
@@ -1220,6 +1504,29 @@ Why a record cannot be deleted yet, what depends on it and what to do next.
 
 Built from: `callout`, `list`, `button-group`
 
+```mermaid
+graph LR
+  n0["Delete-blocked notice<br/>simple component"]
+  n1["Callout (info, success, warning, danger)<br/>simple component"]
+  n2("Status icon<br/>primitive")
+  n3["List<br/>simple component"]
+  n4["List item<br/>simple component"]
+  n5("Avatar<br/>primitive")
+  n6("Thumbnail image<br/>primitive")
+  n7("Icon<br/>primitive")
+  n8["Button group<br/>simple component"]
+  n9("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n4 --> n5
+  n4 --> n6
+  n4 --> n7
+  n0 --> n8
+  n8 --> n9
+```
+
 ### General description
 
 A message that explains why something cannot be deleted because other records depend on it. It lists the blockers and what to do instead.
@@ -1285,6 +1592,25 @@ A message that explains why something cannot be deleted because other records de
 Cards for records, products or people in as many equal columns as fit.
 
 Built from: `linked-card`, `person-block`
+
+```mermaid
+graph LR
+  n0["Card grid<br/>simple component"]
+  n1["Linked card<br/>simple component"]
+  n2["Card<br/>simple component"]
+  n3("Card kicker<br/>primitive")
+  n4("Card title<br/>primitive")
+  n5("Card meta<br/>primitive")
+  n6["Person block<br/>simple component"]
+  n7("Avatar<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n0 --> n6
+  n6 --> n7
+```
 
 ### General description
 
@@ -1367,6 +1693,15 @@ Placeholder cards shaped like the content while a grid or feed loads, announced 
 
 Built from: `card-skeleton`
 
+```mermaid
+graph LR
+  n0["Loading placeholder<br/>simple component"]
+  n1["Card skeleton<br/>simple component"]
+  n2("Skeleton<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+```
+
 ### General description
 
 A loading placeholder shows grey shapes in the form of the content while it loads. It keeps the layout stable and shows that something is coming.
@@ -1433,6 +1768,27 @@ A loading placeholder shows grey shapes in the form of the content while it load
 What a list, table or feed shows when empty: the empty state, plus the applied filters when filters hide everything.
 
 Built from: `empty-state`, `applied-filters`
+
+```mermaid
+graph LR
+  n0["No results<br/>simple component"]
+  n1["Empty state<br/>simple component"]
+  n2("Illustration (empty, search, error)<br/>primitive")
+  n3("Empty-state title<br/>primitive")
+  n4("Empty-state text<br/>primitive")
+  n5("Button<br/>primitive")
+  n6["Applied filters<br/>simple component"]
+  n7("Tag<br/>primitive")
+  n8("Link (tertiary action)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n8
+```
 
 ### General description
 

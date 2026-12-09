@@ -13,6 +13,9 @@ def element_markdown(el: registry.Element) -> str:
     out = [f"## {el.name}", "", f"`id: {el.id}` · level: {registry.LEVEL_TITLES[el.level].lower()} · source: {el.source}", "", el.summary, ""]
     if el.uses:
         out += ["Built from: " + ", ".join(f"`{u}`" for u in el.uses), ""]
+        from .. import composition
+
+        out += ["```mermaid", composition.mermaid(el.id), "```", ""]
     if el.about:
         out += ["### General description", "", el.about["what"], "",
                 "#### Use cases", "", _bullets(el.about["uses"]), "",

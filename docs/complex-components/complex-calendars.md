@@ -10,6 +10,54 @@ Weeks of day cells showing each day's events, '+N more' when a day overflows, an
 
 Built from: `calendar-header`, `weekday-header`, `week-row`
 
+```mermaid
+graph LR
+  n0[["Month calendar<br/>complex component"]]
+  n1["Calendar header<br/>simple component"]
+  n2["Calendar navigation<br/>simple component"]
+  n3("Icon button<br/>primitive")
+  n4("Button<br/>primitive")
+  n5("Planning icons<br/>primitive")
+  n6["Calendar view switcher<br/>simple component"]
+  n7("Month name<br/>primitive")
+  n8["Weekday header<br/>simple component"]
+  n9("Weekday name<br/>primitive")
+  n10["Week row<br/>simple component"]
+  n11["Day cell<br/>simple component"]
+  n12("Day number<br/>primitive")
+  n13("Today marker<br/>primitive")
+  n14["Event chip<br/>simple component"]
+  n15("Event dot<br/>primitive")
+  n16("Time label<br/>primitive")
+  n17["More-events link<br/>simple component"]
+  n18("Link (tertiary action)<br/>primitive")
+  n19["Holiday label<br/>simple component"]
+  n20("Holiday marker<br/>primitive")
+  n21("Week number<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n1 --> n6
+  n6 --> n4
+  n1 --> n7
+  n0 --> n8
+  n8 --> n9
+  n0 --> n10
+  n10 --> n11
+  n11 --> n12
+  n11 --> n13
+  n11 --> n14
+  n14 --> n15
+  n14 --> n16
+  n11 --> n17
+  n17 --> n18
+  n11 --> n19
+  n19 --> n20
+  n10 --> n21
+```
+
 ### General description
 
 A calendar page showing a whole month as a grid of days, with the events that fall on each day.
@@ -111,6 +159,51 @@ Seven day columns on an hour grid, with events placed by time, an all-day row an
 
 Built from: `week-header`, `all-day-row`, `hour-row`, `event-card`, `calendar-header`
 
+```mermaid
+graph LR
+  n0[["Week view<br/>complex component"]]
+  n1["Week header<br/>simple component"]
+  n2("Week number<br/>primitive")
+  n3("Date label<br/>primitive")
+  n4["All-day row<br/>simple component"]
+  n5("All-day bar<br/>primitive")
+  n6["Hour row<br/>simple component"]
+  n7("Hour gridline<br/>primitive")
+  n8["Time slot<br/>simple component"]
+  n9("Availability colour (free, busy, tentative)<br/>primitive")
+  n10("Time label<br/>primitive")
+  n11["Event card<br/>simple component"]
+  n12("Event bar<br/>primitive")
+  n13["Calendar header<br/>simple component"]
+  n14["Calendar navigation<br/>simple component"]
+  n15("Icon button<br/>primitive")
+  n16("Button<br/>primitive")
+  n17("Planning icons<br/>primitive")
+  n18["Calendar view switcher<br/>simple component"]
+  n19("Month name<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n8
+  n8 --> n9
+  n6 --> n10
+  n0 --> n11
+  n11 --> n12
+  n11 --> n10
+  n0 --> n13
+  n13 --> n14
+  n14 --> n15
+  n14 --> n16
+  n14 --> n17
+  n13 --> n18
+  n18 --> n16
+  n13 --> n19
+```
+
 ### General description
 
 A calendar view with seven day columns on an hour grid, so each event shows its length and time of day.
@@ -208,6 +301,34 @@ One day on the hour grid, with full detail; the phone default.
 
 Built from: `hour-row`, `event-card`, `calendar-navigation`
 
+```mermaid
+graph LR
+  n0[["Day view<br/>complex component"]]
+  n1["Hour row<br/>simple component"]
+  n2("Hour gridline<br/>primitive")
+  n3["Time slot<br/>simple component"]
+  n4("Availability colour (free, busy, tentative)<br/>primitive")
+  n5("Time label<br/>primitive")
+  n6["Event card<br/>simple component"]
+  n7("Event bar<br/>primitive")
+  n8["Calendar navigation<br/>simple component"]
+  n9("Icon button<br/>primitive")
+  n10("Button<br/>primitive")
+  n11("Planning icons<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n3 --> n4
+  n1 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n5
+  n0 --> n8
+  n8 --> n9
+  n8 --> n10
+  n8 --> n11
+```
+
 ### General description
 
 A calendar view of one day on an hour grid, with room to show full event details.
@@ -300,6 +421,35 @@ Upcoming events listed by day with times, colours and places; readable on any sc
 
 Built from: `agenda-item`, `empty-state`
 
+```mermaid
+graph LR
+  n0[["Agenda view<br/>complex component"]]
+  n1["Agenda item<br/>simple component"]
+  n2("Event dot<br/>primitive")
+  n3("Time label<br/>primitive")
+  n4["Date badge<br/>simple component"]
+  n5("Month name<br/>primitive")
+  n6("Day number<br/>primitive")
+  n7("Weekday name<br/>primitive")
+  n8["Empty state<br/>simple component"]
+  n9("Illustration (empty, search, error)<br/>primitive")
+  n10("Empty-state title<br/>primitive")
+  n11("Empty-state text<br/>primitive")
+  n12("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n4 --> n5
+  n4 --> n6
+  n4 --> n7
+  n0 --> n8
+  n8 --> n9
+  n8 --> n10
+  n8 --> n11
+  n8 --> n12
+```
+
 ### General description
 
 A list of upcoming events grouped by day, with times and details, instead of a grid.
@@ -391,6 +541,29 @@ Twelve small months with event days marked, to see the year at a glance and jump
 
 Built from: `mini-calendar`
 
+```mermaid
+graph LR
+  n0[["Year view<br/>complex component"]]
+  n1[["Mini calendar<br/>complex component"]]
+  n2("Day number<br/>primitive")
+  n3("Weekday name<br/>primitive")
+  n4("Today marker<br/>primitive")
+  n5("Selected-day marker<br/>primitive")
+  n6("Out-of-month day marker<br/>primitive")
+  n7("Weekend marker<br/>primitive")
+  n8("Holiday marker<br/>primitive")
+  n9("Event dot<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n1 --> n6
+  n1 --> n7
+  n1 --> n8
+  n1 --> n9
+```
+
 ### General description
 
 A calendar showing all twelve months at once, with days that have events marked.
@@ -481,6 +654,27 @@ A chosen number of days (such as three) on the hour grid, between the day and we
 
 Built from: `week-header`, `all-day-row`, `event-card`
 
+```mermaid
+graph LR
+  n0[["Multi-day view<br/>complex component"]]
+  n1["Week header<br/>simple component"]
+  n2("Week number<br/>primitive")
+  n3("Date label<br/>primitive")
+  n4["All-day row<br/>simple component"]
+  n5("All-day bar<br/>primitive")
+  n6["Event card<br/>simple component"]
+  n7("Event bar<br/>primitive")
+  n8("Time label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n8
+```
+
 ### General description
 
 A calendar view showing a few days side by side on an hour grid, such as today and the next two days.
@@ -570,6 +764,35 @@ class CalendarView(TemplateView):
 A calendar sidebar with a create button, a mini calendar to jump to any date, and the legend.
 
 Built from: `mini-calendar`, `create-button`
+
+```mermaid
+graph LR
+  n0[["Mini-calendar sidebar<br/>complex component"]]
+  n1[["Mini calendar<br/>complex component"]]
+  n2("Day number<br/>primitive")
+  n3("Weekday name<br/>primitive")
+  n4("Today marker<br/>primitive")
+  n5("Selected-day marker<br/>primitive")
+  n6("Out-of-month day marker<br/>primitive")
+  n7("Weekend marker<br/>primitive")
+  n8("Holiday marker<br/>primitive")
+  n9("Event dot<br/>primitive")
+  n10["Create button (floating on phones)<br/>simple component"]
+  n11("Button<br/>primitive")
+  n12("Floating action button (FAB)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n1 --> n6
+  n1 --> n7
+  n1 --> n8
+  n1 --> n9
+  n0 --> n10
+  n10 --> n11
+  n10 --> n12
+```
 
 ### General description
 

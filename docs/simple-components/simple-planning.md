@@ -10,6 +10,27 @@ A task row with a checkbox, a title, and chips for assignee, due date and priori
 
 Built from: `checkbox`, `assignee-chip`, `due-date-chip`, `priority-chip`
 
+```mermaid
+graph LR
+  n0["Task item<br/>simple component"]
+  n1("Checkbox<br/>primitive")
+  n2["Assignee chip<br/>simple component"]
+  n3("Avatar<br/>primitive")
+  n4["Due-date chip<br/>simple component"]
+  n5("Planning icons<br/>primitive")
+  n6("Date label<br/>primitive")
+  n7["Priority chip<br/>simple component"]
+  n8("Priority marker<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n0 --> n7
+  n7 --> n8
+```
+
 ### General description
 
 A single to-do entry in a list, with a way to mark it done and a short description of what needs doing.
@@ -94,6 +115,33 @@ A smaller indented task under its parent, joined by a line.
 
 Built from: `task-item`, `progress-chip`
 
+```mermaid
+graph LR
+  n0["Subtask item<br/>simple component"]
+  n1["Task item<br/>simple component"]
+  n2("Checkbox<br/>primitive")
+  n3["Assignee chip<br/>simple component"]
+  n4("Avatar<br/>primitive")
+  n5["Due-date chip<br/>simple component"]
+  n6("Planning icons<br/>primitive")
+  n7("Date label<br/>primitive")
+  n8["Priority chip<br/>simple component"]
+  n9("Priority marker<br/>primitive")
+  n10["Progress chip<br/>simple component"]
+  n11("Progress bar<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n3 --> n4
+  n1 --> n5
+  n5 --> n6
+  n5 --> n7
+  n1 --> n8
+  n8 --> n9
+  n0 --> n10
+  n10 --> n11
+```
+
 ### General description
 
 A smaller step that belongs to a larger task. It is usually shown indented beneath its parent.
@@ -171,6 +219,19 @@ A milestone row: diamond marker, name, date and state in words.
 
 Built from: `milestone-marker`, `date-label`, `status-chip`
 
+```mermaid
+graph LR
+  n0["Milestone item<br/>simple component"]
+  n1("Milestone marker<br/>primitive")
+  n2("Date label<br/>primitive")
+  n3["Status chip (planned, in progress, done, overdue)<br/>simple component"]
+  n4("Badge<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n3 --> n4
+```
+
 ### General description
 
 A marker for an important point in a plan, such as a launch or approval, shown with its name, date and state.
@@ -239,6 +300,21 @@ A marker for an important point in a plan, such as a launch or approval, shown w
 A deadline row: flag, name, due date and time left or overdue.
 
 Built from: `deadline-marker`, `overdue-marker`, `due-date-chip`
+
+```mermaid
+graph LR
+  n0["Deadline item<br/>simple component"]
+  n1("Deadline marker<br/>primitive")
+  n2("Overdue marker<br/>primitive")
+  n3["Due-date chip<br/>simple component"]
+  n4("Planning icons<br/>primitive")
+  n5("Date label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+```
 
 ### General description
 
@@ -315,6 +391,17 @@ A reminder that has come due: bell, text, time and Snooze or Done.
 
 Built from: `planning-icons`, `button`, `relative-time`
 
+```mermaid
+graph LR
+  n0["Reminder item<br/>simple component"]
+  n1("Planning icons<br/>primitive")
+  n2("Button<br/>primitive")
+  n3("Relative time label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A prompt that reminds someone about something at a set time, with quick ways to act on it or put it off.
@@ -379,6 +466,13 @@ A small avatar and name showing who owns the item.
 
 Built from: `avatar`
 
+```mermaid
+graph LR
+  n0["Assignee chip<br/>simple component"]
+  n1("Avatar<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A small tag showing who is responsible for an item, usually a picture or initials with a name.
@@ -439,6 +533,15 @@ A small tag showing who is responsible for an item, usually a picture or initial
 A calendar icon and the due date, amber when close, red and bold when overdue.
 
 Built from: `planning-icons`, `date-label`
+
+```mermaid
+graph LR
+  n0["Due-date chip<br/>simple component"]
+  n1("Planning icons<br/>primitive")
+  n2("Date label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -505,6 +608,13 @@ A plan item's state, each with its own shape: empty circle, half circle, full ci
 
 Built from: `badge`
 
+```mermaid
+graph LR
+  n0["Status chip (planned, in progress, done, overdue)<br/>simple component"]
+  n1("Badge<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A small tag that says what state an item is in, such as planned, in progress, done or overdue.
@@ -562,6 +672,13 @@ A small tag that says what state an item is in, such as planned, in progress, do
 A priority marker in chip form, to sit beside other chips.
 
 Built from: `priority-marker`
+
+```mermaid
+graph LR
+  n0["Priority chip<br/>simple component"]
+  n1("Priority marker<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -622,6 +739,13 @@ A tiny bar and a count ('3/5') of finished sub-items.
 
 Built from: `progress-bar`
 
+```mermaid
+graph LR
+  n0["Progress chip<br/>simple component"]
+  n1("Progress bar<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A small tag showing how much of an item is finished, with a tiny bar and a count such as 3/5.
@@ -673,6 +797,15 @@ A small tag showing how much of an item is finished, with a tiny bar and a count
 A task drawn as a bar on a time grid, with a progress line and milestone diamonds.
 
 Built from: `milestone-marker`, `progress-bar`
+
+```mermaid
+graph LR
+  n0["Gantt bar<br/>simple component"]
+  n1("Milestone marker<br/>primitive")
+  n2("Progress bar<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -749,6 +882,31 @@ A plan summary: name, period, progress and counts of open, done and late items.
 
 Built from: `linked-card`, `progress-with-counts`, `status-chip`
 
+```mermaid
+graph LR
+  n0["Plan card<br/>simple component"]
+  n1["Linked card<br/>simple component"]
+  n2["Card<br/>simple component"]
+  n3("Card kicker<br/>primitive")
+  n4("Card title<br/>primitive")
+  n5("Card meta<br/>primitive")
+  n6["Progress bar with counts<br/>simple component"]
+  n7("Progress bar<br/>primitive")
+  n8("Tabular number<br/>primitive")
+  n9["Status chip (planned, in progress, done, overdue)<br/>simple component"]
+  n10("Badge<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n8
+  n0 --> n9
+  n9 --> n10
+```
+
 ### General description
 
 A card that summarises one plan or project: its name, time period, how far along it is and what remains.
@@ -814,6 +972,23 @@ A card that summarises one plan or project: its name, time period, how far along
 A card on a kanban board: title, labels, due date, assignee and a drag handle.
 
 Built from: `drag-handle`, `tag`, `due-date-chip`, `avatar`
+
+```mermaid
+graph LR
+  n0["Board card<br/>simple component"]
+  n1("Drag handle<br/>primitive")
+  n2("Tag<br/>primitive")
+  n3["Due-date chip<br/>simple component"]
+  n4("Planning icons<br/>primitive")
+  n5("Date label<br/>primitive")
+  n6("Avatar<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n0 --> n6
+```
 
 ### General description
 
@@ -887,6 +1062,15 @@ A small card for one piece of work on a board of columns, such as a kanban board
 A person or resource with their workload and a row of day cells showing availability.
 
 Built from: `avatar`, `availability-color`
+
+```mermaid
+graph LR
+  n0["Resource row<br/>simple component"]
+  n1("Avatar<br/>primitive")
+  n2("Availability colour (free, busy, tentative)<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -974,6 +1158,33 @@ Tasks grouped by status or due date, each with checkbox, assignee, due date and 
 
 Built from: `task-item`, `status-chip`
 
+```mermaid
+graph LR
+  n0["Task list<br/>simple component"]
+  n1["Task item<br/>simple component"]
+  n2("Checkbox<br/>primitive")
+  n3["Assignee chip<br/>simple component"]
+  n4("Avatar<br/>primitive")
+  n5["Due-date chip<br/>simple component"]
+  n6("Planning icons<br/>primitive")
+  n7("Date label<br/>primitive")
+  n8["Priority chip<br/>simple component"]
+  n9("Priority marker<br/>primitive")
+  n10["Status chip (planned, in progress, done, overdue)<br/>simple component"]
+  n11("Badge<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n3 --> n4
+  n1 --> n5
+  n5 --> n6
+  n5 --> n7
+  n1 --> n8
+  n8 --> n9
+  n0 --> n10
+  n10 --> n11
+```
+
 ### General description
 
 A list of things to do, each with a checkbox so people can tick them off. Tasks often show who owns them and when they are due.
@@ -1052,6 +1263,17 @@ A list of things to do, each with a checkbox so people can tick them off. Tasks 
 Lanes of themes or teams across quarters or months, with each item in its planned period.
 
 Built from: `gantt-bar`
+
+```mermaid
+graph LR
+  n0["Roadmap<br/>simple component"]
+  n1["Gantt bar<br/>simple component"]
+  n2("Milestone marker<br/>primitive")
+  n3("Progress bar<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
 
 ### General description
 
@@ -1139,6 +1361,21 @@ Key dates on one line: reached, next and upcoming milestones with their dates.
 
 Built from: `milestone-item`
 
+```mermaid
+graph LR
+  n0["Milestone timeline<br/>simple component"]
+  n1["Milestone item<br/>simple component"]
+  n2("Milestone marker<br/>primitive")
+  n3("Date label<br/>primitive")
+  n4["Status chip (planned, in progress, done, overdue)<br/>simple component"]
+  n5("Badge<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n4 --> n5
+```
+
 ### General description
 
 A line of key dates that marks important points in a project, showing which are reached and which are still ahead.
@@ -1214,6 +1451,26 @@ A line of key dates that marks important points in a project, showing which are 
 One row per person showing booked hours per day against capacity, with totals and over-allocation flagged.
 
 Built from: `resource-row`, `availability-legend`
+
+```mermaid
+graph LR
+  n0["Capacity planner<br/>simple component"]
+  n1["Resource row<br/>simple component"]
+  n2("Avatar<br/>primitive")
+  n3("Availability colour (free, busy, tentative)<br/>primitive")
+  n4["Availability legend<br/>simple component"]
+  n5["Legend item<br/>simple component"]
+  n6("Swatch<br/>primitive")
+  n7("Dot (chart marker)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n3
+  n4 --> n5
+  n5 --> n6
+  n5 --> n7
+```
 
 ### General description
 
@@ -1305,6 +1562,23 @@ Deadlines grouped as Overdue, This week and Later, each with its date and time l
 
 Built from: `deadline-item`
 
+```mermaid
+graph LR
+  n0["Deadline list<br/>simple component"]
+  n1["Deadline item<br/>simple component"]
+  n2("Deadline marker<br/>primitive")
+  n3("Overdue marker<br/>primitive")
+  n4["Due-date chip<br/>simple component"]
+  n5("Planning icons<br/>primitive")
+  n6("Date label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n4 --> n5
+  n4 --> n6
+```
+
 ### General description
 
 A list of upcoming due dates, usually grouped as overdue, this week and later. It helps people see what needs attention first.
@@ -1393,6 +1667,17 @@ A list of upcoming due dates, usually grouped as overdue, this week and later. I
 Paired bars comparing planned with done for each team, person or category, with the numbers.
 
 Built from: `legend-item`
+
+```mermaid
+graph LR
+  n0["Planning summary<br/>simple component"]
+  n1["Legend item<br/>simple component"]
+  n2("Swatch<br/>primitive")
+  n3("Dot (chart marker)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
 
 ### General description
 

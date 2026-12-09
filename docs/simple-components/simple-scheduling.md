@@ -10,6 +10,19 @@ The key to the availability marks: free, busy, tentative, not working.
 
 Built from: `availability-color`, `legend-item`
 
+```mermaid
+graph LR
+  n0["Availability legend<br/>simple component"]
+  n1("Availability colour (free, busy, tentative)<br/>primitive")
+  n2["Legend item<br/>simple component"]
+  n3("Swatch<br/>primitive")
+  n4("Dot (chart marker)<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+```
+
 ### General description
 
 An availability legend is a small key that explains the marks used in a calendar or booking grid, such as free, busy and unavailable.
@@ -74,6 +87,19 @@ An availability legend is a small key that explains the marks used in a calendar
 A person's absence: who, dates, type and approval status.
 
 Built from: `avatar`, `date-label`, `status-chip`
+
+```mermaid
+graph LR
+  n0["Time-off entry<br/>simple component"]
+  n1("Avatar<br/>primitive")
+  n2("Date label<br/>primitive")
+  n3["Status chip (planned, in progress, done, overdue)<br/>simple component"]
+  n4("Badge<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n3 --> n4
+```
 
 ### General description
 
@@ -144,6 +170,13 @@ A bookable time as a large button: free, limited ('2 left'), full or chosen.
 
 Built from: `time-label`
 
+```mermaid
+graph LR
+  n0["Booking slot<br/>simple component"]
+  n1("Time label<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A booking slot is a button showing one time someone can book, with its state: free, limited, full or chosen.
@@ -210,6 +243,17 @@ A caution message naming what the plan conflicts with and how to fix it.
 
 Built from: `callout`, `button`
 
+```mermaid
+graph LR
+  n0["Conflict warning<br/>simple component"]
+  n1["Callout (info, success, warning, danger)<br/>simple component"]
+  n2("Status icon<br/>primitive")
+  n3("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A conflict warning is a message that tells someone their plan clashes with something else, such as a double booking, and how to fix it.
@@ -273,6 +317,15 @@ A conflict warning is a message that tells someone their plan clashes with somet
 
 Built from: `status-dot`, `time-label`
 
+```mermaid
+graph LR
+  n0["Working-hours label<br/>simple component"]
+  n1("Status dot<br/>primitive")
+  n2("Time label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A working-hours label is a short line saying whether a place is open right now and when that next changes, often with a small status dot.
@@ -328,6 +381,17 @@ A working-hours label is a short line saying whether a place is open right now a
 A roster table of people by day, with shifts in each cell, weekly totals and over-hours highlighted.
 
 Built from: `resource-row`
+
+```mermaid
+graph LR
+  n0["Shift planner<br/>simple component"]
+  n1["Resource row<br/>simple component"]
+  n2("Avatar<br/>primitive")
+  n3("Availability colour (free, busy, tentative)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
 
 ### General description
 
@@ -445,6 +509,19 @@ A date strip and the free slots on the chosen date, grouped by part of day.
 
 Built from: `booking-slot`, `button-group`
 
+```mermaid
+graph LR
+  n0["Booking slot picker<br/>simple component"]
+  n1["Booking slot<br/>simple component"]
+  n2("Time label<br/>primitive")
+  n3["Button group<br/>simple component"]
+  n4("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+```
+
 ### General description
 
 A way for visitors to choose a date, then pick from the free time slots on that day. Slots have a fixed length and are often grouped by morning and afternoon.
@@ -545,6 +622,23 @@ Booking in steps: service and person, then date and time, then confirm, with a r
 
 Built from: `steps`, `booking-slot`, `key-value-list`
 
+```mermaid
+graph LR
+  n0["Appointment picker<br/>simple component"]
+  n1["Steps<br/>simple component"]
+  n2("Step marker<br/>primitive")
+  n3["Booking slot<br/>simple component"]
+  n4("Time label<br/>primitive")
+  n5["Key/value list<br/>simple component"]
+  n6("Muted text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n0 --> n5
+  n5 --> n6
+```
+
 ### General description
 
 A step-by-step booking flow: choose a service and person, then a date and time, then confirm. A running summary keeps earlier choices visible.
@@ -635,6 +729,33 @@ Shows two clashing bookings side by side, with what conflicts and clear choices 
 
 Built from: `conflict-warning`, `event-card`, `choice-group`
 
+```mermaid
+graph LR
+  n0["Conflict resolver<br/>simple component"]
+  n1["Conflict warning<br/>simple component"]
+  n2["Callout (info, success, warning, danger)<br/>simple component"]
+  n3("Status icon<br/>primitive")
+  n4("Button<br/>primitive")
+  n5["Event card<br/>simple component"]
+  n6("Event bar<br/>primitive")
+  n7("Time label<br/>primitive")
+  n8["Choice group<br/>simple component"]
+  n9("Radio<br/>primitive")
+  n10("Checkbox<br/>primitive")
+  n11("Label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+  n0 --> n8
+  n8 --> n9
+  n8 --> n10
+  n8 --> n11
+```
+
 ### General description
 
 A view that shows two bookings that overlap, side by side, and gives clear options to fix it such as moving or keeping both.
@@ -715,6 +836,26 @@ A view that shows two bookings that overlap, side by side, and gives clear optio
 A small card over the calendar when an event is clicked, showing title, time, place, people and quick actions.
 
 Built from: `event-chip`, `panel-header`, `button-group`
+
+```mermaid
+graph LR
+  n0["Event detail popover<br/>simple component"]
+  n1["Event chip<br/>simple component"]
+  n2("Event dot<br/>primitive")
+  n3("Time label<br/>primitive")
+  n4["Panel header<br/>simple component"]
+  n5("Panel title<br/>primitive")
+  n6("Button<br/>primitive")
+  n7["Button group<br/>simple component"]
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n0 --> n7
+  n7 --> n6
+```
 
 ### General description
 
@@ -803,6 +944,19 @@ One text field that creates an event from a sentence ('Audit Friday 10:00 at Nor
 
 Built from: `input-group`
 
+```mermaid
+graph LR
+  n0["Quick-add event<br/>simple component"]
+  n1["Input group<br/>simple component"]
+  n2("Input addon (prefix, suffix)<br/>primitive")
+  n3("Text input<br/>primitive")
+  n4("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
+
 ### General description
 
 A single text box where someone types a sentence like 'Lunch Friday 12:00' and the event is created. It shows what it understood before saving.
@@ -866,6 +1020,23 @@ A single text box where someone types a sentence like 'Lunch Friday 12:00' and t
 A bar on an invitation asking 'Going?' with Yes, Maybe and No buttons, showing the current answer.
 
 Built from: `button-group`, `choice-group`
+
+```mermaid
+graph LR
+  n0["Invitation response bar<br/>simple component"]
+  n1["Button group<br/>simple component"]
+  n2("Button<br/>primitive")
+  n3["Choice group<br/>simple component"]
+  n4("Radio<br/>primitive")
+  n5("Checkbox<br/>primitive")
+  n6("Label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n3 --> n6
+```
 
 ### General description
 

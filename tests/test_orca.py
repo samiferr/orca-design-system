@@ -443,6 +443,43 @@ class LevelTests(SimpleTestCase):
             with self.subTest(el=el.id):
                 self.assertTrue(el.template or el.blocks or el.preview, "a page template names its template or block")
 
+    def test_every_component_bottoms_out_in_primitives(self):
+        from orca import composition
+
+        for el in registry.all_elements("simple") + registry.all_elements("complex"):
+            with self.subTest(el=el.id):
+                prims = composition.primitives(el.id)
+                self.assertTrue(prims, "a component is built from at least one primitive, directly or through other components")
+                self.assertTrue(all(p.level == "primitive" for p in prims))
+
+    def test_every_component_page_draws_its_composition(self):
+        import xml.etree.ElementTree as ET
+
+        from orca import composition
+
+        for level in ("simple", "complex", "template"):
+            for el in registry.all_elements(level):
+                if not el.uses:
+                    continue
+                with self.subTest(el=el.id):
+                    svg = str(composition.svg(el.id))
+                    root = ET.fromstring(svg)  # well-formed
+                    self.assertTrue(root.tag.endswith("svg"))
+                    self.assertNotRegex(svg, r"#[0-9a-fA-F]{3,8}\b", "tokens only: no hard-coded colours")
+                    for part in el.uses:
+                        self.assertIn(reverse("orca:element", args=[part]), svg, f"{part} is a part of {el.id}")
+        html = self.client.get(reverse("orca:element", args=["login-card"])).content.decode()
+        self.assertIn('id="comp-h"', html)
+        self.assertEqual(self.client.get(reverse("orca:element", args=["button"])).content.decode().count('id="comp-h"'), 0)
+
+    def test_markdown_docs_carry_a_mermaid_composition_graph(self):
+        from orca.catalogue.render import element_markdown
+
+        text = element_markdown(registry.get("login-card"))
+        self.assertIn("```mermaid", text)
+        self.assertIn("graph LR", text)
+        self.assertNotRegex(text, r"#[0-9a-fA-F]{3,8}\b")
+
     def test_old_level_addresses_lead_to_the_new_pages(self):
         for old, new in (("old-components", "simple"), ("old-patterns", "complex"), ("old-templates", "templates")):
             with self.subTest(old=old):

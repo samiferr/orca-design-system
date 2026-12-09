@@ -10,6 +10,15 @@ A product tile: square image, name, price and one action.
 
 Built from: `image`, `button`
 
+```mermaid
+graph LR
+  n0["Product item<br/>simple component"]
+  n1("Image<br/>primitive")
+  n2("Button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A tile in a shop or catalogue that shows a product's picture, name, price and a main action.
@@ -72,6 +81,13 @@ A tile in a shop or catalogue that shows a product's picture, name, price and a 
 Avatar, name and role, optionally with a contact action.
 
 Built from: `avatar`
+
+```mermaid
+graph LR
+  n0["Person block<br/>simple component"]
+  n1("Avatar<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -136,6 +152,17 @@ An article teaser: kicker, headline, excerpt, meta and a thumbnail.
 
 Built from: `card-kicker`, `card-meta`, `thumbnail`
 
+```mermaid
+graph LR
+  n0["Block post<br/>simple component"]
+  n1("Card kicker<br/>primitive")
+  n2("Card meta<br/>primitive")
+  n3("Thumbnail image<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A short teaser for an article that shows a headline, a few lines of text, details such as date and a small image.
@@ -199,6 +226,17 @@ A short teaser for an article that shows a headline, a few lines of text, detail
 The opening block of a marketing or landing page: kicker, headline, lead, actions and an image.
 
 Built from: `heading`, `button`, `hero-image`
+
+```mermaid
+graph LR
+  n0["Hero<br/>simple component"]
+  n1("Heading (h1–h6)<br/>primitive")
+  n2("Button<br/>primitive")
+  n3("Hero image<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -271,6 +309,15 @@ The row under a photo: like, comment and share with counts, and save at the end.
 
 Built from: `icon-button`, `toggle-button`
 
+```mermaid
+graph LR
+  n0["Photo-actions bar<br/>simple component"]
+  n1("Icon button<br/>primitive")
+  n2("Toggle button (pressed)<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A row of small buttons under a photo, such as like, comment and share, often with counts.
@@ -338,6 +385,31 @@ A row of small buttons under a photo, such as like, comment and share, often wit
 A video's latest snapshot with its status, name, place and actions.
 
 Built from: `linked-card`, `snapshot-image`, `status-light`, `pin-button`
+
+```mermaid
+graph LR
+  n0["Video card<br/>simple component"]
+  n1["Linked card<br/>simple component"]
+  n2["Card<br/>simple component"]
+  n3("Card kicker<br/>primitive")
+  n4("Card title<br/>primitive")
+  n5("Card meta<br/>primitive")
+  n6("Snapshot image<br/>primitive")
+  n7["Status light<br/>simple component"]
+  n8("Status dot<br/>primitive")
+  n9("Time label<br/>primitive")
+  n10("Pin button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n0 --> n6
+  n0 --> n7
+  n7 --> n8
+  n7 --> n9
+  n0 --> n10
+```
 
 ### General description
 
@@ -439,6 +511,19 @@ The page title, a one-sentence subtitle and an optional line of facts and status
 
 Built from: `page-title`, `page-subtitle`, `small-text`, `badge`
 
+```mermaid
+graph LR
+  n0["Page heading<br/>simple component"]
+  n1("Page title<br/>primitive")
+  n2("Page subtitle<br/>primitive")
+  n3("Small text<br/>primitive")
+  n4("Badge<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+```
+
 ### General description
 
 The block at the top of a page that gives its title, often with a short description and status details. It tells people where they are and what the page is for.
@@ -506,6 +591,15 @@ A section title with an optional short introduction.
 
 Built from: `section-title`, `paragraph`
 
+```mermaid
+graph LR
+  n0["Section heading<br/>simple component"]
+  n1("Section title<br/>primitive")
+  n2("Paragraph<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A title that introduces a section of a page, sometimes with a short intro. It helps people scan and decide whether to read the section.
@@ -559,6 +653,17 @@ A title that introduces a section of a page, sometimes with a short intro. It he
 One feature: an icon, a short title and one sentence.
 
 Built from: `icon`, `heading`, `paragraph`
+
+```mermaid
+graph LR
+  n0["Feature item<br/>simple component"]
+  n1("Icon<br/>primitive")
+  n2("Heading (h1–h6)<br/>primitive")
+  n3("Paragraph<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -623,6 +728,15 @@ An image or video in a fixed-ratio frame, with a caption or flag on a solid bar.
 
 Built from: `media-frame`, `snapshot-image`
 
+```mermaid
+graph LR
+  n0["Captioned media<br/>simple component"]
+  n1("Aspect-ratio frame<br/>primitive")
+  n2("Snapshot image<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 An image or video shown in a fixed frame, with a caption explaining it. The fixed shape stops the page from jumping while the media loads.
@@ -686,6 +800,13 @@ An image or video shown in a fixed frame, with a caption explaining it. The fixe
 A row of thumbnail buttons that pick the image shown and mark the current one.
 
 Built from: `thumbnail`
+
+```mermaid
+graph LR
+  n0["Thumbnail strip<br/>simple component"]
+  n1("Thumbnail image<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -754,6 +875,17 @@ A native video with a live or recording flag and the current time.
 
 Built from: `video-frame`, `recording-frame`, `time-label`
 
+```mermaid
+graph LR
+  n0["Video player<br/>simple component"]
+  n1("Video frame<br/>primitive")
+  n2("Recording frame<br/>primitive")
+  n3("Time label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A player that shows a video with play, pause, volume and a progress bar. It can also flag a live or recorded feed.
@@ -816,6 +948,15 @@ The one or two actions a section asks for: a primary button and an optional quie
 
 Built from: `button`, `text-link`
 
+```mermaid
+graph LR
+  n0["Call to action<br/>simple component"]
+  n1("Button<br/>primitive")
+  n2("Text link<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 The button or link that asks people to take the next step, such as signing up. A section usually has one main action and sometimes a quieter second choice.
@@ -876,6 +1017,15 @@ Small legal and version text on one line, with policy links.
 
 Built from: `small-text`, `text-link`
 
+```mermaid
+graph LR
+  n0["Fine print<br/>simple component"]
+  n1("Small text<br/>primitive")
+  n2("Text link<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 Small text for legal notes, copyright, version numbers and policy links. It has to be available but should not compete with the main content.
@@ -927,6 +1077,40 @@ Small text for legal notes, copyright, version numbers and policy links. It has 
 A live video view with its state, a live flag and live counts beside it.
 
 Built from: `panel`, `video-player`, `status-light`, `stat-card`
+
+```mermaid
+graph LR
+  n0["Live stream panel<br/>simple component"]
+  n1["Panel<br/>simple component"]
+  n2["Panel header<br/>simple component"]
+  n3("Panel title<br/>primitive")
+  n4("Button<br/>primitive")
+  n5["Video player<br/>simple component"]
+  n6("Video frame<br/>primitive")
+  n7("Recording frame<br/>primitive")
+  n8("Time label<br/>primitive")
+  n9["Status light<br/>simple component"]
+  n10("Status dot<br/>primitive")
+  n11["Stat card<br/>simple component"]
+  n12("Stat label<br/>primitive")
+  n13("Delta (up, down, flat)<br/>primitive")
+  n14("Icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+  n5 --> n8
+  n0 --> n9
+  n9 --> n10
+  n9 --> n8
+  n0 --> n11
+  n11 --> n12
+  n11 --> n13
+  n11 --> n14
+```
 
 ### General description
 
@@ -1016,6 +1200,27 @@ A shared photo with its poster, time, actions and caption.
 
 Built from: `person-block`, `captioned-media`, `photo-actions-bar`
 
+```mermaid
+graph LR
+  n0["Photo post<br/>simple component"]
+  n1["Person block<br/>simple component"]
+  n2("Avatar<br/>primitive")
+  n3["Captioned media<br/>simple component"]
+  n4("Aspect-ratio frame<br/>primitive")
+  n5("Snapshot image<br/>primitive")
+  n6["Photo-actions bar<br/>simple component"]
+  n7("Icon button<br/>primitive")
+  n8("Toggle button (pressed)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n8
+```
+
 ### General description
 
 A photo post is a shared picture with the author, time, actions and caption. It is the building block of feeds and team updates.
@@ -1094,6 +1299,25 @@ A featured article: large image, kicker, headline, lead and meta, side by side o
 
 Built from: `captioned-media`, `post-block`
 
+```mermaid
+graph LR
+  n0["Story feature<br/>simple component"]
+  n1["Captioned media<br/>simple component"]
+  n2("Aspect-ratio frame<br/>primitive")
+  n3("Snapshot image<br/>primitive")
+  n4["Block post<br/>simple component"]
+  n5("Card kicker<br/>primitive")
+  n6("Card meta<br/>primitive")
+  n7("Thumbnail image<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n4 --> n7
+```
+
 ### General description
 
 A large featured article block with a big image, headline, intro text and details. It highlights the top story on a page.
@@ -1158,6 +1382,17 @@ A large featured article block with a big image, headline, intro text and detail
 One striking number with a short statement and its source.
 
 Built from: `big-number`
+
+```mermaid
+graph LR
+  n0["Factoid<br/>simple component"]
+  n1["Big number<br/>simple component"]
+  n2("Stat value<br/>primitive")
+  n3("Small text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
 
 ### General description
 

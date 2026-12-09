@@ -10,6 +10,26 @@ A table-based email layout with inline styles in the brand's colours, one action
 
 Built from: `logo-link`, `call-to-action`, `fine-print`
 
+```mermaid
+graph LR
+  n0[["Email frame<br/>complex component"]]
+  n1["Logo link<br/>simple component"]
+  n2("Logo<br/>primitive")
+  n3["Call to action<br/>simple component"]
+  n4("Button<br/>primitive")
+  n5("Text link<br/>primitive")
+  n6["Fine print<br/>simple component"]
+  n7("Small text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n5
+```
+
 ### General description
 
 The standard layout wrapped around an automatic email, with a header, message, one main button and a footer.

@@ -10,6 +10,13 @@ Related buttons joined into one control, or spaced as a set.
 
 Built from: `button`
 
+```mermaid
+graph LR
+  n0["Button group<br/>simple component"]
+  n1("Button<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A button group is a set of related buttons placed together. Joined buttons act on the same thing, and spaced ones are separate actions.
@@ -81,6 +88,15 @@ A button group is a set of related buttons placed together. Joined buttons act o
 One action in a menu: icon, label, optional description or shortcut; danger and disabled variants.
 
 Built from: `icon`, `kbd`
+
+```mermaid
+graph LR
+  n0["Dropdown item<br/>simple component"]
+  n1("Icon<br/>primitive")
+  n2("Keyboard key<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -162,6 +178,15 @@ A panel's top: title, short description and actions.
 
 Built from: `panel-title`, `button`
 
+```mermaid
+graph LR
+  n0["Panel header<br/>simple component"]
+  n1("Panel title<br/>primitive")
+  n2("Button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 The top row of a panel or card with its title, a short description and actions. It says what the panel shows and what can be done with it.
@@ -227,6 +252,13 @@ A pin toggle that shows 'Pinned' in words and announces changes.
 
 Built from: `pin-button`
 
+```mermaid
+graph LR
+  n0["Pin control<br/>simple component"]
+  n1("Pin button<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A toggle that pins an item so it stays easy to find, for instance at the top of a list or on a dashboard. It shows whether the item is pinned.
@@ -284,6 +316,13 @@ A toggle that pins an item so it stays easy to find, for instance at the top of 
 The product logo as a link to the home page.
 
 Built from: `logo`
+
+```mermaid
+graph LR
+  n0["Logo link<br/>simple component"]
+  n1("Logo<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 

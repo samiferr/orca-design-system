@@ -10,6 +10,27 @@ A rendered example and its source as two tabs.
 
 Built from: `tab-bar`, `code-block`
 
+```mermaid
+graph LR
+  n0[["Live example<br/>complex component"]]
+  n1[["Tab bar<br/>complex component"]]
+  n2("Focus ring<br/>primitive")
+  n3("Count badge<br/>primitive")
+  n4("Text link<br/>primitive")
+  n5[["Code block<br/>complex component"]]
+  n6[["Copy button<br/>complex component"]]
+  n7("Button<br/>primitive")
+  n8("Code text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n6 --> n7
+  n6 --> n8
+```
+
 ### General description
 
 A panel that shows a working example of a piece of interface next to the code that makes it.
@@ -75,6 +96,17 @@ A panel that shows a working example of a piece of interface next to the code th
 Multi-line code with its language and a Copy button.
 
 Built from: `copy-button`
+
+```mermaid
+graph LR
+  n0[["Code block<br/>complex component"]]
+  n1[["Copy button<br/>complex component"]]
+  n2("Button<br/>primitive")
+  n3("Code text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
 
 ### General description
 
@@ -144,6 +176,47 @@ A formatted area that shows lines of code or commands in an even-width font, usu
 Brand token controls beside a live preview, for trying a brand before setting it.
 
 Built from: `form-field`, `live-example`
+
+```mermaid
+graph LR
+  n0[["Live design-token panel<br/>complex component"]]
+  n1["Form field<br/>simple component"]
+  n2("Label<br/>primitive")
+  n3("Required marker<br/>primitive")
+  n4("Help text<br/>primitive")
+  n5("Error text<br/>primitive")
+  n6("Text input<br/>primitive")
+  n7("Select (native)<br/>primitive")
+  n8("Textarea<br/>primitive")
+  n9("Colour input<br/>primitive")
+  n10[["Live example<br/>complex component"]]
+  n11[["Tab bar<br/>complex component"]]
+  n12("Focus ring<br/>primitive")
+  n13("Count badge<br/>primitive")
+  n14("Text link<br/>primitive")
+  n15[["Code block<br/>complex component"]]
+  n16[["Copy button<br/>complex component"]]
+  n17("Button<br/>primitive")
+  n18("Code text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n1 --> n6
+  n1 --> n7
+  n1 --> n8
+  n1 --> n9
+  n0 --> n10
+  n10 --> n11
+  n11 --> n12
+  n11 --> n13
+  n11 --> n14
+  n10 --> n15
+  n15 --> n16
+  n16 --> n17
+  n16 --> n18
+```
 
 ### General description
 
@@ -224,6 +297,27 @@ A design-token panel lets people change brand values such as colours and see the
 One example in several languages or frameworks, as tabs of code blocks.
 
 Built from: `tab-bar`, `code-block`
+
+```mermaid
+graph LR
+  n0[["Code samples block<br/>complex component"]]
+  n1[["Tab bar<br/>complex component"]]
+  n2("Focus ring<br/>primitive")
+  n3("Count badge<br/>primitive")
+  n4("Text link<br/>primitive")
+  n5[["Code block<br/>complex component"]]
+  n6[["Copy button<br/>complex component"]]
+  n7("Button<br/>primitive")
+  n8("Code text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n6 --> n7
+  n6 --> n8
+```
 
 ### General description
 
@@ -307,6 +401,38 @@ A code samples block shows the same example in several languages or tools, usual
 The documentation sidebar: an optional filter box and an optional Collapse all button over grouped, collapsible page links, with the current page open.
 
 Built from: `docs-nav-tree`, `drawer`
+
+```mermaid
+graph LR
+  n0[["Docs sidebar tree<br/>complex component"]]
+  n1["Docs navigation tree<br/>simple component"]
+  n2["Nav tree<br/>simple component"]
+  n3("Accordion chevron<br/>primitive")
+  n4("Count badge<br/>primitive")
+  n5["Search field<br/>simple component"]
+  n6("Search input<br/>primitive")
+  n7[["Drawer<br/>complex component"]]
+  n8[["Dialog<br/>complex component"]]
+  n9("Dialog backdrop<br/>primitive")
+  n10("Dialog title<br/>primitive")
+  n11("Button<br/>primitive")
+  n12("Icon button<br/>primitive")
+  n13["Form actions<br/>simple component"]
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n1 --> n5
+  n5 --> n6
+  n0 --> n7
+  n7 --> n8
+  n8 --> n9
+  n8 --> n10
+  n8 --> n11
+  n8 --> n12
+  n7 --> n13
+  n13 --> n11
+```
 
 ### General description
 

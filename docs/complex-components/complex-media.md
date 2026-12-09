@@ -10,6 +10,17 @@ One slide at a time with previous and next buttons, dots and a count.
 
 Built from: `carousel-dot`, `icon-button`, `media-frame`
 
+```mermaid
+graph LR
+  n0[["Carousel<br/>complex component"]]
+  n1("Carousel dot<br/>primitive")
+  n2("Icon button<br/>primitive")
+  n3("Aspect-ratio frame<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A set of items shown one at a time with controls to move forward and back. It fits several related images into a small space.
@@ -100,6 +111,19 @@ A recorded clip with the native player, a timeline of event marks and an event l
 
 Built from: `video-player`
 
+```mermaid
+graph LR
+  n0[["Recording player<br/>complex component"]]
+  n1["Video player<br/>simple component"]
+  n2("Video frame<br/>primitive")
+  n3("Recording frame<br/>primitive")
+  n4("Time label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
+
 ### General description
 
 A recording player plays a saved video and shows marks on a timeline for important moments. A list of events lets people jump straight to each one.
@@ -168,6 +192,21 @@ A recording player plays a saved video and shows marks on a timeline for importa
 A large main image with a row of thumbnails and a count; clicking a thumbnail swaps the image.
 
 Built from: `captioned-media`, `thumbnail-strip`
+
+```mermaid
+graph LR
+  n0[["Image gallery<br/>complex component"]]
+  n1["Captioned media<br/>simple component"]
+  n2("Aspect-ratio frame<br/>primitive")
+  n3("Snapshot image<br/>primitive")
+  n4["Thumbnail strip<br/>simple component"]
+  n5("Thumbnail image<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+```
 
 ### General description
 

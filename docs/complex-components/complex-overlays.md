@@ -10,6 +10,19 @@ A modal window with a title, body and actions, built on the native <dialog>.
 
 Built from: `dialog-backdrop`, `dialog-title`, `button`, `icon-button`
 
+```mermaid
+graph LR
+  n0[["Dialog<br/>complex component"]]
+  n1("Dialog backdrop<br/>primitive")
+  n2("Dialog title<br/>primitive")
+  n3("Button<br/>primitive")
+  n4("Icon button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+```
+
 ### General description
 
 A window that opens on top of the page and asks people to finish a short task or make a choice before going on.
@@ -93,6 +106,17 @@ A window that opens on top of the page and asks people to finish a short task or
 A dialog that names the consequence and action before something irreversible happens.
 
 Built from: `dialog-title`, `button`, `checkbox`
+
+```mermaid
+graph LR
+  n0[["Confirm dialog<br/>complex component"]]
+  n1("Dialog title<br/>primitive")
+  n2("Button<br/>primitive")
+  n3("Checkbox<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -197,6 +221,15 @@ def delete_video(request, pk):
 A short message that appears in the bottom corner after an action and goes away on its own; several can stack.
 
 Built from: `status-icon`, `button`
+
+```mermaid
+graph LR
+  n0[["Toast<br/>complex component"]]
+  n1("Status icon<br/>primitive")
+  n2("Button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 

@@ -10,6 +10,29 @@ A counting zone in a list: its swatch, name, type, count and actions.
 
 Built from: `zone-swatch`, `badge`, `row-actions`
 
+```mermaid
+graph LR
+  n0[["Zone row<br/>complex component"]]
+  n1("Zone swatch<br/>primitive")
+  n2("Badge<br/>primitive")
+  n3[["Row actions<br/>complex component"]]
+  n4("Icon button<br/>primitive")
+  n5[["Dropdown menu<br/>complex component"]]
+  n6("Button<br/>primitive")
+  n7["Dropdown item<br/>simple component"]
+  n8("Icon<br/>primitive")
+  n9("Keyboard key<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n5 --> n6
+  n5 --> n7
+  n7 --> n8
+  n7 --> n9
+```
+
 ### General description
 
 A row in a list of areas drawn on a video or image, showing the area's colour, name, type, count and actions. It ties the list to the shapes on screen.
@@ -78,6 +101,54 @@ A row in a list of areas drawn on a video or image, showing the area's colour, n
 A table of records with a toolbar, selectable rows, sortable headers, row actions and a pager; rows become cards on phones.
 
 Built from: `table-toolbar`, `sortable-header`, `row-actions`, `table-pager`, `row-select`, `status-light`
+
+```mermaid
+graph LR
+  n0[["Data table<br/>complex component"]]
+  n1["Table toolbar<br/>simple component"]
+  n2("Search input<br/>primitive")
+  n3("Button<br/>primitive")
+  n4("Count badge<br/>primitive")
+  n5["Sortable column header<br/>simple component"]
+  n6("Icon<br/>primitive")
+  n7[["Row actions<br/>complex component"]]
+  n8("Icon button<br/>primitive")
+  n9[["Dropdown menu<br/>complex component"]]
+  n10["Dropdown item<br/>simple component"]
+  n11("Keyboard key<br/>primitive")
+  n12["Table pager<br/>simple component"]
+  n13("Select (native)<br/>primitive")
+  n14["Pagination summary<br/>simple component"]
+  n15("Tabular number<br/>primitive")
+  n16["Row selection<br/>simple component"]
+  n17("Checkbox<br/>primitive")
+  n18["Status light<br/>simple component"]
+  n19("Status dot<br/>primitive")
+  n20("Time label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n0 --> n7
+  n7 --> n8
+  n7 --> n9
+  n9 --> n3
+  n9 --> n10
+  n10 --> n6
+  n10 --> n11
+  n0 --> n12
+  n12 --> n13
+  n12 --> n8
+  n12 --> n14
+  n14 --> n15
+  n0 --> n16
+  n16 --> n17
+  n0 --> n18
+  n18 --> n19
+  n18 --> n20
+```
 
 ### General description
 
@@ -258,6 +329,27 @@ One panel whose body switches between related views with tabs.
 
 Built from: `panel`, `tab-bar`
 
+```mermaid
+graph LR
+  n0[["Tabbed panel set<br/>complex component"]]
+  n1["Panel<br/>simple component"]
+  n2["Panel header<br/>simple component"]
+  n3("Panel title<br/>primitive")
+  n4("Button<br/>primitive")
+  n5[["Tab bar<br/>complex component"]]
+  n6("Focus ring<br/>primitive")
+  n7("Count badge<br/>primitive")
+  n8("Text link<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+  n5 --> n8
+```
+
 ### General description
 
 A single box with tabs along the top that switch between related views of the same thing. Only one view shows at a time.
@@ -368,6 +460,41 @@ Records as a vertical list of cards with name, key facts and actions; a phone-fr
 
 Built from: `status-light`, `linked-card`, `record-actions`
 
+```mermaid
+graph LR
+  n0[["Card list<br/>complex component"]]
+  n1["Status light<br/>simple component"]
+  n2("Status dot<br/>primitive")
+  n3("Time label<br/>primitive")
+  n4["Linked card<br/>simple component"]
+  n5["Card<br/>simple component"]
+  n6("Card kicker<br/>primitive")
+  n7("Card title<br/>primitive")
+  n8("Card meta<br/>primitive")
+  n9[["Record actions<br/>complex component"]]
+  n10("Icon button<br/>primitive")
+  n11[["Dropdown menu<br/>complex component"]]
+  n12("Button<br/>primitive")
+  n13["Dropdown item<br/>simple component"]
+  n14("Icon<br/>primitive")
+  n15("Keyboard key<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n5 --> n6
+  n5 --> n7
+  n5 --> n8
+  n0 --> n9
+  n9 --> n10
+  n9 --> n11
+  n11 --> n12
+  n11 --> n13
+  n13 --> n14
+  n13 --> n15
+```
+
 ### General description
 
 A vertical list where each record is a card showing its name, a few key facts and actions. It reads well on narrow screens.
@@ -439,6 +566,35 @@ A vertical list where each record is a card showing its name, a few key facts an
 A record's title, status, actions and a table of its properties.
 
 Built from: `record-actions`, `key-value-list`, `status-light`
+
+```mermaid
+graph LR
+  n0[["Detail panel<br/>complex component"]]
+  n1[["Record actions<br/>complex component"]]
+  n2("Icon button<br/>primitive")
+  n3[["Dropdown menu<br/>complex component"]]
+  n4("Button<br/>primitive")
+  n5["Dropdown item<br/>simple component"]
+  n6("Icon<br/>primitive")
+  n7("Keyboard key<br/>primitive")
+  n8["Key/value list<br/>simple component"]
+  n9("Muted text<br/>primitive")
+  n10["Status light<br/>simple component"]
+  n11("Status dot<br/>primitive")
+  n12("Time label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n3 --> n4
+  n3 --> n5
+  n5 --> n6
+  n5 --> n7
+  n0 --> n8
+  n8 --> n9
+  n0 --> n10
+  n10 --> n11
+  n10 --> n12
+```
 
 ### General description
 
@@ -528,6 +684,79 @@ One child tab's content: a list header for the parent, the children's table and 
 
 Built from: `list-header`, `data-table`, `empty-state`
 
+```mermaid
+graph LR
+  n0[["Child list tab<br/>complex component"]]
+  n1["List header<br/>simple component"]
+  n2["Search field<br/>simple component"]
+  n3("Search input<br/>primitive")
+  n4["View toggle (cards, table)<br/>simple component"]
+  n5("Button<br/>primitive")
+  n6("Icon<br/>primitive")
+  n7["Create button (floating on phones)<br/>simple component"]
+  n8("Floating action button (FAB)<br/>primitive")
+  n9[["Data table<br/>complex component"]]
+  n10["Table toolbar<br/>simple component"]
+  n11("Count badge<br/>primitive")
+  n12["Sortable column header<br/>simple component"]
+  n13[["Row actions<br/>complex component"]]
+  n14("Icon button<br/>primitive")
+  n15[["Dropdown menu<br/>complex component"]]
+  n16["Dropdown item<br/>simple component"]
+  n17("Keyboard key<br/>primitive")
+  n18["Table pager<br/>simple component"]
+  n19("Select (native)<br/>primitive")
+  n20["Pagination summary<br/>simple component"]
+  n21("Tabular number<br/>primitive")
+  n22["Row selection<br/>simple component"]
+  n23("Checkbox<br/>primitive")
+  n24["Status light<br/>simple component"]
+  n25("Status dot<br/>primitive")
+  n26("Time label<br/>primitive")
+  n27["Empty state<br/>simple component"]
+  n28("Illustration (empty, search, error)<br/>primitive")
+  n29("Empty-state title<br/>primitive")
+  n30("Empty-state text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n1 --> n4
+  n4 --> n5
+  n4 --> n6
+  n1 --> n7
+  n7 --> n5
+  n7 --> n8
+  n0 --> n9
+  n9 --> n10
+  n10 --> n3
+  n10 --> n5
+  n10 --> n11
+  n9 --> n12
+  n12 --> n6
+  n9 --> n13
+  n13 --> n14
+  n13 --> n15
+  n15 --> n5
+  n15 --> n16
+  n16 --> n6
+  n16 --> n17
+  n9 --> n18
+  n18 --> n19
+  n18 --> n14
+  n18 --> n20
+  n20 --> n21
+  n9 --> n22
+  n22 --> n23
+  n9 --> n24
+  n24 --> n25
+  n24 --> n26
+  n0 --> n27
+  n27 --> n28
+  n27 --> n29
+  n27 --> n30
+  n27 --> n5
+```
+
 ### General description
 
 The content of a tab that lists records belonging to a parent. It looks and works like a normal list but is limited to that parent.
@@ -594,6 +823,22 @@ The content of a tab that lists records belonging to a parent. It looks and work
 A full-page confirmation for serious actions: what will happen, what is kept and a button naming the action.
 
 Built from: `confirm-dialog`, `form-actions`
+
+```mermaid
+graph LR
+  n0[["Confirm action panel<br/>complex component"]]
+  n1[["Confirm dialog<br/>complex component"]]
+  n2("Dialog title<br/>primitive")
+  n3("Button<br/>primitive")
+  n4("Checkbox<br/>primitive")
+  n5["Form actions<br/>simple component"]
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n3
+```
 
 ### General description
 
@@ -667,6 +912,35 @@ A full page that asks people to confirm a serious action. It has room to explain
 A running job's progress: overall bar with counts and time left, the steps, and each video's state.
 
 Built from: `progress-with-counts`, `steps`, `status-light`, `confirm-dialog`
+
+```mermaid
+graph LR
+  n0[["Video export progress<br/>complex component"]]
+  n1["Progress bar with counts<br/>simple component"]
+  n2("Progress bar<br/>primitive")
+  n3("Tabular number<br/>primitive")
+  n4["Steps<br/>simple component"]
+  n5("Step marker<br/>primitive")
+  n6["Status light<br/>simple component"]
+  n7("Status dot<br/>primitive")
+  n8("Time label<br/>primitive")
+  n9[["Confirm dialog<br/>complex component"]]
+  n10("Dialog title<br/>primitive")
+  n11("Button<br/>primitive")
+  n12("Checkbox<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n8
+  n0 --> n9
+  n9 --> n10
+  n9 --> n11
+  n9 --> n12
+```
 
 ### General description
 

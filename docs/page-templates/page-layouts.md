@@ -10,6 +10,13 @@ The root every ORCA page extends: the html element (language, theme, density), t
 
 Built from: `page-landmarks`
 
+```mermaid
+graph LR
+  n0{{"Base layout<br/>page template"}}
+  n1[["Page landmarks<br/>complex component"]]
+  n0 --> n1
+```
+
 ### General description
 
 The basic page skeleton that every page of a site shares: document setup, language, head content, a skip link and places for the page body and scripts.
@@ -105,6 +112,19 @@ class Landing(TemplateView):
 The application frame: top bar with brand, sidebar that collapses to a rail (a drawer on phones), and a main column with breadcrumbs, title, subtitle, actions, messages and content.
 
 Built from: `top-bar`, `sidebar`, `page-head`, `messages-region`
+
+```mermaid
+graph LR
+  n0{{"App shell<br/>page template"}}
+  n1["Top bar<br/>simple component"]
+  n2[["Sidebar<br/>complex component"]]
+  n3["Page head<br/>simple component"]
+  n4["Messages region<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+```
 
 ### General description
 
@@ -242,6 +262,13 @@ A centred card for sign-in, password reset and other pages shown before sign-in.
 
 Built from: `login-card`
 
+```mermaid
+graph LR
+  n0{{"Auth layout<br/>page template"}}
+  n1["Login card<br/>simple component"]
+  n0 --> n1
+```
+
 ### General description
 
 A simple, focused page for signing in, creating an account or resetting a password, usually with one centred card and no navigation.
@@ -337,6 +364,13 @@ The frame of every transactional email: brand bar, title, paragraphs, one action
 
 Built from: `email-frame`
 
+```mermaid
+graph LR
+  n0{{"Email layout<br/>page template"}}
+  n1[["Email frame<br/>complex component"]]
+  n0 --> n1
+```
+
 ### General description
 
 The shared structure of automatic emails such as receipts and password resets: a brand bar, a heading, short text, one main button and a footer.
@@ -430,6 +464,13 @@ def send_offline_alert(video, recipients):
 
 Built from: `error-message`
 
+```mermaid
+graph LR
+  n0{{"Error layouts<br/>page template"}}
+  n1["Error message<br/>simple component"]
+  n0 --> n1
+```
+
 ### General description
 
 Pages shown when something goes wrong, such as page not found or a server error. They explain what happened and offer a way forward.
@@ -488,6 +529,17 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 The page after sign-in: a greeting, a stat grid, a main column for what changed and an aside of shortcuts.
 
 Built from: `app-shell`, `kpi-grid`, `activity-feed`
+
+```mermaid
+graph LR
+  n0{{"Homepage template<br/>page template"}}
+  n1{{"App shell<br/>page template"}}
+  n2["KPI grid<br/>simple component"]
+  n3["Activity feed<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -597,6 +649,17 @@ A centred column of posts, with skeleton posts while more load and an empty stat
 
 Built from: `photo-post`, `loading-placeholder`, `no-results`
 
+```mermaid
+graph LR
+  n0{{"Feed skeleton<br/>page template"}}
+  n1["Photo post<br/>simple component"]
+  n2["Loading placeholder<br/>simple component"]
+  n3["No results<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A scrolling column of posts or updates that shows grey placeholder shapes while more content loads, and a message when there is nothing yet.
@@ -691,6 +754,13 @@ A grid of people cards: avatar, name, role and a contact action.
 
 Built from: `card-grid-layout`
 
+```mermaid
+graph LR
+  n0{{"Person-block grid<br/>page template"}}
+  n1["Card grid<br/>simple component"]
+  n0 --> n1
+```
+
 ### General description
 
 A grid of cards, one per person, showing a photo or initials, a name, a role and a way to get in touch.
@@ -784,6 +854,19 @@ class Team(TemplateView):
 The public site frame: site header with navigation and actions, full-width sections, and a footer with link columns.
 
 Built from: `site-header`, `marketing-hero`, `feature-grid`, `footer`
+
+```mermaid
+graph LR
+  n0{{"Marketing page layout<br/>page template"}}
+  n1["Header<br/>simple component"]
+  n2["Marketing hero<br/>simple component"]
+  n3["Feature grid<br/>simple component"]
+  n4["Footer<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+```
 
 ### General description
 
@@ -904,6 +987,17 @@ A long-form reading page: breadcrumbs, title, introduction, version and last upd
 
 Built from: `docs-page-header`, `table-of-contents`, `top-bar`
 
+```mermaid
+graph LR
+  n0{{"Blog page layout<br/>page template"}}
+  n1["Docs page header<br/>simple component"]
+  n2["Table of contents<br/>simple component"]
+  n3["Top bar<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A page designed for reading long text, with a title, an introduction, sections in a comfortable column and a contents list to jump between them.
@@ -1015,6 +1109,17 @@ class PostDetail(TemplateView):
 The Blog page with a documentation sidebar: a filter and a page tree on the left, the reading column and "On this page" on the right.
 
 Built from: `docs-sidebar`, `docs-page-header`, `top-bar`
+
+```mermaid
+graph LR
+  n0{{"Docs page layout<br/>page template"}}
+  n1[["Docs sidebar tree<br/>complex component"]]
+  n2["Docs page header<br/>simple component"]
+  n3["Top bar<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 

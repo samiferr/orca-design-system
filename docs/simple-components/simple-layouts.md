@@ -10,6 +10,19 @@ Sections stacked with one spacing step between them, in tight and loose variants
 
 Built from: `panel`
 
+```mermaid
+graph LR
+  n0["Vertical stack<br/>simple component"]
+  n1["Panel<br/>simple component"]
+  n2["Panel header<br/>simple component"]
+  n3("Panel title<br/>primitive")
+  n4("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+```
+
 ### General description
 
 A layout that places sections one under another with even gaps between them.
@@ -70,6 +83,21 @@ A layout that places sections one under another with even gaps between them.
 Stat cards in equal columns that wrap, each at least 12rem wide.
 
 Built from: `kpi-grid`
+
+```mermaid
+graph LR
+  n0["Stat grid<br/>simple component"]
+  n1["KPI grid<br/>simple component"]
+  n2["Stat card<br/>simple component"]
+  n3("Stat label<br/>primitive")
+  n4("Delta (up, down, flat)<br/>primitive")
+  n5("Icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+```
 
 ### General description
 
@@ -150,6 +178,27 @@ A grid of small cards each showing one key number, arranged in equal columns tha
 Cards in as many equal columns as fit, at least 15rem wide.
 
 Built from: `card-grid`
+
+```mermaid
+graph LR
+  n0["Card grid<br/>simple component"]
+  n1["Card grid<br/>simple component"]
+  n2["Linked card<br/>simple component"]
+  n3["Card<br/>simple component"]
+  n4("Card kicker<br/>primitive")
+  n5("Card title<br/>primitive")
+  n6("Card meta<br/>primitive")
+  n7["Person block<br/>simple component"]
+  n8("Avatar<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4
+  n3 --> n5
+  n3 --> n6
+  n1 --> n7
+  n7 --> n8
+```
 
 ### General description
 
@@ -232,6 +281,19 @@ Two equal columns from 1036px, one column below.
 
 Built from: `panel`
 
+```mermaid
+graph LR
+  n0["Two-column grid<br/>simple component"]
+  n1["Panel<br/>simple component"]
+  n2["Panel header<br/>simple component"]
+  n3("Panel title<br/>primitive")
+  n4("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+```
+
 ### General description
 
 A layout with two equal columns that stack into one on narrow screens.
@@ -292,6 +354,19 @@ A layout with two equal columns that stack into one on narrow screens.
 A main column and a 20rem aside (at the end by default; start and wider variants) that drops below on narrow screens.
 
 Built from: `panel`
+
+```mermaid
+graph LR
+  n0["Split (main + aside)<br/>simple component"]
+  n1["Panel<br/>simple component"]
+  n2["Panel header<br/>simple component"]
+  n3("Panel title<br/>primitive")
+  n4("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+```
 
 ### General description
 
@@ -355,6 +430,25 @@ A page layout with a wide main column and a narrower side column beside it. The 
 The live picture in two thirds, details and actions in one third; the picture stays in view as the details scroll.
 
 Built from: `captioned-media`, `panel`
+
+```mermaid
+graph LR
+  n0["Media split<br/>simple component"]
+  n1["Captioned media<br/>simple component"]
+  n2("Aspect-ratio frame<br/>primitive")
+  n3("Snapshot image<br/>primitive")
+  n4["Panel<br/>simple component"]
+  n5["Panel header<br/>simple component"]
+  n6("Panel title<br/>primitive")
+  n7("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n5 --> n6
+  n5 --> n7
+```
 
 ### General description
 
@@ -421,6 +515,37 @@ A layout that shows a large picture or video beside its details and controls. Th
 Short fields side by side in as many 16rem columns as fit; long fields span the full width.
 
 Built from: `form-section`
+
+```mermaid
+graph LR
+  n0["Form grid<br/>simple component"]
+  n1["Form section<br/>simple component"]
+  n2["Form field<br/>simple component"]
+  n3("Label<br/>primitive")
+  n4("Required marker<br/>primitive")
+  n5("Help text<br/>primitive")
+  n6("Error text<br/>primitive")
+  n7("Text input<br/>primitive")
+  n8("Select (native)<br/>primitive")
+  n9("Textarea<br/>primitive")
+  n10("Colour input<br/>primitive")
+  n11["Section heading<br/>simple component"]
+  n12("Section title<br/>primitive")
+  n13("Paragraph<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n2 --> n6
+  n2 --> n7
+  n2 --> n8
+  n2 --> n9
+  n2 --> n10
+  n1 --> n11
+  n11 --> n12
+  n11 --> n13
+```
 
 ### General description
 
@@ -490,6 +615,35 @@ A form layout that puts short related fields side by side and lets long fields u
 One column of fields at most 36rem wide.
 
 Built from: `form-stack`
+
+```mermaid
+graph LR
+  n0["Narrow form<br/>simple component"]
+  n1["Form stack<br/>simple component"]
+  n2["Form field<br/>simple component"]
+  n3("Label<br/>primitive")
+  n4("Required marker<br/>primitive")
+  n5("Help text<br/>primitive")
+  n6("Error text<br/>primitive")
+  n7("Text input<br/>primitive")
+  n8("Select (native)<br/>primitive")
+  n9("Textarea<br/>primitive")
+  n10("Colour input<br/>primitive")
+  n11["Form actions<br/>simple component"]
+  n12("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n2 --> n6
+  n2 --> n7
+  n2 --> n8
+  n2 --> n9
+  n2 --> n10
+  n1 --> n11
+  n11 --> n12
+```
 
 ### General description
 

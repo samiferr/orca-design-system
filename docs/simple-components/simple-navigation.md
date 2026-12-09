@@ -10,6 +10,13 @@ Top-bar links to the product's main sections.
 
 Built from: `text-link`
 
+```mermaid
+graph LR
+  n0["Primary navigation<br/>simple component"]
+  n1("Text link<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A row of links, usually across the top of a site or app, that leads to its main sections. It is always visible so people know where they are.
@@ -82,6 +89,17 @@ A row of links, usually across the top of a site or app, that leads to its main 
 Help, notifications and the user chip at the end of the top bar.
 
 Built from: `icon-button`, `count-badge`, `avatar`
+
+```mermaid
+graph LR
+  n0["Utility navigation<br/>simple component"]
+  n1("Icon button<br/>primitive")
+  n2("Count badge<br/>primitive")
+  n3("Avatar<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -158,6 +176,15 @@ A small group of links and buttons, usually at the far end of the header, for ac
 One sidebar destination: icon, label and optional count.
 
 Built from: `icon`, `count-badge`
+
+```mermaid
+graph LR
+  n0["Sidebar link<br/>simple component"]
+  n1("Icon<br/>primitive")
+  n2("Count badge<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -241,6 +268,15 @@ The path from the top level down to the current page.
 
 Built from: `text-link`, `chevron-separator`
 
+```mermaid
+graph LR
+  n0["Breadcrumbs<br/>simple component"]
+  n1("Text link<br/>primitive")
+  n2("Chevron separator<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A trail of links showing where the current page sits in the site, from the top level down. Each step links back to a higher level.
@@ -310,6 +346,15 @@ A trail of links showing where the current page sits in the site, from the top l
 Previous, page numbers with gaps, next, and a summary of what is shown.
 
 Built from: `pagination-gap`, `icon`
+
+```mermaid
+graph LR
+  n0["Pagination<br/>simple component"]
+  n1("Pagination gap (ellipsis)<br/>primitive")
+  n2("Icon<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -427,6 +472,13 @@ class VideoList(ListView):
 
 Built from: `tabular-number`
 
+```mermaid
+graph LR
+  n0["Pagination summary<br/>simple component"]
+  n1("Tabular number<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A line of text that tells people which part of a list they are viewing and how many items there are in total, such as 'Showing 21 to 40 of 312'.
@@ -479,6 +531,19 @@ A line of text that tells people which part of a list they are viewing and how m
 A compact pager under a table: rows per page, range shown, previous and next.
 
 Built from: `select`, `icon-button`, `pagination-summary`
+
+```mermaid
+graph LR
+  n0["Table pager<br/>simple component"]
+  n1("Select (native)<br/>primitive")
+  n2("Icon button<br/>primitive")
+  n3["Pagination summary<br/>simple component"]
+  n4("Tabular number<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n3 --> n4
+```
 
 ### General description
 
@@ -544,6 +609,13 @@ Page tabs on a parent record, one per kind of child, each with a count.
 
 Built from: `count-badge`
 
+```mermaid
+graph LR
+  n0["Child tabs (with counts)<br/>simple component"]
+  n1("Count badge<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 Tabs on the page of a parent record, each leading to one kind of related item and showing how many it holds, such as Users (12).
@@ -603,6 +675,15 @@ Tabs on the page of a parent record, each leading to one kind of related item an
 3 to 5 main sections as icon-and-label buttons fixed to the bottom of phone screens.
 
 Built from: `icon`, `count-badge`
+
+```mermaid
+graph LR
+  n0["Bottom navigation bar<br/>simple component"]
+  n1("Icon<br/>primitive")
+  n2("Count badge<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -679,6 +760,15 @@ A bar fixed to the bottom of a phone screen with three to five main destinations
 Collapsible groups of navigation links for large hierarchies.
 
 Built from: `chevron`, `count-badge`
+
+```mermaid
+graph LR
+  n0["Nav tree<br/>simple component"]
+  n1("Accordion chevron<br/>primitive")
+  n2("Count badge<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -781,6 +871,15 @@ A link to the previous level, above the page title.
 
 Built from: `text-link`, `icon`
 
+```mermaid
+graph LR
+  n0["Back link<br/>simple component"]
+  n1("Text link<br/>primitive")
+  n2("Icon<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A link that takes people to the previous level or page, usually placed above the page heading, labelled with where it goes.
@@ -836,6 +935,15 @@ A link that takes people to the previous level or page, usually placed above the
 A segmented control that switches a collection between cards and a table.
 
 Built from: `button`, `icon`
+
+```mermaid
+graph LR
+  n0["View toggle (cards, table)<br/>simple component"]
+  n1("Button<br/>primitive")
+  n2("Icon<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -900,6 +1008,15 @@ The page's create action: a primary button in the page head that floats on phone
 
 Built from: `button`, `fab`
 
+```mermaid
+graph LR
+  n0["Create button (floating on phones)<br/>simple component"]
+  n1("Button<br/>primitive")
+  n2("Floating action button (FAB)<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 The main button for adding a new item, such as a new record or document. It sits near the page title and is the page's primary action.
@@ -955,6 +1072,13 @@ The main button for adding a new item, such as a new record or document. It sits
 A skip link and the focusable main area it jumps to.
 
 Built from: `skip-link`
+
+```mermaid
+graph LR
+  n0["Skip navigation<br/>simple component"]
+  n1("Skip link<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -1016,6 +1140,13 @@ A link at the very top of a page that jumps straight to the main content. Keyboa
 A titled list of links, as in a footer or a site map.
 
 Built from: `text-link`
+
+```mermaid
+graph LR
+  n0["Link column<br/>simple component"]
+  n1("Text link<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 

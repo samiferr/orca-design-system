@@ -92,6 +92,12 @@
       {% if needs.server %}<div><dt>Server code</dt><dd><a class="orca-link orca-link--plain" href="#server-h">Views, forms and URLs, ready to copy</a></dd></div>{% endif %}
     </dl></div>
   </section>{% endif %}
+  {% if composition %}<section class="orca-panel" aria-labelledby="comp-h">
+    <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="comp-h">Composition</h2>
+      <p class="orca-panel-header__desc">{% if el.level == "template" %}The components {{ el.name }} is made of. Select one to see how it is built from primitives.{% else %}How {{ el.name }} is built, from left to right, down to {{ composition_primitives|length }} primitive{{ composition_primitives|length|pluralize }}. Select a part to open it.{% endif %}</p></div></div>
+    <div class="orca-panel__body"><div class="orca-scroll" tabindex="0" role="region" aria-label="Composition diagram of {{ el.name }}">{{ composition }}</div>
+      {% if composition_primitives %}<p class="orca-small orca-muted">All {{ composition_primitives|length }} primitives: {% for p in composition_primitives %}<a class="orca-link orca-link--plain" href="{% url 'orca:element' p.id %}">{{ p.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.</p>{% endif %}</div>
+  </section>{% endif %}
   {% if uses or used_by %}<section class="orca-panel" aria-labelledby="uses-h">
     <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="uses-h">Built from and used by</h2></div></div>
     <div class="orca-panel__body"><dl class="orca-kv orca-kv--stacked">

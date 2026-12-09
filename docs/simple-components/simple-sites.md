@@ -10,6 +10,21 @@ A documentation sidebar: an optional filter box and an optional Collapse all but
 
 Built from: `nav-tree`, `search-field`
 
+```mermaid
+graph LR
+  n0["Docs navigation tree<br/>simple component"]
+  n1["Nav tree<br/>simple component"]
+  n2("Accordion chevron<br/>primitive")
+  n3("Count badge<br/>primitive")
+  n4["Search field<br/>simple component"]
+  n5("Search input<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+```
+
 ### General description
 
 A side menu for documentation that groups pages into sections and often has a search box to find a page quickly.
@@ -116,6 +131,19 @@ The full-width opening band of a landing page: headline, lead, actions, proof po
 
 Built from: `hero`
 
+```mermaid
+graph LR
+  n0["Marketing hero<br/>simple component"]
+  n1["Hero<br/>simple component"]
+  n2("Heading (h1–h6)<br/>primitive")
+  n3("Button<br/>primitive")
+  n4("Hero image<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
+
 ### General description
 
 A hero is the large opening section at the top of a landing page. It states the main benefit and gives one clear next step.
@@ -194,6 +222,19 @@ Three to six features, each an icon, a short title and one sentence.
 
 Built from: `feature-item`
 
+```mermaid
+graph LR
+  n0["Feature grid<br/>simple component"]
+  n1["Feature item<br/>simple component"]
+  n2("Icon<br/>primitive")
+  n3("Heading (h1–h6)<br/>primitive")
+  n4("Paragraph<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
+
 ### General description
 
 A feature grid is a set of small blocks, each with an icon, a short title and a sentence. Together they summarise what a product offers.
@@ -263,6 +304,27 @@ A documentation page's breadcrumb, title, short introduction and meta (status, s
 
 Built from: `breadcrumbs`, `page-heading`
 
+```mermaid
+graph LR
+  n0["Docs page header<br/>simple component"]
+  n1["Breadcrumbs<br/>simple component"]
+  n2("Text link<br/>primitive")
+  n3("Chevron separator<br/>primitive")
+  n4["Page heading<br/>simple component"]
+  n5("Page title<br/>primitive")
+  n6("Page subtitle<br/>primitive")
+  n7("Small text<br/>primitive")
+  n8("Badge<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n4 --> n7
+  n4 --> n8
+```
+
 ### General description
 
 A documentation page header sits at the top of a docs page. It gives the trail, title, a short introduction and details like status or version.
@@ -331,6 +393,17 @@ A documentation page header sits at the top of a docs page. It gives the trail, 
 An "On this page" list of a long page's sections, marking the one being read.
 
 Built from: `nav-tree`
+
+```mermaid
+graph LR
+  n0["Table of contents<br/>simple component"]
+  n1["Nav tree<br/>simple component"]
+  n2("Accordion chevron<br/>primitive")
+  n3("Count badge<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+```
 
 ### General description
 

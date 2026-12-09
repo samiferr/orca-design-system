@@ -10,6 +10,17 @@ Start and end dates with presets, always in order, and the length in days.
 
 Built from: `date-input`, `preset-buttons`
 
+```mermaid
+graph LR
+  n0[["Date-range picker<br/>complex component"]]
+  n1("Date input<br/>primitive")
+  n2["Preset buttons<br/>simple component"]
+  n3("Tag<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+```
+
 ### General description
 
 A control to choose a start and end date. Presets like Last 7 days make common periods quick, and the end stays after the start.
@@ -77,6 +88,15 @@ Start and end times with the duration, noting when it ends the next day.
 
 Built from: `time-input`, `duration-label`
 
+```mermaid
+graph LR
+  n0[["Time-range input (start and end)<br/>complex component"]]
+  n1("Time input<br/>primitive")
+  n2("Duration label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 Two time fields for a start and an end, usually with the resulting length. It helps people set periods within a day, including overnight ones.
@@ -142,6 +162,15 @@ Two time fields for a start and an end, usually with the resulting length. It he
 A timezone select with a 'Use my timezone' button and the current offset.
 
 Built from: `timezone-select`, `button`
+
+```mermaid
+graph LR
+  n0[["Timezone selector<br/>complex component"]]
+  n1("Timezone select<br/>primitive")
+  n2("Button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -241,6 +270,27 @@ A server-rendered month grid with today, selected, outside, weekend and holiday 
 
 Built from: `day-number`, `weekday-name`, `today-marker`, `selected-day-marker`, `outside-day-marker`, `weekend-marker`, `holiday-marker`, `event-dot`
 
+```mermaid
+graph LR
+  n0[["Mini calendar<br/>complex component"]]
+  n1("Day number<br/>primitive")
+  n2("Weekday name<br/>primitive")
+  n3("Today marker<br/>primitive")
+  n4("Selected-day marker<br/>primitive")
+  n5("Out-of-month day marker<br/>primitive")
+  n6("Weekend marker<br/>primitive")
+  n7("Holiday marker<br/>primitive")
+  n8("Event dot<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+  n0 --> n5
+  n0 --> n6
+  n0 --> n7
+  n0 --> n8
+```
+
 ### General description
 
 A small month grid that shows dates in context. Days can be marked as today, selected, holidays or days with events.
@@ -318,6 +368,19 @@ ctx.update(
 A repeat select with common rules and a Custom option that reveals interval, days and end.
 
 Built from: `recurrence-select`, `weekday-toggle`, `number-input`, `radio`
+
+```mermaid
+graph LR
+  n0[["Recurrence selector<br/>complex component"]]
+  n1("Recurrence select<br/>primitive")
+  n2("Weekday toggle<br/>primitive")
+  n3("Number input<br/>primitive")
+  n4("Radio<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+```
 
 ### General description
 
@@ -438,6 +501,23 @@ One or more reminder offsets, each removable, with an Add reminder button.
 
 Built from: `reminder-select`, `add-row-button`, `remove-row-button`
 
+```mermaid
+graph LR
+  n0[["Reminder selector<br/>complex component"]]
+  n1("Reminder select<br/>primitive")
+  n2[["Add-row button<br/>complex component"]]
+  n3("Button<br/>primitive")
+  n4("Icon<br/>primitive")
+  n5[["Remove-row button<br/>complex component"]]
+  n6("Icon button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+  n0 --> n5
+  n5 --> n6
+```
+
 ### General description
 
 A reminder selector lets people choose how long before an event or deadline they are notified, and add several reminders.
@@ -556,6 +636,21 @@ def edit_reminders(request, pk):
 A segmented choice of Today, This week, This month and Custom, revealing a date range for Custom.
 
 Built from: `date-range-picker`, `date-label`
+
+```mermaid
+graph LR
+  n0[["Period selector<br/>complex component"]]
+  n1[["Date-range picker<br/>complex component"]]
+  n2("Date input<br/>primitive")
+  n3["Preset buttons<br/>simple component"]
+  n4("Tag<br/>primitive")
+  n5("Date label<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n3 --> n4
+  n0 --> n5
+```
 
 ### General description
 

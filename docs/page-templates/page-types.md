@@ -10,6 +10,21 @@ An overview page: period switch, stat grid, two columns of charts and room for l
 
 Built from: `app-shell`, `kpi-grid`, `bar-chart`, `line-chart`, `two-column-grid`
 
+```mermaid
+graph LR
+  n0{{"Dashboard<br/>page template"}}
+  n1{{"App shell<br/>page template"}}
+  n2["KPI grid<br/>simple component"]
+  n3[["Bar chart<br/>complex component"]]
+  n4[["Line chart<br/>complex component"]]
+  n5["Two-column grid<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+  n0 --> n5
+```
+
 ### General description
 
 An overview page that gathers key numbers, charts and lists in one view so people can see how things are going at a glance.
@@ -105,6 +120,23 @@ class Dashboard(TemplateView):
 A full calendar: toolbar (previous, Today, next, period, view switch), a side panel with a mini calendar and legend, and a month, week, day or agenda view.
 
 Built from: `calendar-toolbar`, `mini-calendar-sidebar`, `calendar-legend`, `month-calendar`, `week-view`, `agenda-view`
+
+```mermaid
+graph LR
+  n0{{"Calendar page<br/>page template"}}
+  n1["Calendar toolbar<br/>simple component"]
+  n2[["Mini-calendar sidebar<br/>complex component"]]
+  n3["Calendar legend<br/>simple component"]
+  n4[["Month calendar<br/>complex component"]]
+  n5[["Week view<br/>complex component"]]
+  n6[["Agenda view<br/>complex component"]]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+  n0 --> n5
+  n0 --> n6
+```
 
 ### General description
 
@@ -221,6 +253,15 @@ One day by resource: a date toolbar, a row per person, room or vehicle with book
 
 Built from: `resource-scheduler`, `calendar-toolbar`
 
+```mermaid
+graph LR
+  n0{{"Scheduler page<br/>page template"}}
+  n1[["Resource scheduler<br/>complex component"]]
+  n2["Calendar toolbar<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A page that shows one day or week by resource, such as people, rooms or vehicles, with bookings placed along a time axis. It shows who is free and when.
@@ -320,6 +361,15 @@ class Scheduler(TemplateView):
 A kanban board: filters on top and columns of cards you drag between stages.
 
 Built from: `kanban-board`, `plan-filter-bar`
+
+```mermaid
+graph LR
+  n0{{"Planning board page<br/>page template"}}
+  n1[["Kanban board<br/>complex component"]]
+  n2[["Plan filter bar<br/>complex component"]]
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -442,6 +492,15 @@ A Gantt timeline: period toolbar, task bars on a day scale with progress, milest
 
 Built from: `gantt-chart`, `milestone-timeline`
 
+```mermaid
+graph LR
+  n0{{"Timeline page<br/>page template"}}
+  n1[["Gantt chart<br/>complex component"]]
+  n2["Milestone timeline<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A page that shows tasks as bars along a time scale, with progress, milestones and a line for today. It is also known as a Gantt chart.
@@ -540,6 +599,17 @@ class Timeline(TemplateView):
 A step-by-step booking page: steps on top, the current step's choices, and a booking summary beside them.
 
 Built from: `booking-slot-picker`, `appointment-picker`, `split-layout`
+
+```mermaid
+graph LR
+  n0{{"Booking flow<br/>page template"}}
+  n1["Booking slot picker<br/>simple component"]
+  n2["Appointment picker<br/>simple component"]
+  n3["Split (main + aside)<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -668,6 +738,17 @@ A full page to create or edit an event: form on the left, conflicts and attendee
 
 Built from: `event-editor`, `attendee-list`, `split-layout`
 
+```mermaid
+graph LR
+  n0{{"Event editor page<br/>page template"}}
+  n1[["Event editor<br/>complex component"]]
+  n2[["Attendee list<br/>complex component"]]
+  n3["Split (main + aside)<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A full page for creating or changing an event, with the form beside helpful context such as conflicts and guests. It gives space for many details.
@@ -766,6 +847,21 @@ class EventEdit(OrcaPageMixin, UpdateView):
 A data page with title bar, summary tiles that filter, search, a filter drawer and the table.
 
 Built from: `summary-tiles`, `list-header`, `filter-drawer`, `data-table`, `no-results`
+
+```mermaid
+graph LR
+  n0{{"Simple data page<br/>page template"}}
+  n1["Summary tiles<br/>simple component"]
+  n2["List header<br/>simple component"]
+  n3[["Filter drawer<br/>complex component"]]
+  n4[["Data table<br/>complex component"]]
+  n5["No results<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+  n0 --> n5
+```
 
 ### General description
 

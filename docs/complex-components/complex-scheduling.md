@@ -10,6 +10,19 @@ One line of a weekly schedule: day, start time, end time and a remove button.
 
 Built from: `select`, `time-input`, `remove-row-button`
 
+```mermaid
+graph LR
+  n0[["Schedule row<br/>complex component"]]
+  n1("Select (native)<br/>primitive")
+  n2("Time input<br/>primitive")
+  n3[["Remove-row button<br/>complex component"]]
+  n4("Icon button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n3 --> n4
+```
+
 ### General description
 
 A schedule row is one line of a repeating timetable: a day plus a start and end time. Several rows together describe opening hours or working hours.
@@ -102,6 +115,15 @@ A schedule row is one line of a repeating timetable: a day plus a start and end 
 A ghost button that adds a row to a repeating group and focuses it.
 
 Built from: `button`, `icon`
+
+```mermaid
+graph LR
+  n0[["Add-row button<br/>complex component"]]
+  n1("Button<br/>primitive")
+  n2("Icon<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -233,6 +255,13 @@ An icon button that removes its row; named after the row and announced when used
 
 Built from: `icon-button`
 
+```mermaid
+graph LR
+  n0[["Remove-row button<br/>complex component"]]
+  n1("Icon button<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A remove-row button deletes one row from a repeating group of fields. It is usually a small icon button at the end of the row.
@@ -288,6 +317,35 @@ A remove-row button deletes one row from a repeating group of fields. It is usua
 A one-day override of the usual schedule: date, new hours or Closed, and the reason.
 
 Built from: `date-badge`, `badge`, `row-actions`
+
+```mermaid
+graph LR
+  n0[["Exception entry<br/>complex component"]]
+  n1["Date badge<br/>simple component"]
+  n2("Month name<br/>primitive")
+  n3("Day number<br/>primitive")
+  n4("Weekday name<br/>primitive")
+  n5("Badge<br/>primitive")
+  n6[["Row actions<br/>complex component"]]
+  n7("Icon button<br/>primitive")
+  n8[["Dropdown menu<br/>complex component"]]
+  n9("Button<br/>primitive")
+  n10["Dropdown item<br/>simple component"]
+  n11("Icon<br/>primitive")
+  n12("Keyboard key<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n8
+  n8 --> n9
+  n8 --> n10
+  n10 --> n11
+  n10 --> n12
+```
 
 ### General description
 
@@ -372,6 +430,23 @@ An inline message under a schedule row that overlaps another row.
 
 Built from: `error-text`, `schedule-row`
 
+```mermaid
+graph LR
+  n0[["Overlap warning<br/>complex component"]]
+  n1("Error text<br/>primitive")
+  n2[["Schedule row<br/>complex component"]]
+  n3("Select (native)<br/>primitive")
+  n4("Time input<br/>primitive")
+  n5[["Remove-row button<br/>complex component"]]
+  n6("Icon button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n5 --> n6
+```
+
 ### General description
 
 An overlap warning is a short message next to a schedule row saying its times overlap another row, so the person can fix it right there.
@@ -427,6 +502,40 @@ An overlap warning is a short message next to a schedule row saying its times ov
 Each weekday with an open switch and one or more time spans, to set opening hours or availability.
 
 Built from: `add-row-button`, `toggle-field`, `overlap-warning`
+
+```mermaid
+graph LR
+  n0[["Weekly availability editor<br/>complex component"]]
+  n1[["Add-row button<br/>complex component"]]
+  n2("Button<br/>primitive")
+  n3("Icon<br/>primitive")
+  n4["Toggle field<br/>simple component"]
+  n5("Checkbox<br/>primitive")
+  n6("Switch<br/>primitive")
+  n7("Help text<br/>primitive")
+  n8("Error text<br/>primitive")
+  n9[["Overlap warning<br/>complex component"]]
+  n10[["Schedule row<br/>complex component"]]
+  n11("Select (native)<br/>primitive")
+  n12("Time input<br/>primitive")
+  n13[["Remove-row button<br/>complex component"]]
+  n14("Icon button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n4 --> n7
+  n4 --> n8
+  n0 --> n9
+  n9 --> n8
+  n9 --> n10
+  n10 --> n11
+  n10 --> n12
+  n10 --> n13
+  n13 --> n14
+```
 
 ### General description
 
@@ -696,6 +805,52 @@ A compact editor for regular hours: working days, one start and end time, a brea
 
 Built from: `weekday-selector`, `time-range-input`, `timezone-selector`, `form-stack`
 
+```mermaid
+graph LR
+  n0[["Working-hours editor<br/>complex component"]]
+  n1["Weekday selector<br/>simple component"]
+  n2("Weekday toggle<br/>primitive")
+  n3("Tag<br/>primitive")
+  n4[["Time-range input (start and end)<br/>complex component"]]
+  n5("Time input<br/>primitive")
+  n6("Duration label<br/>primitive")
+  n7[["Timezone selector<br/>complex component"]]
+  n8("Timezone select<br/>primitive")
+  n9("Button<br/>primitive")
+  n10["Form stack<br/>simple component"]
+  n11["Form field<br/>simple component"]
+  n12("Label<br/>primitive")
+  n13("Required marker<br/>primitive")
+  n14("Help text<br/>primitive")
+  n15("Error text<br/>primitive")
+  n16("Text input<br/>primitive")
+  n17("Select (native)<br/>primitive")
+  n18("Textarea<br/>primitive")
+  n19("Colour input<br/>primitive")
+  n20["Form actions<br/>simple component"]
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n0 --> n7
+  n7 --> n8
+  n7 --> n9
+  n0 --> n10
+  n10 --> n11
+  n11 --> n12
+  n11 --> n13
+  n11 --> n14
+  n11 --> n15
+  n11 --> n16
+  n11 --> n17
+  n11 --> n18
+  n11 --> n19
+  n10 --> n20
+  n20 --> n9
+```
+
 ### General description
 
 A short form for regular working hours: which days, one start and end time, an optional break and a timezone. It suits hours that repeat every working day.
@@ -789,6 +944,40 @@ Repeat rules for an event or task: frequency, interval, days, end and a plain-la
 
 Built from: `recurrence-selector`, `weekday-selector`, `choice-group`, `date-picker`
 
+```mermaid
+graph LR
+  n0[["Recurrence editor<br/>complex component"]]
+  n1[["Recurrence selector<br/>complex component"]]
+  n2("Recurrence select<br/>primitive")
+  n3("Weekday toggle<br/>primitive")
+  n4("Number input<br/>primitive")
+  n5("Radio<br/>primitive")
+  n6["Weekday selector<br/>simple component"]
+  n7("Tag<br/>primitive")
+  n8["Choice group<br/>simple component"]
+  n9("Checkbox<br/>primitive")
+  n10("Label<br/>primitive")
+  n11["Date picker<br/>simple component"]
+  n12("Date input<br/>primitive")
+  n13("Help text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n0 --> n6
+  n6 --> n3
+  n6 --> n7
+  n0 --> n8
+  n8 --> n5
+  n8 --> n9
+  n8 --> n10
+  n0 --> n11
+  n11 --> n12
+  n11 --> n7
+  n11 --> n13
+```
+
 ### General description
 
 A control for making an event, task or report repeat. People pick how often, on which days and when it stops, and see the rule in plain words.
@@ -881,6 +1070,67 @@ A control for making an event, task or report repeat. People pick how often, on 
 A list of dates that differ from regular hours (closed or short days), with a form to add one.
 
 Built from: `exception-entry`, `date-picker`, `time-range-input`, `toggle-field`, `panel`
+
+```mermaid
+graph LR
+  n0[["Exception and holiday editor<br/>complex component"]]
+  n1[["Exception entry<br/>complex component"]]
+  n2["Date badge<br/>simple component"]
+  n3("Month name<br/>primitive")
+  n4("Day number<br/>primitive")
+  n5("Weekday name<br/>primitive")
+  n6("Badge<br/>primitive")
+  n7[["Row actions<br/>complex component"]]
+  n8("Icon button<br/>primitive")
+  n9[["Dropdown menu<br/>complex component"]]
+  n10("Button<br/>primitive")
+  n11["Dropdown item<br/>simple component"]
+  n12("Icon<br/>primitive")
+  n13("Keyboard key<br/>primitive")
+  n14["Date picker<br/>simple component"]
+  n15("Date input<br/>primitive")
+  n16("Tag<br/>primitive")
+  n17("Help text<br/>primitive")
+  n18[["Time-range input (start and end)<br/>complex component"]]
+  n19("Time input<br/>primitive")
+  n20("Duration label<br/>primitive")
+  n21["Toggle field<br/>simple component"]
+  n22("Checkbox<br/>primitive")
+  n23("Switch<br/>primitive")
+  n24("Error text<br/>primitive")
+  n25["Panel<br/>simple component"]
+  n26["Panel header<br/>simple component"]
+  n27("Panel title<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n1 --> n6
+  n1 --> n7
+  n7 --> n8
+  n7 --> n9
+  n9 --> n10
+  n9 --> n11
+  n11 --> n12
+  n11 --> n13
+  n0 --> n14
+  n14 --> n15
+  n14 --> n16
+  n14 --> n17
+  n0 --> n18
+  n18 --> n19
+  n18 --> n20
+  n0 --> n21
+  n21 --> n22
+  n21 --> n23
+  n21 --> n17
+  n21 --> n24
+  n0 --> n25
+  n25 --> n26
+  n26 --> n27
+  n26 --> n10
+```
 
 ### General description
 
@@ -977,6 +1227,53 @@ A list of dates that break from the usual schedule, such as holidays, closures o
 A time-off request form (type, dates, half days, note) beside the person's balance and existing requests.
 
 Built from: `date-range-picker`, `time-off-entry`, `form-stack`
+
+```mermaid
+graph LR
+  n0[["Time-off editor<br/>complex component"]]
+  n1[["Date-range picker<br/>complex component"]]
+  n2("Date input<br/>primitive")
+  n3["Preset buttons<br/>simple component"]
+  n4("Tag<br/>primitive")
+  n5["Time-off entry<br/>simple component"]
+  n6("Avatar<br/>primitive")
+  n7("Date label<br/>primitive")
+  n8["Status chip (planned, in progress, done, overdue)<br/>simple component"]
+  n9("Badge<br/>primitive")
+  n10["Form stack<br/>simple component"]
+  n11["Form field<br/>simple component"]
+  n12("Label<br/>primitive")
+  n13("Required marker<br/>primitive")
+  n14("Help text<br/>primitive")
+  n15("Error text<br/>primitive")
+  n16("Text input<br/>primitive")
+  n17("Select (native)<br/>primitive")
+  n18("Textarea<br/>primitive")
+  n19("Colour input<br/>primitive")
+  n20["Form actions<br/>simple component"]
+  n21("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n3 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+  n5 --> n8
+  n8 --> n9
+  n0 --> n10
+  n10 --> n11
+  n11 --> n12
+  n11 --> n13
+  n11 --> n14
+  n11 --> n15
+  n11 --> n16
+  n11 --> n17
+  n11 --> n18
+  n11 --> n19
+  n10 --> n20
+  n20 --> n21
+```
 
 ### General description
 
@@ -1104,6 +1401,32 @@ Resources (people, rooms, videos) as rows on a time scale, with bookings as bars
 
 Built from: `event-card`, `resource-row`, `availability-legend`
 
+```mermaid
+graph LR
+  n0[["Resource scheduler<br/>complex component"]]
+  n1["Event card<br/>simple component"]
+  n2("Event bar<br/>primitive")
+  n3("Time label<br/>primitive")
+  n4["Resource row<br/>simple component"]
+  n5("Avatar<br/>primitive")
+  n6("Availability colour (free, busy, tentative)<br/>primitive")
+  n7["Availability legend<br/>simple component"]
+  n8["Legend item<br/>simple component"]
+  n9("Swatch<br/>primitive")
+  n10("Dot (chart marker)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n0 --> n4
+  n4 --> n5
+  n4 --> n6
+  n0 --> n7
+  n7 --> n6
+  n7 --> n8
+  n8 --> n9
+  n8 --> n10
+```
+
 ### General description
 
 A timeline grid with one row per person, room or item and bookings shown as bars along a time scale. It shows who or what is free when.
@@ -1229,6 +1552,81 @@ The full event form: title, date and time (or all day), repeat, place, people, r
 
 Built from: `form-stack`, `datetime-picker`, `recurrence-selector`, `reminder-selector`, `multi-picker`, `conflict-warning`
 
+```mermaid
+graph LR
+  n0[["Event editor<br/>complex component"]]
+  n1["Form stack<br/>simple component"]
+  n2["Form field<br/>simple component"]
+  n3("Label<br/>primitive")
+  n4("Required marker<br/>primitive")
+  n5("Help text<br/>primitive")
+  n6("Error text<br/>primitive")
+  n7("Text input<br/>primitive")
+  n8("Select (native)<br/>primitive")
+  n9("Textarea<br/>primitive")
+  n10("Colour input<br/>primitive")
+  n11["Form actions<br/>simple component"]
+  n12("Button<br/>primitive")
+  n13["Date-time picker<br/>simple component"]
+  n14("Date input<br/>primitive")
+  n15("Time input<br/>primitive")
+  n16("Timezone label<br/>primitive")
+  n17[["Recurrence selector<br/>complex component"]]
+  n18("Recurrence select<br/>primitive")
+  n19("Weekday toggle<br/>primitive")
+  n20("Number input<br/>primitive")
+  n21("Radio<br/>primitive")
+  n22[["Reminder selector<br/>complex component"]]
+  n23("Reminder select<br/>primitive")
+  n24[["Add-row button<br/>complex component"]]
+  n25("Icon<br/>primitive")
+  n26[["Remove-row button<br/>complex component"]]
+  n27("Icon button<br/>primitive")
+  n28[["Multi-picker<br/>complex component"]]
+  n29("Checkbox<br/>primitive")
+  n30("Search input<br/>primitive")
+  n31("Tag<br/>primitive")
+  n32["Conflict warning<br/>simple component"]
+  n33["Callout (info, success, warning, danger)<br/>simple component"]
+  n34("Status icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n2 --> n6
+  n2 --> n7
+  n2 --> n8
+  n2 --> n9
+  n2 --> n10
+  n1 --> n11
+  n11 --> n12
+  n0 --> n13
+  n13 --> n14
+  n13 --> n15
+  n13 --> n16
+  n0 --> n17
+  n17 --> n18
+  n17 --> n19
+  n17 --> n20
+  n17 --> n21
+  n0 --> n22
+  n22 --> n23
+  n22 --> n24
+  n24 --> n12
+  n24 --> n25
+  n22 --> n26
+  n26 --> n27
+  n0 --> n28
+  n28 --> n29
+  n28 --> n30
+  n28 --> n31
+  n0 --> n32
+  n32 --> n33
+  n33 --> n34
+  n32 --> n12
+```
+
 ### General description
 
 A full form for creating or changing a calendar event, with title, date and time, repeat, place, people, reminders and notes.
@@ -1352,6 +1750,61 @@ An event's full details in a panel or page: title, status, time, place, descript
 
 Built from: `key-value-list`, `attendee-list`, `invitation-response-bar`, `record-actions`
 
+```mermaid
+graph LR
+  n0[["Event detail panel<br/>complex component"]]
+  n1["Key/value list<br/>simple component"]
+  n2("Muted text<br/>primitive")
+  n3[["Attendee list<br/>complex component"]]
+  n4["List item<br/>simple component"]
+  n5("Avatar<br/>primitive")
+  n6("Thumbnail image<br/>primitive")
+  n7("Icon<br/>primitive")
+  n8[["Multi-picker<br/>complex component"]]
+  n9("Checkbox<br/>primitive")
+  n10("Search input<br/>primitive")
+  n11("Tag<br/>primitive")
+  n12[["Remove-row button<br/>complex component"]]
+  n13("Icon button<br/>primitive")
+  n14["Invitation response bar<br/>simple component"]
+  n15["Button group<br/>simple component"]
+  n16("Button<br/>primitive")
+  n17["Choice group<br/>simple component"]
+  n18("Radio<br/>primitive")
+  n19("Label<br/>primitive")
+  n20[["Record actions<br/>complex component"]]
+  n21[["Dropdown menu<br/>complex component"]]
+  n22["Dropdown item<br/>simple component"]
+  n23("Keyboard key<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n4 --> n5
+  n4 --> n6
+  n4 --> n7
+  n3 --> n8
+  n8 --> n9
+  n8 --> n10
+  n8 --> n11
+  n3 --> n12
+  n12 --> n13
+  n0 --> n14
+  n14 --> n15
+  n15 --> n16
+  n14 --> n17
+  n17 --> n18
+  n17 --> n9
+  n17 --> n19
+  n0 --> n20
+  n20 --> n13
+  n20 --> n21
+  n21 --> n16
+  n21 --> n22
+  n22 --> n7
+  n22 --> n23
+```
+
 ### General description
 
 A panel or page that shows everything about one event: title, time, place, notes, guests and actions. It has room for the full detail.
@@ -1431,6 +1884,32 @@ The list of upcoming reminders with Snooze and Done, and the defaults for new ev
 
 Built from: `reminder-item`, `reminder-selector`
 
+```mermaid
+graph LR
+  n0[["Reminder manager<br/>complex component"]]
+  n1["Reminder item<br/>simple component"]
+  n2("Planning icons<br/>primitive")
+  n3("Button<br/>primitive")
+  n4("Relative time label<br/>primitive")
+  n5[["Reminder selector<br/>complex component"]]
+  n6("Reminder select<br/>primitive")
+  n7[["Add-row button<br/>complex component"]]
+  n8("Icon<br/>primitive")
+  n9[["Remove-row button<br/>complex component"]]
+  n10("Icon button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+  n7 --> n3
+  n7 --> n8
+  n5 --> n9
+  n9 --> n10
+```
+
 ### General description
 
 A list of upcoming reminders where people can snooze or mark them done, plus a place to set the defaults for new events.
@@ -1508,6 +1987,31 @@ A list of upcoming reminders where people can snooze or mark them done, plus a p
 Invitees with their answers, a summary count and controls to add or remove people.
 
 Built from: `list-item`, `multi-picker`, `remove-row-button`
+
+```mermaid
+graph LR
+  n0[["Attendee list<br/>complex component"]]
+  n1["List item<br/>simple component"]
+  n2("Avatar<br/>primitive")
+  n3("Thumbnail image<br/>primitive")
+  n4("Icon<br/>primitive")
+  n5[["Multi-picker<br/>complex component"]]
+  n6("Checkbox<br/>primitive")
+  n7("Search input<br/>primitive")
+  n8("Tag<br/>primitive")
+  n9[["Remove-row button<br/>complex component"]]
+  n10("Icon button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+  n5 --> n8
+  n0 --> n9
+  n9 --> n10
+```
 
 ### General description
 

@@ -10,6 +10,29 @@ One day of a month view: day number, up to three events and a '+N more' link.
 
 Built from: `day-number`, `today-marker`, `event-chip`, `more-events-link`, `holiday-label`
 
+```mermaid
+graph LR
+  n0["Day cell<br/>simple component"]
+  n1("Day number<br/>primitive")
+  n2("Today marker<br/>primitive")
+  n3["Event chip<br/>simple component"]
+  n4("Event dot<br/>primitive")
+  n5("Time label<br/>primitive")
+  n6["More-events link<br/>simple component"]
+  n7("Link (tertiary action)<br/>primitive")
+  n8["Holiday label<br/>simple component"]
+  n9("Holiday marker<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n0 --> n6
+  n6 --> n7
+  n0 --> n8
+  n8 --> n9
+```
+
 ### General description
 
 One day in a month calendar. It shows the date number and a few events for that day.
@@ -101,6 +124,15 @@ The week number and its date range, heading a week view.
 
 Built from: `week-number`, `date-label`
 
+```mermaid
+graph LR
+  n0["Week header<br/>simple component"]
+  n1("Week number<br/>primitive")
+  n2("Date label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A heading for a week view that shows the week number and the dates it covers.
@@ -155,6 +187,13 @@ A heading for a week view that shows the week number and the dates it covers.
 The row of weekday names above a month or week grid.
 
 Built from: `weekday-name`
+
+```mermaid
+graph LR
+  n0["Weekday header<br/>simple component"]
+  n1("Weekday name<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 
@@ -234,6 +273,33 @@ One row of a month grid: the week number and seven day cells.
 
 Built from: `day-cell`, `week-number`
 
+```mermaid
+graph LR
+  n0["Week row<br/>simple component"]
+  n1["Day cell<br/>simple component"]
+  n2("Day number<br/>primitive")
+  n3("Today marker<br/>primitive")
+  n4["Event chip<br/>simple component"]
+  n5("Event dot<br/>primitive")
+  n6("Time label<br/>primitive")
+  n7["More-events link<br/>simple component"]
+  n8("Link (tertiary action)<br/>primitive")
+  n9["Holiday label<br/>simple component"]
+  n10("Holiday marker<br/>primitive")
+  n11("Week number<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n4 --> n5
+  n4 --> n6
+  n1 --> n7
+  n7 --> n8
+  n1 --> n9
+  n9 --> n10
+  n0 --> n11
+```
+
 ### General description
 
 One row of a month calendar covering seven days, often with its week number at the start.
@@ -299,6 +365,19 @@ One row of a month calendar covering seven days, often with its week number at t
 One hour of a day or week view: the hour label and two half-hour slots.
 
 Built from: `hour-gridline`, `time-slot`, `time-label`
+
+```mermaid
+graph LR
+  n0["Hour row<br/>simple component"]
+  n1("Hour gridline<br/>primitive")
+  n2["Time slot<br/>simple component"]
+  n3("Availability colour (free, busy, tentative)<br/>primitive")
+  n4("Time label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n0 --> n4
+```
 
 ### General description
 
@@ -374,6 +453,13 @@ An empty half-hour in a day view that creates an event when chosen; free, busy o
 
 Built from: `availability-color`
 
+```mermaid
+graph LR
+  n0["Time slot<br/>simple component"]
+  n1("Availability colour (free, busy, tentative)<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A block of time, often half an hour, in a schedule. People pick it to book or add an event.
@@ -433,6 +519,13 @@ The strip above a week view's hours that holds all-day and multi-day bars.
 
 Built from: `allday-bar`
 
+```mermaid
+graph LR
+  n0["All-day row<br/>simple component"]
+  n1("All-day bar<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A strip at the top of a day or week calendar for events that last all day or span several days.
@@ -489,6 +582,15 @@ A strip at the top of a day or week calendar for events that last all day or spa
 A one-line event in a month cell: colour dot, time and title.
 
 Built from: `event-dot`, `time-label`
+
+```mermaid
+graph LR
+  n0["Event chip<br/>simple component"]
+  n1("Event dot<br/>primitive")
+  n2("Time label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -553,6 +655,15 @@ A small one-line label for an event, usually with a colour dot, a time and a tit
 An event block in a day or week view: title, time, place and its calendar colour edge.
 
 Built from: `event-bar`, `time-label`
+
+```mermaid
+graph LR
+  n0["Event card<br/>simple component"]
+  n1("Event bar<br/>primitive")
+  n2("Time label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -620,6 +731,23 @@ A block that represents an event in a day or week calendar, showing its title, t
 One event in a list view: time column, colour dot, title and details.
 
 Built from: `event-dot`, `time-label`, `date-badge`
+
+```mermaid
+graph LR
+  n0["Agenda item<br/>simple component"]
+  n1("Event dot<br/>primitive")
+  n2("Time label<br/>primitive")
+  n3["Date badge<br/>simple component"]
+  n4("Month name<br/>primitive")
+  n5("Day number<br/>primitive")
+  n6("Weekday name<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n3 --> n4
+  n3 --> n5
+  n3 --> n6
+```
 
 ### General description
 
@@ -690,6 +818,17 @@ A small calendar-page box with month, day number and weekday.
 
 Built from: `month-name`, `day-number`, `weekday-name`
 
+```mermaid
+graph LR
+  n0["Date badge<br/>simple component"]
+  n1("Month name<br/>primitive")
+  n2("Day number<br/>primitive")
+  n3("Weekday name<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A small box that looks like a calendar page, showing the month, day number and weekday.
@@ -746,6 +885,13 @@ The holiday's name on a purple tint with a diamond mark.
 
 Built from: `holiday-marker`
 
+```mermaid
+graph LR
+  n0["Holiday label<br/>simple component"]
+  n1("Holiday marker<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A short label naming a public holiday or closure on a calendar day.
@@ -798,6 +944,13 @@ A short label naming a public holiday or closure on a calendar day.
 
 Built from: `link-action`
 
+```mermaid
+graph LR
+  n0["More-events link<br/>simple component"]
+  n1("Link (tertiary action)<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A short link such as '+3 more' that shows when a calendar day has more events than fit.
@@ -848,6 +1001,24 @@ A short link such as '+3 more' that shows when a calendar day has more events th
 The month or period title with navigation and the view switcher.
 
 Built from: `calendar-navigation`, `calendar-view-switcher`, `month-name`
+
+```mermaid
+graph LR
+  n0["Calendar header<br/>simple component"]
+  n1["Calendar navigation<br/>simple component"]
+  n2("Icon button<br/>primitive")
+  n3("Button<br/>primitive")
+  n4("Planning icons<br/>primitive")
+  n5["Calendar view switcher<br/>simple component"]
+  n6("Month name<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n3
+  n0 --> n6
+```
 
 ### General description
 
@@ -915,6 +1086,31 @@ The top bar of a calendar with the current month or period, arrows to move, and 
 The bar above a calendar view: previous, Today, next, period title, view switcher and create button.
 
 Built from: `calendar-header`, `create-button`
+
+```mermaid
+graph LR
+  n0["Calendar toolbar<br/>simple component"]
+  n1["Calendar header<br/>simple component"]
+  n2["Calendar navigation<br/>simple component"]
+  n3("Icon button<br/>primitive")
+  n4("Button<br/>primitive")
+  n5("Planning icons<br/>primitive")
+  n6["Calendar view switcher<br/>simple component"]
+  n7("Month name<br/>primitive")
+  n8["Create button (floating on phones)<br/>simple component"]
+  n9("Floating action button (FAB)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+  n1 --> n6
+  n6 --> n4
+  n1 --> n7
+  n0 --> n8
+  n8 --> n4
+  n8 --> n9
+```
 
 ### General description
 
@@ -992,6 +1188,25 @@ The control bar above a calendar, used to move between periods, switch views and
 A list of calendars, each a coloured checkbox that shows or hides its events.
 
 Built from: `choice-group`, `legend-item`
+
+```mermaid
+graph LR
+  n0["Calendar legend<br/>simple component"]
+  n1["Choice group<br/>simple component"]
+  n2("Radio<br/>primitive")
+  n3("Checkbox<br/>primitive")
+  n4("Label<br/>primitive")
+  n5["Legend item<br/>simple component"]
+  n6("Swatch<br/>primitive")
+  n7("Dot (chart marker)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+```
 
 ### General description
 

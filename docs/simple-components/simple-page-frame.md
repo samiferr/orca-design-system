@@ -10,6 +10,24 @@ Header of public pages: logo, a few section links and one or two actions, sticky
 
 Built from: `logo-link`, `primary-navigation`, `call-to-action`
 
+```mermaid
+graph LR
+  n0["Header<br/>simple component"]
+  n1["Logo link<br/>simple component"]
+  n2("Logo<br/>primitive")
+  n3["Primary navigation<br/>simple component"]
+  n4("Text link<br/>primitive")
+  n5["Call to action<br/>simple component"]
+  n6("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n4
+```
+
 ### General description
 
 The bar at the top of a website with the logo, a few main links and one or two actions. It helps visitors know where they are and where to go.
@@ -86,6 +104,31 @@ The bar at the top of a website with the logo, a few main links and one or two a
 The application's top bar: menu button, logo, main sections, search and user tools.
 
 Built from: `logo-link`, `primary-navigation`, `utility-navigation`, `search-field`
+
+```mermaid
+graph LR
+  n0["Top bar<br/>simple component"]
+  n1["Logo link<br/>simple component"]
+  n2("Logo<br/>primitive")
+  n3["Primary navigation<br/>simple component"]
+  n4("Text link<br/>primitive")
+  n5["Utility navigation<br/>simple component"]
+  n6("Icon button<br/>primitive")
+  n7("Count badge<br/>primitive")
+  n8("Avatar<br/>primitive")
+  n9["Search field<br/>simple component"]
+  n10("Search input<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+  n5 --> n8
+  n0 --> n9
+  n9 --> n10
+```
 
 ### General description
 
@@ -182,6 +225,24 @@ The bottom of public pages: link columns, legal text and version.
 
 Built from: `logo-link`, `link-column`, `fine-print`
 
+```mermaid
+graph LR
+  n0["Footer<br/>simple component"]
+  n1["Logo link<br/>simple component"]
+  n2("Logo<br/>primitive")
+  n3["Link column<br/>simple component"]
+  n4("Text link<br/>primitive")
+  n5["Fine print<br/>simple component"]
+  n6("Small text<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n0 --> n3
+  n3 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n4
+```
+
 ### General description
 
 The area at the bottom of a page with links, legal text and company details. People look there for help, contact and policy links.
@@ -256,6 +317,33 @@ The area at the bottom of a page with links, legal text and company details. Peo
 The top of a page's content: breadcrumbs or back link, title, subtitle, meta info and page actions.
 
 Built from: `page-heading`, `breadcrumbs`, `create-button`
+
+```mermaid
+graph LR
+  n0["Page head<br/>simple component"]
+  n1["Page heading<br/>simple component"]
+  n2("Page title<br/>primitive")
+  n3("Page subtitle<br/>primitive")
+  n4("Small text<br/>primitive")
+  n5("Badge<br/>primitive")
+  n6["Breadcrumbs<br/>simple component"]
+  n7("Text link<br/>primitive")
+  n8("Chevron separator<br/>primitive")
+  n9["Create button (floating on phones)<br/>simple component"]
+  n10("Button<br/>primitive")
+  n11("Floating action button (FAB)<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n0 --> n6
+  n6 --> n7
+  n6 --> n8
+  n0 --> n9
+  n9 --> n10
+  n9 --> n11
+```
 
 ### General description
 
@@ -339,6 +427,21 @@ A region under the page head that shows the result of the last action, announced
 
 Built from: `flash-message`
 
+```mermaid
+graph LR
+  n0["Messages region<br/>simple component"]
+  n1["Flash message<br/>simple component"]
+  n2["Alert<br/>simple component"]
+  n3("Alert icon<br/>primitive")
+  n4("Alert title<br/>primitive")
+  n5("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n2 --> n4
+  n2 --> n5
+```
+
 ### General description
 
 A fixed spot on a page where messages about the result of an action appear, such as 'Saved' or a warning. Screen readers can announce them.
@@ -417,6 +520,29 @@ messages.error(request, "The export failed. Try again in a few minutes.")
 Labelled groups of filters with a result count and Clear all: the content of the filter drawer.
 
 Built from: `choice-group`, `panel-header`, `search-field`
+
+```mermaid
+graph LR
+  n0["Filter panel<br/>simple component"]
+  n1["Choice group<br/>simple component"]
+  n2("Radio<br/>primitive")
+  n3("Checkbox<br/>primitive")
+  n4("Label<br/>primitive")
+  n5["Panel header<br/>simple component"]
+  n6("Panel title<br/>primitive")
+  n7("Button<br/>primitive")
+  n8["Search field<br/>simple component"]
+  n9("Search input<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n0 --> n5
+  n5 --> n6
+  n5 --> n7
+  n0 --> n8
+  n8 --> n9
+```
 
 ### General description
 
@@ -554,6 +680,31 @@ class VideoList(OrcaPageMixin, ListView):
 What an error page says: the code, what happened in plain words, what to do, and a way back.
 
 Built from: `empty-state`, `logo-link`, `back-link`
+
+```mermaid
+graph LR
+  n0["Error message<br/>simple component"]
+  n1["Empty state<br/>simple component"]
+  n2("Illustration (empty, search, error)<br/>primitive")
+  n3("Empty-state title<br/>primitive")
+  n4("Empty-state text<br/>primitive")
+  n5("Button<br/>primitive")
+  n6["Logo link<br/>simple component"]
+  n7("Logo<br/>primitive")
+  n8["Back link<br/>simple component"]
+  n9("Text link<br/>primitive")
+  n10("Icon<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+  n1 --> n5
+  n0 --> n6
+  n6 --> n7
+  n0 --> n8
+  n8 --> n9
+  n8 --> n10
+```
 
 ### General description
 

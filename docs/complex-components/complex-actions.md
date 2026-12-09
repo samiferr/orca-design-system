@@ -10,6 +10,19 @@ A button that opens a list of actions.
 
 Built from: `button`, `dropdown-item`
 
+```mermaid
+graph LR
+  n0[["Dropdown menu<br/>complex component"]]
+  n1("Button<br/>primitive")
+  n2["Dropdown item<br/>simple component"]
+  n3("Icon<br/>primitive")
+  n4("Keyboard key<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+```
+
 ### General description
 
 A dropdown menu is a button that opens a list of actions. It hides less common actions to keep the screen simple.
@@ -105,6 +118,15 @@ A value with a Copy button that confirms 'Copied' in place and for screen reader
 
 Built from: `button`, `code-text`
 
+```mermaid
+graph LR
+  n0[["Copy button<br/>complex component"]]
+  n1("Button<br/>primitive")
+  n2("Code text<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A copy button copies a value to the clipboard in one click and confirms that it worked.
@@ -164,6 +186,23 @@ A copy button copies a value to the clipboard in one click and confirms that it 
 On a record's page: one visible main action and a 'More actions' menu for the rest.
 
 Built from: `icon-button`, `dropdown-menu`
+
+```mermaid
+graph LR
+  n0[["Record actions<br/>complex component"]]
+  n1("Icon button<br/>primitive")
+  n2[["Dropdown menu<br/>complex component"]]
+  n3("Button<br/>primitive")
+  n4["Dropdown item<br/>simple component"]
+  n5("Icon<br/>primitive")
+  n6("Keyboard key<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+  n4 --> n5
+  n4 --> n6
+```
 
 ### General description
 
@@ -246,6 +285,23 @@ Record actions put the main action of a record in view and tuck the others into 
 Small actions at the end of a table row: one or two ghost buttons and an overflow menu.
 
 Built from: `icon-button`, `dropdown-menu`
+
+```mermaid
+graph LR
+  n0[["Row actions<br/>complex component"]]
+  n1("Icon button<br/>primitive")
+  n2[["Dropdown menu<br/>complex component"]]
+  n3("Button<br/>primitive")
+  n4["Dropdown item<br/>simple component"]
+  n5("Icon<br/>primitive")
+  n6("Keyboard key<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n2 --> n3
+  n2 --> n4
+  n4 --> n5
+  n4 --> n6
+```
 
 ### General description
 

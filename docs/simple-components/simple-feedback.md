@@ -10,6 +10,17 @@ A message about an event, in a box with a coloured side bar, icon, title, text a
 
 Built from: `alert-icon`, `alert-title`, `button`
 
+```mermaid
+graph LR
+  n0["Alert<br/>simple component"]
+  n1("Alert icon<br/>primitive")
+  n2("Alert title<br/>primitive")
+  n3("Button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A message that tells people something happened and needs their attention, such as an error, a warning or a success.
@@ -94,6 +105,13 @@ A tinted box of guidance that belongs to the page, not to an event.
 
 Built from: `status-icon`
 
+```mermaid
+graph LR
+  n0["Callout (info, success, warning, danger)<br/>simple component"]
+  n1("Status icon<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A highlighted box that draws attention to a note, tip, warning or limit within the content of a page.
@@ -173,6 +191,19 @@ An illustration, title, explanation and next action shown where a list or page i
 
 Built from: `illustration`, `empty-title`, `empty-text`, `button`
 
+```mermaid
+graph LR
+  n0["Empty state<br/>simple component"]
+  n1("Illustration (empty, search, error)<br/>primitive")
+  n2("Empty-state title<br/>primitive")
+  n3("Empty-state text<br/>primitive")
+  n4("Button<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+```
+
 ### General description
 
 What people see when a page or list has nothing to show yet, such as a new account or a search with no results.
@@ -250,6 +281,13 @@ A compact message in a chart, table or tile with no data for the chosen period.
 
 Built from: `muted-text`
 
+```mermaid
+graph LR
+  n0["No-data state<br/>simple component"]
+  n1("Muted text<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A short message in a chart, table or tile that has nothing to show, saying there is no data and why.
@@ -302,6 +340,15 @@ A short message in a chart, table or tile that has nothing to show, saying there
 A dot, a status word and an optional time: 'Offline since 08:14'.
 
 Built from: `status-dot`, `time-label`
+
+```mermaid
+graph LR
+  n0["Status light<br/>simple component"]
+  n1("Status dot<br/>primitive")
+  n2("Time label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -359,6 +406,15 @@ A small coloured dot with a word showing whether something is working, such as o
 A labelled progress bar showing the value and the counts behind it.
 
 Built from: `progress-bar`, `tabular-number`
+
+```mermaid
+graph LR
+  n0["Progress bar with counts<br/>simple component"]
+  n1("Progress bar<br/>primitive")
+  n2("Tabular number<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -426,6 +482,19 @@ A progress bar with a label and numbers saying how much is done, how much remain
 Django messages shown as dismissible alerts at the top of the next page.
 
 Built from: `alert`
+
+```mermaid
+graph LR
+  n0["Flash message<br/>simple component"]
+  n1["Alert<br/>simple component"]
+  n2("Alert icon<br/>primitive")
+  n3("Alert title<br/>primitive")
+  n4("Button<br/>primitive")
+  n0 --> n1
+  n1 --> n2
+  n1 --> n3
+  n1 --> n4
+```
 
 ### General description
 
@@ -509,6 +578,13 @@ A short label that appears on hover and keyboard focus, naming an icon-only cont
 
 Built from: `icon-button`
 
+```mermaid
+graph LR
+  n0["Tooltip<br/>simple component"]
+  n1("Icon button<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A small label that appears when someone hovers over or focuses on an item, to name or explain it.
@@ -574,6 +650,13 @@ A small label that appears when someone hovers over or focuses on an item, to na
 The grey shape of a card (image, title, two lines) while it loads.
 
 Built from: `skeleton`
+
+```mermaid
+graph LR
+  n0["Card skeleton<br/>simple component"]
+  n1("Skeleton<br/>primitive")
+  n0 --> n1
+```
 
 ### General description
 

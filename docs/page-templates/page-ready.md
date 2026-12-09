@@ -10,6 +10,21 @@ A ListView page: title and Add button, optional filter panel, list header with c
 
 Built from: `app-shell`, `list-header`, `data-table`, `filter-drawer`, `no-results`
 
+```mermaid
+graph LR
+  n0{{"Generic list template<br/>page template"}}
+  n1{{"App shell<br/>page template"}}
+  n2["List header<br/>simple component"]
+  n3[["Data table<br/>complex component"]]
+  n4[["Filter drawer<br/>complex component"]]
+  n5["No results<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+  n0 --> n5
+```
+
 ### General description
 
 A list page shows many records of one kind, with a title, search or filters, sortable rows and paging. It is the most common screen in business applications.
@@ -228,6 +243,15 @@ A DetailView page: title, Edit and Delete actions, and the record's fields as a 
 
 Built from: `app-shell`, `detail-panel`
 
+```mermaid
+graph LR
+  n0{{"Generic detail template<br/>page template"}}
+  n1{{"App shell<br/>page template"}}
+  n2[["Detail panel<br/>complex component"]]
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A detail page shows everything about one record as label and value pairs, with the actions that apply to it, such as edit or delete.
@@ -391,6 +415,19 @@ A person's profile page: name and role as the title, avatar and contact details 
 
 Built from: `app-shell`, `key-value-list`, `tab-bar`, `timeline-item`
 
+```mermaid
+graph LR
+  n0{{"User profile template<br/>page template"}}
+  n1{{"App shell<br/>page template"}}
+  n2["Key/value list<br/>simple component"]
+  n3[["Tab bar<br/>complex component"]]
+  n4["Timeline item<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+```
+
 ### General description
 
 A profile page shows one person: their name, role and photo, how to reach them, their details and what they did recently.
@@ -528,6 +565,15 @@ urlpatterns = [
 A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel.
 
 Built from: `app-shell`, `narrow-form`
+
+```mermaid
+graph LR
+  n0{{"Generic form template<br/>page template"}}
+  n1{{"App shell<br/>page template"}}
+  n2["Narrow form<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -685,6 +731,17 @@ A DeleteView confirmation: what will be deleted, what is kept, a danger button a
 
 Built from: `app-shell`, `confirm-action-panel`, `delete-blocked-notice`
 
+```mermaid
+graph LR
+  n0{{"Generic confirm (delete) template<br/>page template"}}
+  n1{{"App shell<br/>page template"}}
+  n2[["Confirm action panel<br/>complex component"]]
+  n3["Delete-blocked notice<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A delete confirmation page asks people to confirm before a record is removed. It says what will be lost, or why it cannot be deleted.
@@ -841,6 +898,15 @@ A confirmation page for a consequential action other than delete: archive, send,
 
 Built from: `app-shell`, `confirm-action-panel`
 
+```mermaid
+graph LR
+  n0{{"Generic confirm-action template<br/>page template"}}
+  n1{{"App shell<br/>page template"}}
+  n2[["Confirm action panel<br/>complex component"]]
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A confirm-action page asks for a second look before a consequential action that is not a delete, such as sending to everyone or disabling something.
@@ -945,6 +1011,13 @@ class ArchiveAlbum(FormView):
 The frame shared by a parent record's pages: title and actions, optional summary stats, and tabs for the overview and each child list.
 
 Built from: `parent-child-tabs`
+
+```mermaid
+graph LR
+  n0{{"Parent base template<br/>page template"}}
+  n1["Parent record with child tabs<br/>simple component"]
+  n0 --> n1
+```
 
 ### General description
 
@@ -1077,6 +1150,15 @@ The parent's Overview tab: its fields as a key–value list, with room for more 
 
 Built from: `parent-base`, `detail-panel`
 
+```mermaid
+graph LR
+  n0{{"Parent detail template<br/>page template"}}
+  n1{{"Parent base template<br/>page template"}}
+  n2[["Detail panel<br/>complex component"]]
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A parent overview tab shows the main facts about a record that owns other records, before its related lists.
@@ -1198,6 +1280,15 @@ class AlbumVideos(AlbumTabs, ListView):
 A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent.
 
 Built from: `parent-base`, `child-list-tab`
+
+```mermaid
+graph LR
+  n0{{"Parent-child list template<br/>page template"}}
+  n1{{"Parent base template<br/>page template"}}
+  n2[["Child list tab<br/>complex component"]]
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -1323,6 +1414,17 @@ One child record inside its parent's tab: a back link to the list, Edit and Dele
 
 Built from: `parent-base`, `top-actions-header`, `detail-panel`
 
+```mermaid
+graph LR
+  n0{{"Parent-child detail template<br/>page template"}}
+  n1{{"Parent base template<br/>page template"}}
+  n2[["Top actions header<br/>complex component"]]
+  n3[["Detail panel<br/>complex component"]]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A child detail page shows one record that belongs to a parent, while keeping the parent's header and a way back to the list.
@@ -1446,6 +1548,15 @@ Create or edit a child inside its parent's tab, with a heading that names the pa
 
 Built from: `parent-base`, `form-stack`
 
+```mermaid
+graph LR
+  n0{{"Parent-child form template<br/>page template"}}
+  n1{{"Parent base template<br/>page template"}}
+  n2["Form stack<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A child form page creates or edits a record that belongs to a parent, with a heading that names the parent.
@@ -1568,6 +1679,17 @@ class AlbumVideos(AlbumTabs, ListView):
 Confirm removing a child from its parent, or explain what blocks it.
 
 Built from: `parent-base`, `confirm-action-panel`, `delete-blocked-notice`
+
+```mermaid
+graph LR
+  n0{{"Parent-child confirm template<br/>page template"}}
+  n1{{"Parent base template<br/>page template"}}
+  n2[["Confirm action panel<br/>complex component"]]
+  n3["Delete-blocked notice<br/>simple component"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 

@@ -10,6 +10,17 @@ A native date input with shortcut buttons for common dates.
 
 Built from: `date-input`, `tag`, `help-text`
 
+```mermaid
+graph LR
+  n0["Date picker<br/>simple component"]
+  n1("Date input<br/>primitive")
+  n2("Tag<br/>primitive")
+  n3("Help text<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
+
 ### General description
 
 A field for choosing a date, usually through the browser's calendar or typing. Shortcuts can speed up the most common choices.
@@ -95,6 +106,15 @@ A labelled native time input with a step and its timezone.
 
 Built from: `time-input`, `timezone-label`
 
+```mermaid
+graph LR
+  n0["Time picker<br/>simple component"]
+  n1("Time input<br/>primitive")
+  n2("Timezone label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
+
 ### General description
 
 A field for choosing a time of day. It follows the person's 12 or 24 hour habit and often moves in set steps.
@@ -153,6 +173,17 @@ A field for choosing a time of day. It follows the person's 12 or 24 hour habit 
 A date field and a time field in one group, with the timezone.
 
 Built from: `date-input`, `time-input`, `timezone-label`
+
+```mermaid
+graph LR
+  n0["Date-time picker<br/>simple component"]
+  n1("Date input<br/>primitive")
+  n2("Time input<br/>primitive")
+  n3("Timezone label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
@@ -217,6 +248,15 @@ A pair of fields for a date and a time, together describing one moment. Keeping 
 Hours and minutes fields with quick choices for common durations.
 
 Built from: `duration-input`, `tag`
+
+```mermaid
+graph LR
+  n0["Duration picker<br/>simple component"]
+  n1("Duration input<br/>primitive")
+  n2("Tag<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -287,6 +327,19 @@ A control for entering a length of time, such as hours and minutes. Quick choice
 Previous and next buttons around a month select and a year select.
 
 Built from: `icon-button`, `select`, `month-name`, `year-label`
+
+```mermaid
+graph LR
+  n0["Month and year switcher<br/>simple component"]
+  n1("Icon button<br/>primitive")
+  n2("Select (native)<br/>primitive")
+  n3("Month name<br/>primitive")
+  n4("Year label<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n0 --> n4
+```
 
 ### General description
 
@@ -378,6 +431,15 @@ def chosen_month(request):
 Seven weekday toggles with presets for weekdays, every day and clear.
 
 Built from: `weekday-toggle`, `tag`
+
+```mermaid
+graph LR
+  n0["Weekday selector<br/>simple component"]
+  n1("Weekday toggle<br/>primitive")
+  n2("Tag<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+```
 
 ### General description
 
@@ -476,6 +538,13 @@ A segmented choice of how data is grouped: hour, day, week or month.
 
 Built from: `radio`
 
+```mermaid
+graph LR
+  n0["Granularity selector<br/>simple component"]
+  n1("Radio<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A granularity selector lets people choose how time-based data is grouped, such as by hour, day, week or month.
@@ -535,6 +604,13 @@ Day, Week, Month and Agenda views as a segmented control.
 
 Built from: `button`
 
+```mermaid
+graph LR
+  n0["Calendar view switcher<br/>simple component"]
+  n1("Button<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 A calendar view switcher lets people change how a calendar displays time, such as day, week, month or agenda.
@@ -593,6 +669,13 @@ A row of one-tap choices (Today, Weekdays, This week, Next 7 days) that fill a m
 
 Built from: `tag`
 
+```mermaid
+graph LR
+  n0["Preset buttons<br/>simple component"]
+  n1("Tag<br/>primitive")
+  n0 --> n1
+```
+
 ### General description
 
 Preset buttons are a row of one-tap shortcuts that fill in a more detailed control with common values.
@@ -650,6 +733,17 @@ Preset buttons are a row of one-tap shortcuts that fill in a more detailed contr
 Previous, Today and Next buttons with the visible period's label.
 
 Built from: `icon-button`, `button`, `planning-icons`
+
+```mermaid
+graph LR
+  n0["Calendar navigation<br/>simple component"]
+  n1("Icon button<br/>primitive")
+  n2("Button<br/>primitive")
+  n3("Planning icons<br/>primitive")
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+```
 
 ### General description
 
