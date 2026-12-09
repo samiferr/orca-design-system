@@ -10,17 +10,30 @@ A modal window with a title, body and actions, built on the native <dialog>.
 
 Built from: `dialog-backdrop`, `dialog-title`, `button`, `icon-button`
 
+Composition: A modal window with a title, body and actions, built on the native <dialog>. Dialog is a complex component composed of 4 primitives: Dialog backdrop, Dialog title, Button and Icon button. It is complex rather than simple because it needs orca.js (data-orca-dialog-close and data-orca-dialog-open).
+
 ```mermaid
-graph LR
-  n0[["Dialog<br/>complex component"]]
-  n1("Dialog backdrop<br/>primitive")
-  n2("Dialog title<br/>primitive")
-  n3("Button<br/>primitive")
-  n4("Icon button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
+classDiagram
+  direction LR
+  class n0["Dialog"] {
+    <<complex component>>
+  }
+  class n1["Dialog backdrop"] {
+    <<primitive>>
+  }
+  class n2["Dialog title"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -107,15 +120,26 @@ A dialog that names the consequence and action before something irreversible hap
 
 Built from: `dialog-title`, `button`, `checkbox`
 
+Composition: A dialog that names the consequence and action before something irreversible happens. Confirm dialog is a complex component composed of 3 primitives: Dialog title, Button and Checkbox. It is complex rather than simple because it needs orca.js (data-orca-confirm and 3 more) and server code.
+
 ```mermaid
-graph LR
-  n0[["Confirm dialog<br/>complex component"]]
-  n1("Dialog title<br/>primitive")
-  n2("Button<br/>primitive")
-  n3("Checkbox<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Confirm dialog"] {
+    <<complex component>>
+  }
+  class n1["Dialog title"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Checkbox"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -222,13 +246,22 @@ A short message that appears in the bottom corner after an action and goes away 
 
 Built from: `status-icon`, `button`
 
+Composition: A short message that appears in the bottom corner after an action and goes away on its own; several can stack. Toast is a complex component composed of 2 primitives: Status icon and Button. It is complex rather than simple because it needs orca.js (data-orca-dismiss and 2 more).
+
 ```mermaid
-graph LR
-  n0[["Toast<br/>complex component"]]
-  n1("Status icon<br/>primitive")
-  n2("Button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Toast"] {
+    <<complex component>>
+  }
+  class n1["Status icon"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description

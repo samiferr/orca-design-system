@@ -10,11 +10,18 @@ Top-bar links to the product's main sections.
 
 Built from: `text-link`
 
+Composition: Top-bar links to the product's main sections. Primary navigation is a simple component composed of 1 primitive: Text link. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Primary navigation<br/>simple component"]
-  n1("Text link<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Primary navigation"] {
+    <<simple component>>
+  }
+  class n1["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -90,15 +97,26 @@ Help, notifications and the user chip at the end of the top bar.
 
 Built from: `icon-button`, `count-badge`, `avatar`
 
+Composition: Help, notifications and the user chip at the end of the top bar. Utility navigation is a simple component composed of 3 primitives: Icon button, Count badge and Avatar. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Utility navigation<br/>simple component"]
-  n1("Icon button<br/>primitive")
-  n2("Count badge<br/>primitive")
-  n3("Avatar<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Utility navigation"] {
+    <<simple component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  class n3["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -177,13 +195,22 @@ One sidebar destination: icon, label and optional count.
 
 Built from: `icon`, `count-badge`
 
+Composition: One sidebar destination: icon, label and optional count. Sidebar link is a simple component composed of 2 primitives: Icon and Count badge. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Sidebar link<br/>simple component"]
-  n1("Icon<br/>primitive")
-  n2("Count badge<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Sidebar link"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -268,13 +295,22 @@ The path from the top level down to the current page.
 
 Built from: `text-link`, `chevron-separator`
 
+Composition: The path from the top level down to the current page. Breadcrumbs is a simple component composed of 2 primitives: Text link and Chevron separator. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Breadcrumbs<br/>simple component"]
-  n1("Text link<br/>primitive")
-  n2("Chevron separator<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Breadcrumbs"] {
+    <<simple component>>
+  }
+  class n1["Text link"] {
+    <<primitive>>
+  }
+  class n2["Chevron separator"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -347,13 +383,22 @@ Previous, page numbers with gaps, next, and a summary of what is shown.
 
 Built from: `pagination-gap`, `icon`
 
+Composition: Previous, page numbers with gaps, next, and a summary of what is shown. Pagination is a simple component composed of 2 primitives: Pagination gap (ellipsis) and Icon. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Pagination<br/>simple component"]
-  n1("Pagination gap (ellipsis)<br/>primitive")
-  n2("Icon<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Pagination"] {
+    <<simple component>>
+  }
+  class n1["Pagination gap (ellipsis)"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -472,11 +517,18 @@ class VideoList(ListView):
 
 Built from: `tabular-number`
 
+Composition: 'Showing 121–140 of 312 videos': which part of the list is on screen. Pagination summary is a simple component composed of 1 primitive: Tabular number. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Pagination summary<br/>simple component"]
-  n1("Tabular number<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Pagination summary"] {
+    <<simple component>>
+  }
+  class n1["Tabular number"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -532,17 +584,30 @@ A compact pager under a table: rows per page, range shown, previous and next.
 
 Built from: `select`, `icon-button`, `pagination-summary`
 
+Composition: A compact pager under a table: rows per page, range shown, previous and next. Table pager is a simple component composed of 3 parts: Select (native), Icon button and Pagination summary. Pagination summary is itself composed of Tabular number. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Table pager<br/>simple component"]
-  n1("Select (native)<br/>primitive")
-  n2("Icon button<br/>primitive")
-  n3["Pagination summary<br/>simple component"]
-  n4("Tabular number<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n3 --> n4
+classDiagram
+  direction LR
+  class n0["Table pager"] {
+    <<simple component>>
+  }
+  class n1["Select (native)"] {
+    <<primitive>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Pagination summary"] {
+    <<simple component>>
+  }
+  class n4["Tabular number"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
 ```
 
 ### General description
@@ -609,11 +674,18 @@ Page tabs on a parent record, one per kind of child, each with a count.
 
 Built from: `count-badge`
 
+Composition: Page tabs on a parent record, one per kind of child, each with a count. Child tabs (with counts) is a simple component composed of 1 primitive: Count badge. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Child tabs (with counts)<br/>simple component"]
-  n1("Count badge<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Child tabs (with counts)"] {
+    <<simple component>>
+  }
+  class n1["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -676,13 +748,22 @@ Tabs on the page of a parent record, each leading to one kind of related item an
 
 Built from: `icon`, `count-badge`
 
+Composition: 3 to 5 main sections as icon-and-label buttons fixed to the bottom of phone screens. Bottom navigation bar is a simple component composed of 2 primitives: Icon and Count badge. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Bottom navigation bar<br/>simple component"]
-  n1("Icon<br/>primitive")
-  n2("Count badge<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Bottom navigation bar"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -761,13 +842,22 @@ Collapsible groups of navigation links for large hierarchies.
 
 Built from: `chevron`, `count-badge`
 
+Composition: Collapsible groups of navigation links for large hierarchies. Nav tree is a simple component composed of 2 primitives: Accordion chevron and Count badge. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Nav tree<br/>simple component"]
-  n1("Accordion chevron<br/>primitive")
-  n2("Count badge<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Nav tree"] {
+    <<simple component>>
+  }
+  class n1["Accordion chevron"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -871,13 +961,22 @@ A link to the previous level, above the page title.
 
 Built from: `text-link`, `icon`
 
+Composition: A link to the previous level, above the page title. Back link is a simple component composed of 2 primitives: Text link and Icon. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Back link<br/>simple component"]
-  n1("Text link<br/>primitive")
-  n2("Icon<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Back link"] {
+    <<simple component>>
+  }
+  class n1["Text link"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -936,13 +1035,22 @@ A segmented control that switches a collection between cards and a table.
 
 Built from: `button`, `icon`
 
+Composition: A segmented control that switches a collection between cards and a table. View toggle (cards, table) is a simple component composed of 2 primitives: Button and Icon. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["View toggle (cards, table)<br/>simple component"]
-  n1("Button<br/>primitive")
-  n2("Icon<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["View toggle (cards, table)"] {
+    <<simple component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1008,13 +1116,22 @@ The page's create action: a primary button in the page head that floats on phone
 
 Built from: `button`, `fab`
 
+Composition: The page's create action: a primary button in the page head that floats on phones. Create button (floating on phones) is a simple component composed of 2 primitives: Button and Floating action button (FAB). It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Create button (floating on phones)<br/>simple component"]
-  n1("Button<br/>primitive")
-  n2("Floating action button (FAB)<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Floating action button (FAB)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1073,11 +1190,18 @@ A skip link and the focusable main area it jumps to.
 
 Built from: `skip-link`
 
+Composition: A skip link and the focusable main area it jumps to. Skip navigation is a simple component composed of 1 primitive: Skip link. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Skip navigation<br/>simple component"]
-  n1("Skip link<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Skip navigation"] {
+    <<simple component>>
+  }
+  class n1["Skip link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -1141,11 +1265,18 @@ A titled list of links, as in a footer or a site map.
 
 Built from: `text-link`
 
+Composition: A titled list of links, as in a footer or a site map. Link column is a simple component composed of 1 primitive: Text link. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Link column<br/>simple component"]
-  n1("Text link<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Link column"] {
+    <<simple component>>
+  }
+  class n1["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description

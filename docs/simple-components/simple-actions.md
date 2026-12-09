@@ -10,11 +10,18 @@ Related buttons joined into one control, or spaced as a set.
 
 Built from: `button`
 
+Composition: Related buttons joined into one control, or spaced as a set. Button group is a simple component composed of 1 primitive: Button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Button group<br/>simple component"]
-  n1("Button<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Button group"] {
+    <<simple component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -89,13 +96,22 @@ One action in a menu: icon, label, optional description or shortcut; danger and 
 
 Built from: `icon`, `kbd`
 
+Composition: One action in a menu: icon, label, optional description or shortcut; danger and disabled variants. Dropdown item is a simple component composed of 2 primitives: Icon and Keyboard key. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Dropdown item<br/>simple component"]
-  n1("Icon<br/>primitive")
-  n2("Keyboard key<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Dropdown item"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -178,13 +194,22 @@ A panel's top: title, short description and actions.
 
 Built from: `panel-title`, `button`
 
+Composition: A panel's top: title, short description and actions. Panel header is a simple component composed of 2 primitives: Panel title and Button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Panel header<br/>simple component"]
-  n1("Panel title<br/>primitive")
-  n2("Button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Panel header"] {
+    <<simple component>>
+  }
+  class n1["Panel title"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -252,11 +277,18 @@ A pin toggle that shows 'Pinned' in words and announces changes.
 
 Built from: `pin-button`
 
+Composition: A pin toggle that shows 'Pinned' in words and announces changes. Pin control is a simple component composed of 1 primitive: Pin button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Pin control<br/>simple component"]
-  n1("Pin button<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Pin control"] {
+    <<simple component>>
+  }
+  class n1["Pin button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -317,11 +349,18 @@ The product logo as a link to the home page.
 
 Built from: `logo`
 
+Composition: The product logo as a link to the home page. Logo link is a simple component composed of 1 primitive: Logo. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Logo link<br/>simple component"]
-  n1("Logo<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Logo link"] {
+    <<simple component>>
+  }
+  class n1["Logo"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description

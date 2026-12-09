@@ -10,15 +10,26 @@ A message about an event, in a box with a coloured side bar, icon, title, text a
 
 Built from: `alert-icon`, `alert-title`, `button`
 
+Composition: A message about an event, in a box with a coloured side bar, icon, title, text and optional actions. Alert is a simple component composed of 3 primitives: Alert icon, Alert title and Button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Alert<br/>simple component"]
-  n1("Alert icon<br/>primitive")
-  n2("Alert title<br/>primitive")
-  n3("Button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Alert"] {
+    <<simple component>>
+  }
+  class n1["Alert icon"] {
+    <<primitive>>
+  }
+  class n2["Alert title"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -105,11 +116,18 @@ A tinted box of guidance that belongs to the page, not to an event.
 
 Built from: `status-icon`
 
+Composition: A tinted box of guidance that belongs to the page, not to an event. Callout (info, success, warning, danger) is a simple component composed of 1 primitive: Status icon. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Callout (info, success, warning, danger)<br/>simple component"]
-  n1("Status icon<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n1["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -191,17 +209,30 @@ An illustration, title, explanation and next action shown where a list or page i
 
 Built from: `illustration`, `empty-title`, `empty-text`, `button`
 
+Composition: An illustration, title, explanation and next action shown where a list or page is empty. Empty state is a simple component composed of 4 primitives: Illustration (empty, search, error), Empty-state title, Empty-state text and Button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Empty state<br/>simple component"]
-  n1("Illustration (empty, search, error)<br/>primitive")
-  n2("Empty-state title<br/>primitive")
-  n3("Empty-state text<br/>primitive")
-  n4("Button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
+classDiagram
+  direction LR
+  class n0["Empty state"] {
+    <<simple component>>
+  }
+  class n1["Illustration (empty, search, error)"] {
+    <<primitive>>
+  }
+  class n2["Empty-state title"] {
+    <<primitive>>
+  }
+  class n3["Empty-state text"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -281,11 +312,18 @@ A compact message in a chart, table or tile with no data for the chosen period.
 
 Built from: `muted-text`
 
+Composition: A compact message in a chart, table or tile with no data for the chosen period. No-data state is a simple component composed of 1 primitive: Muted text. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["No-data state<br/>simple component"]
-  n1("Muted text<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["No-data state"] {
+    <<simple component>>
+  }
+  class n1["Muted text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -341,13 +379,22 @@ A dot, a status word and an optional time: 'Offline since 08:14'.
 
 Built from: `status-dot`, `time-label`
 
+Composition: A dot, a status word and an optional time: 'Offline since 08:14'. Status light is a simple component composed of 2 primitives: Status dot and Time label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Status light<br/>simple component"]
-  n1("Status dot<br/>primitive")
-  n2("Time label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Status light"] {
+    <<simple component>>
+  }
+  class n1["Status dot"] {
+    <<primitive>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -407,13 +454,22 @@ A labelled progress bar showing the value and the counts behind it.
 
 Built from: `progress-bar`, `tabular-number`
 
+Composition: A labelled progress bar showing the value and the counts behind it. Progress bar with counts is a simple component composed of 2 primitives: Progress bar and Tabular number. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Progress bar with counts<br/>simple component"]
-  n1("Progress bar<br/>primitive")
-  n2("Tabular number<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Progress bar with counts"] {
+    <<simple component>>
+  }
+  class n1["Progress bar"] {
+    <<primitive>>
+  }
+  class n2["Tabular number"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -483,17 +539,30 @@ Django messages shown as dismissible alerts at the top of the next page.
 
 Built from: `alert`
 
+Composition: Django messages shown as dismissible alerts at the top of the next page. Flash message is a simple component composed of 1 simple component: Alert. Alert is itself composed of Alert icon, Alert title and Button. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Flash message<br/>simple component"]
-  n1["Alert<br/>simple component"]
-  n2("Alert icon<br/>primitive")
-  n3("Alert title<br/>primitive")
-  n4("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
+classDiagram
+  direction LR
+  class n0["Flash message"] {
+    <<simple component>>
+  }
+  class n1["Alert"] {
+    <<simple component>>
+  }
+  class n2["Alert icon"] {
+    <<primitive>>
+  }
+  class n3["Alert title"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
 ```
 
 ### General description
@@ -578,11 +647,18 @@ A short label that appears on hover and keyboard focus, naming an icon-only cont
 
 Built from: `icon-button`
 
+Composition: A short label that appears on hover and keyboard focus, naming an icon-only control. Tooltip is a simple component composed of 1 primitive: Icon button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Tooltip<br/>simple component"]
-  n1("Icon button<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Tooltip"] {
+    <<simple component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -651,11 +727,18 @@ The grey shape of a card (image, title, two lines) while it loads.
 
 Built from: `skeleton`
 
+Composition: The grey shape of a card (image, title, two lines) while it loads. Card skeleton is a simple component composed of 1 primitive: Skeleton. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Card skeleton<br/>simple component"]
-  n1("Skeleton<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Card skeleton"] {
+    <<simple component>>
+  }
+  class n1["Skeleton"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description

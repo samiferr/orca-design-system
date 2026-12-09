@@ -452,7 +452,8 @@ class LevelTests(SimpleTestCase):
                 self.assertTrue(prims, "a component is built from at least one primitive, directly or through other components")
                 self.assertTrue(all(p.level == "primitive" for p in prims))
 
-    def test_every_component_page_draws_its_composition(self):
+    def test_every_component_page_draws_a_uml_composition_diagram(self):
+        """A UML 2 class diagram: a frame, a class per element with its level as a stereotype, a filled diamond per composition."""
         import xml.etree.ElementTree as ET
 
         from orca import composition
@@ -466,18 +467,58 @@ class LevelTests(SimpleTestCase):
                     root = ET.fromstring(svg)  # well-formed
                     self.assertTrue(root.tag.endswith("svg"))
                     self.assertNotRegex(svg, r"#[0-9a-fA-F]{3,8}\b", "tokens only: no hard-coded colours")
+                    self.assertIn(f"class Composition of {el.name[:30]}", svg, "the diagram frame is labelled with its kind and name")
+                    order, edges = composition._graph(el.id)
+                    diamonds = svg.count("<polygon points=") - 1  # the frame label is a polygon too
+                    self.assertEqual(diamonds, len(edges), "one filled diamond for every composition")
+                    self.assertEqual(svg.count(">1</text>"), len(edges), "the multiplicity 1 on every part end")
                     for part in el.uses:
-                        self.assertIn(reverse("orca:element", args=[part]), svg, f"{part} is a part of {el.id}")
+                        self.assertIn(reverse("orca:element", args=[part]), svg, f"{part} is a class of the diagram of {el.id}")
+                    for eid in order:  # every class once, with its stereotype
+                        self.assertEqual(svg.count(f"«{composition.STEREOTYPE[registry.get(eid).level]}»") >= 1, True)
         html = self.client.get(reverse("orca:element", args=["login-card"])).content.decode()
         self.assertIn('id="comp-h"', html)
         self.assertEqual(self.client.get(reverse("orca:element", args=["button"])).content.decode().count('id="comp-h"'), 0)
 
-    def test_markdown_docs_carry_a_mermaid_composition_graph(self):
+    def test_a_shared_part_is_one_class_with_a_composition_from_each_owner(self):
+        from orca import composition
+
+        order, edges = composition._graph("login-card")
+        self.assertEqual(len(order), len(set(order)), "a class is drawn once")
+        owners = [whole for whole, part in edges if part == "help-text"]
+        self.assertEqual(sorted(owners), ["form-field", "toggle-field"])
+
+    def test_every_composition_panel_explains_the_composition_in_a_paragraph(self):
+        from orca import composition
+
+        for level in ("simple", "complex", "template"):
+            for el in registry.all_elements(level):
+                if not el.uses:
+                    continue
+                with self.subTest(el=el.id):
+                    text = composition.explain(el.id)
+                    self.assertIn(f"{el.name} is a", text)
+                    if len(el.uses) <= composition.DIRECT_LIMIT:
+                        for part in el.uses:
+                            self.assertIn(registry.get(part).name, text, f"the paragraph names {part}")
+                    else:
+                        self.assertIn(" more", text)
+        html = self.client.get(reverse("orca:element", args=["login-card"])).content.decode()
+        self.assertIn("Login card is a simple component composed of 5 simple components", html)
+        self.assertIn("It is simple because HTML and CSS are enough", html)
+        text = composition.explain("data-table")
+        self.assertIn("complex rather than simple because it needs", text)
+
+    def test_markdown_docs_carry_a_mermaid_class_diagram_with_compositions(self):
         from orca.catalogue.render import element_markdown
 
         text = element_markdown(registry.get("login-card"))
         self.assertIn("```mermaid", text)
-        self.assertIn("graph LR", text)
+        self.assertIn("classDiagram", text)
+        self.assertIn('*-- "1"', text)
+        self.assertIn("<<simple component>>", text)
+        self.assertIn("Composition: ", text)
+        self.assertIn("Login card is a simple component composed of 5 simple components", text)
         self.assertNotRegex(text, r"#[0-9a-fA-F]{3,8}\b")
 
     def test_old_level_addresses_lead_to_the_new_pages(self):

@@ -10,19 +10,34 @@ An overview page: period switch, stat grid, two columns of charts and room for l
 
 Built from: `app-shell`, `kpi-grid`, `bar-chart`, `line-chart`, `two-column-grid`
 
+Composition: An overview page: period switch, stat grid, two columns of charts and room for lists below. Dashboard is a page template composed of 5 components: App shell, KPI grid, Bar chart, Line chart and Two-column grid. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Dashboard<br/>page template"}}
-  n1{{"App shell<br/>page template"}}
-  n2["KPI grid<br/>simple component"]
-  n3[["Bar chart<br/>complex component"]]
-  n4[["Line chart<br/>complex component"]]
-  n5["Two-column grid<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
-  n0 --> n5
+classDiagram
+  direction LR
+  class n0["Dashboard"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["KPI grid"] {
+    <<simple component>>
+  }
+  class n3["Bar chart"] {
+    <<complex component>>
+  }
+  class n4["Line chart"] {
+    <<complex component>>
+  }
+  class n5["Two-column grid"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description
@@ -121,21 +136,38 @@ A full calendar: toolbar (previous, Today, next, period, view switch), a side pa
 
 Built from: `calendar-toolbar`, `mini-calendar-sidebar`, `calendar-legend`, `month-calendar`, `week-view`, `agenda-view`
 
+Composition: A full calendar: toolbar (previous, Today, next, period, view switch), a side panel with a mini calendar and legend, and a month, week, day or agenda view. Calendar page is a page template composed of 6 components: Calendar toolbar, Mini-calendar sidebar, Calendar legend, Month calendar, Week view and Agenda view. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Calendar page<br/>page template"}}
-  n1["Calendar toolbar<br/>simple component"]
-  n2[["Mini-calendar sidebar<br/>complex component"]]
-  n3["Calendar legend<br/>simple component"]
-  n4[["Month calendar<br/>complex component"]]
-  n5[["Week view<br/>complex component"]]
-  n6[["Agenda view<br/>complex component"]]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
-  n0 --> n5
-  n0 --> n6
+classDiagram
+  direction LR
+  class n0["Calendar page"] {
+    <<page template>>
+  }
+  class n1["Calendar toolbar"] {
+    <<simple component>>
+  }
+  class n2["Mini-calendar sidebar"] {
+    <<complex component>>
+  }
+  class n3["Calendar legend"] {
+    <<simple component>>
+  }
+  class n4["Month calendar"] {
+    <<complex component>>
+  }
+  class n5["Week view"] {
+    <<complex component>>
+  }
+  class n6["Agenda view"] {
+    <<complex component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
 ```
 
 ### General description
@@ -253,13 +285,22 @@ One day by resource: a date toolbar, a row per person, room or vehicle with book
 
 Built from: `resource-scheduler`, `calendar-toolbar`
 
+Composition: One day by resource: a date toolbar, a row per person, room or vehicle with bookings placed by time, and a legend. Scheduler page is a page template composed of 2 components: Resource scheduler and Calendar toolbar. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Scheduler page<br/>page template"}}
-  n1[["Resource scheduler<br/>complex component"]]
-  n2["Calendar toolbar<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Scheduler page"] {
+    <<page template>>
+  }
+  class n1["Resource scheduler"] {
+    <<complex component>>
+  }
+  class n2["Calendar toolbar"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -362,13 +403,22 @@ A kanban board: filters on top and columns of cards you drag between stages.
 
 Built from: `kanban-board`, `plan-filter-bar`
 
+Composition: A kanban board: filters on top and columns of cards you drag between stages. Planning board page is a page template composed of 2 components: Kanban board and Plan filter bar. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Planning board page<br/>page template"}}
-  n1[["Kanban board<br/>complex component"]]
-  n2[["Plan filter bar<br/>complex component"]]
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Planning board page"] {
+    <<page template>>
+  }
+  class n1["Kanban board"] {
+    <<complex component>>
+  }
+  class n2["Plan filter bar"] {
+    <<complex component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -492,13 +542,22 @@ A Gantt timeline: period toolbar, task bars on a day scale with progress, milest
 
 Built from: `gantt-chart`, `milestone-timeline`
 
+Composition: A Gantt timeline: period toolbar, task bars on a day scale with progress, milestones and a today line. Timeline page is a page template composed of 2 components: Gantt chart and Milestone timeline. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Timeline page<br/>page template"}}
-  n1[["Gantt chart<br/>complex component"]]
-  n2["Milestone timeline<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Timeline page"] {
+    <<page template>>
+  }
+  class n1["Gantt chart"] {
+    <<complex component>>
+  }
+  class n2["Milestone timeline"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -600,15 +659,26 @@ A step-by-step booking page: steps on top, the current step's choices, and a boo
 
 Built from: `booking-slot-picker`, `appointment-picker`, `split-layout`
 
+Composition: A step-by-step booking page: steps on top, the current step's choices, and a booking summary beside them. Booking flow is a page template composed of 3 components: Booking slot picker, Appointment picker and Split (main + aside). Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Booking flow<br/>page template"}}
-  n1["Booking slot picker<br/>simple component"]
-  n2["Appointment picker<br/>simple component"]
-  n3["Split (main + aside)<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Booking flow"] {
+    <<page template>>
+  }
+  class n1["Booking slot picker"] {
+    <<simple component>>
+  }
+  class n2["Appointment picker"] {
+    <<simple component>>
+  }
+  class n3["Split (main + aside)"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -738,15 +808,26 @@ A full page to create or edit an event: form on the left, conflicts and attendee
 
 Built from: `event-editor`, `attendee-list`, `split-layout`
 
+Composition: A full page to create or edit an event: form on the left, conflicts and attendees on the right, Delete apart from Save. Event editor page is a page template composed of 3 components: Event editor, Attendee list and Split (main + aside). Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Event editor page<br/>page template"}}
-  n1[["Event editor<br/>complex component"]]
-  n2[["Attendee list<br/>complex component"]]
-  n3["Split (main + aside)<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Event editor page"] {
+    <<page template>>
+  }
+  class n1["Event editor"] {
+    <<complex component>>
+  }
+  class n2["Attendee list"] {
+    <<complex component>>
+  }
+  class n3["Split (main + aside)"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -848,19 +929,34 @@ A data page with title bar, summary tiles that filter, search, a filter drawer a
 
 Built from: `summary-tiles`, `list-header`, `filter-drawer`, `data-table`, `no-results`
 
+Composition: A data page with title bar, summary tiles that filter, search, a filter drawer and the table. Simple data page is a page template composed of 5 components: Summary tiles, List header, Filter drawer, Data table and No results. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Simple data page<br/>page template"}}
-  n1["Summary tiles<br/>simple component"]
-  n2["List header<br/>simple component"]
-  n3[["Filter drawer<br/>complex component"]]
-  n4[["Data table<br/>complex component"]]
-  n5["No results<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
-  n0 --> n5
+classDiagram
+  direction LR
+  class n0["Simple data page"] {
+    <<page template>>
+  }
+  class n1["Summary tiles"] {
+    <<simple component>>
+  }
+  class n2["List header"] {
+    <<simple component>>
+  }
+  class n3["Filter drawer"] {
+    <<complex component>>
+  }
+  class n4["Data table"] {
+    <<complex component>>
+  }
+  class n5["No results"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description

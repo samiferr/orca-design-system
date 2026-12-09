@@ -10,15 +10,26 @@ A native date input with shortcut buttons for common dates.
 
 Built from: `date-input`, `tag`, `help-text`
 
+Composition: A native date input with shortcut buttons for common dates. Date picker is a simple component composed of 3 primitives: Date input, Tag and Help text. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Date picker<br/>simple component"]
-  n1("Date input<br/>primitive")
-  n2("Tag<br/>primitive")
-  n3("Help text<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Date picker"] {
+    <<simple component>>
+  }
+  class n1["Date input"] {
+    <<primitive>>
+  }
+  class n2["Tag"] {
+    <<primitive>>
+  }
+  class n3["Help text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -106,13 +117,22 @@ A labelled native time input with a step and its timezone.
 
 Built from: `time-input`, `timezone-label`
 
+Composition: A labelled native time input with a step and its timezone. Time picker is a simple component composed of 2 primitives: Time input and Timezone label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Time picker<br/>simple component"]
-  n1("Time input<br/>primitive")
-  n2("Timezone label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Time picker"] {
+    <<simple component>>
+  }
+  class n1["Time input"] {
+    <<primitive>>
+  }
+  class n2["Timezone label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -174,15 +194,26 @@ A date field and a time field in one group, with the timezone.
 
 Built from: `date-input`, `time-input`, `timezone-label`
 
+Composition: A date field and a time field in one group, with the timezone. Date-time picker is a simple component composed of 3 primitives: Date input, Time input and Timezone label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Date-time picker<br/>simple component"]
-  n1("Date input<br/>primitive")
-  n2("Time input<br/>primitive")
-  n3("Timezone label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Date-time picker"] {
+    <<simple component>>
+  }
+  class n1["Date input"] {
+    <<primitive>>
+  }
+  class n2["Time input"] {
+    <<primitive>>
+  }
+  class n3["Timezone label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -249,13 +280,22 @@ Hours and minutes fields with quick choices for common durations.
 
 Built from: `duration-input`, `tag`
 
+Composition: Hours and minutes fields with quick choices for common durations. Duration picker is a simple component composed of 2 primitives: Duration input and Tag. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Duration picker<br/>simple component"]
-  n1("Duration input<br/>primitive")
-  n2("Tag<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Duration picker"] {
+    <<simple component>>
+  }
+  class n1["Duration input"] {
+    <<primitive>>
+  }
+  class n2["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -328,17 +368,30 @@ Previous and next buttons around a month select and a year select.
 
 Built from: `icon-button`, `select`, `month-name`, `year-label`
 
+Composition: Previous and next buttons around a month select and a year select. Month and year switcher is a simple component composed of 4 primitives: Icon button, Select (native), Month name and Year label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Month and year switcher<br/>simple component"]
-  n1("Icon button<br/>primitive")
-  n2("Select (native)<br/>primitive")
-  n3("Month name<br/>primitive")
-  n4("Year label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
+classDiagram
+  direction LR
+  class n0["Month and year switcher"] {
+    <<simple component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Select (native)"] {
+    <<primitive>>
+  }
+  class n3["Month name"] {
+    <<primitive>>
+  }
+  class n4["Year label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -432,13 +485,22 @@ Seven weekday toggles with presets for weekdays, every day and clear.
 
 Built from: `weekday-toggle`, `tag`
 
+Composition: Seven weekday toggles with presets for weekdays, every day and clear. Weekday selector is a simple component composed of 2 primitives: Weekday toggle and Tag. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Weekday selector<br/>simple component"]
-  n1("Weekday toggle<br/>primitive")
-  n2("Tag<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Weekday selector"] {
+    <<simple component>>
+  }
+  class n1["Weekday toggle"] {
+    <<primitive>>
+  }
+  class n2["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -538,11 +600,18 @@ A segmented choice of how data is grouped: hour, day, week or month.
 
 Built from: `radio`
 
+Composition: A segmented choice of how data is grouped: hour, day, week or month. Granularity selector is a simple component composed of 1 primitive: Radio. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Granularity selector<br/>simple component"]
-  n1("Radio<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Granularity selector"] {
+    <<simple component>>
+  }
+  class n1["Radio"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -604,11 +673,18 @@ Day, Week, Month and Agenda views as a segmented control.
 
 Built from: `button`
 
+Composition: Day, Week, Month and Agenda views as a segmented control. Calendar view switcher is a simple component composed of 1 primitive: Button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Calendar view switcher<br/>simple component"]
-  n1("Button<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Calendar view switcher"] {
+    <<simple component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -669,11 +745,18 @@ A row of one-tap choices (Today, Weekdays, This week, Next 7 days) that fill a m
 
 Built from: `tag`
 
+Composition: A row of one-tap choices (Today, Weekdays, This week, Next 7 days) that fill a more detailed control. Preset buttons is a simple component composed of 1 primitive: Tag. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Preset buttons<br/>simple component"]
-  n1("Tag<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Preset buttons"] {
+    <<simple component>>
+  }
+  class n1["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -734,15 +817,26 @@ Previous, Today and Next buttons with the visible period's label.
 
 Built from: `icon-button`, `button`, `planning-icons`
 
+Composition: Previous, Today and Next buttons with the visible period's label. Calendar navigation is a simple component composed of 3 primitives: Icon button, Button and Planning icons. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Calendar navigation<br/>simple component"]
-  n1("Icon button<br/>primitive")
-  n2("Button<br/>primitive")
-  n3("Planning icons<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Calendar navigation"] {
+    <<simple component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Planning icons"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description

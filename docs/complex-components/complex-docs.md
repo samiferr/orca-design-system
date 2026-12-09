@@ -10,25 +10,46 @@ A rendered example and its source as two tabs.
 
 Built from: `tab-bar`, `code-block`
 
+Composition: A rendered example and its source as two tabs. Live example is a complex component composed of 2 complex components: Tab bar and Code block. Tab bar is itself composed of Focus ring, Count badge and Text link. Code block is itself composed of Copy button. It is complex rather than simple because it needs orca.js (data-orca-tabs) and the complex components Tab bar, Code block and Copy button. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Live example<br/>complex component"]]
-  n1[["Tab bar<br/>complex component"]]
-  n2("Focus ring<br/>primitive")
-  n3("Count badge<br/>primitive")
-  n4("Text link<br/>primitive")
-  n5[["Code block<br/>complex component"]]
-  n6[["Copy button<br/>complex component"]]
-  n7("Button<br/>primitive")
-  n8("Code text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n6
-  n6 --> n7
-  n6 --> n8
+classDiagram
+  direction LR
+  class n0["Live example"] {
+    <<complex component>>
+  }
+  class n1["Tab bar"] {
+    <<complex component>>
+  }
+  class n2["Focus ring"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  class n4["Text link"] {
+    <<primitive>>
+  }
+  class n5["Code block"] {
+    <<complex component>>
+  }
+  class n6["Copy button"] {
+    <<complex component>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  class n8["Code text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
 ```
 
 ### General description
@@ -97,15 +118,26 @@ Multi-line code with its language and a Copy button.
 
 Built from: `copy-button`
 
+Composition: Multi-line code with its language and a Copy button. Code block is a complex component composed of 1 complex component: Copy button. Copy button is itself composed of Button and Code text. It is complex rather than simple because it needs orca.js (data-orca-copy and 2 more) and the complex component Copy button. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Code block<br/>complex component"]]
-  n1[["Copy button<br/>complex component"]]
-  n2("Button<br/>primitive")
-  n3("Code text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Code block"] {
+    <<complex component>>
+  }
+  class n1["Copy button"] {
+    <<complex component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Code text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description
@@ -177,45 +209,86 @@ Brand token controls beside a live preview, for trying a brand before setting it
 
 Built from: `form-field`, `live-example`
 
+Composition: Brand token controls beside a live preview, for trying a brand before setting it. Live design-token panel is a complex component composed of 2 parts: Form field and Live example. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. Live example is itself composed of Tab bar and Code block. It is complex rather than simple because it needs orca.js (data-orca-token) and the complex components Live example, Tab bar and 2 more. Altogether it comes down to 13 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Live design-token panel<br/>complex component"]]
-  n1["Form field<br/>simple component"]
-  n2("Label<br/>primitive")
-  n3("Required marker<br/>primitive")
-  n4("Help text<br/>primitive")
-  n5("Error text<br/>primitive")
-  n6("Text input<br/>primitive")
-  n7("Select (native)<br/>primitive")
-  n8("Textarea<br/>primitive")
-  n9("Colour input<br/>primitive")
-  n10[["Live example<br/>complex component"]]
-  n11[["Tab bar<br/>complex component"]]
-  n12("Focus ring<br/>primitive")
-  n13("Count badge<br/>primitive")
-  n14("Text link<br/>primitive")
-  n15[["Code block<br/>complex component"]]
-  n16[["Copy button<br/>complex component"]]
-  n17("Button<br/>primitive")
-  n18("Code text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n1 --> n6
-  n1 --> n7
-  n1 --> n8
-  n1 --> n9
-  n0 --> n10
-  n10 --> n11
-  n11 --> n12
-  n11 --> n13
-  n11 --> n14
-  n10 --> n15
-  n15 --> n16
-  n16 --> n17
-  n16 --> n18
+classDiagram
+  direction LR
+  class n0["Live design-token panel"] {
+    <<complex component>>
+  }
+  class n1["Form field"] {
+    <<simple component>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  class n3["Required marker"] {
+    <<primitive>>
+  }
+  class n4["Help text"] {
+    <<primitive>>
+  }
+  class n5["Error text"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Select (native)"] {
+    <<primitive>>
+  }
+  class n8["Textarea"] {
+    <<primitive>>
+  }
+  class n9["Colour input"] {
+    <<primitive>>
+  }
+  class n10["Live example"] {
+    <<complex component>>
+  }
+  class n11["Tab bar"] {
+    <<complex component>>
+  }
+  class n12["Focus ring"] {
+    <<primitive>>
+  }
+  class n13["Count badge"] {
+    <<primitive>>
+  }
+  class n14["Text link"] {
+    <<primitive>>
+  }
+  class n15["Code block"] {
+    <<complex component>>
+  }
+  class n16["Copy button"] {
+    <<complex component>>
+  }
+  class n17["Button"] {
+    <<primitive>>
+  }
+  class n18["Code text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n1 *-- "1" n8
+  n1 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
+  n11 *-- "1" n14
+  n10 *-- "1" n15
+  n15 *-- "1" n16
+  n16 *-- "1" n17
+  n16 *-- "1" n18
 ```
 
 ### General description
@@ -298,25 +371,46 @@ One example in several languages or frameworks, as tabs of code blocks.
 
 Built from: `tab-bar`, `code-block`
 
+Composition: One example in several languages or frameworks, as tabs of code blocks. Code samples block is a complex component composed of 2 complex components: Tab bar and Code block. Tab bar is itself composed of Focus ring, Count badge and Text link. Code block is itself composed of Copy button. It is complex rather than simple because it needs orca.js (data-orca-copy and 2 more) and the complex components Tab bar, Code block and Copy button. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Code samples block<br/>complex component"]]
-  n1[["Tab bar<br/>complex component"]]
-  n2("Focus ring<br/>primitive")
-  n3("Count badge<br/>primitive")
-  n4("Text link<br/>primitive")
-  n5[["Code block<br/>complex component"]]
-  n6[["Copy button<br/>complex component"]]
-  n7("Button<br/>primitive")
-  n8("Code text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n6
-  n6 --> n7
-  n6 --> n8
+classDiagram
+  direction LR
+  class n0["Code samples block"] {
+    <<complex component>>
+  }
+  class n1["Tab bar"] {
+    <<complex component>>
+  }
+  class n2["Focus ring"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  class n4["Text link"] {
+    <<primitive>>
+  }
+  class n5["Code block"] {
+    <<complex component>>
+  }
+  class n6["Copy button"] {
+    <<complex component>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  class n8["Code text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
 ```
 
 ### General description
@@ -402,36 +496,67 @@ The documentation sidebar: an optional filter box and an optional Collapse all b
 
 Built from: `docs-nav-tree`, `drawer`
 
+Composition: The documentation sidebar: an optional filter box and an optional Collapse all button over grouped, collapsible page links, with the current page open. Docs sidebar tree is a complex component composed of 2 parts: Docs navigation tree and Drawer. Docs navigation tree is itself composed of Nav tree and Search field. Drawer is itself composed of Dialog and Form actions. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-filter-list and data-orca-tree-toggle) and the complex components Drawer and Dialog. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Docs sidebar tree<br/>complex component"]]
-  n1["Docs navigation tree<br/>simple component"]
-  n2["Nav tree<br/>simple component"]
-  n3("Accordion chevron<br/>primitive")
-  n4("Count badge<br/>primitive")
-  n5["Search field<br/>simple component"]
-  n6("Search input<br/>primitive")
-  n7[["Drawer<br/>complex component"]]
-  n8[["Dialog<br/>complex component"]]
-  n9("Dialog backdrop<br/>primitive")
-  n10("Dialog title<br/>primitive")
-  n11("Button<br/>primitive")
-  n12("Icon button<br/>primitive")
-  n13["Form actions<br/>simple component"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n0 --> n7
-  n7 --> n8
-  n8 --> n9
-  n8 --> n10
-  n8 --> n11
-  n8 --> n12
-  n7 --> n13
-  n13 --> n11
+classDiagram
+  direction LR
+  class n0["Docs sidebar tree"] {
+    <<complex component>>
+  }
+  class n1["Docs navigation tree"] {
+    <<simple component>>
+  }
+  class n2["Nav tree"] {
+    <<simple component>>
+  }
+  class n3["Accordion chevron"] {
+    <<primitive>>
+  }
+  class n4["Count badge"] {
+    <<primitive>>
+  }
+  class n5["Search field"] {
+    <<simple component>>
+  }
+  class n6["Search input"] {
+    <<primitive>>
+  }
+  class n7["Drawer"] {
+    <<complex component>>
+  }
+  class n8["Dialog"] {
+    <<complex component>>
+  }
+  class n9["Dialog backdrop"] {
+    <<primitive>>
+  }
+  class n10["Dialog title"] {
+    <<primitive>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  class n12["Icon button"] {
+    <<primitive>>
+  }
+  class n13["Form actions"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n0 *-- "1" n7
+  n7 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
+  n8 *-- "1" n11
+  n8 *-- "1" n12
+  n7 *-- "1" n13
+  n13 *-- "1" n11
 ```
 
 ### General description

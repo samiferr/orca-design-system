@@ -10,15 +10,26 @@ Tabs that switch between views of one object, in place or by page.
 
 Built from: `focus-ring`, `count-badge`, `text-link`
 
+Composition: Tabs that switch between views of one object, in place or by page. Tab bar is a complex component composed of 3 primitives: Focus ring, Count badge and Text link. It is complex rather than simple because it needs orca.js (data-orca-tabs).
+
 ```mermaid
-graph LR
-  n0[["Tab bar<br/>complex component"]]
-  n1("Focus ring<br/>primitive")
-  n2("Count badge<br/>primitive")
-  n3("Text link<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Tab bar"] {
+    <<complex component>>
+  }
+  class n1["Focus ring"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  class n3["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -97,11 +108,18 @@ An icon button that opens the display settings panel (theme, density).
 
 Built from: `icon-button`
 
+Composition: An icon button that opens the display settings panel (theme, density). Settings toggle is a complex component composed of 1 primitive: Icon button. It is complex rather than simple because it needs orca.js (data-orca-disclose and data-orca-theme-choice).
+
 ```mermaid
-graph LR
-  n0[["Settings toggle<br/>complex component"]]
-  n1("Icon button<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Settings toggle"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -169,21 +187,38 @@ Avatar, name and role of the signed-in person; opens the account menu.
 
 Built from: `avatar`, `dropdown-menu`
 
+Composition: Avatar, name and role of the signed-in person; opens the account menu. User chip is a complex component composed of 2 parts: Avatar and Dropdown menu. Dropdown menu is itself composed of Button and Dropdown item. It is complex rather than simple because it needs orca.js (data-orca-menu) and the complex component Dropdown menu. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["User chip<br/>complex component"]]
-  n1("Avatar<br/>primitive")
-  n2[["Dropdown menu<br/>complex component"]]
-  n3("Button<br/>primitive")
-  n4["Dropdown item<br/>simple component"]
-  n5("Icon<br/>primitive")
-  n6("Keyboard key<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
-  n2 --> n4
-  n4 --> n5
-  n4 --> n6
+classDiagram
+  direction LR
+  class n0["User chip"] {
+    <<complex component>>
+  }
+  class n1["Avatar"] {
+    <<primitive>>
+  }
+  class n2["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Dropdown item"] {
+    <<simple component>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
 ```
 
 ### General description
@@ -269,11 +304,18 @@ A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser
 
 Built from: `radio`
 
+Composition: A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser. Theme toggle is a complex component composed of 1 primitive: Radio. It is complex rather than simple because it needs orca.js (data-orca-theme-choice).
+
 ```mermaid
-graph LR
-  n0[["Theme toggle<br/>complex component"]]
-  n1("Radio<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Theme toggle"] {
+    <<complex component>>
+  }
+  class n1["Radio"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -346,17 +388,30 @@ An email button with the address shown and a Copy button, for when no mail app o
 
 Built from: `email-button`, `copy-button`
 
+Composition: An email button with the address shown and a Copy button, for when no mail app opens. Email button (with fallback link) is a complex component composed of 2 parts: Email button and Copy button. Copy button is itself composed of Button and Code text. It is complex rather than simple because it needs orca.js (data-orca-copy and data-orca-copy-label) and the complex component Copy button. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Email button (with fallback link)<br/>complex component"]]
-  n1("Email button<br/>primitive")
-  n2[["Copy button<br/>complex component"]]
-  n3("Button<br/>primitive")
-  n4("Code text<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
-  n2 --> n4
+classDiagram
+  direction LR
+  class n0["Email button (with fallback link)"] {
+    <<complex component>>
+  }
+  class n1["Email button"] {
+    <<primitive>>
+  }
+  class n2["Copy button"] {
+    <<complex component>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Code text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
 ```
 
 ### General description
@@ -425,11 +480,18 @@ An icon button that collapses or expands a region and remembers the choice. Its 
 
 Built from: `icon-button`
 
+Composition: An icon button that collapses or expands a region and remembers the choice. Its label says what a press will do. Collapse toggle is a complex component composed of 1 primitive: Icon button. It is complex rather than simple because it needs orca.js (data-orca-sidebar-toggle).
+
 ```mermaid
-graph LR
-  n0[["Collapse toggle<br/>complex component"]]
-  n1("Icon button<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Collapse toggle"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -491,24 +553,43 @@ Side navigation for an application: grouped section links that collapse to an ic
 
 Built from: `sidebar-link`, `nav-tree`, `collapse-toggle`
 
+Composition: Side navigation for an application: grouped section links that collapse to an icon rail, remembered per person. Sidebar is a complex component composed of 3 parts: Sidebar link, Nav tree and Collapse toggle. Sidebar link is itself composed of Icon and Count badge. Nav tree is itself composed of Accordion chevron and Count badge. Collapse toggle is itself composed of Icon button. Count badge is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-filter-list and 2 more) and the complex component Collapse toggle. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Sidebar<br/>complex component"]]
-  n1["Sidebar link<br/>simple component"]
-  n2("Icon<br/>primitive")
-  n3("Count badge<br/>primitive")
-  n4["Nav tree<br/>simple component"]
-  n5("Accordion chevron<br/>primitive")
-  n6[["Collapse toggle<br/>complex component"]]
-  n7("Icon button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n3
-  n0 --> n6
-  n6 --> n7
+classDiagram
+  direction LR
+  class n0["Sidebar"] {
+    <<complex component>>
+  }
+  class n1["Sidebar link"] {
+    <<simple component>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  class n4["Nav tree"] {
+    <<simple component>>
+  }
+  class n5["Accordion chevron"] {
+    <<primitive>>
+  }
+  class n6["Collapse toggle"] {
+    <<complex component>>
+  }
+  class n7["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n3
+  n0 *-- "1" n6
+  n6 *-- "1" n7
 ```
 
 ### General description
@@ -703,22 +784,39 @@ A panel that slides in over the page from one edge, built on the native dialog.
 
 Built from: `dialog`, `form-actions`
 
+Composition: A panel that slides in over the page from one edge, built on the native dialog. Drawer is a complex component composed of 2 parts: Dialog and Form actions. Dialog is itself composed of Dialog backdrop, Dialog title, Button and Icon button. Form actions is itself composed of Button. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-dialog-close and 2 more) and the complex component Dialog. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Drawer<br/>complex component"]]
-  n1[["Dialog<br/>complex component"]]
-  n2("Dialog backdrop<br/>primitive")
-  n3("Dialog title<br/>primitive")
-  n4("Button<br/>primitive")
-  n5("Icon button<br/>primitive")
-  n6["Form actions<br/>simple component"]
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n0 --> n6
-  n6 --> n4
+classDiagram
+  direction LR
+  class n0["Drawer"] {
+    <<complex component>>
+  }
+  class n1["Dialog"] {
+    <<complex component>>
+  }
+  class n2["Dialog backdrop"] {
+    <<primitive>>
+  }
+  class n3["Dialog title"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Icon button"] {
+    <<primitive>>
+  }
+  class n6["Form actions"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n4
 ```
 
 ### General description
@@ -803,28 +901,51 @@ A thin row above a detail or form page with a back link on one side and page act
 
 Built from: `back-link`, `record-actions`
 
+Composition: A thin row above a detail or form page with a back link on one side and page actions on the other. Top actions header is a complex component composed of 2 parts: Back link and Record actions. Back link is itself composed of Text link and Icon. Record actions is itself composed of Icon button and Dropdown menu. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the complex components Record actions and Dropdown menu. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Top actions header<br/>complex component"]]
-  n1["Back link<br/>simple component"]
-  n2("Text link<br/>primitive")
-  n3("Icon<br/>primitive")
-  n4[["Record actions<br/>complex component"]]
-  n5("Icon button<br/>primitive")
-  n6[["Dropdown menu<br/>complex component"]]
-  n7("Button<br/>primitive")
-  n8["Dropdown item<br/>simple component"]
-  n9("Keyboard key<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
-  n6 --> n7
-  n6 --> n8
-  n8 --> n3
-  n8 --> n9
+classDiagram
+  direction LR
+  class n0["Top actions header"] {
+    <<complex component>>
+  }
+  class n1["Back link"] {
+    <<simple component>>
+  }
+  class n2["Text link"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Record actions"] {
+    <<complex component>>
+  }
+  class n5["Icon button"] {
+    <<primitive>>
+  }
+  class n6["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  class n8["Dropdown item"] {
+    <<simple component>>
+  }
+  class n9["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n8 *-- "1" n3
+  n8 *-- "1" n9
 ```
 
 ### General description
@@ -893,27 +1014,50 @@ Grouped display preferences, theme and density, applied live. ORCA has one appea
 
 Built from: `theme-toggle`, `toggle-field`, `settings-toggle`
 
+Composition: Grouped display preferences, theme and density, applied live. ORCA has one appearance; the project sets brand colours. Settings panel is a complex component composed of 3 parts: Theme toggle, Toggle field and Settings toggle. Theme toggle is itself composed of Radio. Toggle field is itself composed of Checkbox, Switch, Help text and Error text. Settings toggle is itself composed of Icon button. It is complex rather than simple because it needs orca.js (data-orca-theme-choice) and the complex components Theme toggle and Settings toggle. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Settings panel<br/>complex component"]]
-  n1[["Theme toggle<br/>complex component"]]
-  n2("Radio<br/>primitive")
-  n3["Toggle field<br/>simple component"]
-  n4("Checkbox<br/>primitive")
-  n5("Switch<br/>primitive")
-  n6("Help text<br/>primitive")
-  n7("Error text<br/>primitive")
-  n8[["Settings toggle<br/>complex component"]]
-  n9("Icon button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
-  n3 --> n6
-  n3 --> n7
-  n0 --> n8
-  n8 --> n9
+classDiagram
+  direction LR
+  class n0["Settings panel"] {
+    <<complex component>>
+  }
+  class n1["Theme toggle"] {
+    <<complex component>>
+  }
+  class n2["Radio"] {
+    <<primitive>>
+  }
+  class n3["Toggle field"] {
+    <<simple component>>
+  }
+  class n4["Checkbox"] {
+    <<primitive>>
+  }
+  class n5["Switch"] {
+    <<primitive>>
+  }
+  class n6["Help text"] {
+    <<primitive>>
+  }
+  class n7["Error text"] {
+    <<primitive>>
+  }
+  class n8["Settings toggle"] {
+    <<complex component>>
+  }
+  class n9["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n3 *-- "1" n6
+  n3 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
 ```
 
 ### General description
@@ -986,45 +1130,84 @@ Page filters in a right drawer opened by a Filters button in the page actions, w
 
 Built from: `filter-button`, `dialog`, `filter-panel`
 
+Composition: Page filters in a right drawer opened by a Filters button in the page actions, with Show results and Clear all. Filter drawer is a complex component composed of 3 parts: Filter button, Dialog and Filter panel. Filter button is itself composed of Button, Count badge and Icon. Dialog is itself composed of Dialog backdrop, Dialog title, Button and Icon button. Filter panel is itself composed of Choice group, Panel header and Search field. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-dialog-close and 2 more), server code and the complex components Filter button and Dialog. Altogether it comes down to 11 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Filter drawer<br/>complex component"]]
-  n1[["Filter button<br/>complex component"]]
-  n2("Button<br/>primitive")
-  n3("Count badge<br/>primitive")
-  n4("Icon<br/>primitive")
-  n5[["Dialog<br/>complex component"]]
-  n6("Dialog backdrop<br/>primitive")
-  n7("Dialog title<br/>primitive")
-  n8("Icon button<br/>primitive")
-  n9["Filter panel<br/>simple component"]
-  n10["Choice group<br/>simple component"]
-  n11("Radio<br/>primitive")
-  n12("Checkbox<br/>primitive")
-  n13("Label<br/>primitive")
-  n14["Panel header<br/>simple component"]
-  n15("Panel title<br/>primitive")
-  n16["Search field<br/>simple component"]
-  n17("Search input<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
-  n5 --> n2
-  n5 --> n8
-  n0 --> n9
-  n9 --> n10
-  n10 --> n11
-  n10 --> n12
-  n10 --> n13
-  n9 --> n14
-  n14 --> n15
-  n14 --> n2
-  n9 --> n16
-  n16 --> n17
+classDiagram
+  direction LR
+  class n0["Filter drawer"] {
+    <<complex component>>
+  }
+  class n1["Filter button"] {
+    <<complex component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Dialog"] {
+    <<complex component>>
+  }
+  class n6["Dialog backdrop"] {
+    <<primitive>>
+  }
+  class n7["Dialog title"] {
+    <<primitive>>
+  }
+  class n8["Icon button"] {
+    <<primitive>>
+  }
+  class n9["Filter panel"] {
+    <<simple component>>
+  }
+  class n10["Choice group"] {
+    <<simple component>>
+  }
+  class n11["Radio"] {
+    <<primitive>>
+  }
+  class n12["Checkbox"] {
+    <<primitive>>
+  }
+  class n13["Label"] {
+    <<primitive>>
+  }
+  class n14["Panel header"] {
+    <<simple component>>
+  }
+  class n15["Panel title"] {
+    <<primitive>>
+  }
+  class n16["Search field"] {
+    <<simple component>>
+  }
+  class n17["Search input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1" n2
+  n5 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
+  n10 *-- "1" n13
+  n9 *-- "1" n14
+  n14 *-- "1" n15
+  n14 *-- "1" n2
+  n9 *-- "1" n16
+  n16 *-- "1" n17
 ```
 
 ### General description
@@ -1185,23 +1368,42 @@ The regions every page has: skip navigation, the main landmark and a place for d
 
 Built from: `skip-navigation`, `dialog`
 
+Composition: The regions every page has: skip navigation, the main landmark and a place for dialogs. Page landmarks is a complex component composed of 2 parts: Skip navigation and Dialog. Skip navigation is itself composed of Skip link. Dialog is itself composed of Dialog backdrop, Dialog title, Button and Icon button. It is complex rather than simple because it needs the complex component Dialog. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Page landmarks<br/>complex component"]]
-  n1["Skip navigation<br/>simple component"]
-  n2("Skip link<br/>primitive")
-  n3[["Dialog<br/>complex component"]]
-  n4("Dialog backdrop<br/>primitive")
-  n5("Dialog title<br/>primitive")
-  n6("Button<br/>primitive")
-  n7("Icon button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
-  n3 --> n6
-  n3 --> n7
+classDiagram
+  direction LR
+  class n0["Page landmarks"] {
+    <<complex component>>
+  }
+  class n1["Skip navigation"] {
+    <<simple component>>
+  }
+  class n2["Skip link"] {
+    <<primitive>>
+  }
+  class n3["Dialog"] {
+    <<complex component>>
+  }
+  class n4["Dialog backdrop"] {
+    <<primitive>>
+  }
+  class n5["Dialog title"] {
+    <<primitive>>
+  }
+  class n6["Button"] {
+    <<primitive>>
+  }
+  class n7["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n3 *-- "1" n6
+  n3 *-- "1" n7
 ```
 
 ### General description

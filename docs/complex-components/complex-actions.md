@@ -10,17 +10,30 @@ A button that opens a list of actions.
 
 Built from: `button`, `dropdown-item`
 
+Composition: A button that opens a list of actions. Dropdown menu is a complex component composed of 2 parts: Button and Dropdown item. Dropdown item is itself composed of Icon and Keyboard key. It is complex rather than simple because it needs orca.js (data-orca-menu). Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Dropdown menu<br/>complex component"]]
-  n1("Button<br/>primitive")
-  n2["Dropdown item<br/>simple component"]
-  n3("Icon<br/>primitive")
-  n4("Keyboard key<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
-  n2 --> n4
+classDiagram
+  direction LR
+  class n0["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Dropdown item"] {
+    <<simple component>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
 ```
 
 ### General description
@@ -118,13 +131,22 @@ A value with a Copy button that confirms 'Copied' in place and for screen reader
 
 Built from: `button`, `code-text`
 
+Composition: A value with a Copy button that confirms 'Copied' in place and for screen readers. Copy button is a complex component composed of 2 primitives: Button and Code text. It is complex rather than simple because it needs orca.js (data-orca-copy and data-orca-copy-label).
+
 ```mermaid
-graph LR
-  n0[["Copy button<br/>complex component"]]
-  n1("Button<br/>primitive")
-  n2("Code text<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Copy button"] {
+    <<complex component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Code text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -187,21 +209,38 @@ On a record's page: one visible main action and a 'More actions' menu for the re
 
 Built from: `icon-button`, `dropdown-menu`
 
+Composition: On a record's page: one visible main action and a 'More actions' menu for the rest. Record actions is a complex component composed of 2 parts: Icon button and Dropdown menu. Dropdown menu is itself composed of Button and Dropdown item. It is complex rather than simple because it needs orca.js (data-orca-menu) and the complex component Dropdown menu. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Record actions<br/>complex component"]]
-  n1("Icon button<br/>primitive")
-  n2[["Dropdown menu<br/>complex component"]]
-  n3("Button<br/>primitive")
-  n4["Dropdown item<br/>simple component"]
-  n5("Icon<br/>primitive")
-  n6("Keyboard key<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
-  n2 --> n4
-  n4 --> n5
-  n4 --> n6
+classDiagram
+  direction LR
+  class n0["Record actions"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Dropdown item"] {
+    <<simple component>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
 ```
 
 ### General description
@@ -286,21 +325,38 @@ Small actions at the end of a table row: one or two ghost buttons and an overflo
 
 Built from: `icon-button`, `dropdown-menu`
 
+Composition: Small actions at the end of a table row: one or two ghost buttons and an overflow menu. Row actions is a complex component composed of 2 parts: Icon button and Dropdown menu. Dropdown menu is itself composed of Button and Dropdown item. It is complex rather than simple because it needs the complex component Dropdown menu. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Row actions<br/>complex component"]]
-  n1("Icon button<br/>primitive")
-  n2[["Dropdown menu<br/>complex component"]]
-  n3("Button<br/>primitive")
-  n4["Dropdown item<br/>simple component"]
-  n5("Icon<br/>primitive")
-  n6("Keyboard key<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
-  n2 --> n4
-  n4 --> n5
-  n4 --> n6
+classDiagram
+  direction LR
+  class n0["Row actions"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Dropdown item"] {
+    <<simple component>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
 ```
 
 ### General description

@@ -10,17 +10,30 @@ One line of a weekly schedule: day, start time, end time and a remove button.
 
 Built from: `select`, `time-input`, `remove-row-button`
 
+Composition: One line of a weekly schedule: day, start time, end time and a remove button. Schedule row is a complex component composed of 3 parts: Select (native), Time input and Remove-row button. Remove-row button is itself composed of Icon button. It is complex rather than simple because it needs orca.js (data-orca-remove-row and data-orca-row) and the complex component Remove-row button. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Schedule row<br/>complex component"]]
-  n1("Select (native)<br/>primitive")
-  n2("Time input<br/>primitive")
-  n3[["Remove-row button<br/>complex component"]]
-  n4("Icon button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n3 --> n4
+classDiagram
+  direction LR
+  class n0["Schedule row"] {
+    <<complex component>>
+  }
+  class n1["Select (native)"] {
+    <<primitive>>
+  }
+  class n2["Time input"] {
+    <<primitive>>
+  }
+  class n3["Remove-row button"] {
+    <<complex component>>
+  }
+  class n4["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
 ```
 
 ### General description
@@ -116,13 +129,22 @@ A ghost button that adds a row to a repeating group and focuses it.
 
 Built from: `button`, `icon`
 
+Composition: A ghost button that adds a row to a repeating group and focuses it. Add-row button is a complex component composed of 2 primitives: Button and Icon. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more) and server code.
+
 ```mermaid
-graph LR
-  n0[["Add-row button<br/>complex component"]]
-  n1("Button<br/>primitive")
-  n2("Icon<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Add-row button"] {
+    <<complex component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -255,11 +277,18 @@ An icon button that removes its row; named after the row and announced when used
 
 Built from: `icon-button`
 
+Composition: An icon button that removes its row; named after the row and announced when used. Remove-row button is a complex component composed of 1 primitive: Icon button. It is complex rather than simple because it needs orca.js (data-orca-remove-row).
+
 ```mermaid
-graph LR
-  n0[["Remove-row button<br/>complex component"]]
-  n1("Icon button<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Remove-row button"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -318,33 +347,62 @@ A one-day override of the usual schedule: date, new hours or Closed, and the rea
 
 Built from: `date-badge`, `badge`, `row-actions`
 
+Composition: A one-day override of the usual schedule: date, new hours or Closed, and the reason. Exception entry is a complex component composed of 3 parts: Date badge, Badge and Row actions. Date badge is itself composed of Month name, Day number and Weekday name. Row actions is itself composed of Icon button and Dropdown menu. It is complex rather than simple because it needs the complex components Row actions and Dropdown menu. Altogether it comes down to 8 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Exception entry<br/>complex component"]]
-  n1["Date badge<br/>simple component"]
-  n2("Month name<br/>primitive")
-  n3("Day number<br/>primitive")
-  n4("Weekday name<br/>primitive")
-  n5("Badge<br/>primitive")
-  n6[["Row actions<br/>complex component"]]
-  n7("Icon button<br/>primitive")
-  n8[["Dropdown menu<br/>complex component"]]
-  n9("Button<br/>primitive")
-  n10["Dropdown item<br/>simple component"]
-  n11("Icon<br/>primitive")
-  n12("Keyboard key<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n8
-  n8 --> n9
-  n8 --> n10
-  n10 --> n11
-  n10 --> n12
+classDiagram
+  direction LR
+  class n0["Exception entry"] {
+    <<complex component>>
+  }
+  class n1["Date badge"] {
+    <<simple component>>
+  }
+  class n2["Month name"] {
+    <<primitive>>
+  }
+  class n3["Day number"] {
+    <<primitive>>
+  }
+  class n4["Weekday name"] {
+    <<primitive>>
+  }
+  class n5["Badge"] {
+    <<primitive>>
+  }
+  class n6["Row actions"] {
+    <<complex component>>
+  }
+  class n7["Icon button"] {
+    <<primitive>>
+  }
+  class n8["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n9["Button"] {
+    <<primitive>>
+  }
+  class n10["Dropdown item"] {
+    <<simple component>>
+  }
+  class n11["Icon"] {
+    <<primitive>>
+  }
+  class n12["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
 ```
 
 ### General description
@@ -430,21 +488,38 @@ An inline message under a schedule row that overlaps another row.
 
 Built from: `error-text`, `schedule-row`
 
+Composition: An inline message under a schedule row that overlaps another row. Overlap warning is a complex component composed of 2 parts: Error text and Schedule row. Schedule row is itself composed of Select (native), Time input and Remove-row button. It is complex rather than simple because it needs the complex components Schedule row and Remove-row button. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Overlap warning<br/>complex component"]]
-  n1("Error text<br/>primitive")
-  n2[["Schedule row<br/>complex component"]]
-  n3("Select (native)<br/>primitive")
-  n4("Time input<br/>primitive")
-  n5[["Remove-row button<br/>complex component"]]
-  n6("Icon button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n5 --> n6
+classDiagram
+  direction LR
+  class n0["Overlap warning"] {
+    <<complex component>>
+  }
+  class n1["Error text"] {
+    <<primitive>>
+  }
+  class n2["Schedule row"] {
+    <<complex component>>
+  }
+  class n3["Select (native)"] {
+    <<primitive>>
+  }
+  class n4["Time input"] {
+    <<primitive>>
+  }
+  class n5["Remove-row button"] {
+    <<complex component>>
+  }
+  class n6["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n5 *-- "1" n6
 ```
 
 ### General description
@@ -503,38 +578,71 @@ Each weekday with an open switch and one or more time spans, to set opening hour
 
 Built from: `add-row-button`, `toggle-field`, `overlap-warning`
 
+Composition: Each weekday with an open switch and one or more time spans, to set opening hours or availability. Weekly availability editor is a complex component composed of 3 parts: Add-row button, Toggle field and Overlap warning. Add-row button is itself composed of Button and Icon. Toggle field is itself composed of Checkbox, Switch, Help text and Error text. Overlap warning is itself composed of Error text and Schedule row. Error text is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Add-row button, Overlap warning and 2 more. Altogether it comes down to 9 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Weekly availability editor<br/>complex component"]]
-  n1[["Add-row button<br/>complex component"]]
-  n2("Button<br/>primitive")
-  n3("Icon<br/>primitive")
-  n4["Toggle field<br/>simple component"]
-  n5("Checkbox<br/>primitive")
-  n6("Switch<br/>primitive")
-  n7("Help text<br/>primitive")
-  n8("Error text<br/>primitive")
-  n9[["Overlap warning<br/>complex component"]]
-  n10[["Schedule row<br/>complex component"]]
-  n11("Select (native)<br/>primitive")
-  n12("Time input<br/>primitive")
-  n13[["Remove-row button<br/>complex component"]]
-  n14("Icon button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
-  n4 --> n7
-  n4 --> n8
-  n0 --> n9
-  n9 --> n8
-  n9 --> n10
-  n10 --> n11
-  n10 --> n12
-  n10 --> n13
-  n13 --> n14
+classDiagram
+  direction LR
+  class n0["Weekly availability editor"] {
+    <<complex component>>
+  }
+  class n1["Add-row button"] {
+    <<complex component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Toggle field"] {
+    <<simple component>>
+  }
+  class n5["Checkbox"] {
+    <<primitive>>
+  }
+  class n6["Switch"] {
+    <<primitive>>
+  }
+  class n7["Help text"] {
+    <<primitive>>
+  }
+  class n8["Error text"] {
+    <<primitive>>
+  }
+  class n9["Overlap warning"] {
+    <<complex component>>
+  }
+  class n10["Schedule row"] {
+    <<complex component>>
+  }
+  class n11["Select (native)"] {
+    <<primitive>>
+  }
+  class n12["Time input"] {
+    <<primitive>>
+  }
+  class n13["Remove-row button"] {
+    <<complex component>>
+  }
+  class n14["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n4 *-- "1" n7
+  n4 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n8
+  n9 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
+  n10 *-- "1" n13
+  n13 *-- "1" n14
 ```
 
 ### General description
@@ -805,50 +913,95 @@ A compact editor for regular hours: working days, one start and end time, a brea
 
 Built from: `weekday-selector`, `time-range-input`, `timezone-selector`, `form-stack`
 
+Composition: A compact editor for regular hours: working days, one start and end time, a break and the timezone. Working-hours editor is a complex component composed of 4 parts: Weekday selector, Time-range input (start and end), Timezone selector and Form stack. Weekday selector is itself composed of Weekday toggle and Tag. Time-range input (start and end) is itself composed of Time input and Duration label. Timezone selector is itself composed of Timezone select and Button. Form stack adds its own parts, shown in the diagram. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the complex components Time-range input (start and end) and Timezone selector. Altogether it comes down to 14 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Working-hours editor<br/>complex component"]]
-  n1["Weekday selector<br/>simple component"]
-  n2("Weekday toggle<br/>primitive")
-  n3("Tag<br/>primitive")
-  n4[["Time-range input (start and end)<br/>complex component"]]
-  n5("Time input<br/>primitive")
-  n6("Duration label<br/>primitive")
-  n7[["Timezone selector<br/>complex component"]]
-  n8("Timezone select<br/>primitive")
-  n9("Button<br/>primitive")
-  n10["Form stack<br/>simple component"]
-  n11["Form field<br/>simple component"]
-  n12("Label<br/>primitive")
-  n13("Required marker<br/>primitive")
-  n14("Help text<br/>primitive")
-  n15("Error text<br/>primitive")
-  n16("Text input<br/>primitive")
-  n17("Select (native)<br/>primitive")
-  n18("Textarea<br/>primitive")
-  n19("Colour input<br/>primitive")
-  n20["Form actions<br/>simple component"]
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
-  n0 --> n7
-  n7 --> n8
-  n7 --> n9
-  n0 --> n10
-  n10 --> n11
-  n11 --> n12
-  n11 --> n13
-  n11 --> n14
-  n11 --> n15
-  n11 --> n16
-  n11 --> n17
-  n11 --> n18
-  n11 --> n19
-  n10 --> n20
-  n20 --> n9
+classDiagram
+  direction LR
+  class n0["Working-hours editor"] {
+    <<complex component>>
+  }
+  class n1["Weekday selector"] {
+    <<simple component>>
+  }
+  class n2["Weekday toggle"] {
+    <<primitive>>
+  }
+  class n3["Tag"] {
+    <<primitive>>
+  }
+  class n4["Time-range input (start and end)"] {
+    <<complex component>>
+  }
+  class n5["Time input"] {
+    <<primitive>>
+  }
+  class n6["Duration label"] {
+    <<primitive>>
+  }
+  class n7["Timezone selector"] {
+    <<complex component>>
+  }
+  class n8["Timezone select"] {
+    <<primitive>>
+  }
+  class n9["Button"] {
+    <<primitive>>
+  }
+  class n10["Form stack"] {
+    <<simple component>>
+  }
+  class n11["Form field"] {
+    <<simple component>>
+  }
+  class n12["Label"] {
+    <<primitive>>
+  }
+  class n13["Required marker"] {
+    <<primitive>>
+  }
+  class n14["Help text"] {
+    <<primitive>>
+  }
+  class n15["Error text"] {
+    <<primitive>>
+  }
+  class n16["Text input"] {
+    <<primitive>>
+  }
+  class n17["Select (native)"] {
+    <<primitive>>
+  }
+  class n18["Textarea"] {
+    <<primitive>>
+  }
+  class n19["Colour input"] {
+    <<primitive>>
+  }
+  class n20["Form actions"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n0 *-- "1" n7
+  n7 *-- "1" n8
+  n7 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
+  n11 *-- "1" n14
+  n11 *-- "1" n15
+  n11 *-- "1" n16
+  n11 *-- "1" n17
+  n11 *-- "1" n18
+  n11 *-- "1" n19
+  n10 *-- "1" n20
+  n20 *-- "1" n9
 ```
 
 ### General description
@@ -944,38 +1097,69 @@ Repeat rules for an event or task: frequency, interval, days, end and a plain-la
 
 Built from: `recurrence-selector`, `weekday-selector`, `choice-group`, `date-picker`
 
+Composition: Repeat rules for an event or task: frequency, interval, days, end and a plain-language summary. Recurrence editor is a complex component composed of 4 parts: Recurrence selector, Weekday selector, Choice group and Date picker. Recurrence selector is itself composed of Recurrence select, Weekday toggle, Number input and Radio. Weekday selector is itself composed of Weekday toggle and Tag. Choice group is itself composed of Radio, Checkbox and Label. Date picker adds its own parts, shown in the diagram. Weekday toggle, Radio and Tag are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs orca.js (data-orca-reveal and data-orca-reveal-value) and the complex component Recurrence selector. Altogether it comes down to 9 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Recurrence editor<br/>complex component"]]
-  n1[["Recurrence selector<br/>complex component"]]
-  n2("Recurrence select<br/>primitive")
-  n3("Weekday toggle<br/>primitive")
-  n4("Number input<br/>primitive")
-  n5("Radio<br/>primitive")
-  n6["Weekday selector<br/>simple component"]
-  n7("Tag<br/>primitive")
-  n8["Choice group<br/>simple component"]
-  n9("Checkbox<br/>primitive")
-  n10("Label<br/>primitive")
-  n11["Date picker<br/>simple component"]
-  n12("Date input<br/>primitive")
-  n13("Help text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n0 --> n6
-  n6 --> n3
-  n6 --> n7
-  n0 --> n8
-  n8 --> n5
-  n8 --> n9
-  n8 --> n10
-  n0 --> n11
-  n11 --> n12
-  n11 --> n7
-  n11 --> n13
+classDiagram
+  direction LR
+  class n0["Recurrence editor"] {
+    <<complex component>>
+  }
+  class n1["Recurrence selector"] {
+    <<complex component>>
+  }
+  class n2["Recurrence select"] {
+    <<primitive>>
+  }
+  class n3["Weekday toggle"] {
+    <<primitive>>
+  }
+  class n4["Number input"] {
+    <<primitive>>
+  }
+  class n5["Radio"] {
+    <<primitive>>
+  }
+  class n6["Weekday selector"] {
+    <<simple component>>
+  }
+  class n7["Tag"] {
+    <<primitive>>
+  }
+  class n8["Choice group"] {
+    <<simple component>>
+  }
+  class n9["Checkbox"] {
+    <<primitive>>
+  }
+  class n10["Label"] {
+    <<primitive>>
+  }
+  class n11["Date picker"] {
+    <<simple component>>
+  }
+  class n12["Date input"] {
+    <<primitive>>
+  }
+  class n13["Help text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n3
+  n6 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n5
+  n8 *-- "1" n9
+  n8 *-- "1" n10
+  n0 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n7
+  n11 *-- "1" n13
 ```
 
 ### General description
@@ -1071,65 +1255,124 @@ A list of dates that differ from regular hours (closed or short days), with a fo
 
 Built from: `exception-entry`, `date-picker`, `time-range-input`, `toggle-field`, `panel`
 
+Composition: A list of dates that differ from regular hours (closed or short days), with a form to add one. Exception and holiday editor is a complex component composed of 5 parts: Exception entry, Date picker, Time-range input (start and end), Toggle field and Panel. Exception entry is itself composed of Date badge, Badge and Row actions. Date picker is itself composed of Date input, Tag and Help text. Time-range input (start and end) is itself composed of Time input and Duration label. Toggle field and Panel add their own parts, shown in the diagram. Button and Help text are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs the complex components Exception entry, Row actions and 2 more. Altogether it comes down to 17 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Exception and holiday editor<br/>complex component"]]
-  n1[["Exception entry<br/>complex component"]]
-  n2["Date badge<br/>simple component"]
-  n3("Month name<br/>primitive")
-  n4("Day number<br/>primitive")
-  n5("Weekday name<br/>primitive")
-  n6("Badge<br/>primitive")
-  n7[["Row actions<br/>complex component"]]
-  n8("Icon button<br/>primitive")
-  n9[["Dropdown menu<br/>complex component"]]
-  n10("Button<br/>primitive")
-  n11["Dropdown item<br/>simple component"]
-  n12("Icon<br/>primitive")
-  n13("Keyboard key<br/>primitive")
-  n14["Date picker<br/>simple component"]
-  n15("Date input<br/>primitive")
-  n16("Tag<br/>primitive")
-  n17("Help text<br/>primitive")
-  n18[["Time-range input (start and end)<br/>complex component"]]
-  n19("Time input<br/>primitive")
-  n20("Duration label<br/>primitive")
-  n21["Toggle field<br/>simple component"]
-  n22("Checkbox<br/>primitive")
-  n23("Switch<br/>primitive")
-  n24("Error text<br/>primitive")
-  n25["Panel<br/>simple component"]
-  n26["Panel header<br/>simple component"]
-  n27("Panel title<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n1 --> n6
-  n1 --> n7
-  n7 --> n8
-  n7 --> n9
-  n9 --> n10
-  n9 --> n11
-  n11 --> n12
-  n11 --> n13
-  n0 --> n14
-  n14 --> n15
-  n14 --> n16
-  n14 --> n17
-  n0 --> n18
-  n18 --> n19
-  n18 --> n20
-  n0 --> n21
-  n21 --> n22
-  n21 --> n23
-  n21 --> n17
-  n21 --> n24
-  n0 --> n25
-  n25 --> n26
-  n26 --> n27
-  n26 --> n10
+classDiagram
+  direction LR
+  class n0["Exception and holiday editor"] {
+    <<complex component>>
+  }
+  class n1["Exception entry"] {
+    <<complex component>>
+  }
+  class n2["Date badge"] {
+    <<simple component>>
+  }
+  class n3["Month name"] {
+    <<primitive>>
+  }
+  class n4["Day number"] {
+    <<primitive>>
+  }
+  class n5["Weekday name"] {
+    <<primitive>>
+  }
+  class n6["Badge"] {
+    <<primitive>>
+  }
+  class n7["Row actions"] {
+    <<complex component>>
+  }
+  class n8["Icon button"] {
+    <<primitive>>
+  }
+  class n9["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n10["Button"] {
+    <<primitive>>
+  }
+  class n11["Dropdown item"] {
+    <<simple component>>
+  }
+  class n12["Icon"] {
+    <<primitive>>
+  }
+  class n13["Keyboard key"] {
+    <<primitive>>
+  }
+  class n14["Date picker"] {
+    <<simple component>>
+  }
+  class n15["Date input"] {
+    <<primitive>>
+  }
+  class n16["Tag"] {
+    <<primitive>>
+  }
+  class n17["Help text"] {
+    <<primitive>>
+  }
+  class n18["Time-range input (start and end)"] {
+    <<complex component>>
+  }
+  class n19["Time input"] {
+    <<primitive>>
+  }
+  class n20["Duration label"] {
+    <<primitive>>
+  }
+  class n21["Toggle field"] {
+    <<simple component>>
+  }
+  class n22["Checkbox"] {
+    <<primitive>>
+  }
+  class n23["Switch"] {
+    <<primitive>>
+  }
+  class n24["Error text"] {
+    <<primitive>>
+  }
+  class n25["Panel"] {
+    <<simple component>>
+  }
+  class n26["Panel header"] {
+    <<simple component>>
+  }
+  class n27["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n7 *-- "1" n8
+  n7 *-- "1" n9
+  n9 *-- "1" n10
+  n9 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
+  n0 *-- "1" n14
+  n14 *-- "1" n15
+  n14 *-- "1" n16
+  n14 *-- "1" n17
+  n0 *-- "1" n18
+  n18 *-- "1" n19
+  n18 *-- "1" n20
+  n0 *-- "1" n21
+  n21 *-- "1" n22
+  n21 *-- "1" n23
+  n21 *-- "1" n17
+  n21 *-- "1" n24
+  n0 *-- "1" n25
+  n25 *-- "1" n26
+  n26 *-- "1" n27
+  n26 *-- "1" n10
 ```
 
 ### General description
@@ -1228,51 +1471,98 @@ A time-off request form (type, dates, half days, note) beside the person's balan
 
 Built from: `date-range-picker`, `time-off-entry`, `form-stack`
 
+Composition: A time-off request form (type, dates, half days, note) beside the person's balance and existing requests. Time-off editor is a complex component composed of 3 parts: Date-range picker, Time-off entry and Form stack. Date-range picker is itself composed of Date input and Preset buttons. Time-off entry is itself composed of Avatar, Date label and Status chip (planned, in progress, done, overdue). Form stack is itself composed of Form field and Form actions. It is complex rather than simple because it needs orca.js (data-orca-range and data-orca-range-output), server code and the complex component Date-range picker. Altogether it comes down to 14 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Time-off editor<br/>complex component"]]
-  n1[["Date-range picker<br/>complex component"]]
-  n2("Date input<br/>primitive")
-  n3["Preset buttons<br/>simple component"]
-  n4("Tag<br/>primitive")
-  n5["Time-off entry<br/>simple component"]
-  n6("Avatar<br/>primitive")
-  n7("Date label<br/>primitive")
-  n8["Status chip (planned, in progress, done, overdue)<br/>simple component"]
-  n9("Badge<br/>primitive")
-  n10["Form stack<br/>simple component"]
-  n11["Form field<br/>simple component"]
-  n12("Label<br/>primitive")
-  n13("Required marker<br/>primitive")
-  n14("Help text<br/>primitive")
-  n15("Error text<br/>primitive")
-  n16("Text input<br/>primitive")
-  n17("Select (native)<br/>primitive")
-  n18("Textarea<br/>primitive")
-  n19("Colour input<br/>primitive")
-  n20["Form actions<br/>simple component"]
-  n21("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
-  n5 --> n8
-  n8 --> n9
-  n0 --> n10
-  n10 --> n11
-  n11 --> n12
-  n11 --> n13
-  n11 --> n14
-  n11 --> n15
-  n11 --> n16
-  n11 --> n17
-  n11 --> n18
-  n11 --> n19
-  n10 --> n20
-  n20 --> n21
+classDiagram
+  direction LR
+  class n0["Time-off editor"] {
+    <<complex component>>
+  }
+  class n1["Date-range picker"] {
+    <<complex component>>
+  }
+  class n2["Date input"] {
+    <<primitive>>
+  }
+  class n3["Preset buttons"] {
+    <<simple component>>
+  }
+  class n4["Tag"] {
+    <<primitive>>
+  }
+  class n5["Time-off entry"] {
+    <<simple component>>
+  }
+  class n6["Avatar"] {
+    <<primitive>>
+  }
+  class n7["Date label"] {
+    <<primitive>>
+  }
+  class n8["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n9["Badge"] {
+    <<primitive>>
+  }
+  class n10["Form stack"] {
+    <<simple component>>
+  }
+  class n11["Form field"] {
+    <<simple component>>
+  }
+  class n12["Label"] {
+    <<primitive>>
+  }
+  class n13["Required marker"] {
+    <<primitive>>
+  }
+  class n14["Help text"] {
+    <<primitive>>
+  }
+  class n15["Error text"] {
+    <<primitive>>
+  }
+  class n16["Text input"] {
+    <<primitive>>
+  }
+  class n17["Select (native)"] {
+    <<primitive>>
+  }
+  class n18["Textarea"] {
+    <<primitive>>
+  }
+  class n19["Colour input"] {
+    <<primitive>>
+  }
+  class n20["Form actions"] {
+    <<simple component>>
+  }
+  class n21["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n3 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1" n8
+  n8 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
+  n11 *-- "1" n14
+  n11 *-- "1" n15
+  n11 *-- "1" n16
+  n11 *-- "1" n17
+  n11 *-- "1" n18
+  n11 *-- "1" n19
+  n10 *-- "1" n20
+  n20 *-- "1" n21
 ```
 
 ### General description
@@ -1401,30 +1691,55 @@ Resources (people, rooms, videos) as rows on a time scale, with bookings as bars
 
 Built from: `event-card`, `resource-row`, `availability-legend`
 
+Composition: Resources (people, rooms, videos) as rows on a time scale, with bookings as bars. Resource scheduler is a complex component composed of 3 simple components: Event card, Resource row and Availability legend. Event card is itself composed of Event bar and Time label. Resource row is itself composed of Avatar and Availability colour (free, busy, tentative). Availability legend is itself composed of Availability colour (free, busy, tentative) and Legend item. Availability colour (free, busy, tentative) is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the orca_scheduler template tag to draw it from your data and server code. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Resource scheduler<br/>complex component"]]
-  n1["Event card<br/>simple component"]
-  n2("Event bar<br/>primitive")
-  n3("Time label<br/>primitive")
-  n4["Resource row<br/>simple component"]
-  n5("Avatar<br/>primitive")
-  n6("Availability colour (free, busy, tentative)<br/>primitive")
-  n7["Availability legend<br/>simple component"]
-  n8["Legend item<br/>simple component"]
-  n9("Swatch<br/>primitive")
-  n10("Dot (chart marker)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
-  n0 --> n7
-  n7 --> n6
-  n7 --> n8
-  n8 --> n9
-  n8 --> n10
+classDiagram
+  direction LR
+  class n0["Resource scheduler"] {
+    <<complex component>>
+  }
+  class n1["Event card"] {
+    <<simple component>>
+  }
+  class n2["Event bar"] {
+    <<primitive>>
+  }
+  class n3["Time label"] {
+    <<primitive>>
+  }
+  class n4["Resource row"] {
+    <<simple component>>
+  }
+  class n5["Avatar"] {
+    <<primitive>>
+  }
+  class n6["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  class n7["Availability legend"] {
+    <<simple component>>
+  }
+  class n8["Legend item"] {
+    <<simple component>>
+  }
+  class n9["Swatch"] {
+    <<primitive>>
+  }
+  class n10["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n0 *-- "1" n7
+  n7 *-- "1" n6
+  n7 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
 ```
 
 ### General description
@@ -1552,79 +1867,152 @@ The full event form: title, date and time (or all day), repeat, place, people, r
 
 Built from: `form-stack`, `datetime-picker`, `recurrence-selector`, `reminder-selector`, `multi-picker`, `conflict-warning`
 
+Composition: The full event form: title, date and time (or all day), repeat, place, people, reminders, calendar and notes. Event editor is a complex component composed of 6 parts: Form stack, Date-time picker, Recurrence selector, Reminder selector, Multi-picker and Conflict warning. Form stack is itself composed of Form field and Form actions. Date-time picker is itself composed of Date input, Time input and Timezone label. Recurrence selector is itself composed of Recurrence select, Weekday toggle, Number input and Radio. Reminder selector, Multi-picker and Conflict warning add their own parts, shown in the diagram. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-range and data-orca-range-output), server code and the complex components Recurrence selector, Reminder selector and 3 more. Altogether it comes down to 23 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Event editor<br/>complex component"]]
-  n1["Form stack<br/>simple component"]
-  n2["Form field<br/>simple component"]
-  n3("Label<br/>primitive")
-  n4("Required marker<br/>primitive")
-  n5("Help text<br/>primitive")
-  n6("Error text<br/>primitive")
-  n7("Text input<br/>primitive")
-  n8("Select (native)<br/>primitive")
-  n9("Textarea<br/>primitive")
-  n10("Colour input<br/>primitive")
-  n11["Form actions<br/>simple component"]
-  n12("Button<br/>primitive")
-  n13["Date-time picker<br/>simple component"]
-  n14("Date input<br/>primitive")
-  n15("Time input<br/>primitive")
-  n16("Timezone label<br/>primitive")
-  n17[["Recurrence selector<br/>complex component"]]
-  n18("Recurrence select<br/>primitive")
-  n19("Weekday toggle<br/>primitive")
-  n20("Number input<br/>primitive")
-  n21("Radio<br/>primitive")
-  n22[["Reminder selector<br/>complex component"]]
-  n23("Reminder select<br/>primitive")
-  n24[["Add-row button<br/>complex component"]]
-  n25("Icon<br/>primitive")
-  n26[["Remove-row button<br/>complex component"]]
-  n27("Icon button<br/>primitive")
-  n28[["Multi-picker<br/>complex component"]]
-  n29("Checkbox<br/>primitive")
-  n30("Search input<br/>primitive")
-  n31("Tag<br/>primitive")
-  n32["Conflict warning<br/>simple component"]
-  n33["Callout (info, success, warning, danger)<br/>simple component"]
-  n34("Status icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n2 --> n6
-  n2 --> n7
-  n2 --> n8
-  n2 --> n9
-  n2 --> n10
-  n1 --> n11
-  n11 --> n12
-  n0 --> n13
-  n13 --> n14
-  n13 --> n15
-  n13 --> n16
-  n0 --> n17
-  n17 --> n18
-  n17 --> n19
-  n17 --> n20
-  n17 --> n21
-  n0 --> n22
-  n22 --> n23
-  n22 --> n24
-  n24 --> n12
-  n24 --> n25
-  n22 --> n26
-  n26 --> n27
-  n0 --> n28
-  n28 --> n29
-  n28 --> n30
-  n28 --> n31
-  n0 --> n32
-  n32 --> n33
-  n33 --> n34
-  n32 --> n12
+classDiagram
+  direction LR
+  class n0["Event editor"] {
+    <<complex component>>
+  }
+  class n1["Form stack"] {
+    <<simple component>>
+  }
+  class n2["Form field"] {
+    <<simple component>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  class n4["Required marker"] {
+    <<primitive>>
+  }
+  class n5["Help text"] {
+    <<primitive>>
+  }
+  class n6["Error text"] {
+    <<primitive>>
+  }
+  class n7["Text input"] {
+    <<primitive>>
+  }
+  class n8["Select (native)"] {
+    <<primitive>>
+  }
+  class n9["Textarea"] {
+    <<primitive>>
+  }
+  class n10["Colour input"] {
+    <<primitive>>
+  }
+  class n11["Form actions"] {
+    <<simple component>>
+  }
+  class n12["Button"] {
+    <<primitive>>
+  }
+  class n13["Date-time picker"] {
+    <<simple component>>
+  }
+  class n14["Date input"] {
+    <<primitive>>
+  }
+  class n15["Time input"] {
+    <<primitive>>
+  }
+  class n16["Timezone label"] {
+    <<primitive>>
+  }
+  class n17["Recurrence selector"] {
+    <<complex component>>
+  }
+  class n18["Recurrence select"] {
+    <<primitive>>
+  }
+  class n19["Weekday toggle"] {
+    <<primitive>>
+  }
+  class n20["Number input"] {
+    <<primitive>>
+  }
+  class n21["Radio"] {
+    <<primitive>>
+  }
+  class n22["Reminder selector"] {
+    <<complex component>>
+  }
+  class n23["Reminder select"] {
+    <<primitive>>
+  }
+  class n24["Add-row button"] {
+    <<complex component>>
+  }
+  class n25["Icon"] {
+    <<primitive>>
+  }
+  class n26["Remove-row button"] {
+    <<complex component>>
+  }
+  class n27["Icon button"] {
+    <<primitive>>
+  }
+  class n28["Multi-picker"] {
+    <<complex component>>
+  }
+  class n29["Checkbox"] {
+    <<primitive>>
+  }
+  class n30["Search input"] {
+    <<primitive>>
+  }
+  class n31["Tag"] {
+    <<primitive>>
+  }
+  class n32["Conflict warning"] {
+    <<simple component>>
+  }
+  class n33["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n34["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n2 *-- "1" n6
+  n2 *-- "1" n7
+  n2 *-- "1" n8
+  n2 *-- "1" n9
+  n2 *-- "1" n10
+  n1 *-- "1" n11
+  n11 *-- "1" n12
+  n0 *-- "1" n13
+  n13 *-- "1" n14
+  n13 *-- "1" n15
+  n13 *-- "1" n16
+  n0 *-- "1" n17
+  n17 *-- "1" n18
+  n17 *-- "1" n19
+  n17 *-- "1" n20
+  n17 *-- "1" n21
+  n0 *-- "1" n22
+  n22 *-- "1" n23
+  n22 *-- "1" n24
+  n24 *-- "1" n12
+  n24 *-- "1" n25
+  n22 *-- "1" n26
+  n26 *-- "1" n27
+  n0 *-- "1" n28
+  n28 *-- "1" n29
+  n28 *-- "1" n30
+  n28 *-- "1" n31
+  n0 *-- "1" n32
+  n32 *-- "1" n33
+  n33 *-- "1" n34
+  n32 *-- "1" n12
 ```
 
 ### General description
@@ -1750,59 +2138,110 @@ An event's full details in a panel or page: title, status, time, place, descript
 
 Built from: `key-value-list`, `attendee-list`, `invitation-response-bar`, `record-actions`
 
+Composition: An event's full details in a panel or page: title, status, time, place, description, attendees and actions. Event detail panel is a complex component composed of 4 parts: Key/value list, Attendee list, Invitation response bar and Record actions. Key/value list is itself composed of Muted text. Attendee list is itself composed of List item, Multi-picker and Remove-row button. Invitation response bar is itself composed of Button group and Choice group. Record actions adds its own parts, shown in the diagram. Icon, Checkbox, Icon button and Button are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs the complex components Attendee list, Multi-picker and 3 more. Altogether it comes down to 12 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Event detail panel<br/>complex component"]]
-  n1["Key/value list<br/>simple component"]
-  n2("Muted text<br/>primitive")
-  n3[["Attendee list<br/>complex component"]]
-  n4["List item<br/>simple component"]
-  n5("Avatar<br/>primitive")
-  n6("Thumbnail image<br/>primitive")
-  n7("Icon<br/>primitive")
-  n8[["Multi-picker<br/>complex component"]]
-  n9("Checkbox<br/>primitive")
-  n10("Search input<br/>primitive")
-  n11("Tag<br/>primitive")
-  n12[["Remove-row button<br/>complex component"]]
-  n13("Icon button<br/>primitive")
-  n14["Invitation response bar<br/>simple component"]
-  n15["Button group<br/>simple component"]
-  n16("Button<br/>primitive")
-  n17["Choice group<br/>simple component"]
-  n18("Radio<br/>primitive")
-  n19("Label<br/>primitive")
-  n20[["Record actions<br/>complex component"]]
-  n21[["Dropdown menu<br/>complex component"]]
-  n22["Dropdown item<br/>simple component"]
-  n23("Keyboard key<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n4 --> n5
-  n4 --> n6
-  n4 --> n7
-  n3 --> n8
-  n8 --> n9
-  n8 --> n10
-  n8 --> n11
-  n3 --> n12
-  n12 --> n13
-  n0 --> n14
-  n14 --> n15
-  n15 --> n16
-  n14 --> n17
-  n17 --> n18
-  n17 --> n9
-  n17 --> n19
-  n0 --> n20
-  n20 --> n13
-  n20 --> n21
-  n21 --> n16
-  n21 --> n22
-  n22 --> n7
-  n22 --> n23
+classDiagram
+  direction LR
+  class n0["Event detail panel"] {
+    <<complex component>>
+  }
+  class n1["Key/value list"] {
+    <<simple component>>
+  }
+  class n2["Muted text"] {
+    <<primitive>>
+  }
+  class n3["Attendee list"] {
+    <<complex component>>
+  }
+  class n4["List item"] {
+    <<simple component>>
+  }
+  class n5["Avatar"] {
+    <<primitive>>
+  }
+  class n6["Thumbnail image"] {
+    <<primitive>>
+  }
+  class n7["Icon"] {
+    <<primitive>>
+  }
+  class n8["Multi-picker"] {
+    <<complex component>>
+  }
+  class n9["Checkbox"] {
+    <<primitive>>
+  }
+  class n10["Search input"] {
+    <<primitive>>
+  }
+  class n11["Tag"] {
+    <<primitive>>
+  }
+  class n12["Remove-row button"] {
+    <<complex component>>
+  }
+  class n13["Icon button"] {
+    <<primitive>>
+  }
+  class n14["Invitation response bar"] {
+    <<simple component>>
+  }
+  class n15["Button group"] {
+    <<simple component>>
+  }
+  class n16["Button"] {
+    <<primitive>>
+  }
+  class n17["Choice group"] {
+    <<simple component>>
+  }
+  class n18["Radio"] {
+    <<primitive>>
+  }
+  class n19["Label"] {
+    <<primitive>>
+  }
+  class n20["Record actions"] {
+    <<complex component>>
+  }
+  class n21["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n22["Dropdown item"] {
+    <<simple component>>
+  }
+  class n23["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n4 *-- "1" n7
+  n3 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
+  n8 *-- "1" n11
+  n3 *-- "1" n12
+  n12 *-- "1" n13
+  n0 *-- "1" n14
+  n14 *-- "1" n15
+  n15 *-- "1" n16
+  n14 *-- "1" n17
+  n17 *-- "1" n18
+  n17 *-- "1" n9
+  n17 *-- "1" n19
+  n0 *-- "1" n20
+  n20 *-- "1" n13
+  n20 *-- "1" n21
+  n21 *-- "1" n16
+  n21 *-- "1" n22
+  n22 *-- "1" n7
+  n22 *-- "1" n23
 ```
 
 ### General description
@@ -1884,30 +2323,55 @@ The list of upcoming reminders with Snooze and Done, and the defaults for new ev
 
 Built from: `reminder-item`, `reminder-selector`
 
+Composition: The list of upcoming reminders with Snooze and Done, and the defaults for new events. Reminder manager is a complex component composed of 2 parts: Reminder item and Reminder selector. Reminder item is itself composed of Planning icons, Button and Relative time label. Reminder selector is itself composed of Reminder select, Add-row button and Remove-row button. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the complex components Reminder selector, Add-row button and Remove-row button. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Reminder manager<br/>complex component"]]
-  n1["Reminder item<br/>simple component"]
-  n2("Planning icons<br/>primitive")
-  n3("Button<br/>primitive")
-  n4("Relative time label<br/>primitive")
-  n5[["Reminder selector<br/>complex component"]]
-  n6("Reminder select<br/>primitive")
-  n7[["Add-row button<br/>complex component"]]
-  n8("Icon<br/>primitive")
-  n9[["Remove-row button<br/>complex component"]]
-  n10("Icon button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
-  n7 --> n3
-  n7 --> n8
-  n5 --> n9
-  n9 --> n10
+classDiagram
+  direction LR
+  class n0["Reminder manager"] {
+    <<complex component>>
+  }
+  class n1["Reminder item"] {
+    <<simple component>>
+  }
+  class n2["Planning icons"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Relative time label"] {
+    <<primitive>>
+  }
+  class n5["Reminder selector"] {
+    <<complex component>>
+  }
+  class n6["Reminder select"] {
+    <<primitive>>
+  }
+  class n7["Add-row button"] {
+    <<complex component>>
+  }
+  class n8["Icon"] {
+    <<primitive>>
+  }
+  class n9["Remove-row button"] {
+    <<complex component>>
+  }
+  class n10["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n7 *-- "1" n3
+  n7 *-- "1" n8
+  n5 *-- "1" n9
+  n9 *-- "1" n10
 ```
 
 ### General description
@@ -1988,29 +2452,54 @@ Invitees with their answers, a summary count and controls to add or remove peopl
 
 Built from: `list-item`, `multi-picker`, `remove-row-button`
 
+Composition: Invitees with their answers, a summary count and controls to add or remove people. Attendee list is a complex component composed of 3 parts: List item, Multi-picker and Remove-row button. List item is itself composed of Avatar, Thumbnail image and Icon. Multi-picker is itself composed of Checkbox, Search input and Tag. Remove-row button is itself composed of Icon button. It is complex rather than simple because it needs the complex components Multi-picker and Remove-row button. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Attendee list<br/>complex component"]]
-  n1["List item<br/>simple component"]
-  n2("Avatar<br/>primitive")
-  n3("Thumbnail image<br/>primitive")
-  n4("Icon<br/>primitive")
-  n5[["Multi-picker<br/>complex component"]]
-  n6("Checkbox<br/>primitive")
-  n7("Search input<br/>primitive")
-  n8("Tag<br/>primitive")
-  n9[["Remove-row button<br/>complex component"]]
-  n10("Icon button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
-  n5 --> n8
-  n0 --> n9
-  n9 --> n10
+classDiagram
+  direction LR
+  class n0["Attendee list"] {
+    <<complex component>>
+  }
+  class n1["List item"] {
+    <<simple component>>
+  }
+  class n2["Avatar"] {
+    <<primitive>>
+  }
+  class n3["Thumbnail image"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Multi-picker"] {
+    <<complex component>>
+  }
+  class n6["Checkbox"] {
+    <<primitive>>
+  }
+  class n7["Search input"] {
+    <<primitive>>
+  }
+  class n8["Tag"] {
+    <<primitive>>
+  }
+  class n9["Remove-row button"] {
+    <<complex component>>
+  }
+  class n10["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
 ```
 
 ### General description

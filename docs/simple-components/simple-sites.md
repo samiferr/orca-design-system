@@ -10,19 +10,34 @@ A documentation sidebar: an optional filter box and an optional Collapse all but
 
 Built from: `nav-tree`, `search-field`
 
+Composition: A documentation sidebar: an optional filter box and an optional Collapse all button above a tree of sections and pages. Docs navigation tree is a simple component composed of 2 simple components: Nav tree and Search field. Nav tree is itself composed of Accordion chevron and Count badge. Search field is itself composed of Search input. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Docs navigation tree<br/>simple component"]
-  n1["Nav tree<br/>simple component"]
-  n2("Accordion chevron<br/>primitive")
-  n3("Count badge<br/>primitive")
-  n4["Search field<br/>simple component"]
-  n5("Search input<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
+classDiagram
+  direction LR
+  class n0["Docs navigation tree"] {
+    <<simple component>>
+  }
+  class n1["Nav tree"] {
+    <<simple component>>
+  }
+  class n2["Accordion chevron"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  class n4["Search field"] {
+    <<simple component>>
+  }
+  class n5["Search input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
 ```
 
 ### General description
@@ -131,17 +146,30 @@ The full-width opening band of a landing page: headline, lead, actions, proof po
 
 Built from: `hero`
 
+Composition: The full-width opening band of a landing page: headline, lead, actions, proof points and image, edged with the brand bar. Marketing hero is a simple component composed of 1 simple component: Hero. Hero is itself composed of Heading (h1–h6), Button and Hero image. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Marketing hero<br/>simple component"]
-  n1["Hero<br/>simple component"]
-  n2("Heading (h1–h6)<br/>primitive")
-  n3("Button<br/>primitive")
-  n4("Hero image<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
+classDiagram
+  direction LR
+  class n0["Marketing hero"] {
+    <<simple component>>
+  }
+  class n1["Hero"] {
+    <<simple component>>
+  }
+  class n2["Heading (h1–h6)"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Hero image"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
 ```
 
 ### General description
@@ -222,17 +250,30 @@ Three to six features, each an icon, a short title and one sentence.
 
 Built from: `feature-item`
 
+Composition: Three to six features, each an icon, a short title and one sentence. Feature grid is a simple component composed of 1 simple component: Feature item. Feature item is itself composed of Icon, Heading (h1–h6) and Paragraph. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Feature grid<br/>simple component"]
-  n1["Feature item<br/>simple component"]
-  n2("Icon<br/>primitive")
-  n3("Heading (h1–h6)<br/>primitive")
-  n4("Paragraph<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
+classDiagram
+  direction LR
+  class n0["Feature grid"] {
+    <<simple component>>
+  }
+  class n1["Feature item"] {
+    <<simple component>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Heading (h1–h6)"] {
+    <<primitive>>
+  }
+  class n4["Paragraph"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
 ```
 
 ### General description
@@ -304,25 +345,46 @@ A documentation page's breadcrumb, title, short introduction and meta (status, s
 
 Built from: `breadcrumbs`, `page-heading`
 
+Composition: A documentation page's breadcrumb, title, short introduction and meta (status, source, version). Docs page header is a simple component composed of 2 simple components: Breadcrumbs and Page heading. Breadcrumbs is itself composed of Text link and Chevron separator. Page heading is itself composed of Page title, Page subtitle, Small text and Badge. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Docs page header<br/>simple component"]
-  n1["Breadcrumbs<br/>simple component"]
-  n2("Text link<br/>primitive")
-  n3("Chevron separator<br/>primitive")
-  n4["Page heading<br/>simple component"]
-  n5("Page title<br/>primitive")
-  n6("Page subtitle<br/>primitive")
-  n7("Small text<br/>primitive")
-  n8("Badge<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
-  n4 --> n7
-  n4 --> n8
+classDiagram
+  direction LR
+  class n0["Docs page header"] {
+    <<simple component>>
+  }
+  class n1["Breadcrumbs"] {
+    <<simple component>>
+  }
+  class n2["Text link"] {
+    <<primitive>>
+  }
+  class n3["Chevron separator"] {
+    <<primitive>>
+  }
+  class n4["Page heading"] {
+    <<simple component>>
+  }
+  class n5["Page title"] {
+    <<primitive>>
+  }
+  class n6["Page subtitle"] {
+    <<primitive>>
+  }
+  class n7["Small text"] {
+    <<primitive>>
+  }
+  class n8["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n4 *-- "1" n7
+  n4 *-- "1" n8
 ```
 
 ### General description
@@ -394,15 +456,26 @@ An "On this page" list of a long page's sections, marking the one being read.
 
 Built from: `nav-tree`
 
+Composition: An "On this page" list of a long page's sections, marking the one being read. Table of contents is a simple component composed of 1 simple component: Nav tree. Nav tree is itself composed of Accordion chevron and Count badge. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Table of contents<br/>simple component"]
-  n1["Nav tree<br/>simple component"]
-  n2("Accordion chevron<br/>primitive")
-  n3("Count badge<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Table of contents"] {
+    <<simple component>>
+  }
+  class n1["Nav tree"] {
+    <<simple component>>
+  }
+  class n2["Accordion chevron"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description

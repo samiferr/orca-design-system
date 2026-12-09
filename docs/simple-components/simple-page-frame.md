@@ -10,22 +10,39 @@ Header of public pages: logo, a few section links and one or two actions, sticky
 
 Built from: `logo-link`, `primary-navigation`, `call-to-action`
 
+Composition: Header of public pages: logo, a few section links and one or two actions, sticky at the top. Header is a simple component composed of 3 simple components: Logo link, Primary navigation and Call to action. Logo link is itself composed of Logo. Primary navigation is itself composed of Text link. Call to action is itself composed of Button and Text link. Text link is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Header<br/>simple component"]
-  n1["Logo link<br/>simple component"]
-  n2("Logo<br/>primitive")
-  n3["Primary navigation<br/>simple component"]
-  n4("Text link<br/>primitive")
-  n5["Call to action<br/>simple component"]
-  n6("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n4
+classDiagram
+  direction LR
+  class n0["Header"] {
+    <<simple component>>
+  }
+  class n1["Logo link"] {
+    <<simple component>>
+  }
+  class n2["Logo"] {
+    <<primitive>>
+  }
+  class n3["Primary navigation"] {
+    <<simple component>>
+  }
+  class n4["Text link"] {
+    <<primitive>>
+  }
+  class n5["Call to action"] {
+    <<simple component>>
+  }
+  class n6["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n4
 ```
 
 ### General description
@@ -105,29 +122,54 @@ The application's top bar: menu button, logo, main sections, search and user too
 
 Built from: `logo-link`, `primary-navigation`, `utility-navigation`, `search-field`
 
+Composition: The application's top bar: menu button, logo, main sections, search and user tools. Top bar is a simple component composed of 4 simple components: Logo link, Primary navigation, Utility navigation and Search field. Logo link is itself composed of Logo. Primary navigation is itself composed of Text link. Utility navigation is itself composed of Icon button, Count badge and Avatar. Search field adds its own parts, shown in the diagram. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Top bar<br/>simple component"]
-  n1["Logo link<br/>simple component"]
-  n2("Logo<br/>primitive")
-  n3["Primary navigation<br/>simple component"]
-  n4("Text link<br/>primitive")
-  n5["Utility navigation<br/>simple component"]
-  n6("Icon button<br/>primitive")
-  n7("Count badge<br/>primitive")
-  n8("Avatar<br/>primitive")
-  n9["Search field<br/>simple component"]
-  n10("Search input<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
-  n5 --> n8
-  n0 --> n9
-  n9 --> n10
+classDiagram
+  direction LR
+  class n0["Top bar"] {
+    <<simple component>>
+  }
+  class n1["Logo link"] {
+    <<simple component>>
+  }
+  class n2["Logo"] {
+    <<primitive>>
+  }
+  class n3["Primary navigation"] {
+    <<simple component>>
+  }
+  class n4["Text link"] {
+    <<primitive>>
+  }
+  class n5["Utility navigation"] {
+    <<simple component>>
+  }
+  class n6["Icon button"] {
+    <<primitive>>
+  }
+  class n7["Count badge"] {
+    <<primitive>>
+  }
+  class n8["Avatar"] {
+    <<primitive>>
+  }
+  class n9["Search field"] {
+    <<simple component>>
+  }
+  class n10["Search input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
 ```
 
 ### General description
@@ -225,22 +267,39 @@ The bottom of public pages: link columns, legal text and version.
 
 Built from: `logo-link`, `link-column`, `fine-print`
 
+Composition: The bottom of public pages: link columns, legal text and version. Footer is a simple component composed of 3 simple components: Logo link, Link column and Fine print. Logo link is itself composed of Logo. Link column is itself composed of Text link. Fine print is itself composed of Small text and Text link. Text link is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Footer<br/>simple component"]
-  n1["Logo link<br/>simple component"]
-  n2("Logo<br/>primitive")
-  n3["Link column<br/>simple component"]
-  n4("Text link<br/>primitive")
-  n5["Fine print<br/>simple component"]
-  n6("Small text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n4
+classDiagram
+  direction LR
+  class n0["Footer"] {
+    <<simple component>>
+  }
+  class n1["Logo link"] {
+    <<simple component>>
+  }
+  class n2["Logo"] {
+    <<primitive>>
+  }
+  class n3["Link column"] {
+    <<simple component>>
+  }
+  class n4["Text link"] {
+    <<primitive>>
+  }
+  class n5["Fine print"] {
+    <<simple component>>
+  }
+  class n6["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n4
 ```
 
 ### General description
@@ -318,31 +377,58 @@ The top of a page's content: breadcrumbs or back link, title, subtitle, meta inf
 
 Built from: `page-heading`, `breadcrumbs`, `create-button`
 
+Composition: The top of a page's content: breadcrumbs or back link, title, subtitle, meta info and page actions. Page head is a simple component composed of 3 simple components: Page heading, Breadcrumbs and Create button (floating on phones). Page heading is itself composed of Page title, Page subtitle, Small text and Badge. Breadcrumbs is itself composed of Text link and Chevron separator. Create button (floating on phones) is itself composed of Button and Floating action button (FAB). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 8 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Page head<br/>simple component"]
-  n1["Page heading<br/>simple component"]
-  n2("Page title<br/>primitive")
-  n3("Page subtitle<br/>primitive")
-  n4("Small text<br/>primitive")
-  n5("Badge<br/>primitive")
-  n6["Breadcrumbs<br/>simple component"]
-  n7("Text link<br/>primitive")
-  n8("Chevron separator<br/>primitive")
-  n9["Create button (floating on phones)<br/>simple component"]
-  n10("Button<br/>primitive")
-  n11("Floating action button (FAB)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n8
-  n0 --> n9
-  n9 --> n10
-  n9 --> n11
+classDiagram
+  direction LR
+  class n0["Page head"] {
+    <<simple component>>
+  }
+  class n1["Page heading"] {
+    <<simple component>>
+  }
+  class n2["Page title"] {
+    <<primitive>>
+  }
+  class n3["Page subtitle"] {
+    <<primitive>>
+  }
+  class n4["Small text"] {
+    <<primitive>>
+  }
+  class n5["Badge"] {
+    <<primitive>>
+  }
+  class n6["Breadcrumbs"] {
+    <<simple component>>
+  }
+  class n7["Text link"] {
+    <<primitive>>
+  }
+  class n8["Chevron separator"] {
+    <<primitive>>
+  }
+  class n9["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n10["Button"] {
+    <<primitive>>
+  }
+  class n11["Floating action button (FAB)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
+  n9 *-- "1" n11
 ```
 
 ### General description
@@ -427,19 +513,34 @@ A region under the page head that shows the result of the last action, announced
 
 Built from: `flash-message`
 
+Composition: A region under the page head that shows the result of the last action, announced politely. Messages region is a simple component composed of 1 simple component: Flash message. Flash message is itself composed of Alert. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Messages region<br/>simple component"]
-  n1["Flash message<br/>simple component"]
-  n2["Alert<br/>simple component"]
-  n3("Alert icon<br/>primitive")
-  n4("Alert title<br/>primitive")
-  n5("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
+classDiagram
+  direction LR
+  class n0["Messages region"] {
+    <<simple component>>
+  }
+  class n1["Flash message"] {
+    <<simple component>>
+  }
+  class n2["Alert"] {
+    <<simple component>>
+  }
+  class n3["Alert icon"] {
+    <<primitive>>
+  }
+  class n4["Alert title"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
 ```
 
 ### General description
@@ -521,27 +622,50 @@ Labelled groups of filters with a result count and Clear all: the content of the
 
 Built from: `choice-group`, `panel-header`, `search-field`
 
+Composition: Labelled groups of filters with a result count and Clear all: the content of the filter drawer. Filter panel is a simple component composed of 3 simple components: Choice group, Panel header and Search field. Choice group is itself composed of Radio, Checkbox and Label. Panel header is itself composed of Panel title and Button. Search field is itself composed of Search input. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Filter panel<br/>simple component"]
-  n1["Choice group<br/>simple component"]
-  n2("Radio<br/>primitive")
-  n3("Checkbox<br/>primitive")
-  n4("Label<br/>primitive")
-  n5["Panel header<br/>simple component"]
-  n6("Panel title<br/>primitive")
-  n7("Button<br/>primitive")
-  n8["Search field<br/>simple component"]
-  n9("Search input<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
-  n0 --> n8
-  n8 --> n9
+classDiagram
+  direction LR
+  class n0["Filter panel"] {
+    <<simple component>>
+  }
+  class n1["Choice group"] {
+    <<simple component>>
+  }
+  class n2["Radio"] {
+    <<primitive>>
+  }
+  class n3["Checkbox"] {
+    <<primitive>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Panel header"] {
+    <<simple component>>
+  }
+  class n6["Panel title"] {
+    <<primitive>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  class n8["Search field"] {
+    <<simple component>>
+  }
+  class n9["Search input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
 ```
 
 ### General description
@@ -681,29 +805,54 @@ What an error page says: the code, what happened in plain words, what to do, and
 
 Built from: `empty-state`, `logo-link`, `back-link`
 
+Composition: What an error page says: the code, what happened in plain words, what to do, and a way back. Error message is a simple component composed of 3 simple components: Empty state, Logo link and Back link. Empty state is itself composed of Illustration (empty, search, error), Empty-state title, Empty-state text and Button. Logo link is itself composed of Logo. Back link is itself composed of Text link and Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Error message<br/>simple component"]
-  n1["Empty state<br/>simple component"]
-  n2("Illustration (empty, search, error)<br/>primitive")
-  n3("Empty-state title<br/>primitive")
-  n4("Empty-state text<br/>primitive")
-  n5("Button<br/>primitive")
-  n6["Logo link<br/>simple component"]
-  n7("Logo<br/>primitive")
-  n8["Back link<br/>simple component"]
-  n9("Text link<br/>primitive")
-  n10("Icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n0 --> n6
-  n6 --> n7
-  n0 --> n8
-  n8 --> n9
-  n8 --> n10
+classDiagram
+  direction LR
+  class n0["Error message"] {
+    <<simple component>>
+  }
+  class n1["Empty state"] {
+    <<simple component>>
+  }
+  class n2["Illustration (empty, search, error)"] {
+    <<primitive>>
+  }
+  class n3["Empty-state title"] {
+    <<primitive>>
+  }
+  class n4["Empty-state text"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  class n6["Logo link"] {
+    <<simple component>>
+  }
+  class n7["Logo"] {
+    <<primitive>>
+  }
+  class n8["Back link"] {
+    <<simple component>>
+  }
+  class n9["Text link"] {
+    <<primitive>>
+  }
+  class n10["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
 ```
 
 ### General description

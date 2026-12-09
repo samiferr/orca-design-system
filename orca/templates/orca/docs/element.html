@@ -94,8 +94,10 @@
   </section>{% endif %}
   {% if composition %}<section class="orca-panel" aria-labelledby="comp-h">
     <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="comp-h">Composition</h2>
-      <p class="orca-panel-header__desc">{% if el.level == "template" %}The components {{ el.name }} is made of. Select one to see how it is built from primitives.{% else %}How {{ el.name }} is built, from left to right, down to {{ composition_primitives|length }} primitive{{ composition_primitives|length|pluralize }}. Select a part to open it.{% endif %}</p></div></div>
-    <div class="orca-panel__body"><div class="orca-scroll" tabindex="0" role="region" aria-label="Composition diagram of {{ el.name }}">{{ composition }}</div>
+      <p class="orca-panel-header__desc">A UML 2 class diagram. Each line with a filled diamond is a composition: the class at the diamond is made of the class at the other end, <code class="orca-code">1</code> of each. Select a class to open it.</p></div></div>
+    <div class="orca-panel__body orca-vstack orca-vstack--tight">
+      <p class="orca-p">{{ composition_text }}</p>
+      <div class="orca-scroll" tabindex="0" role="region" aria-label="Composition diagram of {{ el.name }}">{{ composition }}</div>
       {% if composition_primitives %}<p class="orca-small orca-muted">All {{ composition_primitives|length }} primitives: {% for p in composition_primitives %}<a class="orca-link orca-link--plain" href="{% url 'orca:element' p.id %}">{{ p.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.</p>{% endif %}</div>
   </section>{% endif %}
   {% if uses or used_by %}<section class="orca-panel" aria-labelledby="uses-h">

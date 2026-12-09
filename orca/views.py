@@ -244,7 +244,7 @@ def element(request, element_id):
     level_url = reverse(LEVEL_URLS.get(el.level, "orca:index"))
     return render(request, "orca/docs/element.html", _ctx(
         el.id, el=el, examples=examples, related=related, uses=uses, used_by=used_by, title=el.name, needs=levels.needs(el),
-        composition=composition.svg(el.id), composition_primitives=composition.primitives(el.id) if el.level != "primitive" else [],
+        composition=composition.svg(el.id), composition_text=composition.explain(el.id), composition_primitives=composition.primitives(el.id) if el.level != "primitive" else [],
         level_title=registry.LEVEL_TITLES[el.level], level_url=level_url,
         kicker=f"{registry.LEVEL_TITLES[el.level]} · {category.title}",
         breadcrumbs=[(registry.LEVEL_TITLES[el.level], level_url), (category.title, f"{level_url}#cat-{category.key}")],

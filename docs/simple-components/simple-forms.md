@@ -10,25 +10,46 @@ One control with its label, optional marker, help and error, linked together. Fo
 
 Built from: `label`, `required-marker`, `help-text`, `error-text`, `text-input`, `select`, `textarea`, `color-input`
 
+Composition: One control with its label, optional marker, help and error, linked together. For text inputs and selects. Form field is a simple component composed of 8 primitives: Label, Required marker, Help text, Error text, Text input, Select (native), Textarea and Colour input. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Form field<br/>simple component"]
-  n1("Label<br/>primitive")
-  n2("Required marker<br/>primitive")
-  n3("Help text<br/>primitive")
-  n4("Error text<br/>primitive")
-  n5("Text input<br/>primitive")
-  n6("Select (native)<br/>primitive")
-  n7("Textarea<br/>primitive")
-  n8("Colour input<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
-  n0 --> n5
-  n0 --> n6
-  n0 --> n7
-  n0 --> n8
+classDiagram
+  direction LR
+  class n0["Form field"] {
+    <<simple component>>
+  }
+  class n1["Label"] {
+    <<primitive>>
+  }
+  class n2["Required marker"] {
+    <<primitive>>
+  }
+  class n3["Help text"] {
+    <<primitive>>
+  }
+  class n4["Error text"] {
+    <<primitive>>
+  }
+  class n5["Text input"] {
+    <<primitive>>
+  }
+  class n6["Select (native)"] {
+    <<primitive>>
+  }
+  class n7["Textarea"] {
+    <<primitive>>
+  }
+  class n8["Colour input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n0 *-- "1" n8
 ```
 
 ### General description
@@ -173,17 +194,30 @@ One checkbox or switch with its label, description and error.
 
 Built from: `checkbox`, `switch`, `help-text`, `error-text`
 
+Composition: One checkbox or switch with its label, description and error. Toggle field is a simple component composed of 4 primitives: Checkbox, Switch, Help text and Error text. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Toggle field<br/>simple component"]
-  n1("Checkbox<br/>primitive")
-  n2("Switch<br/>primitive")
-  n3("Help text<br/>primitive")
-  n4("Error text<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
+classDiagram
+  direction LR
+  class n0["Toggle field"] {
+    <<simple component>>
+  }
+  class n1["Checkbox"] {
+    <<primitive>>
+  }
+  class n2["Switch"] {
+    <<primitive>>
+  }
+  class n3["Help text"] {
+    <<primitive>>
+  }
+  class n4["Error text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -285,15 +319,26 @@ Radios (one answer) or checkboxes (several answers) in a fieldset with a legend,
 
 Built from: `radio`, `checkbox`, `label`
 
+Composition: Radios (one answer) or checkboxes (several answers) in a fieldset with a legend, hint and error. Choice group is a simple component composed of 3 primitives: Radio, Checkbox and Label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Choice group<br/>simple component"]
-  n1("Radio<br/>primitive")
-  n2("Checkbox<br/>primitive")
-  n3("Label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Choice group"] {
+    <<simple component>>
+  }
+  class n1["Radio"] {
+    <<primitive>>
+  }
+  class n2["Checkbox"] {
+    <<primitive>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -397,11 +442,18 @@ A labelled search input with magnifier, clear button and a live result count.
 
 Built from: `search-input`
 
+Composition: A labelled search input with magnifier, clear button and a live result count. Search field is a simple component composed of 1 primitive: Search input. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Search field<br/>simple component"]
-  n1("Search input<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Search field"] {
+    <<simple component>>
+  }
+  class n1["Search input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -488,15 +540,26 @@ A search form: optional scope select, search field and a Search button.
 
 Built from: `search-input`, `select`, `button`
 
+Composition: A search form: optional scope select, search field and a Search button. Search bar is a simple component composed of 3 primitives: Search input, Select (native) and Button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Search bar<br/>simple component"]
-  n1("Search input<br/>primitive")
-  n2("Select (native)<br/>primitive")
-  n3("Button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Search bar"] {
+    <<simple component>>
+  }
+  class n1["Search input"] {
+    <<primitive>>
+  }
+  class n2["Select (native)"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -567,15 +630,26 @@ The row above a table: search, filters and view options on the left, actions on 
 
 Built from: `search-input`, `button`, `count-badge`
 
+Composition: The row above a table: search, filters and view options on the left, actions on the right, and a bulk-action bar when rows are selected. Table toolbar is a simple component composed of 3 primitives: Search input, Button and Count badge. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Table toolbar<br/>simple component"]
-  n1("Search input<br/>primitive")
-  n2("Button<br/>primitive")
-  n3("Count badge<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Table toolbar"] {
+    <<simple component>>
+  }
+  class n1["Search input"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -662,15 +736,26 @@ An input joined to addons (unit, prefix) or a button that acts on it.
 
 Built from: `input-addon`, `text-input`, `button`
 
+Composition: An input joined to addons (unit, prefix) or a button that acts on it. Input group is a simple component composed of 3 primitives: Input addon (prefix, suffix), Text input and Button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Input group<br/>simple component"]
-  n1("Input addon (prefix, suffix)<br/>primitive")
-  n2("Text input<br/>primitive")
-  n3("Button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Input group"] {
+    <<simple component>>
+  }
+  class n1["Input addon (prefix, suffix)"] {
+    <<primitive>>
+  }
+  class n2["Text input"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -743,11 +828,18 @@ A free-text input with browser suggestions from a datalist.
 
 Built from: `text-input`
 
+Composition: A free-text input with browser suggestions from a datalist. Auto-suggest input is a simple component composed of 1 primitive: Text input. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Auto-suggest input<br/>simple component"]
-  n1("Text input<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Auto-suggest input"] {
+    <<simple component>>
+  }
+  class n1["Text input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -816,13 +908,22 @@ One to five stars as a radio group, with the chosen value in words.
 
 Built from: `radio`, `icon`
 
+Composition: One to five stars as a radio group, with the chosen value in words. Rating input is a simple component composed of 2 primitives: Radio and Icon. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Rating input<br/>simple component"]
-  n1("Radio<br/>primitive")
-  n2("Icon<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Rating input"] {
+    <<simple component>>
+  }
+  class n1["Radio"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -897,13 +998,22 @@ Day, month and year as three labelled numeric fields.
 
 Built from: `text-input`, `label`
 
+Composition: Day, month and year as three labelled numeric fields. Split date input is a simple component composed of 2 primitives: Text input and Label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Split date input<br/>simple component"]
-  n1("Text input<br/>primitive")
-  n2("Label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Split date input"] {
+    <<simple component>>
+  }
+  class n1["Text input"] {
+    <<primitive>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -981,13 +1091,22 @@ A labelled drop zone around a native file input that lists chosen files.
 
 Built from: `file-input`, `help-text`
 
+Composition: A labelled drop zone around a native file input that lists chosen files. File input field is a simple component composed of 2 primitives: File input and Help text. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["File input field<br/>simple component"]
-  n1("File input<br/>primitive")
-  n2("Help text<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["File input field"] {
+    <<simple component>>
+  }
+  class n1["File input"] {
+    <<primitive>>
+  }
+  class n2["Help text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1083,15 +1202,26 @@ A message at the top of a form for errors that belong to no single field.
 
 Built from: `error-list`, `callout`
 
+Composition: A message at the top of a form for errors that belong to no single field. Form alert is a simple component composed of 2 parts: Error list and Callout (info, success, warning, danger). Callout (info, success, warning, danger) is itself composed of Status icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Form alert<br/>simple component"]
-  n1("Error list<br/>primitive")
-  n2["Callout (info, success, warning, danger)<br/>simple component"]
-  n3("Status icon<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
+classDiagram
+  direction LR
+  class n0["Form alert"] {
+    <<simple component>>
+  }
+  class n1["Error list"] {
+    <<primitive>>
+  }
+  class n2["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n3["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
 ```
 
 ### General description
@@ -1175,11 +1305,18 @@ The row of buttons that ends a form: the primary action first, then the alternat
 
 Built from: `button`
 
+Composition: The row of buttons that ends a form: the primary action first, then the alternatives. Form actions is a simple component composed of 1 primitive: Button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Form actions<br/>simple component"]
-  n1("Button<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Form actions"] {
+    <<simple component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -1257,11 +1394,18 @@ A checkbox per table row and a select-all checkbox in the header.
 
 Built from: `checkbox`
 
+Composition: A checkbox per table row and a select-all checkbox in the header. Row selection is a simple component composed of 1 primitive: Checkbox. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Row selection<br/>simple component"]
-  n1("Checkbox<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Row selection"] {
+    <<simple component>>
+  }
+  class n1["Checkbox"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -1344,13 +1488,22 @@ A row of toggle icon buttons for bold, italic, lists and links above a text area
 
 Built from: `icon-button`, `divider`
 
+Composition: A row of toggle icon buttons for bold, italic, lists and links above a text area. Formatting toolbar is a simple component composed of 2 primitives: Icon button and Divider. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Formatting toolbar<br/>simple component"]
-  n1("Icon button<br/>primitive")
-  n2("Divider<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Formatting toolbar"] {
+    <<simple component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Divider"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1420,13 +1573,22 @@ Active filters as removable tags, with Clear all and the result count.
 
 Built from: `tag`, `link-action`
 
+Composition: Active filters as removable tags, with Clear all and the result count. Applied filters is a simple component composed of 2 primitives: Tag and Link (tertiary action). It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Applied filters<br/>simple component"]
-  n1("Tag<br/>primitive")
-  n2("Link (tertiary action)<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Applied filters"] {
+    <<simple component>>
+  }
+  class n1["Tag"] {
+    <<primitive>>
+  }
+  class n2["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1495,33 +1657,62 @@ A titled group of related fields with a short explanation beside them.
 
 Built from: `form-field`, `section-heading`
 
+Composition: A titled group of related fields with a short explanation beside them. Form section is a simple component composed of 2 simple components: Form field and Section heading. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. Section heading is itself composed of Section title and Paragraph. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 10 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Form section<br/>simple component"]
-  n1["Form field<br/>simple component"]
-  n2("Label<br/>primitive")
-  n3("Required marker<br/>primitive")
-  n4("Help text<br/>primitive")
-  n5("Error text<br/>primitive")
-  n6("Text input<br/>primitive")
-  n7("Select (native)<br/>primitive")
-  n8("Textarea<br/>primitive")
-  n9("Colour input<br/>primitive")
-  n10["Section heading<br/>simple component"]
-  n11("Section title<br/>primitive")
-  n12("Paragraph<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n1 --> n6
-  n1 --> n7
-  n1 --> n8
-  n1 --> n9
-  n0 --> n10
-  n10 --> n11
-  n10 --> n12
+classDiagram
+  direction LR
+  class n0["Form section"] {
+    <<simple component>>
+  }
+  class n1["Form field"] {
+    <<simple component>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  class n3["Required marker"] {
+    <<primitive>>
+  }
+  class n4["Help text"] {
+    <<primitive>>
+  }
+  class n5["Error text"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Select (native)"] {
+    <<primitive>>
+  }
+  class n8["Textarea"] {
+    <<primitive>>
+  }
+  class n9["Colour input"] {
+    <<primitive>>
+  }
+  class n10["Section heading"] {
+    <<simple component>>
+  }
+  class n11["Section title"] {
+    <<primitive>>
+  }
+  class n12["Paragraph"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n1 *-- "1" n8
+  n1 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
 ```
 
 ### General description
@@ -1599,31 +1790,58 @@ Fields in one column (the default), or two columns for short, closely related fi
 
 Built from: `form-field`, `form-actions`
 
+Composition: Fields in one column (the default), or two columns for short, closely related fields. Form stack is a simple component composed of 2 simple components: Form field and Form actions. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. Form actions is itself composed of Button. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 9 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Form stack<br/>simple component"]
-  n1["Form field<br/>simple component"]
-  n2("Label<br/>primitive")
-  n3("Required marker<br/>primitive")
-  n4("Help text<br/>primitive")
-  n5("Error text<br/>primitive")
-  n6("Text input<br/>primitive")
-  n7("Select (native)<br/>primitive")
-  n8("Textarea<br/>primitive")
-  n9("Colour input<br/>primitive")
-  n10["Form actions<br/>simple component"]
-  n11("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n1 --> n6
-  n1 --> n7
-  n1 --> n8
-  n1 --> n9
-  n0 --> n10
-  n10 --> n11
+classDiagram
+  direction LR
+  class n0["Form stack"] {
+    <<simple component>>
+  }
+  class n1["Form field"] {
+    <<simple component>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  class n3["Required marker"] {
+    <<primitive>>
+  }
+  class n4["Help text"] {
+    <<primitive>>
+  }
+  class n5["Error text"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Select (native)"] {
+    <<primitive>>
+  }
+  class n8["Textarea"] {
+    <<primitive>>
+  }
+  class n9["Colour input"] {
+    <<primitive>>
+  }
+  class n10["Form actions"] {
+    <<simple component>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n1 *-- "1" n8
+  n1 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
 ```
 
 ### General description
@@ -1706,51 +1924,96 @@ The sign-in form: logo, title, email, password, remember me, sign-in button and 
 
 Built from: `logo-link`, `form-field`, `toggle-field`, `form-actions`, `form-alert`
 
+Composition: The sign-in form: logo, title, email, password, remember me, sign-in button and recovery link. Login card is a simple component composed of 5 simple components: Logo link, Form field, Toggle field, Form actions and Form alert. Logo link is itself composed of Logo. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. Toggle field is itself composed of Checkbox, Switch, Help text and Error text. Form actions and Form alert add their own parts, shown in the diagram. Help text and Error text are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 14 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Login card<br/>simple component"]
-  n1["Logo link<br/>simple component"]
-  n2("Logo<br/>primitive")
-  n3["Form field<br/>simple component"]
-  n4("Label<br/>primitive")
-  n5("Required marker<br/>primitive")
-  n6("Help text<br/>primitive")
-  n7("Error text<br/>primitive")
-  n8("Text input<br/>primitive")
-  n9("Select (native)<br/>primitive")
-  n10("Textarea<br/>primitive")
-  n11("Colour input<br/>primitive")
-  n12["Toggle field<br/>simple component"]
-  n13("Checkbox<br/>primitive")
-  n14("Switch<br/>primitive")
-  n15["Form actions<br/>simple component"]
-  n16("Button<br/>primitive")
-  n17["Form alert<br/>simple component"]
-  n18("Error list<br/>primitive")
-  n19["Callout (info, success, warning, danger)<br/>simple component"]
-  n20("Status icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
-  n3 --> n6
-  n3 --> n7
-  n3 --> n8
-  n3 --> n9
-  n3 --> n10
-  n3 --> n11
-  n0 --> n12
-  n12 --> n13
-  n12 --> n14
-  n12 --> n6
-  n12 --> n7
-  n0 --> n15
-  n15 --> n16
-  n0 --> n17
-  n17 --> n18
-  n17 --> n19
-  n19 --> n20
+classDiagram
+  direction LR
+  class n0["Login card"] {
+    <<simple component>>
+  }
+  class n1["Logo link"] {
+    <<simple component>>
+  }
+  class n2["Logo"] {
+    <<primitive>>
+  }
+  class n3["Form field"] {
+    <<simple component>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Required marker"] {
+    <<primitive>>
+  }
+  class n6["Help text"] {
+    <<primitive>>
+  }
+  class n7["Error text"] {
+    <<primitive>>
+  }
+  class n8["Text input"] {
+    <<primitive>>
+  }
+  class n9["Select (native)"] {
+    <<primitive>>
+  }
+  class n10["Textarea"] {
+    <<primitive>>
+  }
+  class n11["Colour input"] {
+    <<primitive>>
+  }
+  class n12["Toggle field"] {
+    <<simple component>>
+  }
+  class n13["Checkbox"] {
+    <<primitive>>
+  }
+  class n14["Switch"] {
+    <<primitive>>
+  }
+  class n15["Form actions"] {
+    <<simple component>>
+  }
+  class n16["Button"] {
+    <<primitive>>
+  }
+  class n17["Form alert"] {
+    <<simple component>>
+  }
+  class n18["Error list"] {
+    <<primitive>>
+  }
+  class n19["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n20["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n3 *-- "1" n6
+  n3 *-- "1" n7
+  n3 *-- "1" n8
+  n3 *-- "1" n9
+  n3 *-- "1" n10
+  n3 *-- "1" n11
+  n0 *-- "1" n12
+  n12 *-- "1" n13
+  n12 *-- "1" n14
+  n12 *-- "1" n6
+  n12 *-- "1" n7
+  n0 *-- "1" n15
+  n15 *-- "1" n16
+  n0 *-- "1" n17
+  n17 *-- "1" n18
+  n17 *-- "1" n19
+  n19 *-- "1" n20
 ```
 
 ### General description

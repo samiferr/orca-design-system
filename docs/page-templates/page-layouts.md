@@ -10,11 +10,18 @@ The root every ORCA page extends: the html element (language, theme, density), t
 
 Built from: `page-landmarks`
 
+Composition: The root every ORCA page extends: the html element (language, theme, density), the head with styles and theme setup, the skip link, and slots for body, modal and scripts. Base layout is a page template composed of 1 component: Page landmarks. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Base layout<br/>page template"}}
-  n1[["Page landmarks<br/>complex component"]]
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Base layout"] {
+    <<page template>>
+  }
+  class n1["Page landmarks"] {
+    <<complex component>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -113,17 +120,30 @@ The application frame: top bar with brand, sidebar that collapses to a rail (a d
 
 Built from: `top-bar`, `sidebar`, `page-head`, `messages-region`
 
+Composition: The application frame: top bar with brand, sidebar that collapses to a rail (a drawer on phones), and a main column with breadcrumbs, title, subtitle, actions, messages and content. App shell is a page template composed of 4 components: Top bar, Sidebar, Page head and Messages region. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"App shell<br/>page template"}}
-  n1["Top bar<br/>simple component"]
-  n2[["Sidebar<br/>complex component"]]
-  n3["Page head<br/>simple component"]
-  n4["Messages region<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
+classDiagram
+  direction LR
+  class n0["App shell"] {
+    <<page template>>
+  }
+  class n1["Top bar"] {
+    <<simple component>>
+  }
+  class n2["Sidebar"] {
+    <<complex component>>
+  }
+  class n3["Page head"] {
+    <<simple component>>
+  }
+  class n4["Messages region"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -262,11 +282,18 @@ A centred card for sign-in, password reset and other pages shown before sign-in.
 
 Built from: `login-card`
 
+Composition: A centred card for sign-in, password reset and other pages shown before sign-in. Auth layout is a page template composed of 1 component: Login card. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Auth layout<br/>page template"}}
-  n1["Login card<br/>simple component"]
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Auth layout"] {
+    <<page template>>
+  }
+  class n1["Login card"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -364,11 +391,18 @@ The frame of every transactional email: brand bar, title, paragraphs, one action
 
 Built from: `email-frame`
 
+Composition: The frame of every transactional email: brand bar, title, paragraphs, one action with its link printed, and footer, with inline colours. Email layout is a page template composed of 1 component: Email frame. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Email layout<br/>page template"}}
-  n1[["Email frame<br/>complex component"]]
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Email layout"] {
+    <<page template>>
+  }
+  class n1["Email frame"] {
+    <<complex component>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -464,11 +498,18 @@ def send_offline_alert(video, recipients):
 
 Built from: `error-message`
 
+Composition: 403, 404 and 500 pages: logo, illustration, error code, a plain explanation and a next step. Error layouts is a page template composed of 1 component: Error message. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Error layouts<br/>page template"}}
-  n1["Error message<br/>simple component"]
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Error layouts"] {
+    <<page template>>
+  }
+  class n1["Error message"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -530,15 +571,26 @@ The page after sign-in: a greeting, a stat grid, a main column for what changed 
 
 Built from: `app-shell`, `kpi-grid`, `activity-feed`
 
+Composition: The page after sign-in: a greeting, a stat grid, a main column for what changed and an aside of shortcuts. Homepage template is a page template composed of 3 components: App shell, KPI grid and Activity feed. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Homepage template<br/>page template"}}
-  n1{{"App shell<br/>page template"}}
-  n2["KPI grid<br/>simple component"]
-  n3["Activity feed<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Homepage template"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["KPI grid"] {
+    <<simple component>>
+  }
+  class n3["Activity feed"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -649,15 +701,26 @@ A centred column of posts, with skeleton posts while more load and an empty stat
 
 Built from: `photo-post`, `loading-placeholder`, `no-results`
 
+Composition: A centred column of posts, with skeleton posts while more load and an empty state when there are none. Feed skeleton is a page template composed of 3 components: Photo post, Loading placeholder and No results. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Feed skeleton<br/>page template"}}
-  n1["Photo post<br/>simple component"]
-  n2["Loading placeholder<br/>simple component"]
-  n3["No results<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Feed skeleton"] {
+    <<page template>>
+  }
+  class n1["Photo post"] {
+    <<simple component>>
+  }
+  class n2["Loading placeholder"] {
+    <<simple component>>
+  }
+  class n3["No results"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -754,11 +817,18 @@ A grid of people cards: avatar, name, role and a contact action.
 
 Built from: `card-grid-layout`
 
+Composition: A grid of people cards: avatar, name, role and a contact action. Person-block grid is a page template composed of 1 component: Card grid. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Person-block grid<br/>page template"}}
-  n1["Card grid<br/>simple component"]
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Person-block grid"] {
+    <<page template>>
+  }
+  class n1["Card grid"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -855,17 +925,30 @@ The public site frame: site header with navigation and actions, full-width secti
 
 Built from: `site-header`, `marketing-hero`, `feature-grid`, `footer`
 
+Composition: The public site frame: site header with navigation and actions, full-width sections, and a footer with link columns. Marketing page layout is a page template composed of 4 components: Header, Marketing hero, Feature grid and Footer. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Marketing page layout<br/>page template"}}
-  n1["Header<br/>simple component"]
-  n2["Marketing hero<br/>simple component"]
-  n3["Feature grid<br/>simple component"]
-  n4["Footer<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
+classDiagram
+  direction LR
+  class n0["Marketing page layout"] {
+    <<page template>>
+  }
+  class n1["Header"] {
+    <<simple component>>
+  }
+  class n2["Marketing hero"] {
+    <<simple component>>
+  }
+  class n3["Feature grid"] {
+    <<simple component>>
+  }
+  class n4["Footer"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -987,15 +1070,26 @@ A long-form reading page: breadcrumbs, title, introduction, version and last upd
 
 Built from: `docs-page-header`, `table-of-contents`, `top-bar`
 
+Composition: A long-form reading page: breadcrumbs, title, introduction, version and last update, sections in a measured reading column, and an "On this page" column on the right. Blog page layout is a page template composed of 3 components: Docs page header, Table of contents and Top bar. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Blog page layout<br/>page template"}}
-  n1["Docs page header<br/>simple component"]
-  n2["Table of contents<br/>simple component"]
-  n3["Top bar<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Blog page layout"] {
+    <<page template>>
+  }
+  class n1["Docs page header"] {
+    <<simple component>>
+  }
+  class n2["Table of contents"] {
+    <<simple component>>
+  }
+  class n3["Top bar"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -1110,15 +1204,26 @@ The Blog page with a documentation sidebar: a filter and a page tree on the left
 
 Built from: `docs-sidebar`, `docs-page-header`, `top-bar`
 
+Composition: The Blog page with a documentation sidebar: a filter and a page tree on the left, the reading column and "On this page" on the right. Docs page layout is a page template composed of 3 components: Docs sidebar tree, Docs page header and Top bar. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Docs page layout<br/>page template"}}
-  n1[["Docs sidebar tree<br/>complex component"]]
-  n2["Docs page header<br/>simple component"]
-  n3["Top bar<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Docs page layout"] {
+    <<page template>>
+  }
+  class n1["Docs sidebar tree"] {
+    <<complex component>>
+  }
+  class n2["Docs page header"] {
+    <<simple component>>
+  }
+  class n3["Top bar"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description

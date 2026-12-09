@@ -10,15 +10,26 @@ One slide at a time with previous and next buttons, dots and a count.
 
 Built from: `carousel-dot`, `icon-button`, `media-frame`
 
+Composition: One slide at a time with previous and next buttons, dots and a count. Carousel is a complex component composed of 3 primitives: Carousel dot, Icon button and Aspect-ratio frame. It is complex rather than simple because it needs orca.js (data-orca-carousel and 3 more).
+
 ```mermaid
-graph LR
-  n0[["Carousel<br/>complex component"]]
-  n1("Carousel dot<br/>primitive")
-  n2("Icon button<br/>primitive")
-  n3("Aspect-ratio frame<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Carousel"] {
+    <<complex component>>
+  }
+  class n1["Carousel dot"] {
+    <<primitive>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Aspect-ratio frame"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -111,17 +122,30 @@ A recorded clip with the native player, a timeline of event marks and an event l
 
 Built from: `video-player`
 
+Composition: A recorded clip with the native player, a timeline of event marks and an event list that jumps to each moment. Recording player is a complex component composed of 1 simple component: Video player. Video player is itself composed of Video frame, Recording frame and Time label. It is complex rather than simple because it needs orca.js (data-orca-seek). Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Recording player<br/>complex component"]]
-  n1["Video player<br/>simple component"]
-  n2("Video frame<br/>primitive")
-  n3("Recording frame<br/>primitive")
-  n4("Time label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
+classDiagram
+  direction LR
+  class n0["Recording player"] {
+    <<complex component>>
+  }
+  class n1["Video player"] {
+    <<simple component>>
+  }
+  class n2["Video frame"] {
+    <<primitive>>
+  }
+  class n3["Recording frame"] {
+    <<primitive>>
+  }
+  class n4["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
 ```
 
 ### General description
@@ -193,19 +217,34 @@ A large main image with a row of thumbnails and a count; clicking a thumbnail sw
 
 Built from: `captioned-media`, `thumbnail-strip`
 
+Composition: A large main image with a row of thumbnails and a count; clicking a thumbnail swaps the image. Image gallery is a complex component composed of 2 simple components: Captioned media and Thumbnail strip. Captioned media is itself composed of Aspect-ratio frame and Snapshot image. Thumbnail strip is itself composed of Thumbnail image. It is complex rather than simple because it needs orca.js (data-orca-gallery and 4 more). Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Image gallery<br/>complex component"]]
-  n1["Captioned media<br/>simple component"]
-  n2("Aspect-ratio frame<br/>primitive")
-  n3("Snapshot image<br/>primitive")
-  n4["Thumbnail strip<br/>simple component"]
-  n5("Thumbnail image<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
+classDiagram
+  direction LR
+  class n0["Image gallery"] {
+    <<complex component>>
+  }
+  class n1["Captioned media"] {
+    <<simple component>>
+  }
+  class n2["Aspect-ratio frame"] {
+    <<primitive>>
+  }
+  class n3["Snapshot image"] {
+    <<primitive>>
+  }
+  class n4["Thumbnail strip"] {
+    <<simple component>>
+  }
+  class n5["Thumbnail image"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
 ```
 
 ### General description

@@ -10,19 +10,34 @@ A ListView page: title and Add button, optional filter panel, list header with c
 
 Built from: `app-shell`, `list-header`, `data-table`, `filter-drawer`, `no-results`
 
+Composition: A ListView page: title and Add button, optional filter panel, list header with count and search, a table that becomes cards on phones, pagination and empty states. Generic list template is a page template composed of 5 components: App shell, List header, Data table, Filter drawer and No results. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Generic list template<br/>page template"}}
-  n1{{"App shell<br/>page template"}}
-  n2["List header<br/>simple component"]
-  n3[["Data table<br/>complex component"]]
-  n4[["Filter drawer<br/>complex component"]]
-  n5["No results<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
-  n0 --> n5
+classDiagram
+  direction LR
+  class n0["Generic list template"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["List header"] {
+    <<simple component>>
+  }
+  class n3["Data table"] {
+    <<complex component>>
+  }
+  class n4["Filter drawer"] {
+    <<complex component>>
+  }
+  class n5["No results"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description
@@ -243,13 +258,22 @@ A DetailView page: title, Edit and Delete actions, and the record's fields as a 
 
 Built from: `app-shell`, `detail-panel`
 
+Composition: A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list. Generic detail template is a page template composed of 2 components: App shell and Detail panel. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Generic detail template<br/>page template"}}
-  n1{{"App shell<br/>page template"}}
-  n2[["Detail panel<br/>complex component"]]
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Generic detail template"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Detail panel"] {
+    <<complex component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -415,17 +439,30 @@ A person's profile page: name and role as the title, avatar and contact details 
 
 Built from: `app-shell`, `key-value-list`, `tab-bar`, `timeline-item`
 
+Composition: A person's profile page: name and role as the title, avatar and contact details at the side, and tabs for their details and recent activity. Edit profile sits in the page actions. User profile template is a page template composed of 4 components: App shell, Key/value list, Tab bar and Timeline item. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"User profile template<br/>page template"}}
-  n1{{"App shell<br/>page template"}}
-  n2["Key/value list<br/>simple component"]
-  n3[["Tab bar<br/>complex component"]]
-  n4["Timeline item<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
+classDiagram
+  direction LR
+  class n0["User profile template"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Key/value list"] {
+    <<simple component>>
+  }
+  class n3["Tab bar"] {
+    <<complex component>>
+  }
+  class n4["Timeline item"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -566,13 +603,22 @@ A CreateView or UpdateView page: one column of ORCA fields with an error summary
 
 Built from: `app-shell`, `narrow-form`
 
+Composition: A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel. Generic form template is a page template composed of 2 components: App shell and Narrow form. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Generic form template<br/>page template"}}
-  n1{{"App shell<br/>page template"}}
-  n2["Narrow form<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Generic form template"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Narrow form"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -731,15 +777,26 @@ A DeleteView confirmation: what will be deleted, what is kept, a danger button a
 
 Built from: `app-shell`, `confirm-action-panel`, `delete-blocked-notice`
 
+Composition: A DeleteView confirmation: what will be deleted, what is kept, a danger button and Cancel; or, if other records still use it, why it cannot be deleted yet. Generic confirm (delete) template is a page template composed of 3 components: App shell, Confirm action panel and Delete-blocked notice. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Generic confirm (delete) template<br/>page template"}}
-  n1{{"App shell<br/>page template"}}
-  n2[["Confirm action panel<br/>complex component"]]
-  n3["Delete-blocked notice<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Generic confirm (delete) template"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Confirm action panel"] {
+    <<complex component>>
+  }
+  class n3["Delete-blocked notice"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -898,13 +955,22 @@ A confirmation page for a consequential action other than delete: archive, send,
 
 Built from: `app-shell`, `confirm-action-panel`
 
+Composition: A confirmation page for a consequential action other than delete: archive, send, disable, run. Generic confirm-action template is a page template composed of 2 components: App shell and Confirm action panel. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Generic confirm-action template<br/>page template"}}
-  n1{{"App shell<br/>page template"}}
-  n2[["Confirm action panel<br/>complex component"]]
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Generic confirm-action template"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Confirm action panel"] {
+    <<complex component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1012,11 +1078,18 @@ The frame shared by a parent record's pages: title and actions, optional summary
 
 Built from: `parent-child-tabs`
 
+Composition: The frame shared by a parent record's pages: title and actions, optional summary stats, and tabs for the overview and each child list. Parent base template is a page template composed of 1 component: Parent record with child tabs. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Parent base template<br/>page template"}}
-  n1["Parent record with child tabs<br/>simple component"]
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Parent base template"] {
+    <<page template>>
+  }
+  class n1["Parent record with child tabs"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -1150,13 +1223,22 @@ The parent's Overview tab: its fields as a key–value list, with room for more 
 
 Built from: `parent-base`, `detail-panel`
 
+Composition: The parent's Overview tab: its fields as a key–value list, with room for more overview panels. Parent detail template is a page template composed of 2 components: Parent base template and Detail panel. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Parent detail template<br/>page template"}}
-  n1{{"Parent base template<br/>page template"}}
-  n2[["Detail panel<br/>complex component"]]
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Parent detail template"] {
+    <<page template>>
+  }
+  class n1["Parent base template"] {
+    <<page template>>
+  }
+  class n2["Detail panel"] {
+    <<complex component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1281,13 +1363,22 @@ A child list inside a parent tab: header with count and 'Add … to parent', the
 
 Built from: `parent-base`, `child-list-tab`
 
+Composition: A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent. Parent-child list template is a page template composed of 2 components: Parent base template and Child list tab. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Parent-child list template<br/>page template"}}
-  n1{{"Parent base template<br/>page template"}}
-  n2[["Child list tab<br/>complex component"]]
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Parent-child list template"] {
+    <<page template>>
+  }
+  class n1["Parent base template"] {
+    <<page template>>
+  }
+  class n2["Child list tab"] {
+    <<complex component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1414,15 +1505,26 @@ One child record inside its parent's tab: a back link to the list, Edit and Dele
 
 Built from: `parent-base`, `top-actions-header`, `detail-panel`
 
+Composition: One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields. Parent-child detail template is a page template composed of 3 components: Parent base template, Top actions header and Detail panel. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Parent-child detail template<br/>page template"}}
-  n1{{"Parent base template<br/>page template"}}
-  n2[["Top actions header<br/>complex component"]]
-  n3[["Detail panel<br/>complex component"]]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Parent-child detail template"] {
+    <<page template>>
+  }
+  class n1["Parent base template"] {
+    <<page template>>
+  }
+  class n2["Top actions header"] {
+    <<complex component>>
+  }
+  class n3["Detail panel"] {
+    <<complex component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -1548,13 +1650,22 @@ Create or edit a child inside its parent's tab, with a heading that names the pa
 
 Built from: `parent-base`, `form-stack`
 
+Composition: Create or edit a child inside its parent's tab, with a heading that names the parent. Parent-child form template is a page template composed of 2 components: Parent base template and Form stack. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Parent-child form template<br/>page template"}}
-  n1{{"Parent base template<br/>page template"}}
-  n2["Form stack<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Parent-child form template"] {
+    <<page template>>
+  }
+  class n1["Parent base template"] {
+    <<page template>>
+  }
+  class n2["Form stack"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1680,15 +1791,26 @@ Confirm removing a child from its parent, or explain what blocks it.
 
 Built from: `parent-base`, `confirm-action-panel`, `delete-blocked-notice`
 
+Composition: Confirm removing a child from its parent, or explain what blocks it. Parent-child confirm template is a page template composed of 3 components: Parent base template, Confirm action panel and Delete-blocked notice. Select a component to open its own composition.
+
 ```mermaid
-graph LR
-  n0{{"Parent-child confirm template<br/>page template"}}
-  n1{{"Parent base template<br/>page template"}}
-  n2[["Confirm action panel<br/>complex component"]]
-  n3["Delete-blocked notice<br/>simple component"]
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Parent-child confirm template"] {
+    <<page template>>
+  }
+  class n1["Parent base template"] {
+    <<page template>>
+  }
+  class n2["Confirm action panel"] {
+    <<complex component>>
+  }
+  class n3["Delete-blocked notice"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description

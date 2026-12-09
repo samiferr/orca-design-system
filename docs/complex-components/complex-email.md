@@ -10,24 +10,43 @@ A table-based email layout with inline styles in the brand's colours, one action
 
 Built from: `logo-link`, `call-to-action`, `fine-print`
 
+Composition: A table-based email layout with inline styles in the brand's colours, one action and a copyable link. Email frame is a complex component composed of 3 simple components: Logo link, Call to action and Fine print. Logo link is itself composed of Logo. Call to action is itself composed of Button and Text link. Fine print is itself composed of Small text and Text link. Text link is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the orca_email_colors and orca_email_preview template tags to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Email frame<br/>complex component"]]
-  n1["Logo link<br/>simple component"]
-  n2("Logo<br/>primitive")
-  n3["Call to action<br/>simple component"]
-  n4("Button<br/>primitive")
-  n5("Text link<br/>primitive")
-  n6["Fine print<br/>simple component"]
-  n7("Small text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n5
+classDiagram
+  direction LR
+  class n0["Email frame"] {
+    <<complex component>>
+  }
+  class n1["Logo link"] {
+    <<simple component>>
+  }
+  class n2["Logo"] {
+    <<primitive>>
+  }
+  class n3["Call to action"] {
+    <<simple component>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Text link"] {
+    <<primitive>>
+  }
+  class n6["Fine print"] {
+    <<simple component>>
+  }
+  class n7["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n5
 ```
 
 ### General description

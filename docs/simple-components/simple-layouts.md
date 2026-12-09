@@ -10,17 +10,30 @@ Sections stacked with one spacing step between them, in tight and loose variants
 
 Built from: `panel`
 
+Composition: Sections stacked with one spacing step between them, in tight and loose variants. Vertical stack is a simple component composed of 1 simple component: Panel. Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Vertical stack<br/>simple component"]
-  n1["Panel<br/>simple component"]
-  n2["Panel header<br/>simple component"]
-  n3("Panel title<br/>primitive")
-  n4("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
+classDiagram
+  direction LR
+  class n0["Vertical stack"] {
+    <<simple component>>
+  }
+  class n1["Panel"] {
+    <<simple component>>
+  }
+  class n2["Panel header"] {
+    <<simple component>>
+  }
+  class n3["Panel title"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
 ```
 
 ### General description
@@ -84,19 +97,34 @@ Stat cards in equal columns that wrap, each at least 12rem wide.
 
 Built from: `kpi-grid`
 
+Composition: Stat cards in equal columns that wrap, each at least 12rem wide. Stat grid is a simple component composed of 1 simple component: KPI grid. KPI grid is itself composed of Stat card. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Stat grid<br/>simple component"]
-  n1["KPI grid<br/>simple component"]
-  n2["Stat card<br/>simple component"]
-  n3("Stat label<br/>primitive")
-  n4("Delta (up, down, flat)<br/>primitive")
-  n5("Icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
+classDiagram
+  direction LR
+  class n0["Stat grid"] {
+    <<simple component>>
+  }
+  class n1["KPI grid"] {
+    <<simple component>>
+  }
+  class n2["Stat card"] {
+    <<simple component>>
+  }
+  class n3["Stat label"] {
+    <<primitive>>
+  }
+  class n4["Delta (up, down, flat)"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
 ```
 
 ### General description
@@ -179,25 +207,46 @@ Cards in as many equal columns as fit, at least 15rem wide.
 
 Built from: `card-grid`
 
+Composition: Cards in as many equal columns as fit, at least 15rem wide. Card grid is a simple component composed of 1 simple component: Card grid. Card grid is itself composed of Linked card and Person block. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Card grid<br/>simple component"]
-  n1["Card grid<br/>simple component"]
-  n2["Linked card<br/>simple component"]
-  n3["Card<br/>simple component"]
-  n4("Card kicker<br/>primitive")
-  n5("Card title<br/>primitive")
-  n6("Card meta<br/>primitive")
-  n7["Person block<br/>simple component"]
-  n8("Avatar<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-  n3 --> n5
-  n3 --> n6
-  n1 --> n7
-  n7 --> n8
+classDiagram
+  direction LR
+  class n0["Card grid"] {
+    <<simple component>>
+  }
+  class n1["Card grid"] {
+    <<simple component>>
+  }
+  class n2["Linked card"] {
+    <<simple component>>
+  }
+  class n3["Card"] {
+    <<simple component>>
+  }
+  class n4["Card kicker"] {
+    <<primitive>>
+  }
+  class n5["Card title"] {
+    <<primitive>>
+  }
+  class n6["Card meta"] {
+    <<primitive>>
+  }
+  class n7["Person block"] {
+    <<simple component>>
+  }
+  class n8["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n3 *-- "1" n6
+  n1 *-- "1" n7
+  n7 *-- "1" n8
 ```
 
 ### General description
@@ -281,17 +330,30 @@ Two equal columns from 1036px, one column below.
 
 Built from: `panel`
 
+Composition: Two equal columns from 1036px, one column below. Two-column grid is a simple component composed of 1 simple component: Panel. Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Two-column grid<br/>simple component"]
-  n1["Panel<br/>simple component"]
-  n2["Panel header<br/>simple component"]
-  n3("Panel title<br/>primitive")
-  n4("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
+classDiagram
+  direction LR
+  class n0["Two-column grid"] {
+    <<simple component>>
+  }
+  class n1["Panel"] {
+    <<simple component>>
+  }
+  class n2["Panel header"] {
+    <<simple component>>
+  }
+  class n3["Panel title"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
 ```
 
 ### General description
@@ -355,17 +417,30 @@ A main column and a 20rem aside (at the end by default; start and wider variants
 
 Built from: `panel`
 
+Composition: A main column and a 20rem aside (at the end by default; start and wider variants) that drops below on narrow screens. Split (main + aside) is a simple component composed of 1 simple component: Panel. Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Split (main + aside)<br/>simple component"]
-  n1["Panel<br/>simple component"]
-  n2["Panel header<br/>simple component"]
-  n3("Panel title<br/>primitive")
-  n4("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
+classDiagram
+  direction LR
+  class n0["Split (main + aside)"] {
+    <<simple component>>
+  }
+  class n1["Panel"] {
+    <<simple component>>
+  }
+  class n2["Panel header"] {
+    <<simple component>>
+  }
+  class n3["Panel title"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
 ```
 
 ### General description
@@ -431,23 +506,42 @@ The live picture in two thirds, details and actions in one third; the picture st
 
 Built from: `captioned-media`, `panel`
 
+Composition: The live picture in two thirds, details and actions in one third; the picture stays in view as the details scroll. Media split is a simple component composed of 2 simple components: Captioned media and Panel. Captioned media is itself composed of Aspect-ratio frame and Snapshot image. Panel is itself composed of Panel header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Media split<br/>simple component"]
-  n1["Captioned media<br/>simple component"]
-  n2("Aspect-ratio frame<br/>primitive")
-  n3("Snapshot image<br/>primitive")
-  n4["Panel<br/>simple component"]
-  n5["Panel header<br/>simple component"]
-  n6("Panel title<br/>primitive")
-  n7("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n5 --> n6
-  n5 --> n7
+classDiagram
+  direction LR
+  class n0["Media split"] {
+    <<simple component>>
+  }
+  class n1["Captioned media"] {
+    <<simple component>>
+  }
+  class n2["Aspect-ratio frame"] {
+    <<primitive>>
+  }
+  class n3["Snapshot image"] {
+    <<primitive>>
+  }
+  class n4["Panel"] {
+    <<simple component>>
+  }
+  class n5["Panel header"] {
+    <<simple component>>
+  }
+  class n6["Panel title"] {
+    <<primitive>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
 ```
 
 ### General description
@@ -516,35 +610,66 @@ Short fields side by side in as many 16rem columns as fit; long fields span the 
 
 Built from: `form-section`
 
+Composition: Short fields side by side in as many 16rem columns as fit; long fields span the full width. Form grid is a simple component composed of 1 simple component: Form section. Form section is itself composed of Form field and Section heading. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 10 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Form grid<br/>simple component"]
-  n1["Form section<br/>simple component"]
-  n2["Form field<br/>simple component"]
-  n3("Label<br/>primitive")
-  n4("Required marker<br/>primitive")
-  n5("Help text<br/>primitive")
-  n6("Error text<br/>primitive")
-  n7("Text input<br/>primitive")
-  n8("Select (native)<br/>primitive")
-  n9("Textarea<br/>primitive")
-  n10("Colour input<br/>primitive")
-  n11["Section heading<br/>simple component"]
-  n12("Section title<br/>primitive")
-  n13("Paragraph<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n2 --> n6
-  n2 --> n7
-  n2 --> n8
-  n2 --> n9
-  n2 --> n10
-  n1 --> n11
-  n11 --> n12
-  n11 --> n13
+classDiagram
+  direction LR
+  class n0["Form grid"] {
+    <<simple component>>
+  }
+  class n1["Form section"] {
+    <<simple component>>
+  }
+  class n2["Form field"] {
+    <<simple component>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  class n4["Required marker"] {
+    <<primitive>>
+  }
+  class n5["Help text"] {
+    <<primitive>>
+  }
+  class n6["Error text"] {
+    <<primitive>>
+  }
+  class n7["Text input"] {
+    <<primitive>>
+  }
+  class n8["Select (native)"] {
+    <<primitive>>
+  }
+  class n9["Textarea"] {
+    <<primitive>>
+  }
+  class n10["Colour input"] {
+    <<primitive>>
+  }
+  class n11["Section heading"] {
+    <<simple component>>
+  }
+  class n12["Section title"] {
+    <<primitive>>
+  }
+  class n13["Paragraph"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n2 *-- "1" n6
+  n2 *-- "1" n7
+  n2 *-- "1" n8
+  n2 *-- "1" n9
+  n2 *-- "1" n10
+  n1 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
 ```
 
 ### General description
@@ -616,33 +741,62 @@ One column of fields at most 36rem wide.
 
 Built from: `form-stack`
 
+Composition: One column of fields at most 36rem wide. Narrow form is a simple component composed of 1 simple component: Form stack. Form stack is itself composed of Form field and Form actions. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 9 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Narrow form<br/>simple component"]
-  n1["Form stack<br/>simple component"]
-  n2["Form field<br/>simple component"]
-  n3("Label<br/>primitive")
-  n4("Required marker<br/>primitive")
-  n5("Help text<br/>primitive")
-  n6("Error text<br/>primitive")
-  n7("Text input<br/>primitive")
-  n8("Select (native)<br/>primitive")
-  n9("Textarea<br/>primitive")
-  n10("Colour input<br/>primitive")
-  n11["Form actions<br/>simple component"]
-  n12("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n2 --> n6
-  n2 --> n7
-  n2 --> n8
-  n2 --> n9
-  n2 --> n10
-  n1 --> n11
-  n11 --> n12
+classDiagram
+  direction LR
+  class n0["Narrow form"] {
+    <<simple component>>
+  }
+  class n1["Form stack"] {
+    <<simple component>>
+  }
+  class n2["Form field"] {
+    <<simple component>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  class n4["Required marker"] {
+    <<primitive>>
+  }
+  class n5["Help text"] {
+    <<primitive>>
+  }
+  class n6["Error text"] {
+    <<primitive>>
+  }
+  class n7["Text input"] {
+    <<primitive>>
+  }
+  class n8["Select (native)"] {
+    <<primitive>>
+  }
+  class n9["Textarea"] {
+    <<primitive>>
+  }
+  class n10["Colour input"] {
+    <<primitive>>
+  }
+  class n11["Form actions"] {
+    <<simple component>>
+  }
+  class n12["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n2 *-- "1" n6
+  n2 *-- "1" n7
+  n2 *-- "1" n8
+  n2 *-- "1" n9
+  n2 *-- "1" n10
+  n1 *-- "1" n11
+  n11 *-- "1" n12
 ```
 
 ### General description

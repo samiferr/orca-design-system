@@ -10,36 +10,65 @@ Product items in a responsive grid whose column count adapts to the screen.
 
 Built from: `product-item`, `list-header`, `pagination`
 
+Composition: Product items in a responsive grid whose column count adapts to the screen. Product grid is a simple component composed of 3 simple components: Product item, List header and Pagination. Product item is itself composed of Image and Button. List header is itself composed of Search field, View toggle (cards, table) and Create button (floating on phones). Pagination is itself composed of Pagination gap (ellipsis) and Icon. Button and Icon are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Product grid<br/>simple component"]
-  n1["Product item<br/>simple component"]
-  n2("Image<br/>primitive")
-  n3("Button<br/>primitive")
-  n4["List header<br/>simple component"]
-  n5["Search field<br/>simple component"]
-  n6("Search input<br/>primitive")
-  n7["View toggle (cards, table)<br/>simple component"]
-  n8("Icon<br/>primitive")
-  n9["Create button (floating on phones)<br/>simple component"]
-  n10("Floating action button (FAB)<br/>primitive")
-  n11["Pagination<br/>simple component"]
-  n12("Pagination gap (ellipsis)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n5 --> n6
-  n4 --> n7
-  n7 --> n3
-  n7 --> n8
-  n4 --> n9
-  n9 --> n3
-  n9 --> n10
-  n0 --> n11
-  n11 --> n12
-  n11 --> n8
+classDiagram
+  direction LR
+  class n0["Product grid"] {
+    <<simple component>>
+  }
+  class n1["Product item"] {
+    <<simple component>>
+  }
+  class n2["Image"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["List header"] {
+    <<simple component>>
+  }
+  class n5["Search field"] {
+    <<simple component>>
+  }
+  class n6["Search input"] {
+    <<primitive>>
+  }
+  class n7["View toggle (cards, table)"] {
+    <<simple component>>
+  }
+  class n8["Icon"] {
+    <<primitive>>
+  }
+  class n9["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n10["Floating action button (FAB)"] {
+    <<primitive>>
+  }
+  class n11["Pagination"] {
+    <<simple component>>
+  }
+  class n12["Pagination gap (ellipsis)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n5 *-- "1" n6
+  n4 *-- "1" n7
+  n7 *-- "1" n3
+  n7 *-- "1" n8
+  n4 *-- "1" n9
+  n9 *-- "1" n3
+  n9 *-- "1" n10
+  n0 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n8
 ```
 
 ### General description
@@ -110,41 +139,78 @@ Video cards in a grid, pinned videos first, offline videos clearly marked.
 
 Built from: `video-card`, `view-toggle`, `card-skeleton`
 
+Composition: Video cards in a grid, pinned videos first, offline videos clearly marked. Video grid is a simple component composed of 3 simple components: Video card, View toggle (cards, table) and Card skeleton. Video card is itself composed of Linked card, Snapshot image, Status light and Pin button. View toggle (cards, table) is itself composed of Button and Icon. Card skeleton is itself composed of Skeleton. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 10 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Video grid<br/>simple component"]
-  n1["Video card<br/>simple component"]
-  n2["Linked card<br/>simple component"]
-  n3["Card<br/>simple component"]
-  n4("Card kicker<br/>primitive")
-  n5("Card title<br/>primitive")
-  n6("Card meta<br/>primitive")
-  n7("Snapshot image<br/>primitive")
-  n8["Status light<br/>simple component"]
-  n9("Status dot<br/>primitive")
-  n10("Time label<br/>primitive")
-  n11("Pin button<br/>primitive")
-  n12["View toggle (cards, table)<br/>simple component"]
-  n13("Button<br/>primitive")
-  n14("Icon<br/>primitive")
-  n15["Card skeleton<br/>simple component"]
-  n16("Skeleton<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-  n3 --> n5
-  n3 --> n6
-  n1 --> n7
-  n1 --> n8
-  n8 --> n9
-  n8 --> n10
-  n1 --> n11
-  n0 --> n12
-  n12 --> n13
-  n12 --> n14
-  n0 --> n15
-  n15 --> n16
+classDiagram
+  direction LR
+  class n0["Video grid"] {
+    <<simple component>>
+  }
+  class n1["Video card"] {
+    <<simple component>>
+  }
+  class n2["Linked card"] {
+    <<simple component>>
+  }
+  class n3["Card"] {
+    <<simple component>>
+  }
+  class n4["Card kicker"] {
+    <<primitive>>
+  }
+  class n5["Card title"] {
+    <<primitive>>
+  }
+  class n6["Card meta"] {
+    <<primitive>>
+  }
+  class n7["Snapshot image"] {
+    <<primitive>>
+  }
+  class n8["Status light"] {
+    <<simple component>>
+  }
+  class n9["Status dot"] {
+    <<primitive>>
+  }
+  class n10["Time label"] {
+    <<primitive>>
+  }
+  class n11["Pin button"] {
+    <<primitive>>
+  }
+  class n12["View toggle (cards, table)"] {
+    <<simple component>>
+  }
+  class n13["Button"] {
+    <<primitive>>
+  }
+  class n14["Icon"] {
+    <<primitive>>
+  }
+  class n15["Card skeleton"] {
+    <<simple component>>
+  }
+  class n16["Skeleton"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n3 *-- "1" n6
+  n1 *-- "1" n7
+  n1 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
+  n1 *-- "1" n11
+  n0 *-- "1" n12
+  n12 *-- "1" n13
+  n12 *-- "1" n14
+  n0 *-- "1" n15
+  n15 *-- "1" n16
 ```
 
 ### General description
@@ -221,17 +287,30 @@ A row of stat cards that summarise current state, each linking to its detail.
 
 Built from: `stat-card`
 
+Composition: A row of stat cards that summarise current state, each linking to its detail. KPI grid is a simple component composed of 1 simple component: Stat card. Stat card is itself composed of Stat label, Delta (up, down, flat) and Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["KPI grid<br/>simple component"]
-  n1["Stat card<br/>simple component"]
-  n2("Stat label<br/>primitive")
-  n3("Delta (up, down, flat)<br/>primitive")
-  n4("Icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
+classDiagram
+  direction LR
+  class n0["KPI grid"] {
+    <<simple component>>
+  }
+  class n1["Stat card"] {
+    <<simple component>>
+  }
+  class n2["Stat label"] {
+    <<primitive>>
+  }
+  class n3["Delta (up, down, flat)"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
 ```
 
 ### General description
@@ -342,19 +421,34 @@ Occupancy by weekday and hour as shaded cells with printed values and a scale le
 
 Built from: `heat-row`, `legend-item`
 
+Composition: Occupancy by weekday and hour as shaded cells with printed values and a scale legend. Capacity heat map is a simple component composed of 2 simple components: Heat-map row and Legend item. Heat-map row is itself composed of Heat-map cell. Legend item is itself composed of Swatch and Dot (chart marker). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Capacity heat map<br/>simple component"]
-  n1["Heat-map row<br/>simple component"]
-  n2("Heat-map cell<br/>primitive")
-  n3["Legend item<br/>simple component"]
-  n4("Swatch<br/>primitive")
-  n5("Dot (chart marker)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
+classDiagram
+  direction LR
+  class n0["Capacity heat map"] {
+    <<simple component>>
+  }
+  class n1["Heat-map row"] {
+    <<simple component>>
+  }
+  class n2["Heat-map cell"] {
+    <<primitive>>
+  }
+  class n3["Legend item"] {
+    <<simple component>>
+  }
+  class n4["Swatch"] {
+    <<primitive>>
+  }
+  class n5["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
 ```
 
 ### General description
@@ -455,21 +549,38 @@ Alerts and events grouped by day, newest first, each with its status, time and s
 
 Built from: `timeline-item`, `media-object`
 
+Composition: Alerts and events grouped by day, newest first, each with its status, time and snapshot. Event timeline is a simple component composed of 2 simple components: Timeline item and Media object. Timeline item is itself composed of Status dot and Time label. Media object is itself composed of Thumbnail image and Avatar. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Event timeline<br/>simple component"]
-  n1["Timeline item<br/>simple component"]
-  n2("Status dot<br/>primitive")
-  n3("Time label<br/>primitive")
-  n4["Media object<br/>simple component"]
-  n5("Thumbnail image<br/>primitive")
-  n6("Avatar<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
+classDiagram
+  direction LR
+  class n0["Event timeline"] {
+    <<simple component>>
+  }
+  class n1["Timeline item"] {
+    <<simple component>>
+  }
+  class n2["Status dot"] {
+    <<primitive>>
+  }
+  class n3["Time label"] {
+    <<primitive>>
+  }
+  class n4["Media object"] {
+    <<simple component>>
+  }
+  class n5["Thumbnail image"] {
+    <<primitive>>
+  }
+  class n6["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
 ```
 
 ### General description
@@ -566,36 +677,67 @@ Counted and reference values per video, with the difference and an accuracy bar 
 
 Built from: `table-card`, `progress-with-counts`
 
+Composition: Counted and reference values per video, with the difference and an accuracy bar coloured by threshold. Accuracy table is a simple component composed of 2 simple components: Table card and Progress bar with counts. Table card is itself composed of Panel header, Table pager and Sortable column header. Progress bar with counts is itself composed of Progress bar and Tabular number. Tabular number is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Accuracy table<br/>simple component"]
-  n1["Table card<br/>simple component"]
-  n2["Panel header<br/>simple component"]
-  n3("Panel title<br/>primitive")
-  n4("Button<br/>primitive")
-  n5["Table pager<br/>simple component"]
-  n6("Select (native)<br/>primitive")
-  n7("Icon button<br/>primitive")
-  n8["Pagination summary<br/>simple component"]
-  n9("Tabular number<br/>primitive")
-  n10["Sortable column header<br/>simple component"]
-  n11("Icon<br/>primitive")
-  n12["Progress bar with counts<br/>simple component"]
-  n13("Progress bar<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n5 --> n7
-  n5 --> n8
-  n8 --> n9
-  n1 --> n10
-  n10 --> n11
-  n0 --> n12
-  n12 --> n13
-  n12 --> n9
+classDiagram
+  direction LR
+  class n0["Accuracy table"] {
+    <<simple component>>
+  }
+  class n1["Table card"] {
+    <<simple component>>
+  }
+  class n2["Panel header"] {
+    <<simple component>>
+  }
+  class n3["Panel title"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Table pager"] {
+    <<simple component>>
+  }
+  class n6["Select (native)"] {
+    <<primitive>>
+  }
+  class n7["Icon button"] {
+    <<primitive>>
+  }
+  class n8["Pagination summary"] {
+    <<simple component>>
+  }
+  class n9["Tabular number"] {
+    <<primitive>>
+  }
+  class n10["Sortable column header"] {
+    <<simple component>>
+  }
+  class n11["Icon"] {
+    <<primitive>>
+  }
+  class n12["Progress bar with counts"] {
+    <<simple component>>
+  }
+  class n13["Progress bar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1" n8
+  n8 *-- "1" n9
+  n1 *-- "1" n10
+  n10 *-- "1" n11
+  n0 *-- "1" n12
+  n12 *-- "1" n13
+  n12 *-- "1" n9
 ```
 
 ### General description
@@ -693,15 +835,26 @@ The row above results showing applied filters as removable tags, the result coun
 
 Built from: `applied-filters`
 
+Composition: The row above results showing applied filters as removable tags, the result count and Clear all. Filter bar is a simple component composed of 1 simple component: Applied filters. Applied filters is itself composed of Tag and Link (tertiary action). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Filter bar<br/>simple component"]
-  n1["Applied filters<br/>simple component"]
-  n2("Tag<br/>primitive")
-  n3("Link (tertiary action)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Filter bar"] {
+    <<simple component>>
+  }
+  class n1["Applied filters"] {
+    <<simple component>>
+  }
+  class n2["Tag"] {
+    <<primitive>>
+  }
+  class n3["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description
@@ -838,15 +991,26 @@ A bordered page section with a header, a body and optional footer actions.
 
 Built from: `panel-header`
 
+Composition: A bordered page section with a header, a body and optional footer actions. Panel is a simple component composed of 1 simple component: Panel header. Panel header is itself composed of Panel title and Button. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Panel<br/>simple component"]
-  n1["Panel header<br/>simple component"]
-  n2("Panel title<br/>primitive")
-  n3("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Panel"] {
+    <<simple component>>
+  }
+  class n1["Panel header"] {
+    <<simple component>>
+  }
+  class n2["Panel title"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description
@@ -928,24 +1092,43 @@ The bar above a list: title with count, search, view toggle and, for a list pane
 
 Built from: `search-field`, `view-toggle`, `create-button`
 
+Composition: The bar above a list: title with count, search, view toggle and, for a list panel in a page, its create action. List header is a simple component composed of 3 simple components: Search field, View toggle (cards, table) and Create button (floating on phones). Search field is itself composed of Search input. View toggle (cards, table) is itself composed of Button and Icon. Create button (floating on phones) is itself composed of Button and Floating action button (FAB). Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["List header<br/>simple component"]
-  n1["Search field<br/>simple component"]
-  n2("Search input<br/>primitive")
-  n3["View toggle (cards, table)<br/>simple component"]
-  n4("Button<br/>primitive")
-  n5("Icon<br/>primitive")
-  n6["Create button (floating on phones)<br/>simple component"]
-  n7("Floating action button (FAB)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
-  n0 --> n6
-  n6 --> n4
-  n6 --> n7
+classDiagram
+  direction LR
+  class n0["List header"] {
+    <<simple component>>
+  }
+  class n1["Search field"] {
+    <<simple component>>
+  }
+  class n2["Search input"] {
+    <<primitive>>
+  }
+  class n3["View toggle (cards, table)"] {
+    <<simple component>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n7["Floating action button (FAB)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n4
+  n6 *-- "1" n7
 ```
 
 ### General description
@@ -1049,15 +1232,26 @@ A row of small counts by status that also act as quick filters.
 
 Built from: `summary-tile`
 
+Composition: A row of small counts by status that also act as quick filters. Summary tiles is a simple component composed of 1 simple component: Summary tile. Summary tile is itself composed of Stat value and Status dot. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Summary tiles<br/>simple component"]
-  n1["Summary tile<br/>simple component"]
-  n2("Stat value<br/>primitive")
-  n3("Status dot<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Summary tiles"] {
+    <<simple component>>
+  }
+  class n1["Summary tile"] {
+    <<simple component>>
+  }
+  class n2["Stat value"] {
+    <<primitive>>
+  }
+  class n3["Status dot"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description
@@ -1170,35 +1364,66 @@ Search-as-you-type results shown as a compact table with the matched text highli
 
 Built from: `search-field`, `table-card`
 
+Composition: Search-as-you-type results shown as a compact table with the matched text highlighted. Autocomplete results table is a simple component composed of 2 simple components: Search field and Table card. Search field is itself composed of Search input. Table card is itself composed of Panel header, Table pager and Sortable column header. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Autocomplete results table<br/>simple component"]
-  n1["Search field<br/>simple component"]
-  n2("Search input<br/>primitive")
-  n3["Table card<br/>simple component"]
-  n4["Panel header<br/>simple component"]
-  n5("Panel title<br/>primitive")
-  n6("Button<br/>primitive")
-  n7["Table pager<br/>simple component"]
-  n8("Select (native)<br/>primitive")
-  n9("Icon button<br/>primitive")
-  n10["Pagination summary<br/>simple component"]
-  n11("Tabular number<br/>primitive")
-  n12["Sortable column header<br/>simple component"]
-  n13("Icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n4 --> n5
-  n4 --> n6
-  n3 --> n7
-  n7 --> n8
-  n7 --> n9
-  n7 --> n10
-  n10 --> n11
-  n3 --> n12
-  n12 --> n13
+classDiagram
+  direction LR
+  class n0["Autocomplete results table"] {
+    <<simple component>>
+  }
+  class n1["Search field"] {
+    <<simple component>>
+  }
+  class n2["Search input"] {
+    <<primitive>>
+  }
+  class n3["Table card"] {
+    <<simple component>>
+  }
+  class n4["Panel header"] {
+    <<simple component>>
+  }
+  class n5["Panel title"] {
+    <<primitive>>
+  }
+  class n6["Button"] {
+    <<primitive>>
+  }
+  class n7["Table pager"] {
+    <<simple component>>
+  }
+  class n8["Select (native)"] {
+    <<primitive>>
+  }
+  class n9["Icon button"] {
+    <<primitive>>
+  }
+  class n10["Pagination summary"] {
+    <<simple component>>
+  }
+  class n11["Tabular number"] {
+    <<primitive>>
+  }
+  class n12["Sortable column header"] {
+    <<simple component>>
+  }
+  class n13["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n3 *-- "1" n7
+  n7 *-- "1" n8
+  n7 *-- "1" n9
+  n7 *-- "1" n10
+  n10 *-- "1" n11
+  n3 *-- "1" n12
+  n12 *-- "1" n13
 ```
 
 ### General description
@@ -1287,45 +1512,86 @@ A parent record's summary above tabs, one per kind of child, each with its count
 
 Built from: `page-head`, `child-tabs`, `stat-card`
 
+Composition: A parent record's summary above tabs, one per kind of child, each with its count. Parent record with child tabs is a simple component composed of 3 simple components: Page head, Child tabs (with counts) and Stat card. Page head is itself composed of Page heading, Breadcrumbs and Create button (floating on phones). Child tabs (with counts) is itself composed of Count badge. Stat card is itself composed of Stat label, Delta (up, down, flat) and Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 12 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Parent record with child tabs<br/>simple component"]
-  n1["Page head<br/>simple component"]
-  n2["Page heading<br/>simple component"]
-  n3("Page title<br/>primitive")
-  n4("Page subtitle<br/>primitive")
-  n5("Small text<br/>primitive")
-  n6("Badge<br/>primitive")
-  n7["Breadcrumbs<br/>simple component"]
-  n8("Text link<br/>primitive")
-  n9("Chevron separator<br/>primitive")
-  n10["Create button (floating on phones)<br/>simple component"]
-  n11("Button<br/>primitive")
-  n12("Floating action button (FAB)<br/>primitive")
-  n13["Child tabs (with counts)<br/>simple component"]
-  n14("Count badge<br/>primitive")
-  n15["Stat card<br/>simple component"]
-  n16("Stat label<br/>primitive")
-  n17("Delta (up, down, flat)<br/>primitive")
-  n18("Icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n2 --> n6
-  n1 --> n7
-  n7 --> n8
-  n7 --> n9
-  n1 --> n10
-  n10 --> n11
-  n10 --> n12
-  n0 --> n13
-  n13 --> n14
-  n0 --> n15
-  n15 --> n16
-  n15 --> n17
-  n15 --> n18
+classDiagram
+  direction LR
+  class n0["Parent record with child tabs"] {
+    <<simple component>>
+  }
+  class n1["Page head"] {
+    <<simple component>>
+  }
+  class n2["Page heading"] {
+    <<simple component>>
+  }
+  class n3["Page title"] {
+    <<primitive>>
+  }
+  class n4["Page subtitle"] {
+    <<primitive>>
+  }
+  class n5["Small text"] {
+    <<primitive>>
+  }
+  class n6["Badge"] {
+    <<primitive>>
+  }
+  class n7["Breadcrumbs"] {
+    <<simple component>>
+  }
+  class n8["Text link"] {
+    <<primitive>>
+  }
+  class n9["Chevron separator"] {
+    <<primitive>>
+  }
+  class n10["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  class n12["Floating action button (FAB)"] {
+    <<primitive>>
+  }
+  class n13["Child tabs (with counts)"] {
+    <<simple component>>
+  }
+  class n14["Count badge"] {
+    <<primitive>>
+  }
+  class n15["Stat card"] {
+    <<simple component>>
+  }
+  class n16["Stat label"] {
+    <<primitive>>
+  }
+  class n17["Delta (up, down, flat)"] {
+    <<primitive>>
+  }
+  class n18["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n2 *-- "1" n6
+  n1 *-- "1" n7
+  n7 *-- "1" n8
+  n7 *-- "1" n9
+  n1 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
+  n0 *-- "1" n13
+  n13 *-- "1" n14
+  n0 *-- "1" n15
+  n15 *-- "1" n16
+  n15 *-- "1" n17
+  n15 *-- "1" n18
 ```
 
 ### General description
@@ -1420,17 +1686,30 @@ Changes to a record or site, grouped by day, each showing who, what, when and th
 
 Built from: `activity-entry`
 
+Composition: Changes to a record or site, grouped by day, each showing who, what, when and the before and after values. Activity feed is a simple component composed of 1 simple component: Activity entry. Activity entry is itself composed of Avatar, Badge and Time label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Activity feed<br/>simple component"]
-  n1["Activity entry<br/>simple component"]
-  n2("Avatar<br/>primitive")
-  n3("Badge<br/>primitive")
-  n4("Time label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
+classDiagram
+  direction LR
+  class n0["Activity feed"] {
+    <<simple component>>
+  }
+  class n1["Activity entry"] {
+    <<simple component>>
+  }
+  class n2["Avatar"] {
+    <<primitive>>
+  }
+  class n3["Badge"] {
+    <<primitive>>
+  }
+  class n4["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
 ```
 
 ### General description
@@ -1504,27 +1783,50 @@ Why a record cannot be deleted yet, what depends on it and what to do next.
 
 Built from: `callout`, `list`, `button-group`
 
+Composition: Why a record cannot be deleted yet, what depends on it and what to do next. Delete-blocked notice is a simple component composed of 3 simple components: Callout (info, success, warning, danger), List and Button group. Callout (info, success, warning, danger) is itself composed of Status icon. List is itself composed of List item. Button group is itself composed of Button. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Delete-blocked notice<br/>simple component"]
-  n1["Callout (info, success, warning, danger)<br/>simple component"]
-  n2("Status icon<br/>primitive")
-  n3["List<br/>simple component"]
-  n4["List item<br/>simple component"]
-  n5("Avatar<br/>primitive")
-  n6("Thumbnail image<br/>primitive")
-  n7("Icon<br/>primitive")
-  n8["Button group<br/>simple component"]
-  n9("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n4 --> n5
-  n4 --> n6
-  n4 --> n7
-  n0 --> n8
-  n8 --> n9
+classDiagram
+  direction LR
+  class n0["Delete-blocked notice"] {
+    <<simple component>>
+  }
+  class n1["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n2["Status icon"] {
+    <<primitive>>
+  }
+  class n3["List"] {
+    <<simple component>>
+  }
+  class n4["List item"] {
+    <<simple component>>
+  }
+  class n5["Avatar"] {
+    <<primitive>>
+  }
+  class n6["Thumbnail image"] {
+    <<primitive>>
+  }
+  class n7["Icon"] {
+    <<primitive>>
+  }
+  class n8["Button group"] {
+    <<simple component>>
+  }
+  class n9["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n4 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
 ```
 
 ### General description
@@ -1593,23 +1895,42 @@ Cards for records, products or people in as many equal columns as fit.
 
 Built from: `linked-card`, `person-block`
 
+Composition: Cards for records, products or people in as many equal columns as fit. Card grid is a simple component composed of 2 simple components: Linked card and Person block. Linked card is itself composed of Card. Person block is itself composed of Avatar. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Card grid<br/>simple component"]
-  n1["Linked card<br/>simple component"]
-  n2["Card<br/>simple component"]
-  n3("Card kicker<br/>primitive")
-  n4("Card title<br/>primitive")
-  n5("Card meta<br/>primitive")
-  n6["Person block<br/>simple component"]
-  n7("Avatar<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n0 --> n6
-  n6 --> n7
+classDiagram
+  direction LR
+  class n0["Card grid"] {
+    <<simple component>>
+  }
+  class n1["Linked card"] {
+    <<simple component>>
+  }
+  class n2["Card"] {
+    <<simple component>>
+  }
+  class n3["Card kicker"] {
+    <<primitive>>
+  }
+  class n4["Card title"] {
+    <<primitive>>
+  }
+  class n5["Card meta"] {
+    <<primitive>>
+  }
+  class n6["Person block"] {
+    <<simple component>>
+  }
+  class n7["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
 ```
 
 ### General description
@@ -1693,13 +2014,22 @@ Placeholder cards shaped like the content while a grid or feed loads, announced 
 
 Built from: `card-skeleton`
 
+Composition: Placeholder cards shaped like the content while a grid or feed loads, announced to screen readers. Loading placeholder is a simple component composed of 1 simple component: Card skeleton. Card skeleton is itself composed of Skeleton. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 1 distinct primitive.
+
 ```mermaid
-graph LR
-  n0["Loading placeholder<br/>simple component"]
-  n1["Card skeleton<br/>simple component"]
-  n2("Skeleton<br/>primitive")
-  n0 --> n1
-  n1 --> n2
+classDiagram
+  direction LR
+  class n0["Loading placeholder"] {
+    <<simple component>>
+  }
+  class n1["Card skeleton"] {
+    <<simple component>>
+  }
+  class n2["Skeleton"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
 ```
 
 ### General description
@@ -1769,25 +2099,46 @@ What a list, table or feed shows when empty: the empty state, plus the applied f
 
 Built from: `empty-state`, `applied-filters`
 
+Composition: What a list, table or feed shows when empty: the empty state, plus the applied filters when filters hide everything. No results is a simple component composed of 2 simple components: Empty state and Applied filters. Empty state is itself composed of Illustration (empty, search, error), Empty-state title, Empty-state text and Button. Applied filters is itself composed of Tag and Link (tertiary action). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["No results<br/>simple component"]
-  n1["Empty state<br/>simple component"]
-  n2("Illustration (empty, search, error)<br/>primitive")
-  n3("Empty-state title<br/>primitive")
-  n4("Empty-state text<br/>primitive")
-  n5("Button<br/>primitive")
-  n6["Applied filters<br/>simple component"]
-  n7("Tag<br/>primitive")
-  n8("Link (tertiary action)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n8
+classDiagram
+  direction LR
+  class n0["No results"] {
+    <<simple component>>
+  }
+  class n1["Empty state"] {
+    <<simple component>>
+  }
+  class n2["Illustration (empty, search, error)"] {
+    <<primitive>>
+  }
+  class n3["Empty-state title"] {
+    <<primitive>>
+  }
+  class n4["Empty-state text"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  class n6["Applied filters"] {
+    <<simple component>>
+  }
+  class n7["Tag"] {
+    <<primitive>>
+  }
+  class n8["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
 ```
 
 ### General description

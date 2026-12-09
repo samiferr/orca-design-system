@@ -10,11 +10,18 @@ A tiny trend line without axes, ending with a dot on the latest value.
 
 Built from: `stat-value`
 
+Composition: A tiny trend line without axes, ending with a dot on the latest value. Sparkline is a complex component composed of 1 primitive: Stat value. It is complex rather than simple because it needs the orca_sparkline template tag to draw it from your data and server code.
+
 ```mermaid
-graph LR
-  n0[["Sparkline<br/>complex component"]]
-  n1("Stat value<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Sparkline"] {
+    <<complex component>>
+  }
+  class n1["Stat value"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -93,15 +100,26 @@ A ring of up to about five shares with the total in the middle and a legend with
 
 Built from: `legend-item`
 
+Composition: A ring of up to about five shares with the total in the middle and a legend with values. Donut chart is a complex component composed of 1 simple component: Legend item. Legend item is itself composed of Swatch and Dot (chart marker). It is complex rather than simple because it needs the orca_donut template tag to draw it from your data and server code. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Donut chart<br/>complex component"]]
-  n1["Legend item<br/>simple component"]
-  n2("Swatch<br/>primitive")
-  n3("Dot (chart marker)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Donut chart"] {
+    <<complex component>>
+  }
+  class n1["Legend item"] {
+    <<simple component>>
+  }
+  class n2["Swatch"] {
+    <<primitive>>
+  }
+  class n3["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description
@@ -176,23 +194,42 @@ Bars comparing values across categories; grouped, stacked or horizontal.
 
 Built from: `chart-frame`
 
+Composition: Bars comparing values across categories; grouped, stacked or horizontal. Bar chart is a complex component composed of 1 simple component: Chart frame. Chart frame is itself composed of Legend item, No-data state and Panel title. It is complex rather than simple because it needs the orca_chart template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Bar chart<br/>complex component"]]
-  n1["Chart frame<br/>simple component"]
-  n2["Legend item<br/>simple component"]
-  n3("Swatch<br/>primitive")
-  n4("Dot (chart marker)<br/>primitive")
-  n5["No-data state<br/>simple component"]
-  n6("Muted text<br/>primitive")
-  n7("Panel title<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n1 --> n7
+classDiagram
+  direction LR
+  class n0["Bar chart"] {
+    <<complex component>>
+  }
+  class n1["Chart frame"] {
+    <<simple component>>
+  }
+  class n2["Legend item"] {
+    <<simple component>>
+  }
+  class n3["Swatch"] {
+    <<primitive>>
+  }
+  class n4["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  class n5["No-data state"] {
+    <<simple component>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n1 *-- "1" n7
 ```
 
 ### General description
@@ -299,23 +336,42 @@ Lines showing how one or more values change over time.
 
 Built from: `chart-frame`
 
+Composition: Lines showing how one or more values change over time. Line chart is a complex component composed of 1 simple component: Chart frame. Chart frame is itself composed of Legend item, No-data state and Panel title. It is complex rather than simple because it needs the orca_chart template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Line chart<br/>complex component"]]
-  n1["Chart frame<br/>simple component"]
-  n2["Legend item<br/>simple component"]
-  n3("Swatch<br/>primitive")
-  n4("Dot (chart marker)<br/>primitive")
-  n5["No-data state<br/>simple component"]
-  n6("Muted text<br/>primitive")
-  n7("Panel title<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n1 --> n7
+classDiagram
+  direction LR
+  class n0["Line chart"] {
+    <<complex component>>
+  }
+  class n1["Chart frame"] {
+    <<simple component>>
+  }
+  class n2["Legend item"] {
+    <<simple component>>
+  }
+  class n3["Swatch"] {
+    <<primitive>>
+  }
+  class n4["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  class n5["No-data state"] {
+    <<simple component>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n1 *-- "1" n7
 ```
 
 ### General description
@@ -425,23 +481,42 @@ A circle split into shares of one total, with a legend showing each value and pe
 
 Built from: `chart-frame`
 
+Composition: A circle split into shares of one total, with a legend showing each value and percentage. Pie chart is a complex component composed of 1 simple component: Chart frame. Chart frame is itself composed of Legend item, No-data state and Panel title. It is complex rather than simple because it needs the orca_chart template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Pie chart<br/>complex component"]]
-  n1["Chart frame<br/>simple component"]
-  n2["Legend item<br/>simple component"]
-  n3("Swatch<br/>primitive")
-  n4("Dot (chart marker)<br/>primitive")
-  n5["No-data state<br/>simple component"]
-  n6("Muted text<br/>primitive")
-  n7("Panel title<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n1 --> n7
+classDiagram
+  direction LR
+  class n0["Pie chart"] {
+    <<complex component>>
+  }
+  class n1["Chart frame"] {
+    <<simple component>>
+  }
+  class n2["Legend item"] {
+    <<simple component>>
+  }
+  class n3["Swatch"] {
+    <<primitive>>
+  }
+  class n4["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  class n5["No-data state"] {
+    <<simple component>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n1 *-- "1" n7
 ```
 
 ### General description
@@ -541,23 +616,42 @@ A pie with the total in the middle.
 
 Built from: `chart-frame`
 
+Composition: A pie with the total in the middle. Doughnut chart is a complex component composed of 1 simple component: Chart frame. Chart frame is itself composed of Legend item, No-data state and Panel title. It is complex rather than simple because it needs the orca_chart template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Doughnut chart<br/>complex component"]]
-  n1["Chart frame<br/>simple component"]
-  n2["Legend item<br/>simple component"]
-  n3("Swatch<br/>primitive")
-  n4("Dot (chart marker)<br/>primitive")
-  n5["No-data state<br/>simple component"]
-  n6("Muted text<br/>primitive")
-  n7("Panel title<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n1 --> n7
+classDiagram
+  direction LR
+  class n0["Doughnut chart"] {
+    <<complex component>>
+  }
+  class n1["Chart frame"] {
+    <<simple component>>
+  }
+  class n2["Legend item"] {
+    <<simple component>>
+  }
+  class n3["Swatch"] {
+    <<primitive>>
+  }
+  class n4["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  class n5["No-data state"] {
+    <<simple component>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n1 *-- "1" n7
 ```
 
 ### General description
@@ -657,23 +751,42 @@ Points placed by two values to show a relationship.
 
 Built from: `chart-frame`
 
+Composition: Points placed by two values to show a relationship. Scatter chart is a complex component composed of 1 simple component: Chart frame. Chart frame is itself composed of Legend item, No-data state and Panel title. It is complex rather than simple because it needs the orca_chart template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Scatter chart<br/>complex component"]]
-  n1["Chart frame<br/>simple component"]
-  n2["Legend item<br/>simple component"]
-  n3("Swatch<br/>primitive")
-  n4("Dot (chart marker)<br/>primitive")
-  n5["No-data state<br/>simple component"]
-  n6("Muted text<br/>primitive")
-  n7("Panel title<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n1 --> n7
+classDiagram
+  direction LR
+  class n0["Scatter chart"] {
+    <<complex component>>
+  }
+  class n1["Chart frame"] {
+    <<simple component>>
+  }
+  class n2["Legend item"] {
+    <<simple component>>
+  }
+  class n3["Swatch"] {
+    <<primitive>>
+  }
+  class n4["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  class n5["No-data state"] {
+    <<simple component>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n1 *-- "1" n7
 ```
 
 ### General description
@@ -776,23 +889,42 @@ A scatter chart whose point size shows a third value.
 
 Built from: `chart-frame`
 
+Composition: A scatter chart whose point size shows a third value. Bubble chart is a complex component composed of 1 simple component: Chart frame. Chart frame is itself composed of Legend item, No-data state and Panel title. It is complex rather than simple because it needs the orca_chart template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Bubble chart<br/>complex component"]]
-  n1["Chart frame<br/>simple component"]
-  n2["Legend item<br/>simple component"]
-  n3("Swatch<br/>primitive")
-  n4("Dot (chart marker)<br/>primitive")
-  n5["No-data state<br/>simple component"]
-  n6("Muted text<br/>primitive")
-  n7("Panel title<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n1 --> n7
+classDiagram
+  direction LR
+  class n0["Bubble chart"] {
+    <<complex component>>
+  }
+  class n1["Chart frame"] {
+    <<simple component>>
+  }
+  class n2["Legend item"] {
+    <<simple component>>
+  }
+  class n3["Swatch"] {
+    <<primitive>>
+  }
+  class n4["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  class n5["No-data state"] {
+    <<simple component>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n1 *-- "1" n7
 ```
 
 ### General description
@@ -895,23 +1027,42 @@ Scores on several axes drawn as a polygon, comparing one or two items.
 
 Built from: `chart-frame`
 
+Composition: Scores on several axes drawn as a polygon, comparing one or two items. Radar chart is a complex component composed of 1 simple component: Chart frame. Chart frame is itself composed of Legend item, No-data state and Panel title. It is complex rather than simple because it needs the orca_chart template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Radar chart<br/>complex component"]]
-  n1["Chart frame<br/>simple component"]
-  n2["Legend item<br/>simple component"]
-  n3("Swatch<br/>primitive")
-  n4("Dot (chart marker)<br/>primitive")
-  n5["No-data state<br/>simple component"]
-  n6("Muted text<br/>primitive")
-  n7("Panel title<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n1 --> n7
+classDiagram
+  direction LR
+  class n0["Radar chart"] {
+    <<complex component>>
+  }
+  class n1["Chart frame"] {
+    <<simple component>>
+  }
+  class n2["Legend item"] {
+    <<simple component>>
+  }
+  class n3["Swatch"] {
+    <<primitive>>
+  }
+  class n4["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  class n5["No-data state"] {
+    <<simple component>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n1 *-- "1" n7
 ```
 
 ### General description
@@ -1012,23 +1163,42 @@ Equal-angle segments whose radius shows each value.
 
 Built from: `chart-frame`
 
+Composition: Equal-angle segments whose radius shows each value. Polar area chart is a complex component composed of 1 simple component: Chart frame. Chart frame is itself composed of Legend item, No-data state and Panel title. It is complex rather than simple because it needs the orca_chart template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Polar area chart<br/>complex component"]]
-  n1["Chart frame<br/>simple component"]
-  n2["Legend item<br/>simple component"]
-  n3("Swatch<br/>primitive")
-  n4("Dot (chart marker)<br/>primitive")
-  n5["No-data state<br/>simple component"]
-  n6("Muted text<br/>primitive")
-  n7("Panel title<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n1 --> n5
-  n5 --> n6
-  n1 --> n7
+classDiagram
+  direction LR
+  class n0["Polar area chart"] {
+    <<complex component>>
+  }
+  class n1["Chart frame"] {
+    <<simple component>>
+  }
+  class n2["Legend item"] {
+    <<simple component>>
+  }
+  class n3["Swatch"] {
+    <<primitive>>
+  }
+  class n4["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  class n5["No-data state"] {
+    <<simple component>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n1 *-- "1" n7
 ```
 
 ### General description

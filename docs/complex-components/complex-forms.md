@@ -10,15 +10,26 @@ A dropdown with a filter and a checkbox list, showing the chosen values as remov
 
 Built from: `checkbox`, `search-input`, `tag`
 
+Composition: A dropdown with a filter and a checkbox list, showing the chosen values as removable tags. Multi-picker is a complex component composed of 3 primitives: Checkbox, Search input and Tag. It is complex rather than simple because it needs orca.js (data-orca-filter-list).
+
 ```mermaid
-graph LR
-  n0[["Multi-picker<br/>complex component"]]
-  n1("Checkbox<br/>primitive")
-  n2("Search input<br/>primitive")
-  n3("Tag<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Multi-picker"] {
+    <<complex component>>
+  }
+  class n1["Checkbox"] {
+    <<primitive>>
+  }
+  class n2["Search input"] {
+    <<primitive>>
+  }
+  class n3["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -123,13 +134,22 @@ A select of languages, each named in its own language, posting to Django's set_l
 
 Built from: `select`, `button`
 
+Composition: A select of languages, each named in its own language, posting to Django's set_language view. Language switcher is a complex component composed of 2 primitives: Select (native) and Button. It is complex rather than simple because it needs orca.js (data-orca-autosubmit) and server code.
+
 ```mermaid
-graph LR
-  n0[["Language switcher<br/>complex component"]]
-  n1("Select (native)<br/>primitive")
-  n2("Button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Language switcher"] {
+    <<complex component>>
+  }
+  class n1["Select (native)"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -224,15 +244,26 @@ A button that opens the filters, showing how many are active.
 
 Built from: `button`, `count-badge`, `icon`
 
+Composition: A button that opens the filters, showing how many are active. Filter button is a complex component composed of 3 primitives: Button, Count badge and Icon. It is complex rather than simple because it needs orca.js (data-orca-disclose).
+
 ```mermaid
-graph LR
-  n0[["Filter button<br/>complex component"]]
-  n1("Button<br/>primitive")
-  n2("Count badge<br/>primitive")
-  n3("Icon<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Filter button"] {
+    <<complex component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -300,11 +331,18 @@ A select-style button that opens a listbox whose options can have a description.
 
 Built from: `select`
 
+Composition: A select-style button that opens a listbox whose options can have a description. Dropdown select (picker) is a complex component composed of 1 primitive: Select (native). It is complex rather than simple because it needs orca.js (data-orca-listbox and data-orca-listbox-wrap).
+
 ```mermaid
-graph LR
-  n0[["Dropdown select (picker)<br/>complex component"]]
-  n1("Select (native)<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Dropdown select (picker)"] {
+    <<complex component>>
+  }
+  class n1["Select (native)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -389,11 +427,18 @@ A text input that suggests matching options as people type. The value must be on
 
 Built from: `text-input`
 
+Composition: A text input that suggests matching options as people type. The value must be one of them. Combobox (autocomplete) is a complex component composed of 1 primitive: Text input. It is complex rather than simple because it needs orca.js (data-orca-combobox and 2 more).
+
 ```mermaid
-graph LR
-  n0[["Combobox (autocomplete)<br/>complex component"]]
-  n1("Text input<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Combobox (autocomplete)"] {
+    <<complex component>>
+  }
+  class n1["Text input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -478,15 +523,26 @@ A one-time-code field: label, digit boxes, hint, error and a resend link.
 
 Built from: `otp-digit`, `help-text`, `countdown-label`
 
+Composition: A one-time-code field: label, digit boxes, hint, error and a resend link. OTP input is a complex component composed of 3 primitives: OTP digit box, Help text and Countdown label. It is complex rather than simple because it needs orca.js (data-orca-otp).
+
 ```mermaid
-graph LR
-  n0[["OTP input<br/>complex component"]]
-  n1("OTP digit box<br/>primitive")
-  n2("Help text<br/>primitive")
-  n3("Countdown label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["OTP input"] {
+    <<complex component>>
+  }
+  class n1["OTP digit box"] {
+    <<primitive>>
+  }
+  class n2["Help text"] {
+    <<primitive>>
+  }
+  class n3["Countdown label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -552,15 +608,26 @@ An editable key and value pair with a remove button, repeated to edit free-form 
 
 Built from: `text-input`, `icon-button`, `label`
 
+Composition: An editable key and value pair with a remove button, repeated to edit free-form properties. Property row is a complex component composed of 3 primitives: Text input, Icon button and Label. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more) and server code.
+
 ```mermaid
-graph LR
-  n0[["Property row<br/>complex component"]]
-  n1("Text input<br/>primitive")
-  n2("Icon button<br/>primitive")
-  n3("Label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Property row"] {
+    <<complex component>>
+  }
+  class n1["Text input"] {
+    <<primitive>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -686,33 +753,62 @@ A weekly schedule of rows (day, start, end) with presets, add and remove, and ov
 
 Built from: `add-row-button`, `overlap-warning`, `preset-buttons`
 
+Composition: A weekly schedule of rows (day, start, end) with presets, add and remove, and overlap checks. Schedule editor is a complex component composed of 3 parts: Add-row button, Overlap warning and Preset buttons. Add-row button is itself composed of Button and Icon. Overlap warning is itself composed of Error text and Schedule row. Preset buttons is itself composed of Tag. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Add-row button, Overlap warning and 2 more. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Schedule editor<br/>complex component"]]
-  n1[["Add-row button<br/>complex component"]]
-  n2("Button<br/>primitive")
-  n3("Icon<br/>primitive")
-  n4[["Overlap warning<br/>complex component"]]
-  n5("Error text<br/>primitive")
-  n6[["Schedule row<br/>complex component"]]
-  n7("Select (native)<br/>primitive")
-  n8("Time input<br/>primitive")
-  n9[["Remove-row button<br/>complex component"]]
-  n10("Icon button<br/>primitive")
-  n11["Preset buttons<br/>simple component"]
-  n12("Tag<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
-  n6 --> n7
-  n6 --> n8
-  n6 --> n9
-  n9 --> n10
-  n0 --> n11
-  n11 --> n12
+classDiagram
+  direction LR
+  class n0["Schedule editor"] {
+    <<complex component>>
+  }
+  class n1["Add-row button"] {
+    <<complex component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Overlap warning"] {
+    <<complex component>>
+  }
+  class n5["Error text"] {
+    <<primitive>>
+  }
+  class n6["Schedule row"] {
+    <<complex component>>
+  }
+  class n7["Select (native)"] {
+    <<primitive>>
+  }
+  class n8["Time input"] {
+    <<primitive>>
+  }
+  class n9["Remove-row button"] {
+    <<complex component>>
+  }
+  class n10["Icon button"] {
+    <<primitive>>
+  }
+  class n11["Preset buttons"] {
+    <<simple component>>
+  }
+  class n12["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n6 *-- "1" n9
+  n9 *-- "1" n10
+  n0 *-- "1" n11
+  n11 *-- "1" n12
 ```
 
 ### General description
@@ -858,35 +954,66 @@ Draw a counting zone by clicking its corners on the video image, with the zone l
 
 Built from: `zone-row`, `captioned-media`
 
+Composition: Draw a counting zone by clicking its corners on the video image, with the zone list beside it. Zone/line editor is a complex component composed of 2 parts: Zone row and Captioned media. Zone row is itself composed of Zone swatch, Badge and Row actions. Captioned media is itself composed of Aspect-ratio frame and Snapshot image. It is complex rather than simple because it needs orca.js (data-orca-zone-action and 2 more), server code and the complex components Zone row, Row actions and Dropdown menu. Altogether it comes down to 8 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Zone/line editor<br/>complex component"]]
-  n1[["Zone row<br/>complex component"]]
-  n2("Zone swatch<br/>primitive")
-  n3("Badge<br/>primitive")
-  n4[["Row actions<br/>complex component"]]
-  n5("Icon button<br/>primitive")
-  n6[["Dropdown menu<br/>complex component"]]
-  n7("Button<br/>primitive")
-  n8["Dropdown item<br/>simple component"]
-  n9("Icon<br/>primitive")
-  n10("Keyboard key<br/>primitive")
-  n11["Captioned media<br/>simple component"]
-  n12("Aspect-ratio frame<br/>primitive")
-  n13("Snapshot image<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n4 --> n5
-  n4 --> n6
-  n6 --> n7
-  n6 --> n8
-  n8 --> n9
-  n8 --> n10
-  n0 --> n11
-  n11 --> n12
-  n11 --> n13
+classDiagram
+  direction LR
+  class n0["Zone/line editor"] {
+    <<complex component>>
+  }
+  class n1["Zone row"] {
+    <<complex component>>
+  }
+  class n2["Zone swatch"] {
+    <<primitive>>
+  }
+  class n3["Badge"] {
+    <<primitive>>
+  }
+  class n4["Row actions"] {
+    <<complex component>>
+  }
+  class n5["Icon button"] {
+    <<primitive>>
+  }
+  class n6["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  class n8["Dropdown item"] {
+    <<simple component>>
+  }
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  class n10["Keyboard key"] {
+    <<primitive>>
+  }
+  class n11["Captioned media"] {
+    <<simple component>>
+  }
+  class n12["Aspect-ratio frame"] {
+    <<primitive>>
+  }
+  class n13["Snapshot image"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
+  n0 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
 ```
 
 ### General description
@@ -1000,23 +1127,42 @@ A list of key and value rows with add and remove, for free-form metadata.
 
 Built from: `property-row`, `add-row-button`
 
+Composition: A list of key and value rows with add and remove, for free-form metadata. Properties editor is a complex component composed of 2 complex components: Property row and Add-row button. Property row is itself composed of Text input, Icon button and Label. Add-row button is itself composed of Button and Icon. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Property row and Add-row button. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Properties editor<br/>complex component"]]
-  n1[["Property row<br/>complex component"]]
-  n2("Text input<br/>primitive")
-  n3("Icon button<br/>primitive")
-  n4("Label<br/>primitive")
-  n5[["Add-row button<br/>complex component"]]
-  n6("Button<br/>primitive")
-  n7("Icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
+classDiagram
+  direction LR
+  class n0["Properties editor"] {
+    <<complex component>>
+  }
+  class n1["Property row"] {
+    <<complex component>>
+  }
+  class n2["Text input"] {
+    <<primitive>>
+  }
+  class n3["Icon button"] {
+    <<primitive>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Add-row button"] {
+    <<complex component>>
+  }
+  class n6["Button"] {
+    <<primitive>>
+  }
+  class n7["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
 ```
 
 ### General description
@@ -1148,33 +1294,62 @@ A text area with a small formatting toolbar (bold, italic, lists, link) that sav
 
 Built from: `form-field`, `formatting-toolbar`
 
+Composition: A text area with a small formatting toolbar (bold, italic, lists, link) that saves HTML to a field. Rich text editor is a complex component composed of 2 simple components: Form field and Formatting toolbar. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. Formatting toolbar is itself composed of Icon button and Divider. It is complex rather than simple because it needs orca.js (data-orca-richtext and data-orca-rt) and server code. Altogether it comes down to 10 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Rich text editor<br/>complex component"]]
-  n1["Form field<br/>simple component"]
-  n2("Label<br/>primitive")
-  n3("Required marker<br/>primitive")
-  n4("Help text<br/>primitive")
-  n5("Error text<br/>primitive")
-  n6("Text input<br/>primitive")
-  n7("Select (native)<br/>primitive")
-  n8("Textarea<br/>primitive")
-  n9("Colour input<br/>primitive")
-  n10["Formatting toolbar<br/>simple component"]
-  n11("Icon button<br/>primitive")
-  n12("Divider<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n1 --> n6
-  n1 --> n7
-  n1 --> n8
-  n1 --> n9
-  n0 --> n10
-  n10 --> n11
-  n10 --> n12
+classDiagram
+  direction LR
+  class n0["Rich text editor"] {
+    <<complex component>>
+  }
+  class n1["Form field"] {
+    <<simple component>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  class n3["Required marker"] {
+    <<primitive>>
+  }
+  class n4["Help text"] {
+    <<primitive>>
+  }
+  class n5["Error text"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Select (native)"] {
+    <<primitive>>
+  }
+  class n8["Textarea"] {
+    <<primitive>>
+  }
+  class n9["Colour input"] {
+    <<primitive>>
+  }
+  class n10["Formatting toolbar"] {
+    <<simple component>>
+  }
+  class n11["Icon button"] {
+    <<primitive>>
+  }
+  class n12["Divider"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n1 *-- "1" n8
+  n1 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
 ```
 
 ### General description

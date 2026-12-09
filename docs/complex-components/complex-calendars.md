@@ -10,52 +10,99 @@ Weeks of day cells showing each day's events, '+N more' when a day overflows, an
 
 Built from: `calendar-header`, `weekday-header`, `week-row`
 
+Composition: Weeks of day cells showing each day's events, '+N more' when a day overflows, and a count dot on phones. Month calendar is a complex component composed of 3 simple components: Calendar header, Weekday header and Week row. Calendar header is itself composed of Calendar navigation, Calendar view switcher and Month name. Weekday header is itself composed of Weekday name. Week row is itself composed of Day cell and Week number. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the orca_month_calendar template tag to draw it from your data and server code. Altogether it comes down to 12 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Month calendar<br/>complex component"]]
-  n1["Calendar header<br/>simple component"]
-  n2["Calendar navigation<br/>simple component"]
-  n3("Icon button<br/>primitive")
-  n4("Button<br/>primitive")
-  n5("Planning icons<br/>primitive")
-  n6["Calendar view switcher<br/>simple component"]
-  n7("Month name<br/>primitive")
-  n8["Weekday header<br/>simple component"]
-  n9("Weekday name<br/>primitive")
-  n10["Week row<br/>simple component"]
-  n11["Day cell<br/>simple component"]
-  n12("Day number<br/>primitive")
-  n13("Today marker<br/>primitive")
-  n14["Event chip<br/>simple component"]
-  n15("Event dot<br/>primitive")
-  n16("Time label<br/>primitive")
-  n17["More-events link<br/>simple component"]
-  n18("Link (tertiary action)<br/>primitive")
-  n19["Holiday label<br/>simple component"]
-  n20("Holiday marker<br/>primitive")
-  n21("Week number<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n1 --> n6
-  n6 --> n4
-  n1 --> n7
-  n0 --> n8
-  n8 --> n9
-  n0 --> n10
-  n10 --> n11
-  n11 --> n12
-  n11 --> n13
-  n11 --> n14
-  n14 --> n15
-  n14 --> n16
-  n11 --> n17
-  n17 --> n18
-  n11 --> n19
-  n19 --> n20
-  n10 --> n21
+classDiagram
+  direction LR
+  class n0["Month calendar"] {
+    <<complex component>>
+  }
+  class n1["Calendar header"] {
+    <<simple component>>
+  }
+  class n2["Calendar navigation"] {
+    <<simple component>>
+  }
+  class n3["Icon button"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Planning icons"] {
+    <<primitive>>
+  }
+  class n6["Calendar view switcher"] {
+    <<simple component>>
+  }
+  class n7["Month name"] {
+    <<primitive>>
+  }
+  class n8["Weekday header"] {
+    <<simple component>>
+  }
+  class n9["Weekday name"] {
+    <<primitive>>
+  }
+  class n10["Week row"] {
+    <<simple component>>
+  }
+  class n11["Day cell"] {
+    <<simple component>>
+  }
+  class n12["Day number"] {
+    <<primitive>>
+  }
+  class n13["Today marker"] {
+    <<primitive>>
+  }
+  class n14["Event chip"] {
+    <<simple component>>
+  }
+  class n15["Event dot"] {
+    <<primitive>>
+  }
+  class n16["Time label"] {
+    <<primitive>>
+  }
+  class n17["More-events link"] {
+    <<simple component>>
+  }
+  class n18["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n19["Holiday label"] {
+    <<simple component>>
+  }
+  class n20["Holiday marker"] {
+    <<primitive>>
+  }
+  class n21["Week number"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n1 *-- "1" n6
+  n6 *-- "1" n4
+  n1 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
+  n11 *-- "1" n14
+  n14 *-- "1" n15
+  n14 *-- "1" n16
+  n11 *-- "1" n17
+  n17 *-- "1" n18
+  n11 *-- "1" n19
+  n19 *-- "1" n20
+  n10 *-- "1" n21
 ```
 
 ### General description
@@ -159,49 +206,92 @@ Seven day columns on an hour grid, with events placed by time, an all-day row an
 
 Built from: `week-header`, `all-day-row`, `hour-row`, `event-card`, `calendar-header`
 
+Composition: Seven day columns on an hour grid, with events placed by time, an all-day row and a current-time line. Week view is a complex component composed of 5 simple components: Week header, All-day row, Hour row, Event card and Calendar header. Week header is itself composed of Week number and Date label. All-day row is itself composed of All-day bar. Hour row is itself composed of Hour gridline, Time slot and Time label. Event card and Calendar header add their own parts, shown in the diagram. Time label and Button are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs the orca_week_view template tag to draw it from your data and server code. Altogether it comes down to 11 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Week view<br/>complex component"]]
-  n1["Week header<br/>simple component"]
-  n2("Week number<br/>primitive")
-  n3("Date label<br/>primitive")
-  n4["All-day row<br/>simple component"]
-  n5("All-day bar<br/>primitive")
-  n6["Hour row<br/>simple component"]
-  n7("Hour gridline<br/>primitive")
-  n8["Time slot<br/>simple component"]
-  n9("Availability colour (free, busy, tentative)<br/>primitive")
-  n10("Time label<br/>primitive")
-  n11["Event card<br/>simple component"]
-  n12("Event bar<br/>primitive")
-  n13["Calendar header<br/>simple component"]
-  n14["Calendar navigation<br/>simple component"]
-  n15("Icon button<br/>primitive")
-  n16("Button<br/>primitive")
-  n17("Planning icons<br/>primitive")
-  n18["Calendar view switcher<br/>simple component"]
-  n19("Month name<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n8
-  n8 --> n9
-  n6 --> n10
-  n0 --> n11
-  n11 --> n12
-  n11 --> n10
-  n0 --> n13
-  n13 --> n14
-  n14 --> n15
-  n14 --> n16
-  n14 --> n17
-  n13 --> n18
-  n18 --> n16
-  n13 --> n19
+classDiagram
+  direction LR
+  class n0["Week view"] {
+    <<complex component>>
+  }
+  class n1["Week header"] {
+    <<simple component>>
+  }
+  class n2["Week number"] {
+    <<primitive>>
+  }
+  class n3["Date label"] {
+    <<primitive>>
+  }
+  class n4["All-day row"] {
+    <<simple component>>
+  }
+  class n5["All-day bar"] {
+    <<primitive>>
+  }
+  class n6["Hour row"] {
+    <<simple component>>
+  }
+  class n7["Hour gridline"] {
+    <<primitive>>
+  }
+  class n8["Time slot"] {
+    <<simple component>>
+  }
+  class n9["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  class n10["Time label"] {
+    <<primitive>>
+  }
+  class n11["Event card"] {
+    <<simple component>>
+  }
+  class n12["Event bar"] {
+    <<primitive>>
+  }
+  class n13["Calendar header"] {
+    <<simple component>>
+  }
+  class n14["Calendar navigation"] {
+    <<simple component>>
+  }
+  class n15["Icon button"] {
+    <<primitive>>
+  }
+  class n16["Button"] {
+    <<primitive>>
+  }
+  class n17["Planning icons"] {
+    <<primitive>>
+  }
+  class n18["Calendar view switcher"] {
+    <<simple component>>
+  }
+  class n19["Month name"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n8 *-- "1" n9
+  n6 *-- "1" n10
+  n0 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n10
+  n0 *-- "1" n13
+  n13 *-- "1" n14
+  n14 *-- "1" n15
+  n14 *-- "1" n16
+  n14 *-- "1" n17
+  n13 *-- "1" n18
+  n18 *-- "1" n16
+  n13 *-- "1" n19
 ```
 
 ### General description
@@ -301,32 +391,59 @@ One day on the hour grid, with full detail; the phone default.
 
 Built from: `hour-row`, `event-card`, `calendar-navigation`
 
+Composition: One day on the hour grid, with full detail; the phone default. Day view is a complex component composed of 3 simple components: Hour row, Event card and Calendar navigation. Hour row is itself composed of Hour gridline, Time slot and Time label. Event card is itself composed of Event bar and Time label. Calendar navigation is itself composed of Icon button, Button and Planning icons. Time label is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the orca_week_view template tag to draw it from your data and server code. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Day view<br/>complex component"]]
-  n1["Hour row<br/>simple component"]
-  n2("Hour gridline<br/>primitive")
-  n3["Time slot<br/>simple component"]
-  n4("Availability colour (free, busy, tentative)<br/>primitive")
-  n5("Time label<br/>primitive")
-  n6["Event card<br/>simple component"]
-  n7("Event bar<br/>primitive")
-  n8["Calendar navigation<br/>simple component"]
-  n9("Icon button<br/>primitive")
-  n10("Button<br/>primitive")
-  n11("Planning icons<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-  n1 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n5
-  n0 --> n8
-  n8 --> n9
-  n8 --> n10
-  n8 --> n11
+classDiagram
+  direction LR
+  class n0["Day view"] {
+    <<complex component>>
+  }
+  class n1["Hour row"] {
+    <<simple component>>
+  }
+  class n2["Hour gridline"] {
+    <<primitive>>
+  }
+  class n3["Time slot"] {
+    <<simple component>>
+  }
+  class n4["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  class n5["Time label"] {
+    <<primitive>>
+  }
+  class n6["Event card"] {
+    <<simple component>>
+  }
+  class n7["Event bar"] {
+    <<primitive>>
+  }
+  class n8["Calendar navigation"] {
+    <<simple component>>
+  }
+  class n9["Icon button"] {
+    <<primitive>>
+  }
+  class n10["Button"] {
+    <<primitive>>
+  }
+  class n11["Planning icons"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n3 *-- "1" n4
+  n1 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n5
+  n0 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
+  n8 *-- "1" n11
 ```
 
 ### General description
@@ -421,33 +538,62 @@ Upcoming events listed by day with times, colours and places; readable on any sc
 
 Built from: `agenda-item`, `empty-state`
 
+Composition: Upcoming events listed by day with times, colours and places; readable on any screen. Agenda view is a complex component composed of 2 simple components: Agenda item and Empty state. Agenda item is itself composed of Event dot, Time label and Date badge. Empty state is itself composed of Illustration (empty, search, error), Empty-state title, Empty-state text and Button. It is complex rather than simple because it needs the orca_agenda template tag to draw it from your data and server code. Altogether it comes down to 9 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Agenda view<br/>complex component"]]
-  n1["Agenda item<br/>simple component"]
-  n2("Event dot<br/>primitive")
-  n3("Time label<br/>primitive")
-  n4["Date badge<br/>simple component"]
-  n5("Month name<br/>primitive")
-  n6("Day number<br/>primitive")
-  n7("Weekday name<br/>primitive")
-  n8["Empty state<br/>simple component"]
-  n9("Illustration (empty, search, error)<br/>primitive")
-  n10("Empty-state title<br/>primitive")
-  n11("Empty-state text<br/>primitive")
-  n12("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n4 --> n5
-  n4 --> n6
-  n4 --> n7
-  n0 --> n8
-  n8 --> n9
-  n8 --> n10
-  n8 --> n11
-  n8 --> n12
+classDiagram
+  direction LR
+  class n0["Agenda view"] {
+    <<complex component>>
+  }
+  class n1["Agenda item"] {
+    <<simple component>>
+  }
+  class n2["Event dot"] {
+    <<primitive>>
+  }
+  class n3["Time label"] {
+    <<primitive>>
+  }
+  class n4["Date badge"] {
+    <<simple component>>
+  }
+  class n5["Month name"] {
+    <<primitive>>
+  }
+  class n6["Day number"] {
+    <<primitive>>
+  }
+  class n7["Weekday name"] {
+    <<primitive>>
+  }
+  class n8["Empty state"] {
+    <<simple component>>
+  }
+  class n9["Illustration (empty, search, error)"] {
+    <<primitive>>
+  }
+  class n10["Empty-state title"] {
+    <<primitive>>
+  }
+  class n11["Empty-state text"] {
+    <<primitive>>
+  }
+  class n12["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n4 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
+  n8 *-- "1" n11
+  n8 *-- "1" n12
 ```
 
 ### General description
@@ -541,27 +687,50 @@ Twelve small months with event days marked, to see the year at a glance and jump
 
 Built from: `mini-calendar`
 
+Composition: Twelve small months with event days marked, to see the year at a glance and jump to any day. Year view is a complex component composed of 1 complex component: Mini calendar. Mini calendar is itself composed of Day number, Weekday name, Today marker, Selected-day marker, Out-of-month day marker and 3 more. It is complex rather than simple because it needs the orca_year_view template tag to draw it from your data, server code and the complex component Mini calendar. Altogether it comes down to 8 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Year view<br/>complex component"]]
-  n1[["Mini calendar<br/>complex component"]]
-  n2("Day number<br/>primitive")
-  n3("Weekday name<br/>primitive")
-  n4("Today marker<br/>primitive")
-  n5("Selected-day marker<br/>primitive")
-  n6("Out-of-month day marker<br/>primitive")
-  n7("Weekend marker<br/>primitive")
-  n8("Holiday marker<br/>primitive")
-  n9("Event dot<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n1 --> n6
-  n1 --> n7
-  n1 --> n8
-  n1 --> n9
+classDiagram
+  direction LR
+  class n0["Year view"] {
+    <<complex component>>
+  }
+  class n1["Mini calendar"] {
+    <<complex component>>
+  }
+  class n2["Day number"] {
+    <<primitive>>
+  }
+  class n3["Weekday name"] {
+    <<primitive>>
+  }
+  class n4["Today marker"] {
+    <<primitive>>
+  }
+  class n5["Selected-day marker"] {
+    <<primitive>>
+  }
+  class n6["Out-of-month day marker"] {
+    <<primitive>>
+  }
+  class n7["Weekend marker"] {
+    <<primitive>>
+  }
+  class n8["Holiday marker"] {
+    <<primitive>>
+  }
+  class n9["Event dot"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n1 *-- "1" n8
+  n1 *-- "1" n9
 ```
 
 ### General description
@@ -654,25 +823,46 @@ A chosen number of days (such as three) on the hour grid, between the day and we
 
 Built from: `week-header`, `all-day-row`, `event-card`
 
+Composition: A chosen number of days (such as three) on the hour grid, between the day and week views. Multi-day view is a complex component composed of 3 simple components: Week header, All-day row and Event card. Week header is itself composed of Week number and Date label. All-day row is itself composed of All-day bar. Event card is itself composed of Event bar and Time label. It is complex rather than simple because it needs the orca_week_view template tag to draw it from your data and server code. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Multi-day view<br/>complex component"]]
-  n1["Week header<br/>simple component"]
-  n2("Week number<br/>primitive")
-  n3("Date label<br/>primitive")
-  n4["All-day row<br/>simple component"]
-  n5("All-day bar<br/>primitive")
-  n6["Event card<br/>simple component"]
-  n7("Event bar<br/>primitive")
-  n8("Time label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n8
+classDiagram
+  direction LR
+  class n0["Multi-day view"] {
+    <<complex component>>
+  }
+  class n1["Week header"] {
+    <<simple component>>
+  }
+  class n2["Week number"] {
+    <<primitive>>
+  }
+  class n3["Date label"] {
+    <<primitive>>
+  }
+  class n4["All-day row"] {
+    <<simple component>>
+  }
+  class n5["All-day bar"] {
+    <<primitive>>
+  }
+  class n6["Event card"] {
+    <<simple component>>
+  }
+  class n7["Event bar"] {
+    <<primitive>>
+  }
+  class n8["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
 ```
 
 ### General description
@@ -765,33 +955,62 @@ A calendar sidebar with a create button, a mini calendar to jump to any date, an
 
 Built from: `mini-calendar`, `create-button`
 
+Composition: A calendar sidebar with a create button, a mini calendar to jump to any date, and the legend. Mini-calendar sidebar is a complex component composed of 2 parts: Mini calendar and Create button (floating on phones). Mini calendar is itself composed of Day number, Weekday name, Today marker, Selected-day marker, Out-of-month day marker and 3 more. Create button (floating on phones) is itself composed of Button and Floating action button (FAB). It is complex rather than simple because it needs the orca_agenda and orca_mini_calendar template tags to draw it from your data, server code and the complex component Mini calendar. Altogether it comes down to 10 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Mini-calendar sidebar<br/>complex component"]]
-  n1[["Mini calendar<br/>complex component"]]
-  n2("Day number<br/>primitive")
-  n3("Weekday name<br/>primitive")
-  n4("Today marker<br/>primitive")
-  n5("Selected-day marker<br/>primitive")
-  n6("Out-of-month day marker<br/>primitive")
-  n7("Weekend marker<br/>primitive")
-  n8("Holiday marker<br/>primitive")
-  n9("Event dot<br/>primitive")
-  n10["Create button (floating on phones)<br/>simple component"]
-  n11("Button<br/>primitive")
-  n12("Floating action button (FAB)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n1 --> n5
-  n1 --> n6
-  n1 --> n7
-  n1 --> n8
-  n1 --> n9
-  n0 --> n10
-  n10 --> n11
-  n10 --> n12
+classDiagram
+  direction LR
+  class n0["Mini-calendar sidebar"] {
+    <<complex component>>
+  }
+  class n1["Mini calendar"] {
+    <<complex component>>
+  }
+  class n2["Day number"] {
+    <<primitive>>
+  }
+  class n3["Weekday name"] {
+    <<primitive>>
+  }
+  class n4["Today marker"] {
+    <<primitive>>
+  }
+  class n5["Selected-day marker"] {
+    <<primitive>>
+  }
+  class n6["Out-of-month day marker"] {
+    <<primitive>>
+  }
+  class n7["Weekend marker"] {
+    <<primitive>>
+  }
+  class n8["Holiday marker"] {
+    <<primitive>>
+  }
+  class n9["Event dot"] {
+    <<primitive>>
+  }
+  class n10["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  class n12["Floating action button (FAB)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n1 *-- "1" n8
+  n1 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
 ```
 
 ### General description

@@ -10,27 +10,50 @@ A counting zone in a list: its swatch, name, type, count and actions.
 
 Built from: `zone-swatch`, `badge`, `row-actions`
 
+Composition: A counting zone in a list: its swatch, name, type, count and actions. Zone row is a complex component composed of 3 parts: Zone swatch, Badge and Row actions. Row actions is itself composed of Icon button and Dropdown menu. It is complex rather than simple because it needs the complex components Row actions and Dropdown menu. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Zone row<br/>complex component"]]
-  n1("Zone swatch<br/>primitive")
-  n2("Badge<br/>primitive")
-  n3[["Row actions<br/>complex component"]]
-  n4("Icon button<br/>primitive")
-  n5[["Dropdown menu<br/>complex component"]]
-  n6("Button<br/>primitive")
-  n7["Dropdown item<br/>simple component"]
-  n8("Icon<br/>primitive")
-  n9("Keyboard key<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
-  n5 --> n6
-  n5 --> n7
-  n7 --> n8
-  n7 --> n9
+classDiagram
+  direction LR
+  class n0["Zone row"] {
+    <<complex component>>
+  }
+  class n1["Zone swatch"] {
+    <<primitive>>
+  }
+  class n2["Badge"] {
+    <<primitive>>
+  }
+  class n3["Row actions"] {
+    <<complex component>>
+  }
+  class n4["Icon button"] {
+    <<primitive>>
+  }
+  class n5["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n6["Button"] {
+    <<primitive>>
+  }
+  class n7["Dropdown item"] {
+    <<simple component>>
+  }
+  class n8["Icon"] {
+    <<primitive>>
+  }
+  class n9["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n7 *-- "1" n8
+  n7 *-- "1" n9
 ```
 
 ### General description
@@ -102,52 +125,97 @@ A table of records with a toolbar, selectable rows, sortable headers, row action
 
 Built from: `table-toolbar`, `sortable-header`, `row-actions`, `table-pager`, `row-select`, `status-light`
 
+Composition: A table of records with a toolbar, selectable rows, sortable headers, row actions and a pager; rows become cards on phones. Data table is a complex component composed of 6 parts: Table toolbar, Sortable column header, Row actions, Table pager, Row selection and Status light. Table toolbar is itself composed of Search input, Button and Count badge. Sortable column header is itself composed of Icon. Row actions is itself composed of Icon button and Dropdown menu. Table pager, Row selection and Status light add their own parts, shown in the diagram. Button, Icon and Icon button are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs server code and the complex components Row actions and Dropdown menu. Altogether it comes down to 11 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Data table<br/>complex component"]]
-  n1["Table toolbar<br/>simple component"]
-  n2("Search input<br/>primitive")
-  n3("Button<br/>primitive")
-  n4("Count badge<br/>primitive")
-  n5["Sortable column header<br/>simple component"]
-  n6("Icon<br/>primitive")
-  n7[["Row actions<br/>complex component"]]
-  n8("Icon button<br/>primitive")
-  n9[["Dropdown menu<br/>complex component"]]
-  n10["Dropdown item<br/>simple component"]
-  n11("Keyboard key<br/>primitive")
-  n12["Table pager<br/>simple component"]
-  n13("Select (native)<br/>primitive")
-  n14["Pagination summary<br/>simple component"]
-  n15("Tabular number<br/>primitive")
-  n16["Row selection<br/>simple component"]
-  n17("Checkbox<br/>primitive")
-  n18["Status light<br/>simple component"]
-  n19("Status dot<br/>primitive")
-  n20("Time label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n6
-  n0 --> n7
-  n7 --> n8
-  n7 --> n9
-  n9 --> n3
-  n9 --> n10
-  n10 --> n6
-  n10 --> n11
-  n0 --> n12
-  n12 --> n13
-  n12 --> n8
-  n12 --> n14
-  n14 --> n15
-  n0 --> n16
-  n16 --> n17
-  n0 --> n18
-  n18 --> n19
-  n18 --> n20
+classDiagram
+  direction LR
+  class n0["Data table"] {
+    <<complex component>>
+  }
+  class n1["Table toolbar"] {
+    <<simple component>>
+  }
+  class n2["Search input"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Count badge"] {
+    <<primitive>>
+  }
+  class n5["Sortable column header"] {
+    <<simple component>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Row actions"] {
+    <<complex component>>
+  }
+  class n8["Icon button"] {
+    <<primitive>>
+  }
+  class n9["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n10["Dropdown item"] {
+    <<simple component>>
+  }
+  class n11["Keyboard key"] {
+    <<primitive>>
+  }
+  class n12["Table pager"] {
+    <<simple component>>
+  }
+  class n13["Select (native)"] {
+    <<primitive>>
+  }
+  class n14["Pagination summary"] {
+    <<simple component>>
+  }
+  class n15["Tabular number"] {
+    <<primitive>>
+  }
+  class n16["Row selection"] {
+    <<simple component>>
+  }
+  class n17["Checkbox"] {
+    <<primitive>>
+  }
+  class n18["Status light"] {
+    <<simple component>>
+  }
+  class n19["Status dot"] {
+    <<primitive>>
+  }
+  class n20["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n0 *-- "1" n7
+  n7 *-- "1" n8
+  n7 *-- "1" n9
+  n9 *-- "1" n3
+  n9 *-- "1" n10
+  n10 *-- "1" n6
+  n10 *-- "1" n11
+  n0 *-- "1" n12
+  n12 *-- "1" n13
+  n12 *-- "1" n8
+  n12 *-- "1" n14
+  n14 *-- "1" n15
+  n0 *-- "1" n16
+  n16 *-- "1" n17
+  n0 *-- "1" n18
+  n18 *-- "1" n19
+  n18 *-- "1" n20
 ```
 
 ### General description
@@ -329,25 +397,46 @@ One panel whose body switches between related views with tabs.
 
 Built from: `panel`, `tab-bar`
 
+Composition: One panel whose body switches between related views with tabs. Tabbed panel set is a complex component composed of 2 parts: Panel and Tab bar. Panel is itself composed of Panel header. Tab bar is itself composed of Focus ring, Count badge and Text link. It is complex rather than simple because it needs orca.js (data-orca-tabs), the orca_chart template tag to draw it from your data, server code and the complex component Tab bar. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Tabbed panel set<br/>complex component"]]
-  n1["Panel<br/>simple component"]
-  n2["Panel header<br/>simple component"]
-  n3("Panel title<br/>primitive")
-  n4("Button<br/>primitive")
-  n5[["Tab bar<br/>complex component"]]
-  n6("Focus ring<br/>primitive")
-  n7("Count badge<br/>primitive")
-  n8("Text link<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
-  n5 --> n8
+classDiagram
+  direction LR
+  class n0["Tabbed panel set"] {
+    <<complex component>>
+  }
+  class n1["Panel"] {
+    <<simple component>>
+  }
+  class n2["Panel header"] {
+    <<simple component>>
+  }
+  class n3["Panel title"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Tab bar"] {
+    <<complex component>>
+  }
+  class n6["Focus ring"] {
+    <<primitive>>
+  }
+  class n7["Count badge"] {
+    <<primitive>>
+  }
+  class n8["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1" n8
 ```
 
 ### General description
@@ -460,39 +549,74 @@ Records as a vertical list of cards with name, key facts and actions; a phone-fr
 
 Built from: `status-light`, `linked-card`, `record-actions`
 
+Composition: Records as a vertical list of cards with name, key facts and actions; a phone-friendly alternative to a table. Card list is a complex component composed of 3 parts: Status light, Linked card and Record actions. Status light is itself composed of Status dot and Time label. Linked card is itself composed of Card. Record actions is itself composed of Icon button and Dropdown menu. It is complex rather than simple because it needs the complex components Record actions and Dropdown menu. Altogether it comes down to 9 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Card list<br/>complex component"]]
-  n1["Status light<br/>simple component"]
-  n2("Status dot<br/>primitive")
-  n3("Time label<br/>primitive")
-  n4["Linked card<br/>simple component"]
-  n5["Card<br/>simple component"]
-  n6("Card kicker<br/>primitive")
-  n7("Card title<br/>primitive")
-  n8("Card meta<br/>primitive")
-  n9[["Record actions<br/>complex component"]]
-  n10("Icon button<br/>primitive")
-  n11[["Dropdown menu<br/>complex component"]]
-  n12("Button<br/>primitive")
-  n13["Dropdown item<br/>simple component"]
-  n14("Icon<br/>primitive")
-  n15("Keyboard key<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n5 --> n6
-  n5 --> n7
-  n5 --> n8
-  n0 --> n9
-  n9 --> n10
-  n9 --> n11
-  n11 --> n12
-  n11 --> n13
-  n13 --> n14
-  n13 --> n15
+classDiagram
+  direction LR
+  class n0["Card list"] {
+    <<complex component>>
+  }
+  class n1["Status light"] {
+    <<simple component>>
+  }
+  class n2["Status dot"] {
+    <<primitive>>
+  }
+  class n3["Time label"] {
+    <<primitive>>
+  }
+  class n4["Linked card"] {
+    <<simple component>>
+  }
+  class n5["Card"] {
+    <<simple component>>
+  }
+  class n6["Card kicker"] {
+    <<primitive>>
+  }
+  class n7["Card title"] {
+    <<primitive>>
+  }
+  class n8["Card meta"] {
+    <<primitive>>
+  }
+  class n9["Record actions"] {
+    <<complex component>>
+  }
+  class n10["Icon button"] {
+    <<primitive>>
+  }
+  class n11["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n12["Button"] {
+    <<primitive>>
+  }
+  class n13["Dropdown item"] {
+    <<simple component>>
+  }
+  class n14["Icon"] {
+    <<primitive>>
+  }
+  class n15["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
+  n9 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
+  n13 *-- "1" n14
+  n13 *-- "1" n15
 ```
 
 ### General description
@@ -567,33 +691,62 @@ A record's title, status, actions and a table of its properties.
 
 Built from: `record-actions`, `key-value-list`, `status-light`
 
+Composition: A record's title, status, actions and a table of its properties. Detail panel is a complex component composed of 3 parts: Record actions, Key/value list and Status light. Record actions is itself composed of Icon button and Dropdown menu. Key/value list is itself composed of Muted text. Status light is itself composed of Status dot and Time label. It is complex rather than simple because it needs the complex components Record actions and Dropdown menu. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Detail panel<br/>complex component"]]
-  n1[["Record actions<br/>complex component"]]
-  n2("Icon button<br/>primitive")
-  n3[["Dropdown menu<br/>complex component"]]
-  n4("Button<br/>primitive")
-  n5["Dropdown item<br/>simple component"]
-  n6("Icon<br/>primitive")
-  n7("Keyboard key<br/>primitive")
-  n8["Key/value list<br/>simple component"]
-  n9("Muted text<br/>primitive")
-  n10["Status light<br/>simple component"]
-  n11("Status dot<br/>primitive")
-  n12("Time label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-  n3 --> n5
-  n5 --> n6
-  n5 --> n7
-  n0 --> n8
-  n8 --> n9
-  n0 --> n10
-  n10 --> n11
-  n10 --> n12
+classDiagram
+  direction LR
+  class n0["Detail panel"] {
+    <<complex component>>
+  }
+  class n1["Record actions"] {
+    <<complex component>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Dropdown item"] {
+    <<simple component>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Keyboard key"] {
+    <<primitive>>
+  }
+  class n8["Key/value list"] {
+    <<simple component>>
+  }
+  class n9["Muted text"] {
+    <<primitive>>
+  }
+  class n10["Status light"] {
+    <<simple component>>
+  }
+  class n11["Status dot"] {
+    <<primitive>>
+  }
+  class n12["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
 ```
 
 ### General description
@@ -684,77 +837,142 @@ One child tab's content: a list header for the parent, the children's table and 
 
 Built from: `list-header`, `data-table`, `empty-state`
 
+Composition: One child tab's content: a list header for the parent, the children's table and an empty state. Child list tab is a complex component composed of 3 parts: List header, Data table and Empty state. List header is itself composed of Search field, View toggle (cards, table) and Create button (floating on phones). Data table is itself composed of Table toolbar, Sortable column header, Row actions, Table pager, Row selection and Status light. Empty state is itself composed of Illustration (empty, search, error), Empty-state title, Empty-state text and Button. Search input, Button, Icon and Icon button are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs the complex components Data table, Row actions and Dropdown menu. Altogether it comes down to 15 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Child list tab<br/>complex component"]]
-  n1["List header<br/>simple component"]
-  n2["Search field<br/>simple component"]
-  n3("Search input<br/>primitive")
-  n4["View toggle (cards, table)<br/>simple component"]
-  n5("Button<br/>primitive")
-  n6("Icon<br/>primitive")
-  n7["Create button (floating on phones)<br/>simple component"]
-  n8("Floating action button (FAB)<br/>primitive")
-  n9[["Data table<br/>complex component"]]
-  n10["Table toolbar<br/>simple component"]
-  n11("Count badge<br/>primitive")
-  n12["Sortable column header<br/>simple component"]
-  n13[["Row actions<br/>complex component"]]
-  n14("Icon button<br/>primitive")
-  n15[["Dropdown menu<br/>complex component"]]
-  n16["Dropdown item<br/>simple component"]
-  n17("Keyboard key<br/>primitive")
-  n18["Table pager<br/>simple component"]
-  n19("Select (native)<br/>primitive")
-  n20["Pagination summary<br/>simple component"]
-  n21("Tabular number<br/>primitive")
-  n22["Row selection<br/>simple component"]
-  n23("Checkbox<br/>primitive")
-  n24["Status light<br/>simple component"]
-  n25("Status dot<br/>primitive")
-  n26("Time label<br/>primitive")
-  n27["Empty state<br/>simple component"]
-  n28("Illustration (empty, search, error)<br/>primitive")
-  n29("Empty-state title<br/>primitive")
-  n30("Empty-state text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n1 --> n4
-  n4 --> n5
-  n4 --> n6
-  n1 --> n7
-  n7 --> n5
-  n7 --> n8
-  n0 --> n9
-  n9 --> n10
-  n10 --> n3
-  n10 --> n5
-  n10 --> n11
-  n9 --> n12
-  n12 --> n6
-  n9 --> n13
-  n13 --> n14
-  n13 --> n15
-  n15 --> n5
-  n15 --> n16
-  n16 --> n6
-  n16 --> n17
-  n9 --> n18
-  n18 --> n19
-  n18 --> n14
-  n18 --> n20
-  n20 --> n21
-  n9 --> n22
-  n22 --> n23
-  n9 --> n24
-  n24 --> n25
-  n24 --> n26
-  n0 --> n27
-  n27 --> n28
-  n27 --> n29
-  n27 --> n30
-  n27 --> n5
+classDiagram
+  direction LR
+  class n0["Child list tab"] {
+    <<complex component>>
+  }
+  class n1["List header"] {
+    <<simple component>>
+  }
+  class n2["Search field"] {
+    <<simple component>>
+  }
+  class n3["Search input"] {
+    <<primitive>>
+  }
+  class n4["View toggle (cards, table)"] {
+    <<simple component>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n8["Floating action button (FAB)"] {
+    <<primitive>>
+  }
+  class n9["Data table"] {
+    <<complex component>>
+  }
+  class n10["Table toolbar"] {
+    <<simple component>>
+  }
+  class n11["Count badge"] {
+    <<primitive>>
+  }
+  class n12["Sortable column header"] {
+    <<simple component>>
+  }
+  class n13["Row actions"] {
+    <<complex component>>
+  }
+  class n14["Icon button"] {
+    <<primitive>>
+  }
+  class n15["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n16["Dropdown item"] {
+    <<simple component>>
+  }
+  class n17["Keyboard key"] {
+    <<primitive>>
+  }
+  class n18["Table pager"] {
+    <<simple component>>
+  }
+  class n19["Select (native)"] {
+    <<primitive>>
+  }
+  class n20["Pagination summary"] {
+    <<simple component>>
+  }
+  class n21["Tabular number"] {
+    <<primitive>>
+  }
+  class n22["Row selection"] {
+    <<simple component>>
+  }
+  class n23["Checkbox"] {
+    <<primitive>>
+  }
+  class n24["Status light"] {
+    <<simple component>>
+  }
+  class n25["Status dot"] {
+    <<primitive>>
+  }
+  class n26["Time label"] {
+    <<primitive>>
+  }
+  class n27["Empty state"] {
+    <<simple component>>
+  }
+  class n28["Illustration (empty, search, error)"] {
+    <<primitive>>
+  }
+  class n29["Empty-state title"] {
+    <<primitive>>
+  }
+  class n30["Empty-state text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n1 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n1 *-- "1" n7
+  n7 *-- "1" n5
+  n7 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
+  n10 *-- "1" n3
+  n10 *-- "1" n5
+  n10 *-- "1" n11
+  n9 *-- "1" n12
+  n12 *-- "1" n6
+  n9 *-- "1" n13
+  n13 *-- "1" n14
+  n13 *-- "1" n15
+  n15 *-- "1" n5
+  n15 *-- "1" n16
+  n16 *-- "1" n6
+  n16 *-- "1" n17
+  n9 *-- "1" n18
+  n18 *-- "1" n19
+  n18 *-- "1" n14
+  n18 *-- "1" n20
+  n20 *-- "1" n21
+  n9 *-- "1" n22
+  n22 *-- "1" n23
+  n9 *-- "1" n24
+  n24 *-- "1" n25
+  n24 *-- "1" n26
+  n0 *-- "1" n27
+  n27 *-- "1" n28
+  n27 *-- "1" n29
+  n27 *-- "1" n30
+  n27 *-- "1" n5
 ```
 
 ### General description
@@ -824,20 +1042,35 @@ A full-page confirmation for serious actions: what will happen, what is kept and
 
 Built from: `confirm-dialog`, `form-actions`
 
+Composition: A full-page confirmation for serious actions: what will happen, what is kept and a button naming the action. Confirm action panel is a complex component composed of 2 parts: Confirm dialog and Form actions. Confirm dialog is itself composed of Dialog title, Button and Checkbox. Form actions is itself composed of Button. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the complex component Confirm dialog. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Confirm action panel<br/>complex component"]]
-  n1[["Confirm dialog<br/>complex component"]]
-  n2("Dialog title<br/>primitive")
-  n3("Button<br/>primitive")
-  n4("Checkbox<br/>primitive")
-  n5["Form actions<br/>simple component"]
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n3
+classDiagram
+  direction LR
+  class n0["Confirm action panel"] {
+    <<complex component>>
+  }
+  class n1["Confirm dialog"] {
+    <<complex component>>
+  }
+  class n2["Dialog title"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Checkbox"] {
+    <<primitive>>
+  }
+  class n5["Form actions"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n3
 ```
 
 ### General description
@@ -913,33 +1146,62 @@ A running job's progress: overall bar with counts and time left, the steps, and 
 
 Built from: `progress-with-counts`, `steps`, `status-light`, `confirm-dialog`
 
+Composition: A running job's progress: overall bar with counts and time left, the steps, and each video's state. Video export progress is a complex component composed of 4 parts: Progress bar with counts, Steps, Status light and Confirm dialog. Progress bar with counts is itself composed of Progress bar and Tabular number. Steps is itself composed of Step marker. Status light is itself composed of Status dot and Time label. Confirm dialog adds its own parts, shown in the diagram. It is complex rather than simple because it needs the complex component Confirm dialog. Altogether it comes down to 8 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Video export progress<br/>complex component"]]
-  n1["Progress bar with counts<br/>simple component"]
-  n2("Progress bar<br/>primitive")
-  n3("Tabular number<br/>primitive")
-  n4["Steps<br/>simple component"]
-  n5("Step marker<br/>primitive")
-  n6["Status light<br/>simple component"]
-  n7("Status dot<br/>primitive")
-  n8("Time label<br/>primitive")
-  n9[["Confirm dialog<br/>complex component"]]
-  n10("Dialog title<br/>primitive")
-  n11("Button<br/>primitive")
-  n12("Checkbox<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n8
-  n0 --> n9
-  n9 --> n10
-  n9 --> n11
-  n9 --> n12
+classDiagram
+  direction LR
+  class n0["Video export progress"] {
+    <<complex component>>
+  }
+  class n1["Progress bar with counts"] {
+    <<simple component>>
+  }
+  class n2["Progress bar"] {
+    <<primitive>>
+  }
+  class n3["Tabular number"] {
+    <<primitive>>
+  }
+  class n4["Steps"] {
+    <<simple component>>
+  }
+  class n5["Step marker"] {
+    <<primitive>>
+  }
+  class n6["Status light"] {
+    <<simple component>>
+  }
+  class n7["Status dot"] {
+    <<primitive>>
+  }
+  class n8["Time label"] {
+    <<primitive>>
+  }
+  class n9["Confirm dialog"] {
+    <<complex component>>
+  }
+  class n10["Dialog title"] {
+    <<primitive>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  class n12["Checkbox"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
+  n9 *-- "1" n11
+  n9 *-- "1" n12
 ```
 
 ### General description

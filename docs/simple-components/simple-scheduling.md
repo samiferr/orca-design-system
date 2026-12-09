@@ -10,17 +10,30 @@ The key to the availability marks: free, busy, tentative, not working.
 
 Built from: `availability-color`, `legend-item`
 
+Composition: The key to the availability marks: free, busy, tentative, not working. Availability legend is a simple component composed of 2 parts: Availability colour (free, busy, tentative) and Legend item. Legend item is itself composed of Swatch and Dot (chart marker). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Availability legend<br/>simple component"]
-  n1("Availability colour (free, busy, tentative)<br/>primitive")
-  n2["Legend item<br/>simple component"]
-  n3("Swatch<br/>primitive")
-  n4("Dot (chart marker)<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
-  n2 --> n4
+classDiagram
+  direction LR
+  class n0["Availability legend"] {
+    <<simple component>>
+  }
+  class n1["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  class n2["Legend item"] {
+    <<simple component>>
+  }
+  class n3["Swatch"] {
+    <<primitive>>
+  }
+  class n4["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
 ```
 
 ### General description
@@ -88,17 +101,30 @@ A person's absence: who, dates, type and approval status.
 
 Built from: `avatar`, `date-label`, `status-chip`
 
+Composition: A person's absence: who, dates, type and approval status. Time-off entry is a simple component composed of 3 parts: Avatar, Date label and Status chip (planned, in progress, done, overdue). Status chip (planned, in progress, done, overdue) is itself composed of Badge. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Time-off entry<br/>simple component"]
-  n1("Avatar<br/>primitive")
-  n2("Date label<br/>primitive")
-  n3["Status chip (planned, in progress, done, overdue)<br/>simple component"]
-  n4("Badge<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n3 --> n4
+classDiagram
+  direction LR
+  class n0["Time-off entry"] {
+    <<simple component>>
+  }
+  class n1["Avatar"] {
+    <<primitive>>
+  }
+  class n2["Date label"] {
+    <<primitive>>
+  }
+  class n3["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n4["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
 ```
 
 ### General description
@@ -170,11 +196,18 @@ A bookable time as a large button: free, limited ('2 left'), full or chosen.
 
 Built from: `time-label`
 
+Composition: A bookable time as a large button: free, limited ('2 left'), full or chosen. Booking slot is a simple component composed of 1 primitive: Time label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Booking slot<br/>simple component"]
-  n1("Time label<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Booking slot"] {
+    <<simple component>>
+  }
+  class n1["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -243,15 +276,26 @@ A caution message naming what the plan conflicts with and how to fix it.
 
 Built from: `callout`, `button`
 
+Composition: A caution message naming what the plan conflicts with and how to fix it. Conflict warning is a simple component composed of 2 parts: Callout (info, success, warning, danger) and Button. Callout (info, success, warning, danger) is itself composed of Status icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Conflict warning<br/>simple component"]
-  n1["Callout (info, success, warning, danger)<br/>simple component"]
-  n2("Status icon<br/>primitive")
-  n3("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Conflict warning"] {
+    <<simple component>>
+  }
+  class n1["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n2["Status icon"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -317,13 +361,22 @@ A conflict warning is a message that tells someone their plan clashes with somet
 
 Built from: `status-dot`, `time-label`
 
+Composition: 'Open now, closes at 18:00' or 'Closed, opens Monday 08:00', with a status dot. Working-hours label is a simple component composed of 2 primitives: Status dot and Time label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Working-hours label<br/>simple component"]
-  n1("Status dot<br/>primitive")
-  n2("Time label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Working-hours label"] {
+    <<simple component>>
+  }
+  class n1["Status dot"] {
+    <<primitive>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -382,15 +435,26 @@ A roster table of people by day, with shifts in each cell, weekly totals and ove
 
 Built from: `resource-row`
 
+Composition: A roster table of people by day, with shifts in each cell, weekly totals and over-hours highlighted. Shift planner is a simple component composed of 1 simple component: Resource row. Resource row is itself composed of Avatar and Availability colour (free, busy, tentative). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Shift planner<br/>simple component"]
-  n1["Resource row<br/>simple component"]
-  n2("Avatar<br/>primitive")
-  n3("Availability colour (free, busy, tentative)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Shift planner"] {
+    <<simple component>>
+  }
+  class n1["Resource row"] {
+    <<simple component>>
+  }
+  class n2["Avatar"] {
+    <<primitive>>
+  }
+  class n3["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description
@@ -509,17 +573,30 @@ A date strip and the free slots on the chosen date, grouped by part of day.
 
 Built from: `booking-slot`, `button-group`
 
+Composition: A date strip and the free slots on the chosen date, grouped by part of day. Booking slot picker is a simple component composed of 2 simple components: Booking slot and Button group. Booking slot is itself composed of Time label. Button group is itself composed of Button. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Booking slot picker<br/>simple component"]
-  n1["Booking slot<br/>simple component"]
-  n2("Time label<br/>primitive")
-  n3["Button group<br/>simple component"]
-  n4("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
+classDiagram
+  direction LR
+  class n0["Booking slot picker"] {
+    <<simple component>>
+  }
+  class n1["Booking slot"] {
+    <<simple component>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  class n3["Button group"] {
+    <<simple component>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
 ```
 
 ### General description
@@ -622,21 +699,38 @@ Booking in steps: service and person, then date and time, then confirm, with a r
 
 Built from: `steps`, `booking-slot`, `key-value-list`
 
+Composition: Booking in steps: service and person, then date and time, then confirm, with a running summary. Appointment picker is a simple component composed of 3 simple components: Steps, Booking slot and Key/value list. Steps is itself composed of Step marker. Booking slot is itself composed of Time label. Key/value list is itself composed of Muted text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Appointment picker<br/>simple component"]
-  n1["Steps<br/>simple component"]
-  n2("Step marker<br/>primitive")
-  n3["Booking slot<br/>simple component"]
-  n4("Time label<br/>primitive")
-  n5["Key/value list<br/>simple component"]
-  n6("Muted text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n0 --> n5
-  n5 --> n6
+classDiagram
+  direction LR
+  class n0["Appointment picker"] {
+    <<simple component>>
+  }
+  class n1["Steps"] {
+    <<simple component>>
+  }
+  class n2["Step marker"] {
+    <<primitive>>
+  }
+  class n3["Booking slot"] {
+    <<simple component>>
+  }
+  class n4["Time label"] {
+    <<primitive>>
+  }
+  class n5["Key/value list"] {
+    <<simple component>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
 ```
 
 ### General description
@@ -729,31 +823,58 @@ Shows two clashing bookings side by side, with what conflicts and clear choices 
 
 Built from: `conflict-warning`, `event-card`, `choice-group`
 
+Composition: Shows two clashing bookings side by side, with what conflicts and clear choices to resolve it. Conflict resolver is a simple component composed of 3 simple components: Conflict warning, Event card and Choice group. Conflict warning is itself composed of Callout (info, success, warning, danger) and Button. Event card is itself composed of Event bar and Time label. Choice group is itself composed of Radio, Checkbox and Label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Conflict resolver<br/>simple component"]
-  n1["Conflict warning<br/>simple component"]
-  n2["Callout (info, success, warning, danger)<br/>simple component"]
-  n3("Status icon<br/>primitive")
-  n4("Button<br/>primitive")
-  n5["Event card<br/>simple component"]
-  n6("Event bar<br/>primitive")
-  n7("Time label<br/>primitive")
-  n8["Choice group<br/>simple component"]
-  n9("Radio<br/>primitive")
-  n10("Checkbox<br/>primitive")
-  n11("Label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n1 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
-  n0 --> n8
-  n8 --> n9
-  n8 --> n10
-  n8 --> n11
+classDiagram
+  direction LR
+  class n0["Conflict resolver"] {
+    <<simple component>>
+  }
+  class n1["Conflict warning"] {
+    <<simple component>>
+  }
+  class n2["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n3["Status icon"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Event card"] {
+    <<simple component>>
+  }
+  class n6["Event bar"] {
+    <<primitive>>
+  }
+  class n7["Time label"] {
+    <<primitive>>
+  }
+  class n8["Choice group"] {
+    <<simple component>>
+  }
+  class n9["Radio"] {
+    <<primitive>>
+  }
+  class n10["Checkbox"] {
+    <<primitive>>
+  }
+  class n11["Label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n10
+  n8 *-- "1" n11
 ```
 
 ### General description
@@ -837,24 +958,43 @@ A small card over the calendar when an event is clicked, showing title, time, pl
 
 Built from: `event-chip`, `panel-header`, `button-group`
 
+Composition: A small card over the calendar when an event is clicked, showing title, time, place, people and quick actions. Event detail popover is a simple component composed of 3 simple components: Event chip, Panel header and Button group. Event chip is itself composed of Event dot and Time label. Panel header is itself composed of Panel title and Button. Button group is itself composed of Button. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Event detail popover<br/>simple component"]
-  n1["Event chip<br/>simple component"]
-  n2("Event dot<br/>primitive")
-  n3("Time label<br/>primitive")
-  n4["Panel header<br/>simple component"]
-  n5("Panel title<br/>primitive")
-  n6("Button<br/>primitive")
-  n7["Button group<br/>simple component"]
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
-  n0 --> n7
-  n7 --> n6
+classDiagram
+  direction LR
+  class n0["Event detail popover"] {
+    <<simple component>>
+  }
+  class n1["Event chip"] {
+    <<simple component>>
+  }
+  class n2["Event dot"] {
+    <<primitive>>
+  }
+  class n3["Time label"] {
+    <<primitive>>
+  }
+  class n4["Panel header"] {
+    <<simple component>>
+  }
+  class n5["Panel title"] {
+    <<primitive>>
+  }
+  class n6["Button"] {
+    <<primitive>>
+  }
+  class n7["Button group"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n0 *-- "1" n7
+  n7 *-- "1" n6
 ```
 
 ### General description
@@ -944,17 +1084,30 @@ One text field that creates an event from a sentence ('Audit Friday 10:00 at Nor
 
 Built from: `input-group`
 
+Composition: One text field that creates an event from a sentence ('Audit Friday 10:00 at North building') and shows what it understood before saving. Quick-add event is a simple component composed of 1 simple component: Input group. Input group is itself composed of Input addon (prefix, suffix), Text input and Button. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Quick-add event<br/>simple component"]
-  n1["Input group<br/>simple component"]
-  n2("Input addon (prefix, suffix)<br/>primitive")
-  n3("Text input<br/>primitive")
-  n4("Button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
+classDiagram
+  direction LR
+  class n0["Quick-add event"] {
+    <<simple component>>
+  }
+  class n1["Input group"] {
+    <<simple component>>
+  }
+  class n2["Input addon (prefix, suffix)"] {
+    <<primitive>>
+  }
+  class n3["Text input"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
 ```
 
 ### General description
@@ -1021,21 +1174,38 @@ A bar on an invitation asking 'Going?' with Yes, Maybe and No buttons, showing t
 
 Built from: `button-group`, `choice-group`
 
+Composition: A bar on an invitation asking 'Going?' with Yes, Maybe and No buttons, showing the current answer. Invitation response bar is a simple component composed of 2 simple components: Button group and Choice group. Button group is itself composed of Button. Choice group is itself composed of Radio, Checkbox and Label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Invitation response bar<br/>simple component"]
-  n1["Button group<br/>simple component"]
-  n2("Button<br/>primitive")
-  n3["Choice group<br/>simple component"]
-  n4("Radio<br/>primitive")
-  n5("Checkbox<br/>primitive")
-  n6("Label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
-  n3 --> n6
+classDiagram
+  direction LR
+  class n0["Invitation response bar"] {
+    <<simple component>>
+  }
+  class n1["Button group"] {
+    <<simple component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Choice group"] {
+    <<simple component>>
+  }
+  class n4["Radio"] {
+    <<primitive>>
+  }
+  class n5["Checkbox"] {
+    <<primitive>>
+  }
+  class n6["Label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n3 *-- "1" n6
 ```
 
 ### General description

@@ -10,15 +10,26 @@ Start and end dates with presets, always in order, and the length in days.
 
 Built from: `date-input`, `preset-buttons`
 
+Composition: Start and end dates with presets, always in order, and the length in days. Date-range picker is a complex component composed of 2 parts: Date input and Preset buttons. Preset buttons is itself composed of Tag. It is complex rather than simple because it needs orca.js (data-orca-range and data-orca-range-output). Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Date-range picker<br/>complex component"]]
-  n1("Date input<br/>primitive")
-  n2["Preset buttons<br/>simple component"]
-  n3("Tag<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
+classDiagram
+  direction LR
+  class n0["Date-range picker"] {
+    <<complex component>>
+  }
+  class n1["Date input"] {
+    <<primitive>>
+  }
+  class n2["Preset buttons"] {
+    <<simple component>>
+  }
+  class n3["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
 ```
 
 ### General description
@@ -88,13 +99,22 @@ Start and end times with the duration, noting when it ends the next day.
 
 Built from: `time-input`, `duration-label`
 
+Composition: Start and end times with the duration, noting when it ends the next day. Time-range input (start and end) is a complex component composed of 2 primitives: Time input and Duration label. It is complex rather than simple because it needs orca.js (data-orca-range and data-orca-range-output).
+
 ```mermaid
-graph LR
-  n0[["Time-range input (start and end)<br/>complex component"]]
-  n1("Time input<br/>primitive")
-  n2("Duration label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Time-range input (start and end)"] {
+    <<complex component>>
+  }
+  class n1["Time input"] {
+    <<primitive>>
+  }
+  class n2["Duration label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -163,13 +183,22 @@ A timezone select with a 'Use my timezone' button and the current offset.
 
 Built from: `timezone-select`, `button`
 
+Composition: A timezone select with a 'Use my timezone' button and the current offset. Timezone selector is a complex component composed of 2 primitives: Timezone select and Button. It is complex rather than simple because it needs orca.js (data-orca-detect-tz), the orca_timezone_options template tag to draw it from your data and server code.
+
 ```mermaid
-graph LR
-  n0[["Timezone selector<br/>complex component"]]
-  n1("Timezone select<br/>primitive")
-  n2("Button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Timezone selector"] {
+    <<complex component>>
+  }
+  class n1["Timezone select"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -270,25 +299,46 @@ A server-rendered month grid with today, selected, outside, weekend and holiday 
 
 Built from: `day-number`, `weekday-name`, `today-marker`, `selected-day-marker`, `outside-day-marker`, `weekend-marker`, `holiday-marker`, `event-dot`
 
+Composition: A server-rendered month grid with today, selected, outside, weekend and holiday days. Mini calendar is a complex component composed of 8 primitives: Day number, Weekday name, Today marker, Selected-day marker, Out-of-month day marker, Weekend marker, Holiday marker and Event dot. It is complex rather than simple because it needs the orca_mini_calendar template tag to draw it from your data and server code.
+
 ```mermaid
-graph LR
-  n0[["Mini calendar<br/>complex component"]]
-  n1("Day number<br/>primitive")
-  n2("Weekday name<br/>primitive")
-  n3("Today marker<br/>primitive")
-  n4("Selected-day marker<br/>primitive")
-  n5("Out-of-month day marker<br/>primitive")
-  n6("Weekend marker<br/>primitive")
-  n7("Holiday marker<br/>primitive")
-  n8("Event dot<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
-  n0 --> n5
-  n0 --> n6
-  n0 --> n7
-  n0 --> n8
+classDiagram
+  direction LR
+  class n0["Mini calendar"] {
+    <<complex component>>
+  }
+  class n1["Day number"] {
+    <<primitive>>
+  }
+  class n2["Weekday name"] {
+    <<primitive>>
+  }
+  class n3["Today marker"] {
+    <<primitive>>
+  }
+  class n4["Selected-day marker"] {
+    <<primitive>>
+  }
+  class n5["Out-of-month day marker"] {
+    <<primitive>>
+  }
+  class n6["Weekend marker"] {
+    <<primitive>>
+  }
+  class n7["Holiday marker"] {
+    <<primitive>>
+  }
+  class n8["Event dot"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n0 *-- "1" n8
 ```
 
 ### General description
@@ -369,17 +419,30 @@ A repeat select with common rules and a Custom option that reveals interval, day
 
 Built from: `recurrence-select`, `weekday-toggle`, `number-input`, `radio`
 
+Composition: A repeat select with common rules and a Custom option that reveals interval, days and end. Recurrence selector is a complex component composed of 4 primitives: Recurrence select, Weekday toggle, Number input and Radio. It is complex rather than simple because it needs orca.js (data-orca-reveal and data-orca-reveal-value).
+
 ```mermaid
-graph LR
-  n0[["Recurrence selector<br/>complex component"]]
-  n1("Recurrence select<br/>primitive")
-  n2("Weekday toggle<br/>primitive")
-  n3("Number input<br/>primitive")
-  n4("Radio<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
+classDiagram
+  direction LR
+  class n0["Recurrence selector"] {
+    <<complex component>>
+  }
+  class n1["Recurrence select"] {
+    <<primitive>>
+  }
+  class n2["Weekday toggle"] {
+    <<primitive>>
+  }
+  class n3["Number input"] {
+    <<primitive>>
+  }
+  class n4["Radio"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -501,21 +564,38 @@ One or more reminder offsets, each removable, with an Add reminder button.
 
 Built from: `reminder-select`, `add-row-button`, `remove-row-button`
 
+Composition: One or more reminder offsets, each removable, with an Add reminder button. Reminder selector is a complex component composed of 3 parts: Reminder select, Add-row button and Remove-row button. Add-row button is itself composed of Button and Icon. Remove-row button is itself composed of Icon button. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Add-row button and Remove-row button. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Reminder selector<br/>complex component"]]
-  n1("Reminder select<br/>primitive")
-  n2[["Add-row button<br/>complex component"]]
-  n3("Button<br/>primitive")
-  n4("Icon<br/>primitive")
-  n5[["Remove-row button<br/>complex component"]]
-  n6("Icon button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
-  n2 --> n4
-  n0 --> n5
-  n5 --> n6
+classDiagram
+  direction LR
+  class n0["Reminder selector"] {
+    <<complex component>>
+  }
+  class n1["Reminder select"] {
+    <<primitive>>
+  }
+  class n2["Add-row button"] {
+    <<complex component>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Remove-row button"] {
+    <<complex component>>
+  }
+  class n6["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
 ```
 
 ### General description
@@ -637,19 +717,34 @@ A segmented choice of Today, This week, This month and Custom, revealing a date 
 
 Built from: `date-range-picker`, `date-label`
 
+Composition: A segmented choice of Today, This week, This month and Custom, revealing a date range for Custom. Period selector is a complex component composed of 2 parts: Date-range picker and Date label. Date-range picker is itself composed of Date input and Preset buttons. It is complex rather than simple because it needs the complex component Date-range picker. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Period selector<br/>complex component"]]
-  n1[["Date-range picker<br/>complex component"]]
-  n2("Date input<br/>primitive")
-  n3["Preset buttons<br/>simple component"]
-  n4("Tag<br/>primitive")
-  n5("Date label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-  n0 --> n5
+classDiagram
+  direction LR
+  class n0["Period selector"] {
+    <<complex component>>
+  }
+  class n1["Date-range picker"] {
+    <<complex component>>
+  }
+  class n2["Date input"] {
+    <<primitive>>
+  }
+  class n3["Preset buttons"] {
+    <<simple component>>
+  }
+  class n4["Tag"] {
+    <<primitive>>
+  }
+  class n5["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n3 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description

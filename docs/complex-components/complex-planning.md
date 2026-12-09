@@ -10,37 +10,70 @@ Status columns of cards that move by drag and drop or a 'Move to' menu, with wor
 
 Built from: `board-card`, `column-header`, `dropdown-menu`
 
+Composition: Status columns of cards that move by drag and drop or a 'Move to' menu, with work-in-progress limits. Kanban board is a complex component composed of 3 parts: Board card, Column header and Dropdown menu. Board card is itself composed of Drag handle, Tag, Due-date chip and Avatar. Column header is itself composed of Badge. Dropdown menu is itself composed of Button and Dropdown item. It is complex rather than simple because it needs orca.js (data-orca-board and 2 more), server code and the complex component Dropdown menu. Altogether it comes down to 9 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Kanban board<br/>complex component"]]
-  n1["Board card<br/>simple component"]
-  n2("Drag handle<br/>primitive")
-  n3("Tag<br/>primitive")
-  n4["Due-date chip<br/>simple component"]
-  n5("Planning icons<br/>primitive")
-  n6("Date label<br/>primitive")
-  n7("Avatar<br/>primitive")
-  n8["Column header<br/>simple component"]
-  n9("Badge<br/>primitive")
-  n10[["Dropdown menu<br/>complex component"]]
-  n11("Button<br/>primitive")
-  n12["Dropdown item<br/>simple component"]
-  n13("Icon<br/>primitive")
-  n14("Keyboard key<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n4 --> n5
-  n4 --> n6
-  n1 --> n7
-  n0 --> n8
-  n8 --> n9
-  n0 --> n10
-  n10 --> n11
-  n10 --> n12
-  n12 --> n13
-  n12 --> n14
+classDiagram
+  direction LR
+  class n0["Kanban board"] {
+    <<complex component>>
+  }
+  class n1["Board card"] {
+    <<simple component>>
+  }
+  class n2["Drag handle"] {
+    <<primitive>>
+  }
+  class n3["Tag"] {
+    <<primitive>>
+  }
+  class n4["Due-date chip"] {
+    <<simple component>>
+  }
+  class n5["Planning icons"] {
+    <<primitive>>
+  }
+  class n6["Date label"] {
+    <<primitive>>
+  }
+  class n7["Avatar"] {
+    <<primitive>>
+  }
+  class n8["Column header"] {
+    <<simple component>>
+  }
+  class n9["Badge"] {
+    <<primitive>>
+  }
+  class n10["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  class n12["Dropdown item"] {
+    <<simple component>>
+  }
+  class n13["Icon"] {
+    <<primitive>>
+  }
+  class n14["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n1 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
+  n12 *-- "1" n13
+  n12 *-- "1" n14
 ```
 
 ### General description
@@ -257,24 +290,43 @@ Task bars on a time scale, showing progress, dependencies, milestones and a toda
 
 Built from: `gantt-bar`, `milestone-item`
 
+Composition: Task bars on a time scale, showing progress, dependencies, milestones and a today line. Gantt chart is a complex component composed of 2 simple components: Gantt bar and Milestone item. Gantt bar is itself composed of Milestone marker and Progress bar. Milestone item is itself composed of Milestone marker, Date label and Status chip (planned, in progress, done, overdue). Milestone marker is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the orca_gantt template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Gantt chart<br/>complex component"]]
-  n1["Gantt bar<br/>simple component"]
-  n2("Milestone marker<br/>primitive")
-  n3("Progress bar<br/>primitive")
-  n4["Milestone item<br/>simple component"]
-  n5("Date label<br/>primitive")
-  n6["Status chip (planned, in progress, done, overdue)<br/>simple component"]
-  n7("Badge<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n2
-  n4 --> n5
-  n4 --> n6
-  n6 --> n7
+classDiagram
+  direction LR
+  class n0["Gantt chart"] {
+    <<complex component>>
+  }
+  class n1["Gantt bar"] {
+    <<simple component>>
+  }
+  class n2["Milestone marker"] {
+    <<primitive>>
+  }
+  class n3["Progress bar"] {
+    <<primitive>>
+  }
+  class n4["Milestone item"] {
+    <<simple component>>
+  }
+  class n5["Date label"] {
+    <<primitive>>
+  }
+  class n6["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n7["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n2
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n6 *-- "1" n7
 ```
 
 ### General description
@@ -405,41 +457,78 @@ A sprint or period at a glance: dates, days left, goal, progress, plan summary a
 
 Built from: `summary-tiles`, `planning-summary`, `period-selector`, `callout`
 
+Composition: A sprint or period at a glance: dates, days left, goal, progress, plan summary and open work. Sprint or period overview is a complex component composed of 4 parts: Summary tiles, Planning summary, Period selector and Callout (info, success, warning, danger). Summary tiles is itself composed of Summary tile. Planning summary is itself composed of Legend item. Period selector is itself composed of Date-range picker and Date label. Callout (info, success, warning, danger) adds its own parts, shown in the diagram. It is complex rather than simple because it needs the complex components Period selector and Date-range picker. Altogether it comes down to 8 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Sprint or period overview<br/>complex component"]]
-  n1["Summary tiles<br/>simple component"]
-  n2["Summary tile<br/>simple component"]
-  n3("Stat value<br/>primitive")
-  n4("Status dot<br/>primitive")
-  n5["Planning summary<br/>simple component"]
-  n6["Legend item<br/>simple component"]
-  n7("Swatch<br/>primitive")
-  n8("Dot (chart marker)<br/>primitive")
-  n9[["Period selector<br/>complex component"]]
-  n10[["Date-range picker<br/>complex component"]]
-  n11("Date input<br/>primitive")
-  n12["Preset buttons<br/>simple component"]
-  n13("Tag<br/>primitive")
-  n14("Date label<br/>primitive")
-  n15["Callout (info, success, warning, danger)<br/>simple component"]
-  n16("Status icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n0 --> n5
-  n5 --> n6
-  n6 --> n7
-  n6 --> n8
-  n0 --> n9
-  n9 --> n10
-  n10 --> n11
-  n10 --> n12
-  n12 --> n13
-  n9 --> n14
-  n0 --> n15
-  n15 --> n16
+classDiagram
+  direction LR
+  class n0["Sprint or period overview"] {
+    <<complex component>>
+  }
+  class n1["Summary tiles"] {
+    <<simple component>>
+  }
+  class n2["Summary tile"] {
+    <<simple component>>
+  }
+  class n3["Stat value"] {
+    <<primitive>>
+  }
+  class n4["Status dot"] {
+    <<primitive>>
+  }
+  class n5["Planning summary"] {
+    <<simple component>>
+  }
+  class n6["Legend item"] {
+    <<simple component>>
+  }
+  class n7["Swatch"] {
+    <<primitive>>
+  }
+  class n8["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  class n9["Period selector"] {
+    <<complex component>>
+  }
+  class n10["Date-range picker"] {
+    <<complex component>>
+  }
+  class n11["Date input"] {
+    <<primitive>>
+  }
+  class n12["Preset buttons"] {
+    <<simple component>>
+  }
+  class n13["Tag"] {
+    <<primitive>>
+  }
+  class n14["Date label"] {
+    <<primitive>>
+  }
+  class n15["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n16["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n12
+  n12 *-- "1" n13
+  n9 *-- "1" n14
+  n0 *-- "1" n15
+  n15 *-- "1" n16
 ```
 
 ### General description
@@ -526,28 +615,51 @@ A bar above a plan showing the period, applied assignee and status filters as re
 
 Built from: `filter-bar`, `period-selector`
 
+Composition: A bar above a plan showing the period, applied assignee and status filters as removable chips, and the result count. Plan filter bar is a complex component composed of 2 parts: Filter bar and Period selector. Filter bar is itself composed of Applied filters. Period selector is itself composed of Date-range picker and Date label. Tag is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs the complex components Period selector and Date-range picker. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Plan filter bar<br/>complex component"]]
-  n1["Filter bar<br/>simple component"]
-  n2["Applied filters<br/>simple component"]
-  n3("Tag<br/>primitive")
-  n4("Link (tertiary action)<br/>primitive")
-  n5[["Period selector<br/>complex component"]]
-  n6[["Date-range picker<br/>complex component"]]
-  n7("Date input<br/>primitive")
-  n8["Preset buttons<br/>simple component"]
-  n9("Date label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n0 --> n5
-  n5 --> n6
-  n6 --> n7
-  n6 --> n8
-  n8 --> n3
-  n5 --> n9
+classDiagram
+  direction LR
+  class n0["Plan filter bar"] {
+    <<complex component>>
+  }
+  class n1["Filter bar"] {
+    <<simple component>>
+  }
+  class n2["Applied filters"] {
+    <<simple component>>
+  }
+  class n3["Tag"] {
+    <<primitive>>
+  }
+  class n4["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n5["Period selector"] {
+    <<complex component>>
+  }
+  class n6["Date-range picker"] {
+    <<complex component>>
+  }
+  class n7["Date input"] {
+    <<primitive>>
+  }
+  class n8["Preset buttons"] {
+    <<simple component>>
+  }
+  class n9["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n8 *-- "1" n3
+  n5 *-- "1" n9
 ```
 
 ### General description
@@ -620,24 +732,43 @@ A period filter for reports and plans: quick presets or a custom from–to range
 
 Built from: `date-range-picker`, `filter-bar`
 
+Composition: A period filter for reports and plans: quick presets or a custom from–to range, with the chosen dates shown. Date-range filter bar is a complex component composed of 2 parts: Date-range picker and Filter bar. Date-range picker is itself composed of Date input and Preset buttons. Filter bar is itself composed of Applied filters. Tag is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-range and data-orca-range-output), server code and the complex component Date-range picker. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0[["Date-range filter bar<br/>complex component"]]
-  n1[["Date-range picker<br/>complex component"]]
-  n2("Date input<br/>primitive")
-  n3["Preset buttons<br/>simple component"]
-  n4("Tag<br/>primitive")
-  n5["Filter bar<br/>simple component"]
-  n6["Applied filters<br/>simple component"]
-  n7("Link (tertiary action)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-  n0 --> n5
-  n5 --> n6
-  n6 --> n4
-  n6 --> n7
+classDiagram
+  direction LR
+  class n0["Date-range filter bar"] {
+    <<complex component>>
+  }
+  class n1["Date-range picker"] {
+    <<complex component>>
+  }
+  class n2["Date input"] {
+    <<primitive>>
+  }
+  class n3["Preset buttons"] {
+    <<simple component>>
+  }
+  class n4["Tag"] {
+    <<primitive>>
+  }
+  class n5["Filter bar"] {
+    <<simple component>>
+  }
+  class n6["Applied filters"] {
+    <<simple component>>
+  }
+  class n7["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n3 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n6 *-- "1" n4
+  n6 *-- "1" n7
 ```
 
 ### General description

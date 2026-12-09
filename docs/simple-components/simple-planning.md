@@ -10,25 +10,46 @@ A task row with a checkbox, a title, and chips for assignee, due date and priori
 
 Built from: `checkbox`, `assignee-chip`, `due-date-chip`, `priority-chip`
 
+Composition: A task row with a checkbox, a title, and chips for assignee, due date and priority. Task item is a simple component composed of 4 parts: Checkbox, Assignee chip, Due-date chip and Priority chip. Assignee chip is itself composed of Avatar. Due-date chip is itself composed of Planning icons and Date label. Priority chip is itself composed of Priority marker. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Task item<br/>simple component"]
-  n1("Checkbox<br/>primitive")
-  n2["Assignee chip<br/>simple component"]
-  n3("Avatar<br/>primitive")
-  n4["Due-date chip<br/>simple component"]
-  n5("Planning icons<br/>primitive")
-  n6("Date label<br/>primitive")
-  n7["Priority chip<br/>simple component"]
-  n8("Priority marker<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n2 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
-  n0 --> n7
-  n7 --> n8
+classDiagram
+  direction LR
+  class n0["Task item"] {
+    <<simple component>>
+  }
+  class n1["Checkbox"] {
+    <<primitive>>
+  }
+  class n2["Assignee chip"] {
+    <<simple component>>
+  }
+  class n3["Avatar"] {
+    <<primitive>>
+  }
+  class n4["Due-date chip"] {
+    <<simple component>>
+  }
+  class n5["Planning icons"] {
+    <<primitive>>
+  }
+  class n6["Date label"] {
+    <<primitive>>
+  }
+  class n7["Priority chip"] {
+    <<simple component>>
+  }
+  class n8["Priority marker"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n0 *-- "1" n7
+  n7 *-- "1" n8
 ```
 
 ### General description
@@ -115,31 +136,58 @@ A smaller indented task under its parent, joined by a line.
 
 Built from: `task-item`, `progress-chip`
 
+Composition: A smaller indented task under its parent, joined by a line. Subtask item is a simple component composed of 2 simple components: Task item and Progress chip. Task item is itself composed of Checkbox, Assignee chip, Due-date chip and Priority chip. Progress chip is itself composed of Progress bar. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Subtask item<br/>simple component"]
-  n1["Task item<br/>simple component"]
-  n2("Checkbox<br/>primitive")
-  n3["Assignee chip<br/>simple component"]
-  n4("Avatar<br/>primitive")
-  n5["Due-date chip<br/>simple component"]
-  n6("Planning icons<br/>primitive")
-  n7("Date label<br/>primitive")
-  n8["Priority chip<br/>simple component"]
-  n9("Priority marker<br/>primitive")
-  n10["Progress chip<br/>simple component"]
-  n11("Progress bar<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-  n1 --> n5
-  n5 --> n6
-  n5 --> n7
-  n1 --> n8
-  n8 --> n9
-  n0 --> n10
-  n10 --> n11
+classDiagram
+  direction LR
+  class n0["Subtask item"] {
+    <<simple component>>
+  }
+  class n1["Task item"] {
+    <<simple component>>
+  }
+  class n2["Checkbox"] {
+    <<primitive>>
+  }
+  class n3["Assignee chip"] {
+    <<simple component>>
+  }
+  class n4["Avatar"] {
+    <<primitive>>
+  }
+  class n5["Due-date chip"] {
+    <<simple component>>
+  }
+  class n6["Planning icons"] {
+    <<primitive>>
+  }
+  class n7["Date label"] {
+    <<primitive>>
+  }
+  class n8["Priority chip"] {
+    <<simple component>>
+  }
+  class n9["Priority marker"] {
+    <<primitive>>
+  }
+  class n10["Progress chip"] {
+    <<simple component>>
+  }
+  class n11["Progress bar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n3 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n1 *-- "1" n8
+  n8 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
 ```
 
 ### General description
@@ -219,17 +267,30 @@ A milestone row: diamond marker, name, date and state in words.
 
 Built from: `milestone-marker`, `date-label`, `status-chip`
 
+Composition: A milestone row: diamond marker, name, date and state in words. Milestone item is a simple component composed of 3 parts: Milestone marker, Date label and Status chip (planned, in progress, done, overdue). Status chip (planned, in progress, done, overdue) is itself composed of Badge. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Milestone item<br/>simple component"]
-  n1("Milestone marker<br/>primitive")
-  n2("Date label<br/>primitive")
-  n3["Status chip (planned, in progress, done, overdue)<br/>simple component"]
-  n4("Badge<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n3 --> n4
+classDiagram
+  direction LR
+  class n0["Milestone item"] {
+    <<simple component>>
+  }
+  class n1["Milestone marker"] {
+    <<primitive>>
+  }
+  class n2["Date label"] {
+    <<primitive>>
+  }
+  class n3["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n4["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
 ```
 
 ### General description
@@ -301,19 +362,34 @@ A deadline row: flag, name, due date and time left or overdue.
 
 Built from: `deadline-marker`, `overdue-marker`, `due-date-chip`
 
+Composition: A deadline row: flag, name, due date and time left or overdue. Deadline item is a simple component composed of 3 parts: Deadline marker, Overdue marker and Due-date chip. Due-date chip is itself composed of Planning icons and Date label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Deadline item<br/>simple component"]
-  n1("Deadline marker<br/>primitive")
-  n2("Overdue marker<br/>primitive")
-  n3["Due-date chip<br/>simple component"]
-  n4("Planning icons<br/>primitive")
-  n5("Date label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
+classDiagram
+  direction LR
+  class n0["Deadline item"] {
+    <<simple component>>
+  }
+  class n1["Deadline marker"] {
+    <<primitive>>
+  }
+  class n2["Overdue marker"] {
+    <<primitive>>
+  }
+  class n3["Due-date chip"] {
+    <<simple component>>
+  }
+  class n4["Planning icons"] {
+    <<primitive>>
+  }
+  class n5["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
 ```
 
 ### General description
@@ -391,15 +467,26 @@ A reminder that has come due: bell, text, time and Snooze or Done.
 
 Built from: `planning-icons`, `button`, `relative-time`
 
+Composition: A reminder that has come due: bell, text, time and Snooze or Done. Reminder item is a simple component composed of 3 primitives: Planning icons, Button and Relative time label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Reminder item<br/>simple component"]
-  n1("Planning icons<br/>primitive")
-  n2("Button<br/>primitive")
-  n3("Relative time label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Reminder item"] {
+    <<simple component>>
+  }
+  class n1["Planning icons"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Relative time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -466,11 +553,18 @@ A small avatar and name showing who owns the item.
 
 Built from: `avatar`
 
+Composition: A small avatar and name showing who owns the item. Assignee chip is a simple component composed of 1 primitive: Avatar. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Assignee chip<br/>simple component"]
-  n1("Avatar<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Assignee chip"] {
+    <<simple component>>
+  }
+  class n1["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -534,13 +628,22 @@ A calendar icon and the due date, amber when close, red and bold when overdue.
 
 Built from: `planning-icons`, `date-label`
 
+Composition: A calendar icon and the due date, amber when close, red and bold when overdue. Due-date chip is a simple component composed of 2 primitives: Planning icons and Date label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Due-date chip<br/>simple component"]
-  n1("Planning icons<br/>primitive")
-  n2("Date label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Due-date chip"] {
+    <<simple component>>
+  }
+  class n1["Planning icons"] {
+    <<primitive>>
+  }
+  class n2["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -608,11 +711,18 @@ A plan item's state, each with its own shape: empty circle, half circle, full ci
 
 Built from: `badge`
 
+Composition: A plan item's state, each with its own shape: empty circle, half circle, full circle, square. Status chip (planned, in progress, done, overdue) is a simple component composed of 1 primitive: Badge. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Status chip (planned, in progress, done, overdue)<br/>simple component"]
-  n1("Badge<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n1["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -673,11 +783,18 @@ A priority marker in chip form, to sit beside other chips.
 
 Built from: `priority-marker`
 
+Composition: A priority marker in chip form, to sit beside other chips. Priority chip is a simple component composed of 1 primitive: Priority marker. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Priority chip<br/>simple component"]
-  n1("Priority marker<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Priority chip"] {
+    <<simple component>>
+  }
+  class n1["Priority marker"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -739,11 +856,18 @@ A tiny bar and a count ('3/5') of finished sub-items.
 
 Built from: `progress-bar`
 
+Composition: A tiny bar and a count ('3/5') of finished sub-items. Progress chip is a simple component composed of 1 primitive: Progress bar. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Progress chip<br/>simple component"]
-  n1("Progress bar<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Progress chip"] {
+    <<simple component>>
+  }
+  class n1["Progress bar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -798,13 +922,22 @@ A task drawn as a bar on a time grid, with a progress line and milestone diamond
 
 Built from: `milestone-marker`, `progress-bar`
 
+Composition: A task drawn as a bar on a time grid, with a progress line and milestone diamonds. Gantt bar is a simple component composed of 2 primitives: Milestone marker and Progress bar. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Gantt bar<br/>simple component"]
-  n1("Milestone marker<br/>primitive")
-  n2("Progress bar<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Gantt bar"] {
+    <<simple component>>
+  }
+  class n1["Milestone marker"] {
+    <<primitive>>
+  }
+  class n2["Progress bar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -882,29 +1015,54 @@ A plan summary: name, period, progress and counts of open, done and late items.
 
 Built from: `linked-card`, `progress-with-counts`, `status-chip`
 
+Composition: A plan summary: name, period, progress and counts of open, done and late items. Plan card is a simple component composed of 3 simple components: Linked card, Progress bar with counts and Status chip (planned, in progress, done, overdue). Linked card is itself composed of Card. Progress bar with counts is itself composed of Progress bar and Tabular number. Status chip (planned, in progress, done, overdue) is itself composed of Badge. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Plan card<br/>simple component"]
-  n1["Linked card<br/>simple component"]
-  n2["Card<br/>simple component"]
-  n3("Card kicker<br/>primitive")
-  n4("Card title<br/>primitive")
-  n5("Card meta<br/>primitive")
-  n6["Progress bar with counts<br/>simple component"]
-  n7("Progress bar<br/>primitive")
-  n8("Tabular number<br/>primitive")
-  n9["Status chip (planned, in progress, done, overdue)<br/>simple component"]
-  n10("Badge<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n8
-  n0 --> n9
-  n9 --> n10
+classDiagram
+  direction LR
+  class n0["Plan card"] {
+    <<simple component>>
+  }
+  class n1["Linked card"] {
+    <<simple component>>
+  }
+  class n2["Card"] {
+    <<simple component>>
+  }
+  class n3["Card kicker"] {
+    <<primitive>>
+  }
+  class n4["Card title"] {
+    <<primitive>>
+  }
+  class n5["Card meta"] {
+    <<primitive>>
+  }
+  class n6["Progress bar with counts"] {
+    <<simple component>>
+  }
+  class n7["Progress bar"] {
+    <<primitive>>
+  }
+  class n8["Tabular number"] {
+    <<primitive>>
+  }
+  class n9["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n10["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
 ```
 
 ### General description
@@ -973,21 +1131,38 @@ A card on a kanban board: title, labels, due date, assignee and a drag handle.
 
 Built from: `drag-handle`, `tag`, `due-date-chip`, `avatar`
 
+Composition: A card on a kanban board: title, labels, due date, assignee and a drag handle. Board card is a simple component composed of 4 parts: Drag handle, Tag, Due-date chip and Avatar. Due-date chip is itself composed of Planning icons and Date label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Board card<br/>simple component"]
-  n1("Drag handle<br/>primitive")
-  n2("Tag<br/>primitive")
-  n3["Due-date chip<br/>simple component"]
-  n4("Planning icons<br/>primitive")
-  n5("Date label<br/>primitive")
-  n6("Avatar<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
-  n0 --> n6
+classDiagram
+  direction LR
+  class n0["Board card"] {
+    <<simple component>>
+  }
+  class n1["Drag handle"] {
+    <<primitive>>
+  }
+  class n2["Tag"] {
+    <<primitive>>
+  }
+  class n3["Due-date chip"] {
+    <<simple component>>
+  }
+  class n4["Planning icons"] {
+    <<primitive>>
+  }
+  class n5["Date label"] {
+    <<primitive>>
+  }
+  class n6["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n0 *-- "1" n6
 ```
 
 ### General description
@@ -1063,13 +1238,22 @@ A person or resource with their workload and a row of day cells showing availabi
 
 Built from: `avatar`, `availability-color`
 
+Composition: A person or resource with their workload and a row of day cells showing availability. Resource row is a simple component composed of 2 primitives: Avatar and Availability colour (free, busy, tentative). It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Resource row<br/>simple component"]
-  n1("Avatar<br/>primitive")
-  n2("Availability colour (free, busy, tentative)<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Resource row"] {
+    <<simple component>>
+  }
+  class n1["Avatar"] {
+    <<primitive>>
+  }
+  class n2["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1158,31 +1342,58 @@ Tasks grouped by status or due date, each with checkbox, assignee, due date and 
 
 Built from: `task-item`, `status-chip`
 
+Composition: Tasks grouped by status or due date, each with checkbox, assignee, due date and status, plus a row to add more. Task list is a simple component composed of 2 simple components: Task item and Status chip (planned, in progress, done, overdue). Task item is itself composed of Checkbox, Assignee chip, Due-date chip and Priority chip. Status chip (planned, in progress, done, overdue) is itself composed of Badge. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Task list<br/>simple component"]
-  n1["Task item<br/>simple component"]
-  n2("Checkbox<br/>primitive")
-  n3["Assignee chip<br/>simple component"]
-  n4("Avatar<br/>primitive")
-  n5["Due-date chip<br/>simple component"]
-  n6("Planning icons<br/>primitive")
-  n7("Date label<br/>primitive")
-  n8["Priority chip<br/>simple component"]
-  n9("Priority marker<br/>primitive")
-  n10["Status chip (planned, in progress, done, overdue)<br/>simple component"]
-  n11("Badge<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-  n1 --> n5
-  n5 --> n6
-  n5 --> n7
-  n1 --> n8
-  n8 --> n9
-  n0 --> n10
-  n10 --> n11
+classDiagram
+  direction LR
+  class n0["Task list"] {
+    <<simple component>>
+  }
+  class n1["Task item"] {
+    <<simple component>>
+  }
+  class n2["Checkbox"] {
+    <<primitive>>
+  }
+  class n3["Assignee chip"] {
+    <<simple component>>
+  }
+  class n4["Avatar"] {
+    <<primitive>>
+  }
+  class n5["Due-date chip"] {
+    <<simple component>>
+  }
+  class n6["Planning icons"] {
+    <<primitive>>
+  }
+  class n7["Date label"] {
+    <<primitive>>
+  }
+  class n8["Priority chip"] {
+    <<simple component>>
+  }
+  class n9["Priority marker"] {
+    <<primitive>>
+  }
+  class n10["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n11["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n3 *-- "1" n4
+  n1 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n1 *-- "1" n8
+  n8 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n11
 ```
 
 ### General description
@@ -1264,15 +1475,26 @@ Lanes of themes or teams across quarters or months, with each item in its planne
 
 Built from: `gantt-bar`
 
+Composition: Lanes of themes or teams across quarters or months, with each item in its planned period. Roadmap is a simple component composed of 1 simple component: Gantt bar. Gantt bar is itself composed of Milestone marker and Progress bar. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Roadmap<br/>simple component"]
-  n1["Gantt bar<br/>simple component"]
-  n2("Milestone marker<br/>primitive")
-  n3("Progress bar<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Roadmap"] {
+    <<simple component>>
+  }
+  class n1["Gantt bar"] {
+    <<simple component>>
+  }
+  class n2["Milestone marker"] {
+    <<primitive>>
+  }
+  class n3["Progress bar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description
@@ -1361,19 +1583,34 @@ Key dates on one line: reached, next and upcoming milestones with their dates.
 
 Built from: `milestone-item`
 
+Composition: Key dates on one line: reached, next and upcoming milestones with their dates. Milestone timeline is a simple component composed of 1 simple component: Milestone item. Milestone item is itself composed of Milestone marker, Date label and Status chip (planned, in progress, done, overdue). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Milestone timeline<br/>simple component"]
-  n1["Milestone item<br/>simple component"]
-  n2("Milestone marker<br/>primitive")
-  n3("Date label<br/>primitive")
-  n4["Status chip (planned, in progress, done, overdue)<br/>simple component"]
-  n5("Badge<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n4 --> n5
+classDiagram
+  direction LR
+  class n0["Milestone timeline"] {
+    <<simple component>>
+  }
+  class n1["Milestone item"] {
+    <<simple component>>
+  }
+  class n2["Milestone marker"] {
+    <<primitive>>
+  }
+  class n3["Date label"] {
+    <<primitive>>
+  }
+  class n4["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n5["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n4 *-- "1" n5
 ```
 
 ### General description
@@ -1452,24 +1689,43 @@ One row per person showing booked hours per day against capacity, with totals an
 
 Built from: `resource-row`, `availability-legend`
 
+Composition: One row per person showing booked hours per day against capacity, with totals and over-allocation flagged. Capacity planner is a simple component composed of 2 simple components: Resource row and Availability legend. Resource row is itself composed of Avatar and Availability colour (free, busy, tentative). Availability legend is itself composed of Availability colour (free, busy, tentative) and Legend item. Availability colour (free, busy, tentative) is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Capacity planner<br/>simple component"]
-  n1["Resource row<br/>simple component"]
-  n2("Avatar<br/>primitive")
-  n3("Availability colour (free, busy, tentative)<br/>primitive")
-  n4["Availability legend<br/>simple component"]
-  n5["Legend item<br/>simple component"]
-  n6("Swatch<br/>primitive")
-  n7("Dot (chart marker)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n3
-  n4 --> n5
-  n5 --> n6
-  n5 --> n7
+classDiagram
+  direction LR
+  class n0["Capacity planner"] {
+    <<simple component>>
+  }
+  class n1["Resource row"] {
+    <<simple component>>
+  }
+  class n2["Avatar"] {
+    <<primitive>>
+  }
+  class n3["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  class n4["Availability legend"] {
+    <<simple component>>
+  }
+  class n5["Legend item"] {
+    <<simple component>>
+  }
+  class n6["Swatch"] {
+    <<primitive>>
+  }
+  class n7["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n3
+  n4 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
 ```
 
 ### General description
@@ -1562,21 +1818,38 @@ Deadlines grouped as Overdue, This week and Later, each with its date and time l
 
 Built from: `deadline-item`
 
+Composition: Deadlines grouped as Overdue, This week and Later, each with its date and time left. Deadline list is a simple component composed of 1 simple component: Deadline item. Deadline item is itself composed of Deadline marker, Overdue marker and Due-date chip. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Deadline list<br/>simple component"]
-  n1["Deadline item<br/>simple component"]
-  n2("Deadline marker<br/>primitive")
-  n3("Overdue marker<br/>primitive")
-  n4["Due-date chip<br/>simple component"]
-  n5("Planning icons<br/>primitive")
-  n6("Date label<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n4 --> n5
-  n4 --> n6
+classDiagram
+  direction LR
+  class n0["Deadline list"] {
+    <<simple component>>
+  }
+  class n1["Deadline item"] {
+    <<simple component>>
+  }
+  class n2["Deadline marker"] {
+    <<primitive>>
+  }
+  class n3["Overdue marker"] {
+    <<primitive>>
+  }
+  class n4["Due-date chip"] {
+    <<simple component>>
+  }
+  class n5["Planning icons"] {
+    <<primitive>>
+  }
+  class n6["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
 ```
 
 ### General description
@@ -1668,15 +1941,26 @@ Paired bars comparing planned with done for each team, person or category, with 
 
 Built from: `legend-item`
 
+Composition: Paired bars comparing planned with done for each team, person or category, with the numbers. Planning summary is a simple component composed of 1 simple component: Legend item. Legend item is itself composed of Swatch and Dot (chart marker). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Planning summary<br/>simple component"]
-  n1["Legend item<br/>simple component"]
-  n2("Swatch<br/>primitive")
-  n3("Dot (chart marker)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Planning summary"] {
+    <<simple component>>
+  }
+  class n1["Legend item"] {
+    <<simple component>>
+  }
+  class n2["Swatch"] {
+    <<primitive>>
+  }
+  class n3["Dot (chart marker)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description

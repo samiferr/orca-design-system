@@ -10,13 +10,22 @@ A product tile: square image, name, price and one action.
 
 Built from: `image`, `button`
 
+Composition: A product tile: square image, name, price and one action. Product item is a simple component composed of 2 primitives: Image and Button. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Product item<br/>simple component"]
-  n1("Image<br/>primitive")
-  n2("Button<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Product item"] {
+    <<simple component>>
+  }
+  class n1["Image"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -82,11 +91,18 @@ Avatar, name and role, optionally with a contact action.
 
 Built from: `avatar`
 
+Composition: Avatar, name and role, optionally with a contact action. Person block is a simple component composed of 1 primitive: Avatar. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Person block<br/>simple component"]
-  n1("Avatar<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Person block"] {
+    <<simple component>>
+  }
+  class n1["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -152,15 +168,26 @@ An article teaser: kicker, headline, excerpt, meta and a thumbnail.
 
 Built from: `card-kicker`, `card-meta`, `thumbnail`
 
+Composition: An article teaser: kicker, headline, excerpt, meta and a thumbnail. Block post is a simple component composed of 3 primitives: Card kicker, Card meta and Thumbnail image. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Block post<br/>simple component"]
-  n1("Card kicker<br/>primitive")
-  n2("Card meta<br/>primitive")
-  n3("Thumbnail image<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Block post"] {
+    <<simple component>>
+  }
+  class n1["Card kicker"] {
+    <<primitive>>
+  }
+  class n2["Card meta"] {
+    <<primitive>>
+  }
+  class n3["Thumbnail image"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -227,15 +254,26 @@ The opening block of a marketing or landing page: kicker, headline, lead, action
 
 Built from: `heading`, `button`, `hero-image`
 
+Composition: The opening block of a marketing or landing page: kicker, headline, lead, actions and an image. Hero is a simple component composed of 3 primitives: Heading (h1–h6), Button and Hero image. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Hero<br/>simple component"]
-  n1("Heading (h1–h6)<br/>primitive")
-  n2("Button<br/>primitive")
-  n3("Hero image<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Hero"] {
+    <<simple component>>
+  }
+  class n1["Heading (h1–h6)"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Hero image"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -309,13 +347,22 @@ The row under a photo: like, comment and share with counts, and save at the end.
 
 Built from: `icon-button`, `toggle-button`
 
+Composition: The row under a photo: like, comment and share with counts, and save at the end. Photo-actions bar is a simple component composed of 2 primitives: Icon button and Toggle button (pressed). It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Photo-actions bar<br/>simple component"]
-  n1("Icon button<br/>primitive")
-  n2("Toggle button (pressed)<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Photo-actions bar"] {
+    <<simple component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Toggle button (pressed)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -386,29 +433,54 @@ A video's latest snapshot with its status, name, place and actions.
 
 Built from: `linked-card`, `snapshot-image`, `status-light`, `pin-button`
 
+Composition: A video's latest snapshot with its status, name, place and actions. Video card is a simple component composed of 4 parts: Linked card, Snapshot image, Status light and Pin button. Linked card is itself composed of Card. Status light is itself composed of Status dot and Time label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Video card<br/>simple component"]
-  n1["Linked card<br/>simple component"]
-  n2["Card<br/>simple component"]
-  n3("Card kicker<br/>primitive")
-  n4("Card title<br/>primitive")
-  n5("Card meta<br/>primitive")
-  n6("Snapshot image<br/>primitive")
-  n7["Status light<br/>simple component"]
-  n8("Status dot<br/>primitive")
-  n9("Time label<br/>primitive")
-  n10("Pin button<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n2 --> n5
-  n0 --> n6
-  n0 --> n7
-  n7 --> n8
-  n7 --> n9
-  n0 --> n10
+classDiagram
+  direction LR
+  class n0["Video card"] {
+    <<simple component>>
+  }
+  class n1["Linked card"] {
+    <<simple component>>
+  }
+  class n2["Card"] {
+    <<simple component>>
+  }
+  class n3["Card kicker"] {
+    <<primitive>>
+  }
+  class n4["Card title"] {
+    <<primitive>>
+  }
+  class n5["Card meta"] {
+    <<primitive>>
+  }
+  class n6["Snapshot image"] {
+    <<primitive>>
+  }
+  class n7["Status light"] {
+    <<simple component>>
+  }
+  class n8["Status dot"] {
+    <<primitive>>
+  }
+  class n9["Time label"] {
+    <<primitive>>
+  }
+  class n10["Pin button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n7 *-- "1" n8
+  n7 *-- "1" n9
+  n0 *-- "1" n10
 ```
 
 ### General description
@@ -511,17 +583,30 @@ The page title, a one-sentence subtitle and an optional line of facts and status
 
 Built from: `page-title`, `page-subtitle`, `small-text`, `badge`
 
+Composition: The page title, a one-sentence subtitle and an optional line of facts and status badges. Page heading is a simple component composed of 4 primitives: Page title, Page subtitle, Small text and Badge. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Page heading<br/>simple component"]
-  n1("Page title<br/>primitive")
-  n2("Page subtitle<br/>primitive")
-  n3("Small text<br/>primitive")
-  n4("Badge<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
-  n0 --> n4
+classDiagram
+  direction LR
+  class n0["Page heading"] {
+    <<simple component>>
+  }
+  class n1["Page title"] {
+    <<primitive>>
+  }
+  class n2["Page subtitle"] {
+    <<primitive>>
+  }
+  class n3["Small text"] {
+    <<primitive>>
+  }
+  class n4["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -591,13 +676,22 @@ A section title with an optional short introduction.
 
 Built from: `section-title`, `paragraph`
 
+Composition: A section title with an optional short introduction. Section heading is a simple component composed of 2 primitives: Section title and Paragraph. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Section heading<br/>simple component"]
-  n1("Section title<br/>primitive")
-  n2("Paragraph<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Section heading"] {
+    <<simple component>>
+  }
+  class n1["Section title"] {
+    <<primitive>>
+  }
+  class n2["Paragraph"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -654,15 +748,26 @@ One feature: an icon, a short title and one sentence.
 
 Built from: `icon`, `heading`, `paragraph`
 
+Composition: One feature: an icon, a short title and one sentence. Feature item is a simple component composed of 3 primitives: Icon, Heading (h1–h6) and Paragraph. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Feature item<br/>simple component"]
-  n1("Icon<br/>primitive")
-  n2("Heading (h1–h6)<br/>primitive")
-  n3("Paragraph<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Feature item"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Heading (h1–h6)"] {
+    <<primitive>>
+  }
+  class n3["Paragraph"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -728,13 +833,22 @@ An image or video in a fixed-ratio frame, with a caption or flag on a solid bar.
 
 Built from: `media-frame`, `snapshot-image`
 
+Composition: An image or video in a fixed-ratio frame, with a caption or flag on a solid bar. Captioned media is a simple component composed of 2 primitives: Aspect-ratio frame and Snapshot image. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Captioned media<br/>simple component"]
-  n1("Aspect-ratio frame<br/>primitive")
-  n2("Snapshot image<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Captioned media"] {
+    <<simple component>>
+  }
+  class n1["Aspect-ratio frame"] {
+    <<primitive>>
+  }
+  class n2["Snapshot image"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -801,11 +915,18 @@ A row of thumbnail buttons that pick the image shown and mark the current one.
 
 Built from: `thumbnail`
 
+Composition: A row of thumbnail buttons that pick the image shown and mark the current one. Thumbnail strip is a simple component composed of 1 primitive: Thumbnail image. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Thumbnail strip<br/>simple component"]
-  n1("Thumbnail image<br/>primitive")
-  n0 --> n1
+classDiagram
+  direction LR
+  class n0["Thumbnail strip"] {
+    <<simple component>>
+  }
+  class n1["Thumbnail image"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
 ```
 
 ### General description
@@ -875,15 +996,26 @@ A native video with a live or recording flag and the current time.
 
 Built from: `video-frame`, `recording-frame`, `time-label`
 
+Composition: A native video with a live or recording flag and the current time. Video player is a simple component composed of 3 primitives: Video frame, Recording frame and Time label. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Video player<br/>simple component"]
-  n1("Video frame<br/>primitive")
-  n2("Recording frame<br/>primitive")
-  n3("Time label<br/>primitive")
-  n0 --> n1
-  n0 --> n2
-  n0 --> n3
+classDiagram
+  direction LR
+  class n0["Video player"] {
+    <<simple component>>
+  }
+  class n1["Video frame"] {
+    <<primitive>>
+  }
+  class n2["Recording frame"] {
+    <<primitive>>
+  }
+  class n3["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
 ```
 
 ### General description
@@ -948,13 +1080,22 @@ The one or two actions a section asks for: a primary button and an optional quie
 
 Built from: `button`, `text-link`
 
+Composition: The one or two actions a section asks for: a primary button and an optional quieter one. Call to action is a simple component composed of 2 primitives: Button and Text link. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Call to action<br/>simple component"]
-  n1("Button<br/>primitive")
-  n2("Text link<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Call to action"] {
+    <<simple component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1017,13 +1158,22 @@ Small legal and version text on one line, with policy links.
 
 Built from: `small-text`, `text-link`
 
+Composition: Small legal and version text on one line, with policy links. Fine print is a simple component composed of 2 primitives: Small text and Text link. It is simple because HTML and CSS are enough to do its job.
+
 ```mermaid
-graph LR
-  n0["Fine print<br/>simple component"]
-  n1("Small text<br/>primitive")
-  n2("Text link<br/>primitive")
-  n0 --> n1
-  n0 --> n2
+classDiagram
+  direction LR
+  class n0["Fine print"] {
+    <<simple component>>
+  }
+  class n1["Small text"] {
+    <<primitive>>
+  }
+  class n2["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
 ```
 
 ### General description
@@ -1078,38 +1228,71 @@ A live video view with its state, a live flag and live counts beside it.
 
 Built from: `panel`, `video-player`, `status-light`, `stat-card`
 
+Composition: A live video view with its state, a live flag and live counts beside it. Live stream panel is a simple component composed of 4 simple components: Panel, Video player, Status light and Stat card. Panel is itself composed of Panel header. Video player is itself composed of Video frame, Recording frame and Time label. Status light is itself composed of Status dot and Time label. Stat card adds its own parts, shown in the diagram. Time label is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 9 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Live stream panel<br/>simple component"]
-  n1["Panel<br/>simple component"]
-  n2["Panel header<br/>simple component"]
-  n3("Panel title<br/>primitive")
-  n4("Button<br/>primitive")
-  n5["Video player<br/>simple component"]
-  n6("Video frame<br/>primitive")
-  n7("Recording frame<br/>primitive")
-  n8("Time label<br/>primitive")
-  n9["Status light<br/>simple component"]
-  n10("Status dot<br/>primitive")
-  n11["Stat card<br/>simple component"]
-  n12("Stat label<br/>primitive")
-  n13("Delta (up, down, flat)<br/>primitive")
-  n14("Icon<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-  n0 --> n5
-  n5 --> n6
-  n5 --> n7
-  n5 --> n8
-  n0 --> n9
-  n9 --> n10
-  n9 --> n8
-  n0 --> n11
-  n11 --> n12
-  n11 --> n13
-  n11 --> n14
+classDiagram
+  direction LR
+  class n0["Live stream panel"] {
+    <<simple component>>
+  }
+  class n1["Panel"] {
+    <<simple component>>
+  }
+  class n2["Panel header"] {
+    <<simple component>>
+  }
+  class n3["Panel title"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Video player"] {
+    <<simple component>>
+  }
+  class n6["Video frame"] {
+    <<primitive>>
+  }
+  class n7["Recording frame"] {
+    <<primitive>>
+  }
+  class n8["Time label"] {
+    <<primitive>>
+  }
+  class n9["Status light"] {
+    <<simple component>>
+  }
+  class n10["Status dot"] {
+    <<primitive>>
+  }
+  class n11["Stat card"] {
+    <<simple component>>
+  }
+  class n12["Stat label"] {
+    <<primitive>>
+  }
+  class n13["Delta (up, down, flat)"] {
+    <<primitive>>
+  }
+  class n14["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
+  n9 *-- "1" n8
+  n0 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
+  n11 *-- "1" n14
 ```
 
 ### General description
@@ -1200,25 +1383,46 @@ A shared photo with its poster, time, actions and caption.
 
 Built from: `person-block`, `captioned-media`, `photo-actions-bar`
 
+Composition: A shared photo with its poster, time, actions and caption. Photo post is a simple component composed of 3 simple components: Person block, Captioned media and Photo-actions bar. Person block is itself composed of Avatar. Captioned media is itself composed of Aspect-ratio frame and Snapshot image. Photo-actions bar is itself composed of Icon button and Toggle button (pressed). It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Photo post<br/>simple component"]
-  n1["Person block<br/>simple component"]
-  n2("Avatar<br/>primitive")
-  n3["Captioned media<br/>simple component"]
-  n4("Aspect-ratio frame<br/>primitive")
-  n5("Snapshot image<br/>primitive")
-  n6["Photo-actions bar<br/>simple component"]
-  n7("Icon button<br/>primitive")
-  n8("Toggle button (pressed)<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n0 --> n3
-  n3 --> n4
-  n3 --> n5
-  n0 --> n6
-  n6 --> n7
-  n6 --> n8
+classDiagram
+  direction LR
+  class n0["Photo post"] {
+    <<simple component>>
+  }
+  class n1["Person block"] {
+    <<simple component>>
+  }
+  class n2["Avatar"] {
+    <<primitive>>
+  }
+  class n3["Captioned media"] {
+    <<simple component>>
+  }
+  class n4["Aspect-ratio frame"] {
+    <<primitive>>
+  }
+  class n5["Snapshot image"] {
+    <<primitive>>
+  }
+  class n6["Photo-actions bar"] {
+    <<simple component>>
+  }
+  class n7["Icon button"] {
+    <<primitive>>
+  }
+  class n8["Toggle button (pressed)"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
 ```
 
 ### General description
@@ -1299,23 +1503,42 @@ A featured article: large image, kicker, headline, lead and meta, side by side o
 
 Built from: `captioned-media`, `post-block`
 
+Composition: A featured article: large image, kicker, headline, lead and meta, side by side on wide screens. Story feature is a simple component composed of 2 simple components: Captioned media and Block post. Captioned media is itself composed of Aspect-ratio frame and Snapshot image. Block post is itself composed of Card kicker, Card meta and Thumbnail image. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Story feature<br/>simple component"]
-  n1["Captioned media<br/>simple component"]
-  n2("Aspect-ratio frame<br/>primitive")
-  n3("Snapshot image<br/>primitive")
-  n4["Block post<br/>simple component"]
-  n5("Card kicker<br/>primitive")
-  n6("Card meta<br/>primitive")
-  n7("Thumbnail image<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n0 --> n4
-  n4 --> n5
-  n4 --> n6
-  n4 --> n7
+classDiagram
+  direction LR
+  class n0["Story feature"] {
+    <<simple component>>
+  }
+  class n1["Captioned media"] {
+    <<simple component>>
+  }
+  class n2["Aspect-ratio frame"] {
+    <<primitive>>
+  }
+  class n3["Snapshot image"] {
+    <<primitive>>
+  }
+  class n4["Block post"] {
+    <<simple component>>
+  }
+  class n5["Card kicker"] {
+    <<primitive>>
+  }
+  class n6["Card meta"] {
+    <<primitive>>
+  }
+  class n7["Thumbnail image"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n4 *-- "1" n7
 ```
 
 ### General description
@@ -1383,15 +1606,26 @@ One striking number with a short statement and its source.
 
 Built from: `big-number`
 
+Composition: One striking number with a short statement and its source. Factoid is a simple component composed of 1 simple component: Big number. Big number is itself composed of Stat value and Small text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
 ```mermaid
-graph LR
-  n0["Factoid<br/>simple component"]
-  n1["Big number<br/>simple component"]
-  n2("Stat value<br/>primitive")
-  n3("Small text<br/>primitive")
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
+classDiagram
+  direction LR
+  class n0["Factoid"] {
+    <<simple component>>
+  }
+  class n1["Big number"] {
+    <<simple component>>
+  }
+  class n2["Stat value"] {
+    <<primitive>>
+  }
+  class n3["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
 ```
 
 ### General description
