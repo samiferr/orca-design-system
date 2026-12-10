@@ -330,9 +330,15 @@ class DocsSiteTests(SimpleTestCase):
         top = re.findall(r"<li><details[^>]*><summary>(<svg.*?)</summary>", tree[:tree.index("</nav>")], re.S)
         self.assertGreaterEqual(len(top), 6, "first-level parents lead with an icon")
 
-    def test_code_blocks_are_white(self):
+    def test_code_blocks_are_cream_and_borderless(self):
         block = re.search(r"\.orca-code-block \{([^}]*)\}", CSS).group(1)
-        self.assertIn("background: var(--orca-bg);", block)
+        self.assertIn("background: var(--orca-bg-snippet);", block)
+        self.assertNotIn("border", block)
+
+    def test_white_containers_have_no_border(self):
+        for sel in ("orca-panel", "orca-card", "orca-table-card", "orca-chart-frame", "orca-live-example"):
+            rule = re.search(r"\.%s \{([^}]*)\}" % sel, CSS).group(1)
+            self.assertNotIn("border:", rule, sel)
 
     def test_every_element_page(self):
         for el in registry.all_elements():

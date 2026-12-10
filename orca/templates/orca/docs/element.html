@@ -36,7 +36,7 @@
     </div>
     <div class="orca-tabs__panel" role="tabpanel" id="ex-{{ forloop.counter }}-pp" aria-labelledby="ex-{{ forloop.counter }}-tp" tabindex="0">{{ ex.rendered }}</div>
     <div class="orca-tabs__panel orca-tabs__panel--code" role="tabpanel" id="ex-{{ forloop.counter }}-pc" aria-labelledby="ex-{{ forloop.counter }}-tc" tabindex="0" hidden>
-      <div class="orca-code-block"><div class="orca-code-block__head"><span>Django template</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="ex-{{ forloop.counter }}-code">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre class="orca-scroll"><code id="ex-{{ forloop.counter }}-code" data-orca-highlight="django">{{ ex.html }}</code></pre></div>
+      <div class="orca-code-block"><div class="orca-code-block__head"><span>Django template</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="ex-{{ forloop.counter }}-code">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre class="orca-scroll"><code id="ex-{{ forloop.counter }}-code" data-orca-highlight="django">{{ ex.html }}</code></pre></div>
     </div>
   </div>
 </section>
@@ -45,7 +45,7 @@
 {% if el.server %}<section class="orca-vstack orca-vstack--tight" aria-labelledby="server-h">
   <h2 class="orca-section-title" id="server-h">Server code</h2>
   <p class="orca-p orca-muted">What your views, forms, URLs or settings provide for this element. The examples above show the template side.</p>
-  {% for title, code in el.server %}<div class="orca-code-block"><div class="orca-code-block__head"><span>{{ title }}</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="server-{{ forloop.counter }}">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre class="orca-scroll"><code id="server-{{ forloop.counter }}" data-orca-highlight="python">{{ code }}</code></pre></div>{% endfor %}
+  {% for title, code in el.server %}<div class="orca-code-block"><div class="orca-code-block__head"><span>{{ title }}</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="server-{{ forloop.counter }}">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre class="orca-scroll"><code id="server-{{ forloop.counter }}" data-orca-highlight="python">{{ code }}</code></pre></div>{% endfor %}
 </section>{% endif %}
 
 <section class="orca-panel" aria-labelledby="how-h">

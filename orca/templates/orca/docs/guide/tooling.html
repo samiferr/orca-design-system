@@ -3,7 +3,7 @@
 {% block article %}
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Command line (no project needed)</h2>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="tooling-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-1" data-orca-highlight="bash">python -m orca list                 # {{ stats.elements }} elements by category
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-1" data-orca-highlight="bash">python -m orca list                 # {{ stats.elements }} elements by category
 python -m orca list complex         # one level: primitive, simple, complex or template
 python -m orca list inputs          # one category
 python -m orca show button          # general description, when, how, example
@@ -30,14 +30,14 @@ python -m orca json                 # the whole catalogue</code></pre></div>
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Publishing this documentation</h2>
   <p class="orca-p">The export writes one HTML file per page with relative links, plus ORCA's static files, so the folder works on any static host or straight from disk.</p>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="tooling-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-2" data-orca-highlight="bash">python demo/manage.py orca_site site/
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-2" data-orca-highlight="bash">python demo/manage.py orca_site site/
 python -m http.server --directory site 8000</code></pre></div>
   <p class="orca-p">On every push to the main branch, the GitHub Actions workflow (<code class="orca-code">.github/workflows/docs.yml</code>) runs the tests and deploys the site to GitHub Pages. Turn it on once under Settings, Pages, Source: GitHub Actions.</p>
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Maintaining ORCA</h2>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="tooling-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-3" data-orca-highlight="bash">python -m orca build                                   # tokens.css, docs/&lt;level&gt;/, catalogue.json
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-3" data-orca-highlight="bash">python -m orca build                                   # tokens.css, docs/&lt;level&gt;/, catalogue.json
 python -m django test tests --settings=tests.settings  # the suite
 python demo/manage.py runserver                        # this site at /orca/</code></pre></div>
   <ul>

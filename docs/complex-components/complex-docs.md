@@ -168,7 +168,7 @@ A formatted area that shows lines of code or commands in an even-width font, usu
 
 ### How to use
 
-- `<div class="orca-code-block"><div class="orca-code-block__head"><span>Python</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="code-id"><span data-orca-copy-label>Copy</span></button></div><pre><code id="code-id">…</code></pre></div>`.
+- `<div class="orca-code-block"><div class="orca-code-block__head"><span>Python</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="code-id"><span data-orca-copy-label>Copy</span></button></div><pre><code id="code-id">…</code></pre></div>`.
 - The Copy button holds a copy icon and a check icon (`class="orca-icon--copy"` and `"orca-icon--copied"`); the check shows while it says Copied.
 - `orca.js` colours code (using the vendored highlight.js, loaded only on pages with code) in the theme's `--orca-code-*` colours, in the JetBrains Mono font. Name the language with `data-orca-highlight="python"` on the `<code>`, or leave it out to detect it.
 - Lines scroll sideways instead of wrapping; keep samples short and runnable.
@@ -179,7 +179,7 @@ A formatted area that shows lines of code or commands in an even-width font, usu
 <div class="orca-code-block" style="max-width: 32rem">
   <div class="orca-code-block__head">
     <span>Python</span>
-    <button class="orca-button orca-button--sm" type="button" data-orca-copy="cbk-1">
+    <button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="cbk-1">
       {% icon "copy" class="orca-icon--copy" %}
       {% icon "check" class="orca-icon--copied" %}
       <span data-orca-copy-label>Copy</span>
@@ -435,7 +435,7 @@ A code samples block shows the same example in several languages or tools, usual
     <div class="orca-code-block">
       <div class="orca-code-block__head">
         <span>Python</span>
-        <button class="orca-button orca-button--sm" type="button" data-orca-copy="cs-c1">
+        <button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="cs-c1">
           {% icon "copy" class="orca-icon--copy" %}
           {% icon "check" class="orca-icon--copied" %}
           <span data-orca-copy-label>Copy</span>
@@ -448,7 +448,7 @@ A code samples block shows the same example in several languages or tools, usual
     <div class="orca-code-block">
       <div class="orca-code-block__head">
         <span>Shell</span>
-        <button class="orca-button orca-button--sm" type="button" data-orca-copy="cs-c2">
+        <button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="cs-c2">
           {% icon "copy" class="orca-icon--copy" %}
           {% icon "check" class="orca-icon--copied" %}
           <span data-orca-copy-label>Copy</span>

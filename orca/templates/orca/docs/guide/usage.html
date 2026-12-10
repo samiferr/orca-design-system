@@ -62,7 +62,7 @@
   <h3 class="orca-h5" id="own-component">Write your own component</h3>
   <p class="orca-p">When no component does the job, build one from primitives. Search first: <code class="orca-code">python -m orca search meter</code> finds the progress track and the text styles this meter is made of. Then keep it in one include, so every page shows the same markup.</p>
   {% include "orca/docs/_live_example.html" with ex=examples.own_component key="usage-ex-5" %}
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/components/usage_meter.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-6">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-6" data-orca-highlight="django">{% verbatim %}{# A component of your own, made of ORCA primitives #}
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/components/usage_meter.html</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="usage-code-6">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-6" data-orca-highlight="django">{% verbatim %}{# A component of your own, made of ORCA primitives #}
 &lt;div class="orca-stack"&gt;
   &lt;div class="orca-row" style="justify-content: space-between"&gt;
     &lt;span id="{{ id }}-label"&gt;{{ label }}&lt;/span&gt;
@@ -87,7 +87,7 @@
   <h2 class="orca-section-title" id="complex-components">3. Complex components: JavaScript and backend code</h2>
   <p class="orca-p">Complex components cannot do their job with HTML and CSS alone. Menus, dialogs, tabs, pickers and editors need <code class="orca-code">orca.js</code> for keyboard support and state. Data tables, charts, calendars, schedulers and Gantt charts are drawn from your Python data by a template tag, and some come with the views and endpoints they call.</p>
   {% include "orca/docs/_live_example.html" with ex=examples.complex key="usage-ex-3" %}
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>reports/views.py</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-9">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-9" data-orca-highlight="python">{% verbatim %}class Visitors(TemplateView):
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>reports/views.py</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="usage-code-9">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-9" data-orca-highlight="python">{% verbatim %}class Visitors(TemplateView):
     template_name = "reports/visitors.html"
 
     def get_context_data(self, **kwargs):
@@ -142,7 +142,7 @@
 
   <h3 class="orca-h5" id="login-page">Login page</h3>
   <p class="orca-p">Django's <code class="orca-code">LoginView</code> renders <code class="orca-code">registration/login.html</code>. Extend the auth layout there: it writes the logo, title, every field of the form, errors and the Sign in button. You add only the links.</p>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/registration/login.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-2" data-orca-highlight="django">{% verbatim %}{% extends "orca/layouts/auth.html" %}
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/registration/login.html</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="usage-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-2" data-orca-highlight="django">{% verbatim %}{% extends "orca/layouts/auth.html" %}
 {% block form_extra %}
   &lt;a class="orca-link orca-small" href="{% url 'password_reset' %}"&gt;Forgot your password?&lt;/a&gt;
 {% endblock %}
@@ -154,7 +154,7 @@
   <h3 class="orca-h5" id="profile-page">User profile page</h3>
   <p class="orca-p"><code class="orca-code">orca/generic/profile.html</code> shows a person's name and role as the title, their avatar and contact details at the side, and tabs for their details and recent activity. Your view passes plain data; it does not write any markup.</p>
   <iframe class="orca-template-preview" src="{% url 'orca:preview' 'profile-page' %}" title="Preview: user profile page"></iframe>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>accounts/views.py</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-3" data-orca-highlight="python">class MyProfile(LoginRequiredMixin, TemplateView):
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>accounts/views.py</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="usage-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-3" data-orca-highlight="python">class MyProfile(LoginRequiredMixin, TemplateView):
     template_name = "orca/generic/profile.html"
 
     def get_context_data(self, **kwargs):
@@ -179,7 +179,7 @@
     <li><strong>Blocks.</strong> Fill or replace any block of the template you extend. <code class="orca-code">{% templatetag openvariable %} block.super {% templatetag closevariable %}</code> keeps ORCA's content and adds yours to it.</li>
     <li><strong>Layout CSS.</strong> Your own rules for placement and spacing, with every value taken from a <a class="orca-link orca-link--plain" href="#css-tokens">token</a>.</li>
   </ul>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/videos/video_list.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-7">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-7" data-orca-highlight="django">{% verbatim %}{% extends "orca/generic/list.html" %}
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/videos/video_list.html</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="usage-code-7">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-7" data-orca-highlight="django">{% verbatim %}{% extends "orca/generic/list.html" %}
 {% block list_actions %}
   &lt;a class="orca-button" href="{% url 'video-export' %}"&gt;Export&lt;/a&gt;
   {{ block.super }}
@@ -188,7 +188,7 @@
 
   <h3 class="orca-h5" id="own-template">Create your own page template</h3>
   <p class="orca-p">When no page template matches, write a new one. Extend a layout, then compose components inside its blocks: panels, key/value lists, tables, charts, and your own components where ORCA has none. Name it after what it shows, and reuse it wherever that screen appears.</p>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/billing/plan.html</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-8">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-8" data-orca-highlight="django">{% verbatim %}{# A page template of your own, made of ORCA components #}
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>templates/billing/plan.html</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="usage-code-8">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-8" data-orca-highlight="django">{% verbatim %}{# A page template of your own, made of ORCA components #}
 {% extends "orca/layouts/app.html" %}
 {% load orca %}
 {% block page_title %}Plan and billing{% endblock %}
@@ -217,7 +217,7 @@
 
   <h3 class="orca-h5" id="css-tokens">CSS tokens</h3>
   <p class="orca-p">Tokens are CSS custom properties that hold every value ORCA uses: colours, spacing, type, borders, radii, shadows, layers and motion. Each colour has a value for every theme, so CSS written with tokens follows light, dark and paper without changes. Use them for layout CSS of your own.</p>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>static/css/videos.css</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-4">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-4" data-orca-highlight="css">.video-strip {
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>static/css/videos.css</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="usage-code-4">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-4" data-orca-highlight="css">.video-strip {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   gap: var(--orca-space-16);
@@ -238,7 +238,7 @@
   <h3 class="orca-h5" id="javascript-utilities">JavaScript utilities</h3>
   <p class="orca-p"><code class="orca-code">orca.js</code> adds behaviour only where markup asks for it with a <code class="orca-code">data-orca-*</code> attribute: keyboard support for menus and tabs, dialogs, confirmations, toasts, copy buttons, date helpers and more. The complex components already carry the attributes they need; use them directly on markup of your own. Try the two buttons below.</p>
   {% include "orca/docs/_live_example.html" with ex=examples.javascript key="usage-ex-4" %}
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>JavaScript</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="usage-code-5">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-5" data-orca-highlight="javascript">ORCA.toast("Report sent", { tone: "positive" });</code></pre></div>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>JavaScript</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="usage-code-5">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-code-5" data-orca-highlight="javascript">ORCA.toast("Report sent", { tone: "positive" });</code></pre></div>
   <p class="orca-row"><a class="orca-button" href="{% url 'orca:javascript' %}">Full JavaScript reference</a></p>
 </section>
 {% endblock %}
