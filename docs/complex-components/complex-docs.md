@@ -90,7 +90,7 @@ A panel that shows a working example of a piece of interface next to the code th
     <div class="orca-code-block">
       <div class="orca-code-block__head">
         <span>HTML</span>
-        <button class="orca-button orca-button--sm" type="button" data-orca-copy="le-code">
+        <button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="le-code">
           {% icon "copy" class="orca-icon--copy" %}
           {% icon "check" class="orca-icon--copied" %}
           <span data-orca-copy-label>Copy</span>
