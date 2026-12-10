@@ -9,21 +9,21 @@ C = category(
 
 add(Component(
     "stat-card", "Stat card", C,
-    "One measured value with its label, icon, change and comparison, optionally with a sparkline.",
+    "One measured value with its label, icon, change and comparison.",
     why="A KPI is read in a second when the number dominates and its label and comparison sit right next to it (Von Restorff, Miller's law); "
         "a descriptive icon left of the label lets people find the card they want in a grid before reading (Miller's law: recognition), "
         "as in wise_people_analyzer.",
     when=["Dashboards and summary rows: counts, rates, durations."],
     avoid=["More than about six cards in a row: group them or keep the important ones."],
-    how=["`<div class=\"orca-stat-card\">` with `.orca-stat-card__head` (`<span class=\"orca-stat-card__icon\" aria-hidden=\"true\">{% templatetag openblock %} icon \"user\" {% templatetag closeblock %}</span>` then `orca-stat-label`: the icon sits left of the label, muted, with no background), `orca-stat-value`, then `.orca-stat-card__foot` with a delta and the comparison period; optional `{% templatetag openblock %} orca_sparkline values {% templatetag closeblock %}`.",
+    how=["`<div class=\"orca-stat-card\">` with `.orca-stat-card__head` (`<span class=\"orca-stat-card__icon\" aria-hidden=\"true\">{% templatetag openblock %} icon \"user\" {% templatetag closeblock %}</span>` then `orca-stat-label`: the icon sits left of the label, muted, with no background), `orca-stat-value`, then `.orca-stat-card__foot` with a delta and the comparison period. A trend line under the value is a sparkline, a complex component of its own (it needs orca.js).",
          "The icon shows what is measured (people, time, videos, accuracy), never trend or status; it is decorative because the label says it. "
          "Use one icon per card, different on each card of a grid. In templates, pass `icon` with each stat.",
          "Make the whole card a link (`<a class=\"orca-stat-card\">`) when it leads to the detail."],
     classes=[".orca-stat-card", ".orca-stat-card__head", ".orca-stat-card__icon", ".orca-stat-card__foot"],
     laws=["restorff", "miller", "W11"],
-    uses=["stat-label", "delta", "icon"],
+    uses=["stat-label", "delta", "icon", "stat-value"],
     examples=[("Stat cards", """<div class="orca-card-grid" style="grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr))">
-  <div class="orca-stat-card"><div class="orca-stat-card__head"><span class="orca-stat-card__icon" aria-hidden="true">{% icon "user" %}</span><p class="orca-stat-label">Visitors today</p></div><p class="orca-stat-value">12,480</p><div class="orca-stat-card__foot"><span class="orca-delta orca-delta--up">{% icon "arrow-up" size="xs" %}+8%</span>vs last Friday</div>{% orca_sparkline "820,940,1200,1100,1480,1620,1540" "Visitors per hour today, rising" %}</div>
+  <div class="orca-stat-card"><div class="orca-stat-card__head"><span class="orca-stat-card__icon" aria-hidden="true">{% icon "user" %}</span><p class="orca-stat-label">Visitors today</p></div><p class="orca-stat-value">12,480</p><div class="orca-stat-card__foot"><span class="orca-delta orca-delta--up">{% icon "arrow-up" size="xs" %}+8%</span>vs last Friday</div></div>
   <a class="orca-stat-card" href="#"><div class="orca-stat-card__head"><span class="orca-stat-card__icon" aria-hidden="true">{% icon "home" %}</span><p class="orca-stat-label">Inside now</p></div><p class="orca-stat-value">1,204</p><div class="orca-stat-card__foot">of 1,500 capacity</div></a>
   <div class="orca-stat-card"><div class="orca-stat-card__head"><span class="orca-stat-card__icon" aria-hidden="true">{% icon "clock" %}</span><p class="orca-stat-label">Average visit</p></div><p class="orca-stat-value">23 min</p><div class="orca-stat-card__foot"><span class="orca-delta orca-delta--flat">{% icon "minus" size="xs" %}0%</span>vs last week</div></div>
 </div>""")],
@@ -39,12 +39,16 @@ add(Component(
          "Empty values: write 'Not set' in muted text; never leave a blank."],
     classes=[".orca-kv", ".orca-kv--stacked"],
     laws=["L12", "miller", "L15"],
-    uses=["muted-text"],
+    uses=["muted-text", "code-text"],
     examples=[("Video properties", """<dl class="orca-kv" style="max-width: 30rem">
   <div><dt>Format</dt><dd>MP4, 1080p</dd></div>
   <div><dt>Address</dt><dd><code class="orca-code">media.example.com/v/4821</code></dd></div>
   <div><dt>Site</dt><dd>North building</dd></div>
   <div><dt>Notes</dt><dd class="orca-muted">Not set</dd></div>
+</dl>"""),
+              ("All values set", """<dl class="orca-kv orca-kv--stacked" style="max-width: 16rem">
+  <div><dt>Owner</dt><dd>Ada Lovelace</dd></div>
+  <div><dt>Created</dt><dd>6 November 2026</dd></div>
 </dl>""")],
     guide=["Key/value list"],
 ))
@@ -78,6 +82,8 @@ add(Component(
     laws=["F09", "fitts"],
     uses=["avatar", "thumbnail", "icon"],
     examples=[("Variants", """<ul class="orca-list" style="max-width: 26rem">
+  <li><span class="orca-list-item"><span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span><span class="orca-list-item__text"><span class="orca-list-item__title">Ada Lovelace</span><span class="orca-list-item__desc">Administrator</span></span><span class="orca-list-item__end">Active today</span></span></li>
+  <li><span class="orca-list-item"><img class="orca-thumb" src="{% static "orca/img/sample-street.svg" %}" alt=""><span class="orca-list-item__text"><span class="orca-list-item__title">Harbour at dusk</span><span class="orca-list-item__desc">Video · 4 min</span></span></span></li>
   <li><span class="orca-list-item">{% icon "file" size="m" %}<span class="orca-list-item__text"><span class="orca-list-item__title">weekly-report.csv</span><span class="orca-list-item__desc">48 KB</span></span></span></li>
   <li><button class="orca-list-item" type="button" aria-current="true">{% icon "snapshot" size="m" %}<span class="orca-list-item__text"><span class="orca-list-item__title">Entrance A</span><span class="orca-list-item__desc">Selected</span></span>{% icon "check" %}</button></li>
 </ul>""")],
@@ -95,9 +101,9 @@ add(Component(
     laws=["L01", "C03"],
     uses=["status-dot", "time-label"],
     examples=[("Run history", """<ol class="orca-timeline" style="max-width: 28rem">
-  <li class="orca-timeline__item"><span class="orca-dot orca-dot--positive"></span><div><div class="orca-timeline__head"><span class="orca-timeline__title">Run finished</span><time class="orca-timeline__time" datetime="2026-11-06T09:12">09:12</time></div><p class="orca-timeline__desc">118 of 120 shots taken.</p></div></li>
-  <li class="orca-timeline__item"><span class="orca-dot orca-dot--caution"></span><div><div class="orca-timeline__head"><span class="orca-timeline__title">2 shots failed</span><time class="orca-timeline__time" datetime="2026-11-06T08:40">08:40</time></div><p class="orca-timeline__desc">Loading dock did not answer.</p></div></li>
-  <li class="orca-timeline__item"><span class="orca-dot"></span><div><div class="orca-timeline__head"><span class="orca-timeline__title">Run started</span><time class="orca-timeline__time" datetime="2026-11-06T08:00">08:00</time></div></div></li>
+  <li class="orca-timeline__item"><span class="orca-dot orca-dot--positive"></span><div><div class="orca-timeline__head"><span class="orca-timeline__title">Run finished</span><time class="orca-timeline__time orca-time" datetime="2026-11-06T09:12">09:12</time></div><p class="orca-timeline__desc">118 of 120 shots taken.</p></div></li>
+  <li class="orca-timeline__item"><span class="orca-dot orca-dot--caution"></span><div><div class="orca-timeline__head"><span class="orca-timeline__title">2 shots failed</span><time class="orca-timeline__time orca-time" datetime="2026-11-06T08:40">08:40</time></div><p class="orca-timeline__desc">Loading dock did not answer.</p></div></li>
+  <li class="orca-timeline__item"><span class="orca-dot"></span><div><div class="orca-timeline__head"><span class="orca-timeline__title">Run started</span><time class="orca-timeline__time orca-time" datetime="2026-11-06T08:00">08:00</time></div></div></li>
 </ol>""")],
     guide=["Timeline item"], source="Tangerine",
 ))
@@ -134,6 +140,7 @@ add(Component(
   <li class="orca-legend__item"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-1)"></span>Entrance A<span class="orca-legend__value">1,204</span></li>
   <li class="orca-legend__item"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-2)"></span>Entrance B<span class="orca-legend__value">980</span></li>
   <li class="orca-legend__item"><span class="orca-swatch orca-swatch--line" style="--orca-swatch: var(--orca-chart-3)"></span>Target<span class="orca-legend__value">1,000</span></li>
+  <li class="orca-legend__item"><span class="orca-mark-dot orca-mark-dot--diamond" style="--orca-swatch: var(--orca-chart-4)"></span>Exit count<span class="orca-legend__value">312</span></li>
 </ul>""")],
     guide=["Legend item"],
 ))
@@ -146,10 +153,11 @@ add(Component(
     how=["`<div class=\"orca-zone-row\">` with a zone swatch, `.orca-zone-row__name` (name + type badge), `.orca-zone-row__count` and row actions."],
     classes=[".orca-zone-row", ".orca-zone-row__name", ".orca-zone-row__count"],
     laws=["miller", "C03"],
-    uses=["zone-swatch", "badge", "row-actions"],
+    uses=["zone-swatch", "badge", "muted-text", "tabular-number", "icon", "icon-button"],
     examples=[("Zones", """<div style="max-width: 30rem">
   <div class="orca-zone-row"><span class="orca-zone-swatch" style="--orca-zone: var(--orca-teal-500)"></span><span class="orca-zone-row__name">Door line <span class="orca-badge orca-badge--grey">Count</span></span><span class="orca-zone-row__count orca-num">1,204</span><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Door line">{% icon "edit" %}</button></div>
   <div class="orca-zone-row"><span class="orca-zone-swatch orca-zone-swatch--exclude" style="--orca-zone: var(--orca-orange-500)"></span><span class="orca-zone-row__name">Staff area <span class="orca-badge orca-badge--grey">Excluded</span></span><span class="orca-zone-row__count orca-muted">–</span><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Staff area">{% icon "edit" %}</button></div>
+  <div class="orca-zone-row"><span class="orca-zone-swatch" style="--orca-zone: var(--orca-chart-3)"></span><span class="orca-zone-row__name">Queue</span><span class="orca-zone-row__count orca-num">38</span><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Queue">{% icon "edit" %}</button></div>
 </div>""")],
     guide=["Zone row"],
 ))
@@ -162,10 +170,10 @@ add(Component(
     how=["`<div class=\"orca-line-count\">` with a swatch, `.orca-line-count__name`, and two `.orca-line-count__dir` spans ('↓ 612 in', '↑ 598 out') using arrow icons and hidden words."],
     classes=[".orca-line-count", ".orca-line-count__name", ".orca-line-count__dir"],
     laws=["C03", "W11"],
-    uses=["swatch", "icon", "tabular-number"],
+    uses=["swatch", "icon", "tabular-number", "sr-only"],
     examples=[("Lines", """<div style="max-width: 30rem">
-  <div class="orca-line-count"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-1)"></span><span class="orca-line-count__name">Main door</span><span class="orca-line-count__dir">{% icon "arrow-down" %}612<span class="orca-sr-only"> in</span></span><span class="orca-line-count__dir">{% icon "arrow-up" %}598<span class="orca-sr-only"> out</span></span></div>
-  <div class="orca-line-count"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-2)"></span><span class="orca-line-count__name">Side door</span><span class="orca-line-count__dir">{% icon "arrow-down" %}88<span class="orca-sr-only"> in</span></span><span class="orca-line-count__dir">{% icon "arrow-up" %}91<span class="orca-sr-only"> out</span></span></div>
+  <div class="orca-line-count"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-1)"></span><span class="orca-line-count__name">Main door</span><span class="orca-line-count__dir">{% icon "arrow-down" %}<span class="orca-num">612</span><span class="orca-sr-only"> in</span></span><span class="orca-line-count__dir">{% icon "arrow-up" %}<span class="orca-num">598</span><span class="orca-sr-only"> out</span></span></div>
+  <div class="orca-line-count"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-2)"></span><span class="orca-line-count__name">Side door</span><span class="orca-line-count__dir">{% icon "arrow-down" %}<span class="orca-num">88</span><span class="orca-sr-only"> in</span></span><span class="orca-line-count__dir">{% icon "arrow-up" %}<span class="orca-num">91</span><span class="orca-sr-only"> out</span></span></div>
 </div>""")],
     guide=["Line-count item"],
 ))
@@ -180,7 +188,8 @@ add(Component(
     classes=[".orca-media", ".orca-media__body", ".orca-media--center"],
     laws=["L01", "miller"],
     uses=["thumbnail", "avatar"],
-    examples=[("Media object", """<div class="orca-media" style="max-width: 28rem"><img class="orca-thumb" src="{% static "orca/img/sample-street.svg" %}" alt="" width="48" height="48"><div class="orca-media__body"><span class="orca-card-title">Entrance A</span><span class="orca-small orca-muted">2 people at the door · 08:14</span></div></div>""")],
+    examples=[("Media object", """<div class="orca-media" style="max-width: 28rem"><img class="orca-thumb" src="{% static "orca/img/sample-street.svg" %}" alt="" width="48" height="48"><div class="orca-media__body"><span class="orca-card-title">Entrance A</span><span class="orca-small orca-muted">2 people at the door · 08:14</span></div></div>
+<div class="orca-media orca-media--center" style="max-width: 28rem; margin-top: var(--orca-space-16)"><span class="orca-avatar" aria-hidden="true">AL</span><div class="orca-media__body"><span class="orca-card-title">Ada Lovelace</span><span class="orca-small orca-muted">Edited Entrance A · 08:20</span></div></div>""")],
     guide=["Media object"],
 ))
 
@@ -195,10 +204,11 @@ add(Component(
     classes=[".orca-card", ".orca-card--elevated", ".orca-card--filled", ".orca-card__media", ".orca-card__body", ".orca-card-grid"],
     laws=["L01", "C12"],
     uses=["card-kicker", "card-title", "card-meta"],
-    examples=[("Three variants", """<ul class="orca-card-grid">
+    examples=[("Variants, with and without kicker and meta", """<ul class="orca-card-grid">
   <li><article class="orca-card"><div class="orca-card__body"><p class="orca-card-kicker">Outlined</p><h3 class="orca-card-title">North building</h3><p class="orca-card-meta">12 videos · 5 zones</p></div></article></li>
   <li><article class="orca-card orca-card--elevated"><div class="orca-card__body"><p class="orca-card-kicker">Elevated</p><h3 class="orca-card-title">Warehouse</h3><p class="orca-card-meta">4 videos · 2 zones</p></div></article></li>
   <li><article class="orca-card orca-card--filled"><div class="orca-card__body"><p class="orca-card-kicker">Filled</p><h3 class="orca-card-title">Car park</h3><p class="orca-card-meta">2 videos</p></div></article></li>
+  <li><article class="orca-card"><div class="orca-card__body"><h3 class="orca-card-title">Loading dock</h3></div></article></li>
 </ul>""")],
     guide=["Card", "Card (outlined, elevated, filled)"], source="Tangerine",
     related=["card-footer", "linked-card"],
@@ -213,7 +223,7 @@ add(Component(
          "Footer controls stay clickable inside a linked card (they sit above the stretched link)."],
     classes=[".orca-card__footer", ".orca-card__footer-end"],
     laws=["F09", "L14"],
-    uses=["status-dot", "icon-button"],
+    uses=["status-dot", "icon-button", "icon", "pin-button", "small-text"],
     examples=[("Footer", """<article class="orca-card" style="max-width: 18rem"><div class="orca-card__body"><h3 class="orca-card-title">Entrance A</h3><p class="orca-card-meta">North building</p></div>
   <div class="orca-card__footer"><span class="orca-status orca-small"><span class="orca-dot orca-dot--positive"></span>Online</span><span class="orca-card__footer-end"><button class="orca-icon-button orca-icon-button--sm orca-pin" type="button" aria-pressed="false" aria-label="Pin Entrance A" data-orca-toggle>{% icon "pin" %}</button><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="More actions for Entrance A">{% icon "more" %}</button></span></div></article>""")],
     guide=["Card footer"],
@@ -230,7 +240,7 @@ add(Component(
     laws=["fitts", "W14"],
     uses=["card"],
     examples=[("Linked cards", """<ul class="orca-card-grid">
-  <li><article class="orca-card orca-card--link"><div class="orca-card__media"><img src="{% static "orca/img/sample-street.svg" %}" alt=""></div><div class="orca-card__body"><h3 class="orca-card-title"><a class="orca-card__link" href="#">Entrance A</a></h3><p class="orca-card-meta">North building · online</p></div></article></li>
+  <li><article class="orca-card orca-card--link"><div class="orca-card__media"><img src="{% static "orca/img/sample-street.svg" %}" alt=""></div><div class="orca-card__body"><p class="orca-card-kicker">Video</p><h3 class="orca-card-title"><a class="orca-card__link" href="#">Entrance A</a></h3><p class="orca-card-meta">North building · online</p></div></article></li>
   <li><article class="orca-card orca-card--link"><div class="orca-card__media"><img src="{% static "orca/img/sample-floor.svg" %}" alt=""></div><div class="orca-card__body"><h3 class="orca-card-title"><a class="orca-card__link" href="#">North building plan</a></h3><p class="orca-card-meta">Updated 3 March</p></div></article></li>
 </ul>""")],
     guide=["Linked card"],
@@ -246,7 +256,7 @@ add(Component(
          "Write summaries as the question or topic people look for. Several sections may be open at once."],
     classes=[".orca-accordion", ".orca-accordion__panel"],
     laws=["S04", "miller", "jakob"],
-    uses=["chevron"],
+    uses=["chevron", "icon", "paragraph"],
     examples=[("Accordion", """<div class="orca-accordion" style="max-width: 32rem">
   <details open><summary><span class="orca-chevron">{% icon "chevron-down" %}</span>How often are counts updated?</summary><div class="orca-accordion__panel"><p class="orca-p">Every minute. Reports group older data by hour.</p></div></details>
   <details><summary><span class="orca-chevron">{% icon "chevron-down" %}</span>Can I export the data?</summary><div class="orca-accordion__panel"><p class="orca-p">Yes, as CSV from any report.</p></div></details>
@@ -263,7 +273,7 @@ add(Component(
          "Done steps may link back for review. `--vertical` for side panels; descriptions hide on phones."],
     classes=[".orca-steps", ".orca-steps__item", ".orca-steps__item--done", ".orca-steps__title", ".orca-steps__desc", ".orca-steps--vertical"],
     laws=["peak-end", "hick", "R16"],
-    uses=["step-marker"],
+    uses=["step-marker", "sr-only"],
     examples=[("Setup steps", """<ol class="orca-steps">
   <li class="orca-steps__item orca-steps__item--done"><span class="orca-step-marker orca-step-marker--done" aria-hidden="true"></span><span class="orca-steps__title"><a href="#">Connect media server</a><span class="orca-sr-only">, done</span></span></li>
   <li class="orca-steps__item" aria-current="step"><span class="orca-step-marker orca-step-marker--current" aria-hidden="true"></span><span class="orca-steps__title">Choose videos</span><span class="orca-steps__desc">Pick the doors to count</span></li>
@@ -282,7 +292,7 @@ add(Component(
          "Built on details, so it works with keyboard and screen readers without script; mark the current leaf `aria-current=\"true\"`."],
     classes=[".orca-tree", ".orca-tree__leaf", ".orca-tree__meta"],
     laws=["S04", "miller"],
-    uses=["chevron"],
+    uses=["chevron", "icon"],
     examples=[("Sites", """<ul class="orca-tree" style="max-width: 20rem">
   <li><details open><summary><span class="orca-chevron">{% icon "chevron-down" %}</span>North building<span class="orca-tree__meta">3</span></summary>
     <ul><li><a class="orca-tree__leaf" href="#" aria-current="true">Entrance A</a></li><li><a class="orca-tree__leaf" href="#">Entrance B</a></li>
@@ -315,14 +325,14 @@ add(Component(
     when=["Tables on dashboards and detail pages."],
     how=["`<section class=\"orca-table-card\">` with a panel header (title, description, actions), `.orca-table-wrap` > `table.orca-table`, then a table pager.",
          "Right-align numbers with `.is-num`; use a `--compact` table for dense data. When empty, show a no-data state in one full-width cell."],
-    classes=[".orca-table-card", ".orca-table", ".orca-table-wrap", ".orca-table--compact"],
+    classes=[".orca-table-card"],
     laws=["L01", "L14", "W11"],
-    uses=["panel-header", "table-pager", "sortable-header"],
+    uses=["table", "panel-header", "table-pager"],
     examples=[("Table card", """<section class="orca-table-card" aria-labelledby="tc-t">
   <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="tc-t">Busiest entrances</h2><p class="orca-panel-header__desc">Today, all sites</p></div><div class="orca-panel-header__actions"><a class="orca-button orca-button--ghost orca-button--dense" href="#">View report</a></div></div>
   <div class="orca-table-wrap"><table class="orca-table"><thead><tr><th scope="col">Entrance</th><th scope="col">Site</th><th scope="col" class="is-num">Visitors</th></tr></thead>
     <tbody><tr><td>Entrance A</td><td>North building</td><td class="is-num">4,812</td></tr><tr><td>Gate 1</td><td>Warehouse</td><td class="is-num">2,140</td></tr><tr><td>Entrance B</td><td>North building</td><td class="is-num">1,980</td></tr></tbody></table></div>
-  <div class="orca-table-pager"><span class="orca-num">1–3 of 14</span><span class="orca-table-pager__nav"><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Previous page" disabled>{% icon "chevron-left" %}</button><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Next page">{% icon "chevron-right" %}</button></span></div>
+  <div class="orca-table-pager"><span class="orca-pagination-summary"><span class="orca-num">1–3</span> of <span class="orca-num">14</span></span><span class="orca-table-pager__nav"><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Previous page" disabled>{% icon "chevron-left" %}</button><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Next page">{% icon "chevron-right" %}</button></span></div>
 </section>""")],
     guide=["Table card"],
 ))
@@ -337,7 +347,7 @@ add(Component(
          "Name the remove button after the key ('Remove property site-code')."],
     classes=[".orca-property-row", ".orca-property-rows"],
     laws=["tesler", "postel"],
-    uses=["text-input", "icon-button", "label"],
+    uses=["text-input", "icon-button", "label", "icon"],
     examples=[("Properties", """<div class="orca-property-rows" id="pr-list">
   <div class="orca-property-row" data-orca-row><div><label class="orca-label" for="pr-k0">Key</label><input class="orca-input" id="pr-k0" value="site-code"></div><div><label class="orca-label" for="pr-v0">Value</label><input class="orca-input" id="pr-v0" value="NB-01"></div><button class="orca-icon-button" type="button" aria-label="Remove property site-code" data-orca-remove-row>{% icon "delete" %}</button></div>
 </div>
@@ -357,7 +367,7 @@ add(Component(
     laws=["peak-end", "C03"],
     uses=["avatar", "badge", "time-label"],
     examples=[("Change", """<div class="orca-activity" style="max-width: 34rem"><span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
-  <div class="orca-activity__head"><span class="orca-badge orca-badge--subtle orca-badge--info">Updated</span><strong>Ada Lovelace</strong> changed Entrance A<time class="orca-activity__time" datetime="2026-11-06T08:14">6 Nov, 08:14</time></div>
+  <div class="orca-activity__head"><span class="orca-badge orca-badge--subtle orca-badge--info">Updated</span><strong>Ada Lovelace</strong> changed Entrance A<time class="orca-activity__time orca-time" datetime="2026-11-06T08:14">6 Nov, 08:14</time></div>
   <dl class="orca-activity__change"><dt>Name</dt><dd><del>Front door</del> → <ins>Entrance A</ins></dd><dt>Interval</dt><dd><del>15 min</del> → <ins>5 min</ins></dd></dl></div>""")],
     guide=["Activity entry (badge, actor, time, before and after)"],
 ))
@@ -372,7 +382,7 @@ add(Component(
          "Each slide's image has its own alt text; hidden slides get `aria-hidden` from orca.js."],
     classes=[".orca-carousel", ".orca-carousel__track", ".orca-carousel__controls", ".orca-carousel__dots", ".orca-carousel__count"],
     laws=["S06", "jakob"],
-    uses=["carousel-dot", "icon-button", "media-frame"],
+    uses=["carousel-dot", "icon-button", "media-frame", "icon"],
     examples=[("Event snapshots", """<section class="orca-carousel" data-orca-carousel aria-roledescription="carousel" aria-label="Event snapshots" style="max-width: 24rem">
   <ul class="orca-carousel__track">
     <li><div class="orca-ratio orca-ratio--16x9"><img src="{% static "orca/img/sample-street.svg" %}" alt="08:14, two people at the door"></div></li>
@@ -417,7 +427,7 @@ add(Component(
          "Always pair it with the number it summarises; the label is read by screen readers."],
     classes=[".orca-sparkline"],
     laws=["miller", "C03"],
-    uses=["stat-value"],
+    uses=[],
     examples=[("Sparklines", """<div class="orca-stack" style="max-width: 12rem">{% orca_sparkline "5,8,6,9,12,10,14,13,16" %}{% orca_sparkline "20,18,19,15,12,13,9" "Errors per day, falling" %}</div>""")],
     guide=["Sparkline"],
 ))
@@ -446,13 +456,19 @@ add(Component(
          "Colours from `--orca-chart-*` tokens; text inside charts uses text tokens so both themes work."],
     classes=[".orca-chart-frame", ".orca-chart-frame__head", ".orca-chart-frame__plot", ".orca-chart-frame__caption"],
     laws=["W04", "doherty", "postel", "C03"],
-    uses=["legend-item", "no-data-state", "panel-title"],
+    uses=["legend-item", "no-data-state", "panel-title", "button", "button-size", "small-text", "table"],
     examples=[("Frame with a placeholder plot", """<figure class="orca-chart-frame" style="max-width: 36rem">
   <div class="orca-chart-frame__head"><div><h3 class="orca-panel-title">Visitors per hour</h3><p class="orca-small orca-muted">Today, people per hour, all entrances</p></div><button class="orca-button orca-button--ghost orca-button--dense" type="button">Export</button></div>
   <ul class="orca-legend"><li class="orca-legend__item"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-1)"></span>Entrance A</li><li class="orca-legend__item"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-2)"></span>Entrance B</li></ul>
   <div class="orca-chart-frame__plot" style="--orca-ratio: 3 / 1"><div class="orca-no-data" style="height: 100%"><strong>Chart area</strong>Draw the chart here.</div></div>
   <figcaption class="orca-chart-frame__caption">Source: line counts · Europe/Paris · updated 09:14</figcaption>
   <details><summary>Show data</summary><table class="orca-table orca-table--compact"><thead><tr><th scope="col">Hour</th><th scope="col" class="is-num">Entrance A</th><th scope="col" class="is-num">Entrance B</th></tr></thead><tbody><tr><td>08:00</td><td class="is-num">412</td><td class="is-num">380</td></tr></tbody></table></details>
+</figure>"""),
+              ("Frame around a drawn chart, no actions", """<figure class="orca-chart-frame" style="max-width: 36rem">
+  <div class="orca-chart-frame__head"><div><h3 class="orca-panel-title">Visitors per hour</h3><p class="orca-small orca-muted">Today, people per hour, Entrance A</p></div></div>
+  <div class="orca-chart-frame__plot" style="--orca-ratio: 3 / 1"><svg viewBox="0 0 90 30" preserveAspectRatio="none" role="img" aria-label="Visitors per hour, Entrance A: 412 at 08:00, 236 at 09:00, 318 at 10:00" style="display: block; width: 100%; height: 100%"><rect x="5" y="2" width="20" height="28" fill="var(--orca-chart-1)"/><rect x="35" y="14" width="20" height="16" fill="var(--orca-chart-1)"/><rect x="65" y="8" width="20" height="22" fill="var(--orca-chart-1)"/></svg></div>
+  <figcaption class="orca-chart-frame__caption">Source: line counts · Europe/Paris</figcaption>
+  <details><summary>Show data</summary><table class="orca-table orca-table--compact"><thead><tr><th scope="col">Hour</th><th scope="col" class="is-num">Entrance A</th></tr></thead><tbody><tr><td>08:00</td><td class="is-num">412</td></tr><tr><td>09:00</td><td class="is-num">236</td></tr><tr><td>10:00</td><td class="is-num">318</td></tr></tbody></table></details>
 </figure>""")],
     guide=["Chart frame"],
 ))

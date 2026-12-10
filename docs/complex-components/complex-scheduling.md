@@ -8,7 +8,41 @@ Editors for availability, working hours, recurrence, exceptions and time off, th
 
 One line of a weekly schedule: day, start time, end time and a remove button.
 
-Built from: `select`, `time-input`, `remove-row-button`
+Built from: `select`, `time-input`, `remove-row-button`, `error-text`
+
+Composition: One line of a weekly schedule: day, start time, end time and a remove button. Schedule row is a complex component composed of 4 parts: Select (native), Time input, Remove-row button and Error text. Select (native) and Error text are optional (0..1); Time input comes one or more times (1..*); every other part is there exactly once (1). Remove-row button is itself composed of Icon button and Icon. It is complex rather than simple because it needs orca.js (data-orca-remove-row and data-orca-row) and the complex component Remove-row button. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Schedule row"] {
+    <<complex component>>
+  }
+  class n1["Select (native)"] {
+    <<primitive>>
+  }
+  class n2["Time input"] {
+    <<primitive>>
+  }
+  class n3["Remove-row button"] {
+    <<complex component>>
+  }
+  class n4["Icon button"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Error text"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n0 *-- "0..1" n6
+```
 
 ### General description
 
@@ -87,6 +121,21 @@ A schedule row is one line of a repeating timetable: a day plus a start and end 
 </div>
 ```
 
+#### Example: Inside one day: no day select
+
+```django
+<div class="orca-schedule" id="sr-day">
+  <div class="orca-schedule-row" data-orca-row>
+    <input class="orca-input" type="time" value="08:00" aria-label="Monday span 1 opens">
+    <span class="orca-schedule-row__sep" aria-hidden="true">–</span>
+    <input class="orca-input" type="time" value="12:00" aria-label="Monday span 1 closes">
+    <button class="orca-icon-button" type="button" aria-label="Remove Monday 08:00 to 12:00" data-orca-remove-row>
+      {% icon "delete" %}
+    </button>
+  </div>
+</div>
+```
+
 **Classes:** `.orca-schedule`, `.orca-schedule-row`, `.orca-schedule-row__sep`, `.orca-schedule-row--invalid`, `.orca-schedule-row__msg`
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI
@@ -102,6 +151,24 @@ A schedule row is one line of a repeating timetable: a day plus a start and end 
 A ghost button that adds a row to a repeating group and focuses it.
 
 Built from: `button`, `icon`
+
+Composition: A ghost button that adds a row to a repeating group and focuses it. Add-row button is a complex component composed of 2 primitives: Button and Icon. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more) and server code.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Add-row button"] {
+    <<complex component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -231,7 +298,25 @@ def edit_chapters(request, pk):
 
 An icon button that removes its row; named after the row and announced when used.
 
-Built from: `icon-button`
+Built from: `icon-button`, `icon`
+
+Composition: An icon button that removes its row; named after the row and announced when used. Remove-row button is a complex component composed of 2 primitives: Icon button and Icon. It is complex rather than simple because it needs orca.js (data-orca-remove-row).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Remove-row button"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -281,152 +366,68 @@ A remove-row button deletes one row from a repeating group of fields. It is usua
 
 ---
 
-## Exception entry
-
-`id: exception-entry` · level: complex components · source: ORCA
-
-A one-day override of the usual schedule: date, new hours or Closed, and the reason.
-
-Built from: `date-badge`, `badge`, `row-actions`
-
-### General description
-
-An exception entry records a single day that differs from the usual schedule, such as a holiday closure or special opening hours, with the reason.
-
-#### Use cases
-
-- Marking public holidays as closed.
-- Setting special hours for an event day.
-- Listing maintenance days.
-
-#### When not to use it
-
-- Do not use it for regular weekly changes; edit the weekly schedule.
-- Do not use it for long absences; use a date range.
-
-#### Best practices
-
-- Show the date clearly.
-- Give the reason in plain words.
-- Sort entries by date.
-- Let people edit or remove an entry.
-
-### When to use
-
-- Holidays, special openings, maintenance days.
-
-### How to use
-
-- `<div class="orca-exception">` with a date badge, `.orca-exception__body` (hours or 'Closed' badge + `.orca-exception__meta` reason) and row actions.
-
-#### Example: Exceptions
-
-```django
-<div style="max-width: 30rem">
-  <div class="orca-exception">
-    <time class="orca-date-badge" datetime="2026-11-11">
-      <span class="orca-date-badge__month">Nov</span>
-      <span class="orca-date-badge__day">11</span>
-      <span class="orca-date-badge__weekday">Wed</span>
-    </time>
-    <div class="orca-exception__body">
-      <span>
-        <span class="orca-badge orca-badge--grey">Closed</span>
-      </span>
-      <span class="orca-exception__meta">Armistice Day</span>
-    </div>
-    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 11 November">
-      {% icon "edit" %}
-    </button>
-  </div>
-  <div class="orca-exception">
-    <time class="orca-date-badge" datetime="2026-12-24">
-      <span class="orca-date-badge__month">Dec</span>
-      <span class="orca-date-badge__day">24</span>
-      <span class="orca-date-badge__weekday">Thu</span>
-    </time>
-    <div class="orca-exception__body">
-      <span class="orca-num">08:00–14:00</span>
-      <span class="orca-exception__meta">Christmas Eve, short day</span>
-    </div>
-    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 24 December">
-      {% icon "edit" %}
-    </button>
-  </div>
-</div>
-```
-
-**Classes:** `.orca-exception`, `.orca-exception__body`, `.orca-exception__meta`
-
-**Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI S06: Make essential content visible or discoverable
-
-**ORCA guide items covered:** Exception entry (date override)
-
----
-
-## Overlap warning
-
-`id: overlap-warning` · level: complex components · source: ORCA
-
-An inline message under a schedule row that overlaps another row.
-
-Built from: `error-text`, `schedule-row`
-
-### General description
-
-An overlap warning is a short message next to a schedule row saying its times overlap another row, so the person can fix it right there.
-
-#### Use cases
-
-- Checking opening hours rows while editing.
-- Catching overlapping shifts.
-- Validating time ranges in forms.
-
-#### When not to use it
-
-- Do not wait until the form is submitted to report it.
-- Do not use it for unrelated errors; use normal field messages.
-
-#### Best practices
-
-- Show it next to the row it affects.
-- Name the other row it overlaps.
-- Tell people how to fix it.
-- Connect it to the fields for screen readers.
-
-### When to use
-
-- Schedule editors, as rows change (after leaving the field).
-
-### How to use
-
-- A `.orca-error` (or caution `.orca-help` with the warning icon when allowed) as `.orca-schedule-row__msg` inside the row: 'Overlaps Monday 08:00–12:00. Change the start or remove one row.'
-- Link it with `aria-describedby` from both time inputs.
-
-#### Example: Overlap
-
-```django
-<p class="orca-error">
-  {% icon "error" %}
-  <span>Overlaps Monday 08:00–12:00. Change the start or remove one of the rows.</span>
-</p>
-```
-
-**Classes:** `.orca-schedule-row__msg`
-
-**Principles applied:** Practical UI R21: Validate after leaving a field when context matters; Practical UI W15: Help people recover from errors
-
-**ORCA guide items covered:** Overlap warning
-
----
-
 ## Weekly availability editor
 
 `id: weekly-availability-editor` · level: complex components · source: ORCA
 
 Each weekday with an open switch and one or more time spans, to set opening hours or availability.
 
-Built from: `add-row-button`, `toggle-field`, `overlap-warning`
+Built from: `add-row-button`, `text-input`, `schedule-row`, `switch`
+
+Composition: Each weekday with an open switch and one or more time spans, to set opening hours or availability. Weekly availability editor is a complex component composed of 4 parts: Add-row button, Text input, Schedule row and Switch. Add-row button, Text input, Schedule row and Switch come one or more times (1..*). Add-row button is itself composed of Button and Icon. Schedule row is itself composed of Select (native), Time input, Remove-row button and Error text. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Add-row button, Schedule row and Remove-row button. Altogether it comes down to 8 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Weekly availability editor"] {
+    <<complex component>>
+  }
+  class n1["Add-row button"] {
+    <<complex component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Text input"] {
+    <<primitive>>
+  }
+  class n5["Schedule row"] {
+    <<complex component>>
+  }
+  class n6["Select (native)"] {
+    <<primitive>>
+  }
+  class n7["Time input"] {
+    <<primitive>>
+  }
+  class n8["Remove-row button"] {
+    <<complex component>>
+  }
+  class n9["Icon button"] {
+    <<primitive>>
+  }
+  class n10["Error text"] {
+    <<primitive>>
+  }
+  class n11["Switch"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1..*" n4
+  n0 *-- "1..*" n5
+  n5 *-- "0..1" n6
+  n5 *-- "1..*" n7
+  n5 *-- "1" n8
+  n8 *-- "1" n9
+  n8 *-- "1" n3
+  n5 *-- "0..1" n10
+  n0 *-- "1..*" n11
+```
 
 ### General description
 
@@ -694,7 +695,98 @@ def edit_availabilitys(request, pk):
 
 A compact editor for regular hours: working days, one start and end time, a break and the timezone.
 
-Built from: `weekday-selector`, `time-range-input`, `timezone-selector`, `form-stack`
+Built from: `weekday-toggle`, `time-range-input`, `form-stack`, `muted-text`, `small-text`, `sr-only`, `text-link`, `form-actions`
+
+Composition: A compact editor for regular hours: working days, one start and end time, a break and the timezone. Working-hours editor is a complex component composed of 8 parts: Weekday toggle, Time-range input (start and end), Form stack, Muted text, Small text, Screen-reader-only text, Text link and Form actions. Screen-reader-only text comes one or more times (1..*); every other part is there exactly once (1). Time-range input (start and end) is itself composed of Time input, Duration label and Form field. Form stack is itself composed of Form field. Form actions is itself composed of Button. Form field is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-range-output) and the complex component Time-range input (start and end). Altogether it comes down to 16 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Working-hours editor"] {
+    <<complex component>>
+  }
+  class n1["Weekday toggle"] {
+    <<primitive>>
+  }
+  class n2["Time-range input (start and end)"] {
+    <<complex component>>
+  }
+  class n3["Time input"] {
+    <<primitive>>
+  }
+  class n4["Duration label"] {
+    <<primitive>>
+  }
+  class n5["Form field"] {
+    <<simple component>>
+  }
+  class n6["Label"] {
+    <<primitive>>
+  }
+  class n7["Required marker"] {
+    <<primitive>>
+  }
+  class n8["Help text"] {
+    <<primitive>>
+  }
+  class n9["Error text"] {
+    <<primitive>>
+  }
+  class n10["Text input"] {
+    <<primitive>>
+  }
+  class n11["Select (native)"] {
+    <<primitive>>
+  }
+  class n12["Textarea"] {
+    <<primitive>>
+  }
+  class n13["Icon"] {
+    <<primitive>>
+  }
+  class n14["Form stack"] {
+    <<simple component>>
+  }
+  class n15["Muted text"] {
+    <<primitive>>
+  }
+  class n16["Small text"] {
+    <<primitive>>
+  }
+  class n17["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n18["Text link"] {
+    <<primitive>>
+  }
+  class n19["Form actions"] {
+    <<simple component>>
+  }
+  class n20["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1..*" n3
+  n2 *-- "1" n4
+  n2 *-- "1..*" n5
+  n5 *-- "1" n6
+  n5 *-- "0..1" n7
+  n5 *-- "0..1" n8
+  n5 *-- "0..1" n9
+  n5 *-- "0..1" n10
+  n5 *-- "0..1" n11
+  n5 *-- "0..1" n12
+  n5 *-- "0..1" n13
+  n0 *-- "1" n14
+  n14 *-- "1..*" n5
+  n0 *-- "1" n15
+  n0 *-- "1" n16
+  n0 *-- "1..*" n17
+  n0 *-- "1" n18
+  n0 *-- "1" n19
+  n19 *-- "1..*" n20
+```
 
 ### General description
 
@@ -758,10 +850,12 @@ A short form for regular working hours: which days, one start and end time, an o
       <label class="orca-label" for="wh-b">End</label>
       <input class="orca-input" type="time" id="wh-b" value="17:00">
     </div>
+    <p class="orca-inline-fields__note orca-duration-label" data-orca-range-output aria-live="polite">9 h</p>
   </fieldset>
   <div class="orca-field">
     <label class="orca-label" for="wh-tz">Timezone</label>
-    <select class="orca-select" id="wh-tz">
+    <p class="orca-help" id="wh-tz-help">Hours are in this zone.</p>
+    <select class="orca-select" id="wh-tz" aria-describedby="wh-tz-help">
       <option>Europe/Paris</option>
       <option>Europe/London</option>
     </select>
@@ -787,7 +881,91 @@ A short form for regular working hours: which days, one start and end time, an o
 
 Repeat rules for an event or task: frequency, interval, days, end and a plain-language summary.
 
-Built from: `recurrence-selector`, `weekday-selector`, `choice-group`, `date-picker`
+Built from: `recurrence-selector`
+
+Composition: Repeat rules for an event or task: frequency, interval, days, end and a plain-language summary. Recurrence editor is a complex component composed of 1 complex component: Recurrence selector. Recurrence selector is itself composed of Recurrence select, Weekday toggle, Choice group, Muted text, Small text and 2 more. Label and Help text are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs orca.js (data-orca-reveal and data-orca-reveal-value) and the complex component Recurrence selector. Altogether it comes down to 15 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Recurrence editor"] {
+    <<complex component>>
+  }
+  class n1["Recurrence selector"] {
+    <<complex component>>
+  }
+  class n2["Recurrence select"] {
+    <<primitive>>
+  }
+  class n3["Weekday toggle"] {
+    <<primitive>>
+  }
+  class n4["Choice group"] {
+    <<simple component>>
+  }
+  class n5["Radio"] {
+    <<primitive>>
+  }
+  class n6["Checkbox"] {
+    <<primitive>>
+  }
+  class n7["Label"] {
+    <<primitive>>
+  }
+  class n8["Help text"] {
+    <<primitive>>
+  }
+  class n9["Muted text"] {
+    <<primitive>>
+  }
+  class n10["Small text"] {
+    <<primitive>>
+  }
+  class n11["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n12["Form field"] {
+    <<simple component>>
+  }
+  class n13["Required marker"] {
+    <<primitive>>
+  }
+  class n14["Error text"] {
+    <<primitive>>
+  }
+  class n15["Text input"] {
+    <<primitive>>
+  }
+  class n16["Select (native)"] {
+    <<primitive>>
+  }
+  class n17["Textarea"] {
+    <<primitive>>
+  }
+  class n18["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n4 *-- "0..*" n5
+  n4 *-- "0..*" n6
+  n4 *-- "1" n7
+  n4 *-- "0..1" n8
+  n1 *-- "1" n9
+  n1 *-- "1" n10
+  n1 *-- "1..*" n11
+  n1 *-- "1" n12
+  n12 *-- "1" n7
+  n12 *-- "0..1" n13
+  n12 *-- "0..1" n8
+  n12 *-- "0..1" n14
+  n12 *-- "0..1" n15
+  n12 *-- "0..1" n16
+  n12 *-- "0..1" n17
+  n12 *-- "0..1" n18
+```
 
 ### General description
 
@@ -874,102 +1052,6 @@ A control for making an event, task or report repeat. People pick how often, on 
 
 ---
 
-## Exception and holiday editor
-
-`id: exception-editor` · level: complex components · source: ORCA
-
-A list of dates that differ from regular hours (closed or short days), with a form to add one.
-
-Built from: `exception-entry`, `date-picker`, `time-range-input`, `toggle-field`, `panel`
-
-### General description
-
-A list of dates that break from the usual schedule, such as holidays, closures or short days, with a way to add another.
-
-#### Use cases
-
-- Listing public holidays and closing days.
-- Setting special opening hours for an event or season.
-- Recording planned absences of a person or place.
-
-#### When not to use it
-
-- Changing the regular weekly pattern: edit the regular hours instead.
-- Recurring changes: use a repeat rule.
-
-#### Best practices
-
-- Sort by date and hide past entries by default.
-- Show the date prominently and the reason beside it.
-- Offer to import public holidays for the user's country.
-- Let people edit or remove an entry in one step.
-
-### When to use
-
-- Public holidays, closures, special opening hours for a site or person.
-
-### How to use
-
-- A panel of exception entries sorted by date (past ones behind 'Show past'), then an add form: date, 'Closed all day' switch or time range, and a reason.
-- Offer 'Import public holidays' for the site's country.
-
-#### Example: Exceptions
-
-```django
-<section class="orca-panel" style="max-width: 32rem" aria-labelledby="ex-t">
-  <div class="orca-panel-header">
-    <div class="orca-panel-header__text">
-      <h2 class="orca-panel-title" id="ex-t">Exceptions</h2>
-    </div>
-    <div class="orca-panel-header__actions">
-      <button class="orca-button orca-button--dense" type="button">Import public holidays</button>
-    </div>
-  </div>
-  <div class="orca-exception">
-    <time class="orca-date-badge" datetime="2026-11-11">
-      <span class="orca-date-badge__month">Nov</span>
-      <span class="orca-date-badge__day">11</span>
-      <span class="orca-date-badge__weekday">Wed</span>
-    </time>
-    <div class="orca-exception__body">
-      <span>
-        <span class="orca-badge orca-badge--grey">Closed</span>
-      </span>
-      <span class="orca-exception__meta">Armistice Day</span>
-    </div>
-    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 11 November">
-      {% icon "edit" %}
-    </button>
-  </div>
-  <div class="orca-exception">
-    <time class="orca-date-badge" datetime="2026-12-24">
-      <span class="orca-date-badge__month">Dec</span>
-      <span class="orca-date-badge__day">24</span>
-      <span class="orca-date-badge__weekday">Thu</span>
-    </time>
-    <div class="orca-exception__body">
-      <span class="orca-num">08:00–14:00</span>
-      <span class="orca-exception__meta">Christmas Eve, short day</span>
-    </div>
-    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 24 December">
-      {% icon "edit" %}
-    </button>
-  </div>
-  <button class="orca-button orca-button--ghost" type="button" style="align-self: flex-start">
-    {% icon "plus" %}
-    Add exception
-  </button>
-</section>
-```
-
-**Classes:** `.orca-exception`
-
-**Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI L09: Set spacing by relationship
-
-**ORCA guide items covered:** Exception and holiday editor
-
----
-
 ## Time-off editor
 
 `id: time-off-editor` · level: complex components · source: ORCA
@@ -977,6 +1059,85 @@ A list of dates that break from the usual schedule, such as holidays, closures o
 A time-off request form (type, dates, half days, note) beside the person's balance and existing requests.
 
 Built from: `date-range-picker`, `time-off-entry`, `form-stack`
+
+Composition: A time-off request form (type, dates, half days, note) beside the person's balance and existing requests. Time-off editor is a complex component composed of 3 parts: Date-range picker, Time-off entry and Form stack. Date-range picker is itself composed of Date input and Form field. Time-off entry is itself composed of Avatar, Date label and Status chip (planned, in progress, done, overdue). Form stack is itself composed of Form field. Form field is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-range and data-orca-range-output), server code and the complex component Date-range picker. Altogether it comes down to 12 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Time-off editor"] {
+    <<complex component>>
+  }
+  class n1["Date-range picker"] {
+    <<complex component>>
+  }
+  class n2["Date input"] {
+    <<primitive>>
+  }
+  class n3["Form field"] {
+    <<simple component>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Required marker"] {
+    <<primitive>>
+  }
+  class n6["Help text"] {
+    <<primitive>>
+  }
+  class n7["Error text"] {
+    <<primitive>>
+  }
+  class n8["Text input"] {
+    <<primitive>>
+  }
+  class n9["Select (native)"] {
+    <<primitive>>
+  }
+  class n10["Textarea"] {
+    <<primitive>>
+  }
+  class n11["Icon"] {
+    <<primitive>>
+  }
+  class n12["Time-off entry"] {
+    <<simple component>>
+  }
+  class n13["Avatar"] {
+    <<primitive>>
+  }
+  class n14["Date label"] {
+    <<primitive>>
+  }
+  class n15["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n16["Chip"] {
+    <<primitive>>
+  }
+  class n17["Form stack"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1..*" n3
+  n3 *-- "1" n4
+  n3 *-- "0..1" n5
+  n3 *-- "0..1" n6
+  n3 *-- "0..1" n7
+  n3 *-- "0..1" n8
+  n3 *-- "0..1" n9
+  n3 *-- "0..1" n10
+  n3 *-- "0..1" n11
+  n0 *-- "1" n12
+  n12 *-- "1" n13
+  n12 *-- "1..*" n14
+  n12 *-- "1" n15
+  n15 *-- "1" n16
+  n0 *-- "1" n17
+  n17 *-- "1..*" n3
+```
 
 ### General description
 
@@ -1044,7 +1205,7 @@ A form for requesting leave, shown with the person's remaining balance and their
     <span class="orca-avatar orca-avatar--s" aria-hidden="true">GH</span>
     <div class="orca-time-off__body">
       <span>Holiday</span>
-      <span class="orca-time-off__meta">2–6 October · 5 days</span>
+      <span class="orca-time-off__meta"><time class="orca-date" datetime="2026-10-02">2–6 October</time> · 5 days</span>
     </div>
     <span class="orca-chip orca-chip--done">Approved</span>
   </div>
@@ -1102,7 +1263,33 @@ def period(request):
 
 Resources (people, rooms, videos) as rows on a time scale, with bookings as bars.
 
-Built from: `event-card`, `resource-row`, `availability-legend`
+Built from: `event-card`, `avatar`
+
+Composition: Resources (people, rooms, videos) as rows on a time scale, with bookings as bars. Resource scheduler is a complex component composed of 2 parts: Event card and Avatar. Event card and Avatar come one or more times (1..*). Event card is itself composed of Time label and Icon. It is complex rather than simple because it needs the orca_scheduler template tag to draw it from your data and server code. Altogether it comes down to 3 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Resource scheduler"] {
+    <<complex component>>
+  }
+  class n1["Event card"] {
+    <<simple component>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "0..*" n2
+  n1 *-- "0..1" n3
+  n0 *-- "1..*" n4
+```
 
 ### General description
 
@@ -1227,7 +1414,96 @@ class Scheduler(TemplateView):
 
 The full event form: title, date and time (or all day), repeat, place, people, reminders, calendar and notes.
 
-Built from: `form-stack`, `datetime-picker`, `recurrence-selector`, `reminder-selector`, `multi-picker`, `conflict-warning`
+Built from: `form-stack`, `datetime-picker`, `conflict-warning`, `switch`, `form-actions`
+
+Composition: The full event form: title, date and time (or all day), repeat, place, people, reminders, calendar and notes. Event editor is a complex component composed of 5 parts: Form stack, Date-time picker, Conflict warning, Switch and Form actions. Form stack is itself composed of Form field. Date-time picker is itself composed of Date input, Time input, Timezone label and Form field. Conflict warning is itself composed of Callout (info, success, warning, danger) and Button. Form actions adds its own parts, shown in the diagram. Form field, Icon and Button are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs server code. Altogether it comes down to 13 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Event editor"] {
+    <<complex component>>
+  }
+  class n1["Form stack"] {
+    <<simple component>>
+  }
+  class n2["Form field"] {
+    <<simple component>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  class n4["Required marker"] {
+    <<primitive>>
+  }
+  class n5["Help text"] {
+    <<primitive>>
+  }
+  class n6["Error text"] {
+    <<primitive>>
+  }
+  class n7["Text input"] {
+    <<primitive>>
+  }
+  class n8["Select (native)"] {
+    <<primitive>>
+  }
+  class n9["Textarea"] {
+    <<primitive>>
+  }
+  class n10["Icon"] {
+    <<primitive>>
+  }
+  class n11["Date-time picker"] {
+    <<simple component>>
+  }
+  class n12["Date input"] {
+    <<primitive>>
+  }
+  class n13["Time input"] {
+    <<primitive>>
+  }
+  class n14["Timezone label"] {
+    <<primitive>>
+  }
+  class n15["Conflict warning"] {
+    <<simple component>>
+  }
+  class n16["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n17["Button"] {
+    <<primitive>>
+  }
+  class n18["Switch"] {
+    <<primitive>>
+  }
+  class n19["Form actions"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n2 *-- "1" n3
+  n2 *-- "0..1" n4
+  n2 *-- "0..1" n5
+  n2 *-- "0..1" n6
+  n2 *-- "0..1" n7
+  n2 *-- "0..1" n8
+  n2 *-- "0..1" n9
+  n2 *-- "0..1" n10
+  n0 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "1" n13
+  n11 *-- "1" n14
+  n11 *-- "1..*" n2
+  n0 *-- "1" n15
+  n15 *-- "1" n16
+  n16 *-- "1" n10
+  n15 *-- "1..*" n17
+  n0 *-- "1" n18
+  n0 *-- "1" n19
+  n19 *-- "1..*" n17
+```
 
 ### General description
 
@@ -1269,18 +1545,17 @@ A full form for creating or changing a calendar event, with title, date and time
     <label class="orca-label" for="ee-t">Title</label>
     <input class="orca-input" id="ee-t" value="Audit">
   </div>
-  <fieldset class="orca-inline-fields" data-orca-range>
-    <legend class="orca-label">When</legend>
+  <fieldset class="orca-inline-fields">
+    <legend class="orca-label">Starts</legend>
     <div class="orca-field">
-      <label class="orca-label" for="ee-a">Starts</label>
-      <input class="orca-input" type="datetime-local" id="ee-a" value="2026-11-06T10:00">
+      <label class="orca-label" for="ee-d">Date</label>
+      <input class="orca-input" type="date" id="ee-d" value="2026-11-06">
     </div>
-    <span class="orca-inline-fields__sep" aria-hidden="true">–</span>
     <div class="orca-field">
-      <label class="orca-label" for="ee-b">Ends</label>
-      <input class="orca-input" type="datetime-local" id="ee-b" value="2026-11-06T11:30">
+      <label class="orca-label" for="ee-h">Time</label>
+      <input class="orca-input" type="time" id="ee-h" value="10:00" step="900">
     </div>
-    <p class="orca-inline-fields__note" data-orca-range-output aria-live="polite">1 h 30 min</p>
+    <abbr class="orca-tz orca-inline-fields__sep" title="Europe/Paris">CET</abbr>
   </fieldset>
   <label class="orca-switch">
     <input type="checkbox" role="switch">
@@ -1341,251 +1616,5 @@ class EventForm(forms.ModelForm):
 **Principles applied:** Practical UI F01: Design for a diverse audience; Practical UI F05: Build a design system with tokens and usage guidance; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Event editor
-
----
-
-## Event detail panel
-
-`id: event-detail-panel` · level: complex components · source: ORCA
-
-An event's full details in a panel or page: title, status, time, place, description, attendees and actions.
-
-Built from: `key-value-list`, `attendee-list`, `invitation-response-bar`, `record-actions`
-
-### General description
-
-A panel or page that shows everything about one event: title, time, place, notes, guests and actions. It has room for the full detail.
-
-#### Use cases
-
-- Opening an event on a phone.
-- Showing an event from a notification or list.
-- A side panel next to a calendar.
-
-#### When not to use it
-
-- A quick peek at details suits a popover.
-- Editing needs the event editor.
-
-#### Best practices
-
-- Put time and place near the top.
-- Show guests and their answers.
-- Offer actions such as edit and duplicate.
-- Show the response bar if the person is invited.
-
-### When to use
-
-- Opening an event on phones, from notifications or from lists; a drawer beside the calendar.
-
-### How to use
-
-- `<article class="orca-event-panel" style="--orca-event: …">` with the title, a key–value list (when, where, calendar, repeat), the description, the attendee list and the invitation response bar at the bottom.
-
-#### Example: Audit
-
-```django
-<article class="orca-event-panel" style="--orca-event: var(--orca-chart-2)">
-  <div class="orca-row" style="justify-content: space-between">
-    <h2 class="orca-h3" style="margin: 0">Audit</h2>
-    <span class="orca-badge orca-badge--subtle orca-badge--caution">Tentative</span>
-  </div>
-  <dl class="orca-kv">
-    <div>
-      <dt>When</dt>
-      <dd>Friday 6 November, 10:00–11:30</dd>
-    </div>
-    <div>
-      <dt>Where</dt>
-      <dd>North building</dd>
-    </div>
-    <div>
-      <dt>Calendar</dt>
-      <dd>Installs and audits</dd>
-    </div>
-  </dl>
-  <p class="orca-p">Yearly count audit with the landlord. Bring the October reports.</p>
-  <div class="orca-row">
-    <button class="orca-button" type="button">
-      {% icon "edit" %}
-      Edit
-    </button>
-    <button class="orca-button orca-button--ghost" type="button">Duplicate</button>
-  </div>
-</article>
-```
-
-**Classes:** `.orca-event-panel`
-
-**Principles applied:** Practical UI L01: Group related information; Practical UI F09: Keep visual and functional behaviour consistent
-
-**ORCA guide items covered:** Event detail panel
-
----
-
-## Reminder manager
-
-`id: reminder-manager` · level: complex components · source: ORCA
-
-The list of upcoming reminders with Snooze and Done, and the defaults for new events.
-
-Built from: `reminder-item`, `reminder-selector`
-
-### General description
-
-A list of upcoming reminders where people can snooze or mark them done, plus a place to set the defaults for new events.
-
-#### Use cases
-
-- A reminders page or panel.
-- Notification settings for events.
-- Acting on reminders when they fire.
-
-#### When not to use it
-
-- Reminders that need a message to the person belong in notifications.
-- Tasks with due dates belong in a task list.
-
-#### Best practices
-
-- Make Snooze and Done one tap each.
-- Group reminders by when they are due.
-- Offer common snooze times.
-- Show what each reminder is for and when.
-
-### When to use
-
-- A reminders page or panel; notification settings for events.
-
-### How to use
-
-- Groups ('Due now', 'Later today', 'Tomorrow') of reminder items; each has Snooze (with durations in a menu) and Done.
-- Below, the default reminders for new events using the reminder selector.
-
-#### Example: Reminders
-
-```django
-<div class="orca-stack" style="max-width: 34rem">
-  <h3 class="orca-task-list__group">Due now</h3>
-  <div class="orca-plan-row">
-    {% icon "notifications" %}
-    <span class="orca-plan-row__body">
-      <span>Audit at North building</span>
-      <span class="orca-plan-row__meta">Starts in 15 minutes</span>
-    </span>
-    <span class="orca-row">
-      <button class="orca-button orca-button--sm" type="button">Snooze</button>
-      <button class="orca-button orca-button--sm" type="button">Done</button>
-    </span>
-  </div>
-  <h3 class="orca-task-list__group">Tomorrow</h3>
-  <div class="orca-plan-row">
-    {% icon "notifications" %}
-    <span class="orca-plan-row__body">
-      <span>Licence renewal</span>
-      <span class="orca-plan-row__meta">Saturday, 09:00</span>
-    </span>
-    <span class="orca-row">
-      <button class="orca-button orca-button--sm" type="button">Snooze</button>
-      <button class="orca-button orca-button--sm" type="button">Done</button>
-    </span>
-  </div>
-</div>
-```
-
-**Classes:** `.orca-plan-row`
-
-**Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI L03: Establish an order of importance
-
-**ORCA guide items covered:** Reminder manager
-
----
-
-## Attendee list
-
-`id: attendee-list` · level: complex components · source: ORCA
-
-Invitees with their answers, a summary count and controls to add or remove people.
-
-Built from: `list-item`, `multi-picker`, `remove-row-button`
-
-### General description
-
-A list of people invited to an event, with their answers and a count of how many are coming. Organisers use it to see who will attend.
-
-#### Use cases
-
-- Event details and editors.
-- Checking who has replied.
-- Adding or removing guests.
-
-#### When not to use it
-
-- Large groups are better summarised as counts.
-- A single contact list is a general people list.
-
-#### Best practices
-
-- Put the summary count first.
-- Show each answer as an icon and a word, not only colour.
-- Mark the organiser.
-- Let organisers add and remove guests easily.
-
-### When to use
-
-- Event editor and event detail panel.
-
-### How to use
-
-- `<p class="orca-attendees__summary">` then `<ul class="orca-attendees">` of `.orca-attendee`: avatar, name (and role 'Organiser'), and `.orca-attendee__resp--yes|no|maybe|waiting` with icon and text.
-- In the editor, add people with a multi picker and remove with an icon button per row.
-
-#### Example: Attendees
-
-```django
-<div style="max-width: 26rem">
-  <p class="orca-attendees__summary">2 going, 1 maybe, 1 waiting</p>
-  <ul class="orca-attendees">
-    <li class="orca-attendee">
-      <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
-      <span>Ada Lovelace <span class="orca-small orca-muted">Organiser</span></span>
-      <span class="orca-attendee__resp orca-attendee__resp--yes">
-        {% icon "success" size="xs" %}
-        Going
-      </span>
-    </li>
-    <li class="orca-attendee">
-      <span class="orca-avatar orca-avatar--s" aria-hidden="true">GH</span>
-      <span>Grace Hopper</span>
-      <span class="orca-attendee__resp orca-attendee__resp--yes">
-        {% icon "success" size="xs" %}
-        Going
-      </span>
-    </li>
-    <li class="orca-attendee">
-      <span class="orca-avatar orca-avatar--s" aria-hidden="true">AT</span>
-      <span>Alan Turing</span>
-      <span class="orca-attendee__resp orca-attendee__resp--maybe">
-        {% icon "help" size="xs" %}
-        Maybe
-      </span>
-    </li>
-    <li class="orca-attendee">
-      <span class="orca-avatar orca-avatar--s" aria-hidden="true">KJ</span>
-      <span>Katherine Johnson</span>
-      <span class="orca-attendee__resp orca-attendee__resp--waiting">
-        {% icon "hourglass" size="xs" %}
-        Waiting
-      </span>
-    </li>
-  </ul>
-</div>
-```
-
-**Classes:** `.orca-attendees`, `.orca-attendee`, `.orca-attendee__resp`, `.orca-attendees__summary`
-
-**Principles applied:** Practical UI W05: Order explanations as an inverted pyramid; Practical UI C03: Communicate meaning beyond colour
-
-**ORCA guide items covered:** Attendee list
 
 ---

@@ -16,12 +16,17 @@ add(Component(
          "Long names wrap; never truncate a product name."],
     classes=[".orca-product", ".orca-product__image", ".orca-product__name", ".orca-product__price"],
     laws=["miller", "L01", "hick", "L15"],
-    uses=["image", "button"],
+    uses=["image", "button", "sr-only"],
     examples=[("Product", """<article class="orca-product" style="max-width: 14rem">
-  <div class="orca-product__image"><img src="{% static "orca/img/sample-street.svg" %}" alt=""></div>
+  <div class="orca-product__image"><img class="orca-img" src="{% static "orca/img/sample-street.svg" %}" alt=""></div>
   <h3 class="orca-product__name"><a href="#">Ring light, 18 inch, dimmable</a></h3>
   <p class="orca-product__price" style="margin: 0">€189<s><span class="orca-sr-only">was </span>€229</s></p>
   <button class="orca-button orca-button--dense" type="button">Add to quote</button>
+</article>
+<article class="orca-product" style="max-width: 14rem; margin-top: var(--orca-space-16)">
+  <div class="orca-product__image"><img class="orca-img" src="{% static "orca/img/sample-floor.svg" %}" alt=""></div>
+  <h3 class="orca-product__name"><a href="#">Wall bracket, white</a></h3>
+  <p class="orca-product__price" style="margin: 0">€24</p>
 </article>""")],
     guide=["Product item"],
 ))
@@ -35,8 +40,9 @@ add(Component(
          "Use the person's preferred name; never shorten it unless they chose that."],
     classes=[".orca-person", ".orca-person__text", ".orca-person__name", ".orca-person__role"],
     laws=["miller", "postel"],
-    uses=["avatar"],
-    examples=[("Person", """<div class="orca-person"><span class="orca-avatar" aria-hidden="true">AL</span><span class="orca-person__text"><span class="orca-person__name">Ada Lovelace</span><span class="orca-person__role">Site manager, North building</span></span><a class="orca-icon-button" href="#" aria-label="Email Ada Lovelace">{% icon "mail" %}</a></div>""")],
+    uses=["avatar", "icon", "icon-button"],
+    examples=[("Person", """<div class="orca-person"><span class="orca-avatar" aria-hidden="true">AL</span><span class="orca-person__text"><span class="orca-person__name">Ada Lovelace</span><span class="orca-person__role">Site manager, North building</span></span><a class="orca-icon-button" href="#" aria-label="Email Ada Lovelace">{% icon "mail" %}</a></div>
+<div class="orca-person"><span class="orca-avatar" aria-hidden="true">GH</span><span class="orca-person__text"><span class="orca-person__name">Grace Hopper</span><span class="orca-person__role">Visitor</span></span></div>""")],
     guide=["Person block"],
 ))
 
@@ -49,7 +55,7 @@ add(Component(
          "On narrow screens the image moves above the text."],
     classes=[".orca-post", ".orca-post__title", ".orca-post__excerpt", ".orca-post__thumb"],
     laws=["W04", "W05", "W14"],
-    uses=["card-kicker", "card-meta", "thumbnail"],
+    uses=["card-kicker", "card-meta"],
     examples=[("Post", """<article class="orca-post" style="max-width: 36rem"><div>
   <p class="orca-card-kicker">Release notes</p><h3 class="orca-post__title"><a href="#">Counting now ignores staff areas</a></h3>
   <p class="orca-post__excerpt">Mark a zone as excluded and people inside it are no longer counted. Existing zones keep their behaviour until you change them.</p>
@@ -68,11 +74,11 @@ add(Component(
          "One primary action, one secondary. The headline states the benefit in under 10 words."],
     classes=[".orca-hero", ".orca-hero__text", ".orca-hero__title", ".orca-hero__lead", ".orca-hero__media"],
     laws=["restorff", "peak-end", "B03"],
-    uses=["heading", "button", "hero-image"],
+    uses=["button", "hero-image", "card-kicker"],
     examples=[("Hero", """<section class="orca-hero">
   <div class="orca-hero__text"><p class="orca-card-kicker">People counting</p><h1 class="orca-hero__title">Know how busy every door is, right now.</h1><p class="orca-hero__lead">Publish the videos you already have.</p>
     <div class="orca-row"><a class="orca-button orca-button--brand" href="#">Start free trial</a><a class="orca-button" href="#">See a demo</a></div></div>
-  <div class="orca-hero__media"><img src="{% static "orca/img/sample-street.svg" %}" alt="A shop entrance seen from above"></div>
+  <div class="orca-hero__media"><img class="orca-hero-img" src="{% static "orca/img/sample-street.svg" %}" alt="A shop entrance seen from above"></div>
 </section>""")],
     guide=["Hero"],
 ))
@@ -85,7 +91,7 @@ add(Component(
     how=["`<div class=\"orca-photo-actions\">` of icon buttons with `aria-label` and `aria-pressed` for toggles, each followed by `.orca-photo-actions__count`; save goes in `.orca-photo-actions__end`."],
     classes=[".orca-photo-actions", ".orca-photo-actions__count", ".orca-photo-actions__end"],
     laws=["jakob", "fitts"],
-    uses=["icon-button", "toggle-button"],
+    uses=["icon-button", "icon"],
     examples=[("Actions", """<div class="orca-photo-actions" style="max-width: 24rem">
   <button class="orca-icon-button" type="button" aria-pressed="true" aria-label="Like" data-orca-toggle>{% icon "star" %}</button><span class="orca-photo-actions__count">24</span>
   <button class="orca-icon-button" type="button" aria-label="Comment">{% icon "chat" %}</button><span class="orca-photo-actions__count">3</span>
@@ -104,7 +110,7 @@ add(Component(
          "Show the snapshot time and label a stale image."],
     classes=[".orca-video-card", ".orca-video-card__flag"],
     laws=["miller", "restorff", "C03"],
-    uses=["linked-card", "snapshot-image", "status-light", "pin-button"],
+    uses=["linked-card", "snapshot-image", "status-dot", "pin-button", "icon", "aspect-ratio", "badge", "icon-button", "muted-text", "small-text", "tabular-number"],
     examples=[("Video cards", """<ul class="orca-card-grid">
   <li><article class="orca-card orca-card--link orca-video-card"><div class="orca-ratio orca-ratio--16x9"><img src="{% static "orca/img/sample-street.svg" %}" alt=""><span class="orca-frame__caption"><span>Snapshot</span><time datetime="2026-11-06T09:14">09:14</time></span></div>
     <div class="orca-card__body"><h3 class="orca-card-title"><a class="orca-card__link" href="#">Entrance A</a></h3><span class="orca-status orca-small"><span class="orca-dot orca-dot--positive"></span>Online · North building</span></div>
@@ -112,6 +118,8 @@ add(Component(
   <li><article class="orca-card orca-card--link orca-video-card"><div class="orca-ratio orca-ratio--16x9 orca-frame--removed">No image since 08:14</div><span class="orca-badge orca-badge--negative orca-video-card__flag">Offline</span>
     <div class="orca-card__body"><h3 class="orca-card-title"><a class="orca-card__link" href="#">Loading dock</a></h3><span class="orca-status orca-small"><span class="orca-dot orca-dot--negative"></span>Offline since 08:14</span></div>
     <div class="orca-card__footer"><span class="orca-small orca-muted">Last count 08:14</span><span class="orca-card__footer-end"><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="More actions for Loading dock">{% icon "more" %}</button></span></div></article></li>
+  <li><article class="orca-card orca-card--link orca-video-card"><div class="orca-ratio orca-ratio--16x9"><img src="{% static "orca/img/sample-floor.svg" %}" alt=""></div>
+    <div class="orca-card__body"><h3 class="orca-card-title"><a class="orca-card__link" href="#">Gate 1</a></h3><span class="orca-status orca-small"><span class="orca-dot orca-dot--positive"></span>Online · Warehouse</span></div></article></li>
 </ul>""")],
     guide=["Video card"], source="Tangerine",
 ))

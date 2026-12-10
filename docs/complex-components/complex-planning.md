@@ -8,7 +8,57 @@ The kanban board with drag and drop, the Gantt chart, and planning filters by pe
 
 Status columns of cards that move by drag and drop or a 'Move to' menu, with work-in-progress limits.
 
-Built from: `board-card`, `column-header`, `dropdown-menu`
+Built from: `board-card`, `column-header`
+
+Composition: Status columns of cards that move by drag and drop or a 'Move to' menu, with work-in-progress limits. Kanban board is a complex component composed of 2 simple components: Board card and Column header. Board card and Column header come one or more times (1..*). Board card is itself composed of Drag handle, Tag, Due-date chip and Avatar. Column header is itself composed of Badge. It is complex rather than simple because it needs orca.js (data-orca-board and 2 more) and server code. Altogether it comes down to 7 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Kanban board"] {
+    <<complex component>>
+  }
+  class n1["Board card"] {
+    <<simple component>>
+  }
+  class n2["Drag handle"] {
+    <<primitive>>
+  }
+  class n3["Tag"] {
+    <<primitive>>
+  }
+  class n4["Due-date chip"] {
+    <<simple component>>
+  }
+  class n5["Chip"] {
+    <<primitive>>
+  }
+  class n6["Planning icons"] {
+    <<primitive>>
+  }
+  class n7["Date label"] {
+    <<primitive>>
+  }
+  class n8["Avatar"] {
+    <<primitive>>
+  }
+  class n9["Column header"] {
+    <<simple component>>
+  }
+  class n10["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "1..*" n3
+  n1 *-- "1" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+  n4 *-- "1" n7
+  n1 *-- "1" n8
+  n0 *-- "1..*" n9
+  n9 *-- "1" n10
+```
 
 ### General description
 
@@ -73,7 +123,7 @@ A board of columns, one per stage of work, with cards that move from left to rig
         <div class="orca-board-card__foot">
           <span class="orca-chip">
             {% icon "calendar" %}
-            Fri 13 Nov
+            <time class="orca-date" datetime="2026-11-13">Fri 13 Nov</time>
           </span>
           <span class="orca-avatar orca-avatar--xs" title="GH">GH</span>
         </div>
@@ -98,7 +148,7 @@ A board of columns, one per stage of work, with cards that move from left to rig
         <div class="orca-board-card__foot">
           <span class="orca-chip orca-chip--soon">
             {% icon "calendar" %}
-            Tomorrow
+            <time class="orca-date" datetime="2026-11-07">Tomorrow</time>
           </span>
           <span class="orca-avatar orca-avatar--xs" title="AL">AL</span>
         </div>
@@ -118,7 +168,7 @@ A board of columns, one per stage of work, with cards that move from left to rig
         <div class="orca-board-card__foot">
           <span class="orca-chip">
             {% icon "calendar" %}
-            Mon 9 Nov
+            <time class="orca-date" datetime="2026-11-09">Mon 9 Nov</time>
           </span>
           <span class="orca-avatar orca-avatar--xs" title="AT">AT</span>
         </div>
@@ -143,7 +193,7 @@ A board of columns, one per stage of work, with cards that move from left to rig
         <div class="orca-board-card__foot">
           <span class="orca-chip">
             {% icon "calendar" %}
-            2 Nov
+            <time class="orca-date" datetime="2026-11-02">2 Nov</time>
           </span>
           <span class="orca-avatar orca-avatar--xs" title="AT">AT</span>
         </div>
@@ -222,7 +272,25 @@ def move_task(request):
 
 Task bars on a time scale, showing progress, dependencies, milestones and a today line.
 
-Built from: `gantt-bar`, `milestone-item`
+Built from: `gantt-bar`
+
+Composition: Task bars on a time scale, showing progress, dependencies, milestones and a today line. Gantt chart is a complex component composed of 1 simple component: Gantt bar. Gantt bar is itself composed of Milestone marker. It is complex rather than simple because it needs the orca_gantt template tag to draw it from your data and server code. Altogether it comes down to 1 distinct primitive.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Gantt chart"] {
+    <<complex component>>
+  }
+  class n1["Gantt bar"] {
+    <<simple component>>
+  }
+  class n2["Milestone marker"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "0..1" n2
+```
 
 ### General description
 
@@ -344,167 +412,100 @@ class Timeline(TemplateView):
 
 ---
 
-## Sprint or period overview
-
-`id: period-overview` · level: complex components · source: ORCA
-
-A sprint or period at a glance: dates, days left, goal, progress, plan summary and open work.
-
-Built from: `summary-tiles`, `planning-summary`, `period-selector`, `callout`
-
-### General description
-
-A summary page for a sprint, month or other period. It shows the dates, the goal, progress and the work still open.
-
-#### Use cases
-
-- Sprint pages in software teams.
-- Monthly plans and reviews.
-- Campaign periods with a goal and a deadline.
-
-#### When not to use it
-
-- A single task list is enough when there is no goal or period.
-- Long-term direction belongs on a roadmap.
-
-#### Best practices
-
-- Show days left next to progress.
-- State the goal in one sentence.
-- Count done, open and late work separately.
-- Let people switch to the previous or next period.
-- Link each number to the tasks behind it.
-
-### When to use
-
-- Sprint pages, monthly plans, campaign periods.
-
-### How to use
-
-- `<div class="orca-period-overview">` with a page head (period name, dates, period selector), summary tiles (done, open, late, days left), the goal callout, the planning summary and a task list or board.
-
-#### Example: Sprint 45
-
-```django
-<div class="orca-period-overview" style="max-width: 44rem">
-  <div class="orca-row" style="justify-content: space-between">
-    <div>
-      <h2 class="orca-h3" style="margin: 0">Sprint 45</h2>
-      <p class="orca-small orca-muted">2–13 November · 5 working days left</p>
-    </div>
-    <nav class="orca-segmented orca-segmented--dense" aria-label="Sprint">
-      <a class="orca-segmented__item" href="#">44</a>
-      <a class="orca-segmented__item" href="#" aria-current="page">45</a>
-      <a class="orca-segmented__item" href="#">46</a>
-    </nav>
-  </div>
-  <div class="orca-callout">
-    {% icon "flag" %}
-    <p class="orca-callout__title">Goal: Warehouse videos published by Friday 13</p>
-  </div>
-  <dl class="orca-summary-tiles">
-    <div class="orca-summary-tile">
-      <dt>Done</dt>
-      <dd>12</dd>
-    </div>
-    <div class="orca-summary-tile">
-      <dt>Open</dt>
-      <dd>6</dd>
-    </div>
-    <div class="orca-summary-tile">
-      <dt>Late</dt>
-      <dd>2</dd>
-    </div>
-  </dl>
-  <progress class="orca-progress" value="12" max="20" aria-label="12 of 20 tasks done"></progress>
-</div>
-```
-
-**Classes:** `.orca-period-overview`
-
-**Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
-
-**ORCA guide items covered:** Sprint or period overview
-
----
-
-## Plan filter bar
-
-`id: plan-filter-bar` · level: complex components · source: ORCA
-
-A bar above a plan showing the period, applied assignee and status filters as removable chips, and the result count.
-
-Built from: `filter-bar`, `period-selector`
-
-### General description
-
-A bar above a plan that shows the period being viewed and the filters applied, with a count of results. It keeps the plan's current view clear.
-
-#### Use cases
-
-- Above task lists, boards and Gantt charts.
-- Narrowing a plan by period, person or status.
-- Showing which filters are currently active.
-
-#### When not to use it
-
-- Pages with no filters do not need it.
-- Many filters at once belong in a filter panel.
-
-#### Best practices
-
-- Show applied filters as chips that can be removed one by one.
-- Offer one 'Clear all' action.
-- Show the number of results.
-- Keep the period control always visible.
-
-### When to use
-
-- Above task lists, boards, Gantt charts and deadline lists.
-
-### How to use
-
-- A row with the period selector, the applied filters as removable chips with 'Clear all', and a result count announced politely.
-- Assignee and status are chosen in the `filter-drawer`, opened by the Filters button in the page actions.
-
-#### Example: Plan filters
-
-```django
-<div class="orca-filter-bar">
-  <nav class="orca-segmented orca-segmented--dense" aria-label="Period">
-    <a class="orca-segmented__item" href="#" aria-current="page">This week</a>
-    <a class="orca-segmented__item" href="#">Next week</a>
-    <a class="orca-segmented__item" href="#">This month</a>
-  </nav>
-  <div class="orca-filter-bar__applied">
-    <span class="orca-small orca-muted">Filtered by</span>
-    <span class="orca-tag">
-      <span class="orca-tag__text">Assignee: Alan Turing</span>
-      <button class="orca-tag__remove" type="button" aria-label="Remove filter Assignee: Alan Turing">
-        {% icon "close" %}
-      </button>
-    </span>
-    <button class="orca-button orca-button--link" type="button">Clear all</button>
-    <span class="orca-small orca-muted" aria-live="polite">2 tasks</span>
-  </div>
-</div>
-```
-
-**Classes:** `.orca-filter-bar`, `.orca-filter-bar__applied`
-
-**Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI S08: Simplify decisions: remove, group, stage, recommend
-
-**ORCA guide items covered:** Plan filter bar (period, assignee, status)
-
----
-
 ## Date-range filter bar
 
 `id: date-range-filter-bar` · level: complex components · source: ORCA
 
 A period filter for reports and plans: quick presets or a custom from–to range, with the chosen dates shown.
 
-Built from: `date-range-picker`, `filter-bar`
+Built from: `date-range-picker`, `filter-bar`, `sr-only`
+
+Composition: A period filter for reports and plans: quick presets or a custom from–to range, with the chosen dates shown. Date-range filter bar is a complex component composed of 3 parts: Date-range picker, Filter bar and Screen-reader-only text. Date-range picker is itself composed of Date input and Form field. Filter bar is itself composed of Applied filters. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-range and data-orca-range-output), server code and the complex component Date-range picker. Altogether it comes down to 15 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Date-range filter bar"] {
+    <<complex component>>
+  }
+  class n1["Date-range picker"] {
+    <<complex component>>
+  }
+  class n2["Date input"] {
+    <<primitive>>
+  }
+  class n3["Form field"] {
+    <<simple component>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Required marker"] {
+    <<primitive>>
+  }
+  class n6["Help text"] {
+    <<primitive>>
+  }
+  class n7["Error text"] {
+    <<primitive>>
+  }
+  class n8["Text input"] {
+    <<primitive>>
+  }
+  class n9["Select (native)"] {
+    <<primitive>>
+  }
+  class n10["Textarea"] {
+    <<primitive>>
+  }
+  class n11["Icon"] {
+    <<primitive>>
+  }
+  class n12["Filter bar"] {
+    <<simple component>>
+  }
+  class n13["Applied filters"] {
+    <<simple component>>
+  }
+  class n14["Tag"] {
+    <<primitive>>
+  }
+  class n15["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n16["Button"] {
+    <<primitive>>
+  }
+  class n17["Muted text"] {
+    <<primitive>>
+  }
+  class n18["Small text"] {
+    <<primitive>>
+  }
+  class n19["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1..*" n3
+  n3 *-- "1" n4
+  n3 *-- "0..1" n5
+  n3 *-- "0..1" n6
+  n3 *-- "0..1" n7
+  n3 *-- "0..1" n8
+  n3 *-- "0..1" n9
+  n3 *-- "0..1" n10
+  n3 *-- "0..1" n11
+  n0 *-- "1" n12
+  n12 *-- "0..1" n13
+  n13 *-- "1" n14
+  n13 *-- "1" n15
+  n13 *-- "1" n11
+  n13 *-- "1" n16
+  n13 *-- "1..*" n17
+  n13 *-- "1..*" n18
+  n0 *-- "1" n19
+```
 
 ### General description
 

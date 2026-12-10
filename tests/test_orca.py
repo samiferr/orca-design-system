@@ -40,7 +40,12 @@ class GuideCoverageTests(SimpleTestCase):
         self.assertEqual([k for k in covered if k not in guide], [], "element.guide entries not in the guide")
 
     def test_components_say_what_they_are_built_from(self):
+        from orca.catalogue import levels
+
         for el in registry.all_elements("simple") + registry.all_elements("complex"):
+            if el.id in levels.ATOMIC:
+                self.assertEqual(el.uses, [], f"{el.id}: drawn whole by a script")
+                continue
             self.assertTrue(el.uses, f"{el.id}: a component lists the elements it is built from")
 
 
@@ -442,6 +447,183 @@ class LevelTests(SimpleTestCase):
         for el in registry.all_elements("template"):
             with self.subTest(el=el.id):
                 self.assertTrue(el.template or el.blocks or el.preview, "a page template names its template or block")
+
+    def test_every_component_bottoms_out_in_primitives(self):
+        from orca import composition
+
+        from orca.catalogue import levels
+
+        for el in registry.all_elements("simple") + registry.all_elements("complex"):
+            if el.id in levels.ATOMIC:
+                continue
+            with self.subTest(el=el.id):
+                prims = composition.primitives(el.id)
+                self.assertTrue(prims, "a component is built from at least one primitive, directly or through other components")
+                self.assertTrue(all(p.level == "primitive" for p in prims))
+
+    def test_every_component_page_draws_a_uml_composition_diagram(self):
+        """A UML 2 class diagram: a frame, a class per element with its level as a stereotype, a filled diamond per composition."""
+        import xml.etree.ElementTree as ET
+
+        from orca import anatomy, composition
+
+        for level in ("simple", "complex", "template"):
+            for el in registry.all_elements(level):
+                if not el.uses:
+                    continue
+                with self.subTest(el=el.id):
+                    svg = str(composition.svg(el.id))
+                    root = ET.fromstring(svg)  # well-formed
+                    self.assertTrue(root.tag.endswith("svg"))
+                    self.assertNotRegex(svg, r"#[0-9a-fA-F]{3,8}\b", "tokens only: no hard-coded colours")
+                    self.assertIn(f"class Composition of {el.name[:30]}", svg, "the diagram frame is labelled with its kind and name")
+                    order, edges = composition._graph(el.id)
+                    diamonds = svg.count("<polygon points=") - 1  # the frame label is a polygon too
+                    self.assertEqual(diamonds, len(edges), "one filled diamond for every composition")
+                    labels = re.findall(r'text-anchor="end">([^<]+)</text>', svg)
+                    self.assertEqual(sorted(labels), sorted(anatomy.multiplicity(w, p) for w, p in edges),
+                                     "every part end carries the multiplicity its examples show")
+                    for part in el.uses:
+                        self.assertIn(reverse("orca:element", args=[part]), svg, f"{part} is a class of the diagram of {el.id}")
+                    for eid in order:  # every class once, with its stereotype
+                        self.assertEqual(svg.count(f"«{composition.STEREOTYPE[registry.get(eid).level]}»") >= 1, True)
+        html = self.client.get(reverse("orca:element", args=["login-card"])).content.decode()
+        self.assertIn('id="comp-h"', html)
+        self.assertEqual(self.client.get(reverse("orca:element", args=["button"])).content.decode().count('id="comp-h"'), 0)
+
+    def test_every_example_has_the_structure_its_diagram_draws(self):
+        """Every part of a diagram is in the element's example (for a component, also every part its parts always
+        have), and the example's instances hold no ORCA element the diagram leaves out."""
+        from orca import anatomy
+
+        for el in registry.all_elements():
+            if not el.uses:
+                continue
+            with self.subTest(el=el.id):
+                self.assertEqual(anatomy.disagreements(el.id), {"missing": [], "extra": []})
+                if el.level != "template":
+                    self.assertTrue(anatomy.instances(el.id), "the example shows the element")
+
+    def test_multiplicities_are_uml_and_read_from_the_examples(self):
+        from orca import anatomy
+
+        seen = set()
+        for el in registry.all_elements():
+            for part in el.uses:
+                with self.subTest(whole=el.id, part=part):
+                    m = anatomy.multiplicity(el.id, part)
+                    self.assertIn(m, ("1", "0..1", "1..*", "0..*"))
+                    seen.add(m)
+        self.assertEqual(seen, {"1", "0..1", "1..*", "0..*"})
+        self.assertEqual(anatomy.multiplicity("login-card", "form-field"), "1..*")  # email and password
+        self.assertEqual(anatomy.multiplicity("card", "card-kicker"), "0..1")  # one card has none
+        self.assertEqual(anatomy.multiplicity("form-field", "label"), "1")
+
+    def test_composition_diagrams_are_drawn_cleanly(self):
+        """Classes do not overlap; every composition is an orthogonal line from the diamond on the whole's right side to
+        the part's left side, crossing no class and sharing no vertical run with another line; labels clear the classes;
+        everything sits inside the frame."""
+        import xml.etree.ElementTree as ET
+
+        from orca import composition
+
+        ns = "{http://www.w3.org/2000/svg}"
+
+        def pts(text):
+            return [tuple(float(v) for v in p.split(",")) for p in text.split()]
+
+        for el in registry.all_elements():
+            if not el.uses:
+                continue
+            svg = str(composition.svg(el.id))
+            if not svg:
+                continue
+            with self.subTest(el=el.id):
+                root = ET.fromstring(svg.replace("<svg ", f'<svg xmlns="{ns[1:-1]}" ', 1))
+                width, height = (float(v) for v in root.get("viewBox").split()[2:])
+                rects = [r for r in root.iter(f"{ns}rect")]
+                boxes = [tuple(float(r.get(k)) for k in ("x", "y", "width", "height")) for r in rects[1:]]
+                for x, y, w, h in boxes:
+                    self.assertTrue(0 < x and x + w < width and 26 < y and y + h < height, "a class inside the frame")
+                for i, a in enumerate(boxes):
+                    for b in boxes[i + 1:]:
+                        apart = a[0] + a[2] <= b[0] or b[0] + b[2] <= a[0] or a[1] + a[3] <= b[1] or b[1] + b[3] <= a[1]
+                        self.assertTrue(apart, f"classes overlap: {a} {b}")
+                polys = [pts(p.get("points")) for p in root.iter(f"{ns}polygon")][1:]  # the first is the frame label
+                tips = {(round(p[2][0], 1), round(p[2][1], 1)) for p in polys}  # a diamond's right point
+                lefts = {(round(p[0][0], 1), round(p[0][1], 1)) for p in polys}
+                runs = []
+                for line in root.iter(f"{ns}polyline"):
+                    p = pts(line.get("points"))
+                    self.assertIn((round(p[0][0], 1), round(p[0][1], 1)), tips, "a line starts at its diamond")
+                    end = p[-1]
+                    self.assertTrue(any(abs(end[0] - x) < 0.2 and y < end[1] < y + h for x, y, w, h in boxes),
+                                    "a line ends on the left side of its part")
+                    start_box = [b for b in boxes if any(abs(b[0] + b[2] - lx) < 0.2 and b[1] < ly < b[1] + b[3] for lx, ly in lefts)]
+                    self.assertTrue(start_box, "a diamond sits on the right side of its whole")
+                    for (x1, y1), (x2, y2) in zip(p, p[1:]):
+                        self.assertTrue(x1 == x2 or y1 == y2, "orthogonal segments")
+                        for x, y, w, h in boxes:
+                            crosses = min(x1, x2) < x + w - 0.5 and max(x1, x2) > x + 0.5 and min(y1, y2) < y + h - 0.5 and max(y1, y2) > y + 0.5
+                            self.assertFalse(crosses, f"a line crosses a class at {(x1, y1, x2, y2)}")
+                        if x1 == x2 and y1 != y2:
+                            runs.append((x1, min(y1, y2), max(y1, y2)))
+                for i, (x, a1, a2) in enumerate(runs):
+                    for xb, b1, b2 in runs[i + 1:]:
+                        self.assertFalse(abs(x - xb) < 0.5 and a1 < b2 and b1 < a2, "two lines share a vertical run")
+                for t in root.iter(f"{ns}text"):
+                    if t.get("text-anchor") != "end":
+                        continue
+                    tx, ty = float(t.get("x")), float(t.get("y"))
+                    tw = len(t.text) * 7
+                    for x, y, w, h in boxes:
+                        overlap = tx - tw < x + w and tx > x and ty - 10 < y + h and ty > y
+                        self.assertFalse(overlap, f"multiplicity {t.text} over a class")
+                    for x, a1, a2 in runs:
+                        self.assertFalse(tx - tw < x < tx and a1 < ty and ty - 10 < a2, f"multiplicity {t.text} on a line")
+
+    def test_a_shared_part_is_one_class_with_a_composition_from_each_owner(self):
+        from orca import composition
+
+        order, edges = composition._graph("login-card")
+        self.assertEqual(len(order), len(set(order)), "a class is drawn once")
+        owners = [whole for whole, part in edges if part == "icon"]
+        self.assertEqual(sorted(owners), ["callout", "form-field"])
+
+    def test_every_composition_panel_explains_the_composition_in_a_paragraph(self):
+        from orca import composition
+
+        for level in ("simple", "complex", "template"):
+            for el in registry.all_elements(level):
+                if not el.uses:
+                    continue
+                with self.subTest(el=el.id):
+                    text = composition.explain(el.id)
+                    self.assertIn(f"{el.name} is a", text)
+                    if len(el.uses) <= composition.DIRECT_LIMIT:
+                        for part in el.uses:
+                            self.assertIn(registry.get(part).name, text, f"the paragraph names {part}")
+                    else:
+                        self.assertIn(" more", text)
+        html = self.client.get(reverse("orca:element", args=["login-card"])).content.decode()
+        self.assertIn("Login card is a simple component composed of 8 parts", html)
+        self.assertIn("Form field comes one or more times (1..*)", html)
+        self.assertIn("It is simple because HTML and CSS are enough", html)
+        text = composition.explain("data-table")
+        self.assertIn("complex rather than simple because it needs", text)
+
+    def test_markdown_docs_carry_a_mermaid_class_diagram_with_compositions(self):
+        from orca.catalogue.render import element_markdown
+
+        text = element_markdown(registry.get("login-card"))
+        self.assertIn("```mermaid", text)
+        self.assertIn("classDiagram", text)
+        self.assertIn('*-- "1..*"', text)  # the email and password fields
+        self.assertIn('*-- "0..1"', text)  # a form field's optional parts
+        self.assertIn("<<simple component>>", text)
+        self.assertIn("Composition: ", text)
+        self.assertIn("Login card is a simple component composed of 8 parts", text)
+        self.assertNotRegex(text, r"#[0-9a-fA-F]{3,8}\b")
 
     def test_old_level_addresses_lead_to_the_new_pages(self):
         for old, new in (("old-components", "simple"), ("old-patterns", "complex"), ("old-templates", "templates")):

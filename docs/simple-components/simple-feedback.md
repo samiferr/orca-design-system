@@ -8,7 +8,33 @@ Messages that stay on the page: alerts, callouts, empty and no-data states, stat
 
 A message about an event, in a box with a coloured side bar, icon, title, text and optional actions.
 
-Built from: `alert-icon`, `alert-title`, `button`
+Built from: `button`, `icon`, `icon-button`, `status-icon`
+
+Composition: A message about an event, in a box with a coloured side bar, icon, title, text and optional actions. Alert is a simple component composed of 4 primitives: Button, Icon, Icon button and Status icon. Button and Icon button are optional (0..1); Icon comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Alert"] {
+    <<simple component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Icon button"] {
+    <<primitive>>
+  }
+  class n4["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n0 *-- "1..*" n2
+  n0 *-- "0..1" n3
+  n0 *-- "1" n4
+```
 
 ### General description
 
@@ -92,7 +118,21 @@ A message that tells people something happened and needs their attention, such a
 
 A tinted box of guidance that belongs to the page, not to an event.
 
-Built from: `status-icon`
+Built from: `icon`
+
+Composition: A tinted box of guidance that belongs to the page, not to an event. Callout (info, success, warning, danger) is a simple component composed of 1 primitive: Icon. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 
@@ -171,7 +211,37 @@ A highlighted box that draws attention to a note, tip, warning or limit within t
 
 An illustration, title, explanation and next action shown where a list or page is empty.
 
-Built from: `illustration`, `empty-title`, `empty-text`, `button`
+Built from: `illustration`, `empty-title`, `empty-text`, `button`, `icon`
+
+Composition: An illustration, title, explanation and next action shown where a list or page is empty. Empty state is a simple component composed of 5 primitives: Illustration (empty, search, error), Empty-state title, Empty-state text, Button and Icon. Icon is optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Empty state"] {
+    <<simple component>>
+  }
+  class n1["Illustration (empty, search, error)"] {
+    <<primitive>>
+  }
+  class n2["Empty-state title"] {
+    <<primitive>>
+  }
+  class n3["Empty-state text"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "0..1" n5
+```
 
 ### General description
 
@@ -250,6 +320,20 @@ A compact message in a chart, table or tile with no data for the chosen period.
 
 Built from: `muted-text`
 
+Composition: A compact message in a chart, table or tile with no data for the chosen period. No-data state is a simple component composed of 1 primitive: Muted text. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["No-data state"] {
+    <<simple component>>
+  }
+  class n1["Muted text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
+
 ### General description
 
 A short message in a chart, table or tile that has nothing to show, saying there is no data and why.
@@ -284,7 +368,10 @@ A short message in a chart, table or tile that has nothing to show, saying there
 #### Example: In a chart area
 
 ```django
-<div class="orca-no-data" role="status" style="max-width: 24rem"><strong>No data for this period</strong>Counting started on 3 March 2026.</div>
+<div class="orca-no-data" role="status" style="max-width: 24rem">
+  <strong>No data for this period</strong>
+  <span class="orca-muted">Counting started on 3 March 2026.</span>
+</div>
 ```
 
 **Classes:** `.orca-no-data`
@@ -302,6 +389,24 @@ A short message in a chart, table or tile that has nothing to show, saying there
 A dot, a status word and an optional time: 'Offline since 08:14'.
 
 Built from: `status-dot`, `time-label`
+
+Composition: A dot, a status word and an optional time: 'Offline since 08:14'. Status light is a simple component composed of 2 primitives: Status dot and Time label. Time label is optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Status light"] {
+    <<simple component>>
+  }
+  class n1["Status dot"] {
+    <<primitive>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..1" n2
+```
 
 ### General description
 
@@ -339,7 +444,7 @@ A small coloured dot with a word showing whether something is working, such as o
 ```django
 <div class="orca-stack">
   <span class="orca-status"><span class="orca-dot orca-dot--positive"></span>Online <span class="orca-status__meta">for 12 days</span></span>
-  <span class="orca-status"><span class="orca-dot orca-dot--negative"></span>Offline <span class="orca-status__meta">since <time datetime="2026-11-06T08:14">08:14</time></span></span>
+  <span class="orca-status"><span class="orca-dot orca-dot--negative"></span>Offline <span class="orca-status__meta">since <time class="orca-time" datetime="2026-11-06T08:14">08:14</time></span></span>
   <span class="orca-status"><span class="orca-dot orca-dot--caution"></span>Degraded <span class="orca-status__meta">2 of 4 streams</span></span>
 </div>
 ```
@@ -358,7 +463,33 @@ A small coloured dot with a word showing whether something is working, such as o
 
 A labelled progress bar showing the value and the counts behind it.
 
-Built from: `progress-bar`, `tabular-number`
+Built from: `progress-bar`, `tabular-number`, `icon`, `status-icon`
+
+Composition: A labelled progress bar showing the value and the counts behind it. Progress bar with counts is a simple component composed of 4 primitives: Progress bar, Tabular number, Icon and Status icon. Icon and Status icon are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Progress bar with counts"] {
+    <<simple component>>
+  }
+  class n1["Progress bar"] {
+    <<primitive>>
+  }
+  class n2["Tabular number"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "0..1" n3
+  n0 *-- "0..1" n4
+```
 
 ### General description
 
@@ -397,7 +528,7 @@ A progress bar with a label and numbers saying how much is done, how much remain
 <div class="orca-progress-counts">
   <div class="orca-progress-counts__head">
     <span id="pc-l">Morning video export</span>
-    <span class="orca-progress-counts__value">64%</span>
+    <span class="orca-progress-counts__value orca-num">64%</span>
   </div>
   <progress class="orca-progress orca-progress--lg" value="77" max="120" aria-labelledby="pc-l">77 of 120</progress>
   <div class="orca-progress-counts__meta">
@@ -407,6 +538,22 @@ A progress bar with a label and numbers saying how much is done, how much remain
       {% status_icon "negative" size="xs" %}
       2 failed
     </span>
+  </div>
+</div>
+```
+
+#### Example: No failures
+
+```django
+<div class="orca-progress-counts">
+  <div class="orca-progress-counts__head">
+    <span id="pc-l2">Evening video export</span>
+    <span class="orca-progress-counts__value orca-num">64%</span>
+  </div>
+  <progress class="orca-progress orca-progress--lg" value="77" max="120" aria-labelledby="pc-l2">77 of 120</progress>
+  <div class="orca-progress-counts__meta">
+    <span>77 of 120 shots</span>
+    <span>About 4 minutes left</span>
   </div>
 </div>
 ```
@@ -426,6 +573,36 @@ A progress bar with a label and numbers saying how much is done, how much remain
 Django messages shown as dismissible alerts at the top of the next page.
 
 Built from: `alert`
+
+Composition: Django messages shown as dismissible alerts at the top of the next page. Flash message is a simple component composed of 1 simple component: Alert. Alert is itself composed of Button, Icon, Icon button and Status icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Flash message"] {
+    <<simple component>>
+  }
+  class n1["Alert"] {
+    <<simple component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Icon button"] {
+    <<primitive>>
+  }
+  class n5["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "0..1" n2
+  n1 *-- "1..*" n3
+  n1 *-- "0..1" n4
+  n1 *-- "1" n5
+```
 
 ### General description
 
@@ -507,7 +684,25 @@ def publish(request, pk):
 
 A short label that appears on hover and keyboard focus, naming an icon-only control.
 
-Built from: `icon-button`
+Built from: `icon-button`, `icon`
+
+Composition: A short label that appears on hover and keyboard focus, naming an icon-only control. Tooltip is a simple component composed of 2 primitives: Icon button and Icon. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Tooltip"] {
+    <<simple component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -573,7 +768,25 @@ A small label that appears when someone hovers over or focuses on an item, to na
 
 The grey shape of a card (image, title, two lines) while it loads.
 
-Built from: `skeleton`
+Built from: `skeleton`, `aspect-ratio`
+
+Composition: The grey shape of a card (image, title, two lines) while it loads. Card skeleton is a simple component composed of 2 primitives: Skeleton and Aspect-ratio utilities. Aspect-ratio utilities is optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Card skeleton"] {
+    <<simple component>>
+  }
+  class n1["Skeleton"] {
+    <<primitive>>
+  }
+  class n2["Aspect-ratio utilities"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..1" n2
+```
 
 ### General description
 
@@ -630,5 +843,162 @@ A grey outline shaped like a card, shown while the real card is loading. It tell
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower
 
 **Related:** `video-grid`, `loading-placeholder`
+
+---
+
+## Video export progress
+
+`id: capture-run-progress` · level: simple components · source: Tangerine
+
+A running job's progress: overall bar with counts and time left, the steps, and each video's state.
+
+Built from: `progress-with-counts`, `steps`, `status-dot`, `spinner`, `panel-header`
+
+Composition: A running job's progress: overall bar with counts and time left, the steps, and each video's state. Video export progress is a simple component composed of 5 parts: Progress bar with counts, Steps, Status dot, Spinner and Panel header. Status dot comes one or more times (1..*); every other part is there exactly once (1). Progress bar with counts is itself composed of Progress bar, Tabular number, Icon and Status icon. Steps is itself composed of Step marker and Screen-reader-only text. Panel header is itself composed of Panel title, Button and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 10 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Video export progress"] {
+    <<simple component>>
+  }
+  class n1["Progress bar with counts"] {
+    <<simple component>>
+  }
+  class n2["Progress bar"] {
+    <<primitive>>
+  }
+  class n3["Tabular number"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Status icon"] {
+    <<primitive>>
+  }
+  class n6["Steps"] {
+    <<simple component>>
+  }
+  class n7["Step marker"] {
+    <<primitive>>
+  }
+  class n8["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n9["Status dot"] {
+    <<primitive>>
+  }
+  class n10["Spinner"] {
+    <<primitive>>
+  }
+  class n11["Panel header"] {
+    <<simple component>>
+  }
+  class n12["Panel title"] {
+    <<primitive>>
+  }
+  class n13["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..1" n5
+  n0 *-- "1" n6
+  n6 *-- "1..*" n7
+  n6 *-- "1" n8
+  n0 *-- "1..*" n9
+  n0 *-- "1" n10
+  n0 *-- "1" n11
+  n11 *-- "1" n12
+  n11 *-- "0..*" n13
+  n11 *-- "0..1" n4
+```
+
+### General description
+
+A view of a long-running job, such as an export, that shows overall progress, the current step, time left and the result for each item.
+
+#### Use cases
+
+- Following exports, imports and bulk updates.
+- Showing which items finished or failed.
+- Letting people cancel or retry a job.
+
+#### When not to use it
+
+- Quick actions under about 10 seconds: a simple spinner is enough.
+- Jobs that run in the background for hours: send a notification when done.
+
+#### Best practices
+
+- Show progress, the current step and an estimate.
+- Tell screen readers about updates politely.
+- Update at a calm pace, not every frame.
+- End with a clear summary and a way to retry failures.
+
+### When to use
+
+- Video exports, imports, bulk updates: anything running longer than ~10 seconds.
+
+### How to use
+
+- `<section class="orca-run-progress" aria-live="polite">` with progress-with-counts, steps (done, current), and `<ul class="orca-run-progress__cams">` with each item's status light.
+- Offer 'Cancel run' (confirmed) while it runs and 'Retry failed' at the end; refresh with htmx polling every few seconds, not every frame.
+- End with an alert stating what was done and what failed.
+
+#### Example: Run
+
+```django
+<section class="orca-run-progress" aria-live="polite" aria-labelledby="crp-t" style="max-width: 40rem">
+  <div class="orca-panel-header">
+    <div class="orca-panel-header__text">
+      <h2 class="orca-panel-title" id="crp-t">Morning video export</h2>
+      <p class="orca-panel-header__desc">Started 08:00 by Ada Lovelace</p>
+    </div>
+    <div class="orca-panel-header__actions">
+      <button class="orca-button orca-button--outline-danger orca-button--dense" type="button">Cancel run</button>
+    </div>
+  </div>
+  <div class="orca-progress-counts" style="max-width: none">
+    <div class="orca-progress-counts__head">
+      <span>Taking snapshots</span>
+      <span class="orca-progress-counts__value orca-num">64%</span>
+    </div>
+    <progress class="orca-progress orca-progress--lg" value="77" max="120" aria-label="77 of 120 shots"></progress>
+    <div class="orca-progress-counts__meta">
+      <span>77 of 120 shots</span>
+      <span>About 4 minutes left</span>
+    </div>
+  </div>
+  <ol class="orca-steps">
+    <li class="orca-steps__item orca-steps__item--done">
+      <span class="orca-step-marker orca-step-marker--done" aria-hidden="true"></span>
+      <span class="orca-steps__title">Connect<span class="orca-sr-only">, done</span></span>
+    </li>
+    <li class="orca-steps__item" aria-current="step">
+      <span class="orca-step-marker orca-step-marker--current" aria-hidden="true"></span>
+      <span class="orca-steps__title">Capture</span>
+    </li>
+    <li class="orca-steps__item">
+      <span class="orca-step-marker" aria-hidden="true"></span>
+      <span class="orca-steps__title">Count</span>
+    </li>
+  </ol>
+  <ul class="orca-run-progress__cams">
+    <li>Entrance A <span class="orca-status"><span class="orca-dot orca-dot--positive"></span>Done</span></li>
+    <li>Gate 1 <span class="orca-status"><span class="orca-spinner orca-spinner--sm" aria-hidden="true"></span>Capturing</span></li>
+    <li>Loading dock <span class="orca-status"><span class="orca-dot orca-dot--negative"></span>Failed</span></li>
+  </ul>
+</section>
+```
+
+**Classes:** `.orca-run-progress`, `.orca-run-progress__cams`
+
+**Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Peak–end rule: people judge an experience by its peak and its end; Miller's law: chunk information so working memory is not overloaded
+
+**ORCA guide items covered:** Video export progress
 
 ---

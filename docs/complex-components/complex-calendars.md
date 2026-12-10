@@ -8,7 +8,65 @@ Month, week, day, agenda and year views rendered on the server from a list of ev
 
 Weeks of day cells showing each day's events, '+N more' when a day overflows, and a count dot on phones.
 
-Built from: `calendar-header`, `weekday-header`, `week-row`
+Built from: `weekday-header`, `week-row`, `allday-bar`
+
+Composition: Weeks of day cells showing each day's events, '+N more' when a day overflows, and a count dot on phones. Month calendar is a complex component composed of 3 parts: Weekday header, Week row and All-day bar. All-day bar comes one or more times (1..*); every other part is there exactly once (1). Weekday header is itself composed of Weekday name. Week row is itself composed of Day cell and Week number. It is complex rather than simple because it needs the orca_month_calendar template tag to draw it from your data and server code. Altogether it comes down to 8 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Month calendar"] {
+    <<complex component>>
+  }
+  class n1["Weekday header"] {
+    <<simple component>>
+  }
+  class n2["Weekday name"] {
+    <<primitive>>
+  }
+  class n3["Week row"] {
+    <<simple component>>
+  }
+  class n4["Day cell"] {
+    <<simple component>>
+  }
+  class n5["Day number"] {
+    <<primitive>>
+  }
+  class n6["Event chip"] {
+    <<simple component>>
+  }
+  class n7["Event dot"] {
+    <<primitive>>
+  }
+  class n8["Time label"] {
+    <<primitive>>
+  }
+  class n9["More-events link"] {
+    <<primitive>>
+  }
+  class n10["Holiday label"] {
+    <<primitive>>
+  }
+  class n11["Week number"] {
+    <<primitive>>
+  }
+  class n12["All-day bar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n0 *-- "1" n3
+  n3 *-- "1..*" n4
+  n4 *-- "1" n5
+  n4 *-- "0..*" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n4 *-- "0..1" n9
+  n4 *-- "0..1" n10
+  n3 *-- "0..1" n11
+  n0 *-- "1..*" n12
+```
 
 ### General description
 
@@ -109,7 +167,41 @@ class CalendarView(TemplateView):
 
 Seven day columns on an hour grid, with events placed by time, an all-day row and a current-time line.
 
-Built from: `week-header`, `all-day-row`, `hour-row`, `event-card`, `calendar-header`
+Built from: `all-day-row`, `event-card`, `weekday-name`
+
+Composition: Seven day columns on an hour grid, with events placed by time, an all-day row and a current-time line. Week view is a complex component composed of 3 parts: All-day row, Event card and Weekday name. Event card and Weekday name come one or more times (1..*); every other part is there exactly once (1). All-day row is itself composed of All-day bar. Event card is itself composed of Time label and Icon. It is complex rather than simple because it needs the orca_week_view template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Week view"] {
+    <<complex component>>
+  }
+  class n1["All-day row"] {
+    <<simple component>>
+  }
+  class n2["All-day bar"] {
+    <<primitive>>
+  }
+  class n3["Event card"] {
+    <<simple component>>
+  }
+  class n4["Time label"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Weekday name"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n0 *-- "1..*" n3
+  n3 *-- "0..*" n4
+  n3 *-- "0..1" n5
+  n0 *-- "1..*" n6
+```
 
 ### General description
 
@@ -206,7 +298,41 @@ class CalendarView(TemplateView):
 
 One day on the hour grid, with full detail; the phone default.
 
-Built from: `hour-row`, `event-card`, `calendar-navigation`
+Built from: `event-card`, `weekday-name`, `all-day-row`
+
+Composition: One day on the hour grid, with full detail; the phone default. Day view is a complex component composed of 3 parts: Event card, Weekday name and All-day row. Event card comes one or more times (1..*); every other part is there exactly once (1). Event card is itself composed of Time label and Icon. All-day row is itself composed of All-day bar. It is complex rather than simple because it needs the orca_week_view template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Day view"] {
+    <<complex component>>
+  }
+  class n1["Event card"] {
+    <<simple component>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Weekday name"] {
+    <<primitive>>
+  }
+  class n5["All-day row"] {
+    <<simple component>>
+  }
+  class n6["All-day bar"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "0..*" n2
+  n1 *-- "0..1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1..*" n6
+```
 
 ### General description
 
@@ -298,7 +424,41 @@ class CalendarView(TemplateView):
 
 Upcoming events listed by day with times, colours and places; readable on any screen.
 
-Built from: `agenda-item`, `empty-state`
+Built from: `agenda-item`, `date-badge`
+
+Composition: Upcoming events listed by day with times, colours and places; readable on any screen. Agenda view is a complex component composed of 2 simple components: Agenda item and Date badge. Agenda item and Date badge come one or more times (1..*). Agenda item is itself composed of Event dot and Time label. Date badge is itself composed of Month name and Day number. It is complex rather than simple because it needs the orca_agenda template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Agenda view"] {
+    <<complex component>>
+  }
+  class n1["Agenda item"] {
+    <<simple component>>
+  }
+  class n2["Event dot"] {
+    <<primitive>>
+  }
+  class n3["Time label"] {
+    <<primitive>>
+  }
+  class n4["Date badge"] {
+    <<simple component>>
+  }
+  class n5["Month name"] {
+    <<primitive>>
+  }
+  class n6["Day number"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "0..*" n3
+  n0 *-- "1..*" n4
+  n4 *-- "1" n5
+  n4 *-- "1" n6
+```
 
 ### General description
 
@@ -391,6 +551,60 @@ Twelve small months with event days marked, to see the year at a glance and jump
 
 Built from: `mini-calendar`
 
+Composition: Twelve small months with event days marked, to see the year at a glance and jump to any day. Year view is a complex component composed of 1 complex component: Mini calendar. Mini calendar comes one or more times (1..*). Mini calendar is itself composed of Weekday name, Today marker, Selected-day marker, Out-of-month day marker, Weekend marker and 5 more. It is complex rather than simple because it needs the orca_year_view template tag to draw it from your data, server code and the complex component Mini calendar. Altogether it comes down to 10 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Year view"] {
+    <<complex component>>
+  }
+  class n1["Mini calendar"] {
+    <<complex component>>
+  }
+  class n2["Weekday name"] {
+    <<primitive>>
+  }
+  class n3["Today marker"] {
+    <<primitive>>
+  }
+  class n4["Selected-day marker"] {
+    <<primitive>>
+  }
+  class n5["Out-of-month day marker"] {
+    <<primitive>>
+  }
+  class n6["Weekend marker"] {
+    <<primitive>>
+  }
+  class n7["Holiday marker"] {
+    <<primitive>>
+  }
+  class n8["Event dot"] {
+    <<primitive>>
+  }
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  class n10["Icon button"] {
+    <<primitive>>
+  }
+  class n11["Month name"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1..*" n3
+  n1 *-- "0..1" n4
+  n1 *-- "1..*" n5
+  n1 *-- "1..*" n6
+  n1 *-- "0..1" n7
+  n1 *-- "0..1" n8
+  n1 *-- "0..*" n9
+  n1 *-- "0..*" n10
+  n1 *-- "1" n11
+```
+
 ### General description
 
 A calendar showing all twelve months at once, with days that have events marked.
@@ -479,7 +693,41 @@ class CalendarView(TemplateView):
 
 A chosen number of days (such as three) on the hour grid, between the day and week views.
 
-Built from: `week-header`, `all-day-row`, `event-card`
+Built from: `all-day-row`, `event-card`, `weekday-name`
+
+Composition: A chosen number of days (such as three) on the hour grid, between the day and week views. Multi-day view is a complex component composed of 3 parts: All-day row, Event card and Weekday name. Event card and Weekday name come one or more times (1..*); every other part is there exactly once (1). All-day row is itself composed of All-day bar. Event card is itself composed of Time label and Icon. It is complex rather than simple because it needs the orca_week_view template tag to draw it from your data and server code. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Multi-day view"] {
+    <<complex component>>
+  }
+  class n1["All-day row"] {
+    <<simple component>>
+  }
+  class n2["All-day bar"] {
+    <<primitive>>
+  }
+  class n3["Event card"] {
+    <<simple component>>
+  }
+  class n4["Time label"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Weekday name"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n0 *-- "1..*" n3
+  n3 *-- "0..*" n4
+  n3 *-- "0..1" n5
+  n0 *-- "1..*" n6
+```
 
 ### General description
 
@@ -569,7 +817,100 @@ class CalendarView(TemplateView):
 
 A calendar sidebar with a create button, a mini calendar to jump to any date, and the legend.
 
-Built from: `mini-calendar`, `create-button`
+Built from: `mini-calendar`, `create-button`, `calendar-legend`, `agenda-view`
+
+Composition: A calendar sidebar with a create button, a mini calendar to jump to any date, and the legend. Mini-calendar sidebar is a complex component composed of 4 parts: Mini calendar, Create button (floating on phones), Calendar legend and Agenda view. Mini calendar is itself composed of Weekday name, Today marker, Selected-day marker, Out-of-month day marker, Weekend marker and 5 more. Create button (floating on phones) is itself composed of Button and Icon. Calendar legend is itself composed of Checkbox. Agenda view adds its own parts, shown in the diagram. Event dot, Icon and Month name are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs the orca_agenda and orca_mini_calendar template tags to draw it from your data, server code and the complex components Mini calendar and Agenda view. Altogether it comes down to 14 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Mini-calendar sidebar"] {
+    <<complex component>>
+  }
+  class n1["Mini calendar"] {
+    <<complex component>>
+  }
+  class n2["Weekday name"] {
+    <<primitive>>
+  }
+  class n3["Today marker"] {
+    <<primitive>>
+  }
+  class n4["Selected-day marker"] {
+    <<primitive>>
+  }
+  class n5["Out-of-month day marker"] {
+    <<primitive>>
+  }
+  class n6["Weekend marker"] {
+    <<primitive>>
+  }
+  class n7["Holiday marker"] {
+    <<primitive>>
+  }
+  class n8["Event dot"] {
+    <<primitive>>
+  }
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  class n10["Icon button"] {
+    <<primitive>>
+  }
+  class n11["Month name"] {
+    <<primitive>>
+  }
+  class n12["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n13["Button"] {
+    <<primitive>>
+  }
+  class n14["Calendar legend"] {
+    <<simple component>>
+  }
+  class n15["Checkbox"] {
+    <<primitive>>
+  }
+  class n16["Agenda view"] {
+    <<complex component>>
+  }
+  class n17["Agenda item"] {
+    <<simple component>>
+  }
+  class n18["Time label"] {
+    <<primitive>>
+  }
+  class n19["Date badge"] {
+    <<simple component>>
+  }
+  class n20["Day number"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1..*" n3
+  n1 *-- "0..1" n4
+  n1 *-- "1..*" n5
+  n1 *-- "1..*" n6
+  n1 *-- "0..1" n7
+  n1 *-- "0..1" n8
+  n1 *-- "0..*" n9
+  n1 *-- "0..*" n10
+  n1 *-- "1" n11
+  n0 *-- "1" n12
+  n12 *-- "1" n13
+  n12 *-- "1" n9
+  n0 *-- "1" n14
+  n14 *-- "1..*" n15
+  n0 *-- "1" n16
+  n16 *-- "1..*" n17
+  n17 *-- "1" n8
+  n17 *-- "0..*" n18
+  n16 *-- "1..*" n19
+  n19 *-- "1" n11
+  n19 *-- "1" n20
+```
 
 ### General description
 
@@ -607,7 +948,7 @@ A side panel next to a main calendar with a small month for jumping to a date, p
 ```django
 <div class="orca-cal-layout">
   <aside class="orca-cal-sidebar" aria-label="Calendar options">
-    <a class="orca-button orca-button--primary" href="#">
+    <a class="orca-button orca-button--primary orca-create orca-create--static" href="#">
       {% icon "plus" %}
       New event
     </a>

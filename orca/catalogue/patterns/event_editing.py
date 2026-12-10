@@ -16,10 +16,10 @@ add(Pattern(
          "Warn about conflicts inline (conflict warning) without blocking save. Put 'Save' and 'Cancel' at the bottom, with 'Delete' apart from them."],
     classes=[".orca-form-stack"],
     laws=["F01", "F05", "tesler"],
-    uses=["form-stack", "datetime-picker", "recurrence-selector", "reminder-selector", "multi-picker", "conflict-warning"],
+    uses=["form-stack", "datetime-picker", "conflict-warning", "switch", "form-actions"],
     examples=[("New event", """<form class="orca-form-stack" style="max-width: 32rem" onsubmit="return false">
   <div class="orca-field"><label class="orca-label" for="ee-t">Title</label><input class="orca-input" id="ee-t" value="Audit"></div>
-  <fieldset class="orca-inline-fields" data-orca-range><legend class="orca-label">When</legend><div class="orca-field"><label class="orca-label" for="ee-a">Starts</label><input class="orca-input" type="datetime-local" id="ee-a" value="2026-11-06T10:00"></div><span class="orca-inline-fields__sep" aria-hidden="true">–</span><div class="orca-field"><label class="orca-label" for="ee-b">Ends</label><input class="orca-input" type="datetime-local" id="ee-b" value="2026-11-06T11:30"></div><p class="orca-inline-fields__note" data-orca-range-output aria-live="polite">1 h 30 min</p></fieldset>
+  <fieldset class="orca-inline-fields"><legend class="orca-label">Starts</legend><div class="orca-field"><label class="orca-label" for="ee-d">Date</label><input class="orca-input" type="date" id="ee-d" value="2026-11-06"></div><div class="orca-field"><label class="orca-label" for="ee-h">Time</label><input class="orca-input" type="time" id="ee-h" value="10:00" step="900"></div><abbr class="orca-tz orca-inline-fields__sep" title="Europe/Paris">CET</abbr></fieldset>
   <label class="orca-switch"><input type="checkbox" role="switch"><span class="orca-switch__track"></span><span>All day</span></label>
   <div class="orca-field"><label class="orca-label" for="ee-r">Repeat</label><select class="orca-select" id="ee-r"><option>Does not repeat</option><option>Weekly on Friday</option></select></div>
   <div class="orca-field"><label class="orca-label" for="ee-l">Location <span class="orca-optional">(optional)</span></label><input class="orca-input" id="ee-l" value="North building"></div>
@@ -38,8 +38,8 @@ add(Pattern(
          "Head with title and close button; body lines with icons (time, place, calendar); foot with Edit, Delete and 'Open'. Escape and outside click close it (built in)."],
     classes=[".orca-event-popover", ".orca-event-popover__head", ".orca-event-popover__title", ".orca-event-popover__body", ".orca-event-popover__foot"],
     laws=["doherty", "jakob", "L09"],
-    uses=["event-chip", "panel-header", "button-group"],
-    examples=[("Popover", """<button class="orca-event-chip" type="button" popovertarget="ep-1" style="max-width: 12rem"><span class="orca-event-dot" style="--orca-event: var(--orca-chart-2)"></span><span class="orca-event-chip__time">10:00</span><span class="orca-event-chip__title">Audit</span></button>
+    uses=["event-chip", "icon-button", "icon", "button", "button-size"],
+    examples=[("Popover", """<button class="orca-event-chip" type="button" popovertarget="ep-1" style="max-width: 12rem"><span class="orca-event-dot" style="--orca-event: var(--orca-chart-2)"></span><span class="orca-event-chip__time orca-time">10:00</span><span class="orca-event-chip__title">Audit</span></button>
 <div class="orca-event-popover" id="ep-1" popover style="--orca-event: var(--orca-chart-2)"><div class="orca-event-popover__head"><h3 class="orca-event-popover__title">Audit</h3><button class="orca-icon-button orca-icon-button--sm" type="button" popovertarget="ep-1" popovertargetaction="hide" aria-label="Close">{% icon "close" %}</button></div>
   <div class="orca-event-popover__body"><span>{% icon "clock" size="xs" %}Friday 6 November, 10:00–11:30</span><span>{% icon "location" size="xs" %}North building</span><span>{% icon "user" size="xs" %}Ada Lovelace, Grace Hopper</span></div>
   <div class="orca-event-popover__foot"><button class="orca-button orca-button--dense" type="button">Edit</button><button class="orca-button orca-button--dense orca-button--ghost" type="button">Delete</button></div></div>""")],
@@ -54,7 +54,7 @@ add(Pattern(
     how=["`<article class=\"orca-event-panel\" style=\"--orca-event: …\">` with the title, a key–value list (when, where, calendar, repeat), the description, the attendee list and the invitation response bar at the bottom."],
     classes=[".orca-event-panel"],
     laws=["L01", "F09"],
-    uses=["key-value-list", "attendee-list", "invitation-response-bar", "record-actions"],
+    uses=["key-value-list", "badge", "heading", "paragraph", "icon", "button"],
     examples=[("Audit", """<article class="orca-event-panel" style="--orca-event: var(--orca-chart-2)"><div class="orca-row" style="justify-content: space-between"><h2 class="orca-h3" style="margin: 0">Audit</h2><span class="orca-badge orca-badge--subtle orca-badge--caution">Tentative</span></div>
   <dl class="orca-kv"><div><dt>When</dt><dd>Friday 6 November, 10:00–11:30</dd></div><div><dt>Where</dt><dd>North building</dd></div><div><dt>Calendar</dt><dd>Installs and audits</dd></div></dl>
   <p class="orca-p">Yearly count audit with the landlord. Bring the October reports.</p>
@@ -71,7 +71,7 @@ add(Pattern(
          "Link to the full editor for anything more."],
     classes=[".orca-quick-add", ".orca-quick-add__row", ".orca-quick-add__preview"],
     laws=["tesler", "R22"],
-    uses=["input-group"],
+    uses=["icon", "label", "text-link", "text-input", "button"],
     examples=[("Quick add", """<form class="orca-quick-add" onsubmit="return false"><label class="orca-label" for="qa-i">Add an event</label><div class="orca-quick-add__row"><input class="orca-input" id="qa-i" value="Audit Friday 10:00 at North building" aria-describedby="qa-p"><button class="orca-button orca-button--primary" type="submit">Add</button></div>
   <p class="orca-quick-add__preview" id="qa-p" aria-live="polite">{% icon "calendar" size="xs" %}Audit · Friday 6 November, 10:00–11:00 · North building <a class="orca-link" href="#">More options</a></p></form>""")],
     guide=["Quick-add event"],
@@ -86,11 +86,11 @@ add(Pattern(
          "Below, the default reminders for new events using the reminder selector."],
     classes=[".orca-plan-row"],
     laws=["fitts", "restorff", "L03"],
-    uses=["reminder-item", "reminder-selector"],
+    uses=["reminder-item"],
     examples=[("Reminders", """<div class="orca-stack" style="max-width: 34rem"><h3 class="orca-task-list__group">Due now</h3>
-  <div class="orca-plan-row">{% icon "notifications" %}<span class="orca-plan-row__body"><span>Audit at North building</span><span class="orca-plan-row__meta">Starts in 15 minutes</span></span><span class="orca-row"><button class="orca-button orca-button--sm" type="button">Snooze</button><button class="orca-button orca-button--sm" type="button">Done</button></span></div>
+  <div class="orca-plan-row">{% icon "notifications" %}<span class="orca-plan-row__body"><span>Audit at North building</span><span class="orca-plan-row__meta"><time class="orca-relative-time" datetime="2026-11-06T09:15">Starts in 15 minutes</time></span></span><span class="orca-row"><button class="orca-button orca-button--sm" type="button">Snooze</button><button class="orca-button orca-button--sm" type="button">Done</button></span></div>
   <h3 class="orca-task-list__group">Tomorrow</h3>
-  <div class="orca-plan-row">{% icon "notifications" %}<span class="orca-plan-row__body"><span>Licence renewal</span><span class="orca-plan-row__meta">Saturday, 09:00</span></span><span class="orca-row"><button class="orca-button orca-button--sm" type="button">Snooze</button><button class="orca-button orca-button--sm" type="button">Done</button></span></div></div>""")],
+  <div class="orca-plan-row">{% icon "notifications" %}<span class="orca-plan-row__body"><span>Licence renewal</span><span class="orca-plan-row__meta"><time class="orca-relative-time" datetime="2026-11-07T09:00">Saturday, 09:00</time></span></span><span class="orca-row"><button class="orca-button orca-button--sm" type="button">Snooze</button><button class="orca-button orca-button--sm" type="button">Done</button></span></div></div>""")],
     guide=["Reminder manager"],
 ))
 
@@ -103,7 +103,7 @@ add(Pattern(
          "In the editor, add people with a multi picker and remove with an icon button per row."],
     classes=[".orca-attendees", ".orca-attendee", ".orca-attendee__resp", ".orca-attendees__summary"],
     laws=["W05", "C03"],
-    uses=["list-item", "multi-picker", "remove-row-button"],
+    uses=["muted-text", "small-text", "icon", "avatar"],
     examples=[("Attendees", """<div style="max-width: 26rem"><p class="orca-attendees__summary">2 going, 1 maybe, 1 waiting</p><ul class="orca-attendees">
   <li class="orca-attendee"><span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span><span>Ada Lovelace <span class="orca-small orca-muted">Organiser</span></span><span class="orca-attendee__resp orca-attendee__resp--yes">{% icon "success" size="xs" %}Going</span></li>
   <li class="orca-attendee"><span class="orca-avatar orca-avatar--s" aria-hidden="true">GH</span><span>Grace Hopper</span><span class="orca-attendee__resp orca-attendee__resp--yes">{% icon "success" size="xs" %}Going</span></li>
@@ -121,7 +121,7 @@ add(Pattern(
          "Offer 'Add a note' only after answering."],
     classes=[".orca-rsvp", ".orca-rsvp__question"],
     laws=["fitts", "B03"],
-    uses=["button-group", "choice-group"],
+    uses=["segmented-control"],
     examples=[("Going?", """<div class="orca-rsvp" style="max-width: 32rem"><span class="orca-rsvp__question">Going?</span><div class="orca-segmented orca-segmented--dense" role="group" aria-label="Your answer"><button class="orca-segmented__item" type="button" aria-pressed="true">Yes</button><button class="orca-segmented__item" type="button" aria-pressed="false">Maybe</button><button class="orca-segmented__item" type="button" aria-pressed="false">No</button></div></div>""")],
     guide=["Invitation response bar"],
 ))

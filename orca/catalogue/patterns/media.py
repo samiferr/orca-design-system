@@ -34,7 +34,7 @@ add(Pattern(
          "If the stream drops, replace it with the removed frame and a message; never leave a frozen image unannounced."],
     classes=[".orca-live-panel", ".orca-live-panel__stats"],
     laws=["miller", "C03", "peak-end"],
-    uses=["panel", "video-player", "status-light", "stat-card"],
+    uses=["panel", "recording-frame", "status-dot", "stat-label", "icon-button", "small-text", "stat-value", "aspect-ratio"],
     examples=[("Live", """<section class="orca-panel orca-live-panel" aria-labelledby="ls-t" style="max-width: 32rem">
   <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="ls-t">Entrance A</h2><span class="orca-status orca-small"><span class="orca-dot orca-dot--positive"></span>Online · 25 fps</span></div><div class="orca-panel-header__actions"><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Pause stream">{% icon "pause" %}</button><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Full screen">{% icon "expand" %}</button></div></div>
   <div class="orca-panel__body"><div class="orca-ratio orca-ratio--16x9"><img src="{% static "orca/img/sample-street.svg" %}" alt="Live view of Entrance A"><span class="orca-frame__flag"><span class="orca-dot orca-dot--sm orca-dot--pulse"></span>Live</span></div>
@@ -51,7 +51,7 @@ add(Pattern(
     how=["`<article class=\"orca-photo-post\">` with `.orca-photo-post__head` (person block + relative time), the photo in a 4:3 frame with alt text, `.orca-photo-post__foot` (photo-actions bar + `.orca-photo-post__caption`)."],
     classes=[".orca-photo-post", ".orca-photo-post__head", ".orca-photo-post__foot", ".orca-photo-post__caption"],
     laws=["jakob"],
-    uses=["person-block", "captioned-media", "photo-actions-bar"],
+    uses=["person-block", "media-frame", "photo-actions-bar"],
     examples=[("Post", """<article class="orca-photo-post">
   <div class="orca-photo-post__head"><div class="orca-person"><span class="orca-avatar orca-avatar--s" aria-hidden="true">GH</span><span class="orca-person__text"><span class="orca-person__name">Grace Hopper</span><time class="orca-person__role" datetime="2026-11-06T08:30">2 hours ago</time></span></div></div>
   <div class="orca-ratio orca-ratio--4x3"><img src="{% static "orca/img/sample-street.svg" %}" alt="Still from the new warehouse gate video"></div>
@@ -70,12 +70,12 @@ add(Pattern(
          "The current thumb has `aria-current=\"true\"`; each thumb's button is named after its image."],
     classes=[".orca-gallery", ".orca-gallery__thumbs", ".orca-gallery__thumb"],
     laws=["S06", "fitts"],
-    uses=["captioned-media", "thumbnail-strip"],
+    uses=["media-frame", "thumbnail-strip", "muted-text", "small-text"],
     examples=[("Gallery", """<div class="orca-gallery" data-orca-gallery style="max-width: 28rem">
   <div class="orca-ratio orca-ratio--4x3"><img src="{% static "orca/img/sample-street.svg" %}" alt="08:14, two people at the door" data-orca-gallery-stage></div>
   <p class="orca-small orca-muted" data-orca-gallery-count aria-live="polite">1 of 2</p>
-  <ul class="orca-gallery__thumbs"><li><button class="orca-gallery__thumb" type="button" aria-current="true" aria-label="Image 1, 08:14" data-orca-gallery-src="{% static "orca/img/sample-street.svg" %}" data-orca-gallery-alt="08:14, two people at the door"><img src="{% static "orca/img/sample-street.svg" %}" alt=""></button></li>
-    <li><button class="orca-gallery__thumb" type="button" aria-label="Image 2, floor plan" data-orca-gallery-src="{% static "orca/img/sample-floor.svg" %}" data-orca-gallery-alt="Floor plan with the door marked"><img src="{% static "orca/img/sample-floor.svg" %}" alt=""></button></li></ul>
+  <ul class="orca-gallery__thumbs"><li><button class="orca-gallery__thumb" type="button" aria-current="true" aria-label="Image 1, 08:14" data-orca-gallery-src="{% static "orca/img/sample-street.svg" %}" data-orca-gallery-alt="08:14, two people at the door"><img class="orca-img orca-img--cover" src="{% static "orca/img/sample-street.svg" %}" alt=""></button></li>
+    <li><button class="orca-gallery__thumb" type="button" aria-label="Image 2, floor plan" data-orca-gallery-src="{% static "orca/img/sample-floor.svg" %}" data-orca-gallery-alt="Floor plan with the door marked"><img class="orca-img orca-img--cover" src="{% static "orca/img/sample-floor.svg" %}" alt=""></button></li></ul>
 </div>""")],
     guide=["Image gallery (stage, thumbnails, dots)"],
 ))

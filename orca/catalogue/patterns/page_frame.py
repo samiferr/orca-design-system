@@ -17,7 +17,7 @@ add(Pattern(
          "At most 5 links; the current one gets `aria-current=\"page\"`. On phones the links wrap under the logo."],
     classes=[".orca-site-header", ".orca-site-header__nav", ".orca-site-header__actions"],
     laws=["jakob", "hick", "B03"],
-    uses=["logo-link", "primary-navigation", "call-to-action"],
+    uses=["logo-link", "call-to-action"],
     examples=[("Header", """<header class="orca-site-header" style="position: static">
   {% orca_logo href="#" %}
   <nav aria-label="Main"><ul class="orca-site-header__nav"><li><a href="#" aria-current="page">Product</a></li><li><a href="#">Pricing</a></li><li><a href="#">Docs</a></li></ul></nav>
@@ -37,14 +37,21 @@ add(Pattern(
     classes=[".orca-topbar", ".orca-topbar__start", ".orca-topbar__end"],
     tokens=["brand-bar", "brand-bar-on", "brand-bar-hover"],
     laws=["jakob", "F03", "fitts"],
-    uses=["logo-link", "primary-navigation", "utility-navigation", "search-field"],
+    uses=["logo-link", "primary-navigation", "utility-navigation", "search-input", "text-input"],
     examples=[("Top bar", """<div class="orca-stack" style="gap: var(--orca-space-16)">
 <header class="orca-topbar" style="position: static">
   <div class="orca-topbar__start"><button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Open menu">{% icon "menu" %}</button>{% orca_logo href="#" %}
     <nav aria-label="Main"><ul class="orca-topnav"><li><a href="#" aria-current="page">Dashboard</a></li><li><a href="#">Videos</a></li><li><a href="#">Reports</a></li></ul></nav></div>
   <div class="orca-topbar__end"><div class="orca-search">{% icon "search" %}<input class="orca-input orca-input--dense" type="search" placeholder="Search" aria-label="Search"></div>
-    <a class="orca-icon-button orca-has-count" href="#" aria-label="Notifications, 3 unread">{% icon "notifications" %}<span class="orca-count" aria-hidden="true">3</span></a>
-    <button class="orca-user-chip" type="button"><span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span><span class="orca-user-chip__text"><span class="orca-user-chip__name">Ada Lovelace</span></span></button></div>
+    <ul class="orca-utility-nav"><li><a class="orca-icon-button orca-has-count" href="#" aria-label="Notifications, 3 unread">{% icon "notifications" %}<span class="orca-count" aria-hidden="true">3</span></a></li>
+    <li><div class="orca-anchor">
+    <button class="orca-user-chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-menu" data-orca-menu><span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span><span class="orca-user-chip__text"><span class="orca-user-chip__name">Ada Lovelace</span></span>{% icon "chevron-down" size="xs" %}</button>
+    <ul class="orca-popover orca-popover--end" role="menu" id="tb-menu" hidden>
+      <li role="none"><a class="orca-menu__item" role="menuitem" href="#">{% icon "user" %}Profile</a></li>
+      <li role="separator" class="orca-menu__separator"></li>
+      <li role="none"><a class="orca-menu__item" role="menuitem" href="#">{% icon "log-out" %}Sign out</a></li>
+    </ul>
+  </div></li></ul></div>
 </header></div>""")],
     guide=["Top bar"], source="Tangerine",
 ))
@@ -65,7 +72,7 @@ add(Pattern(
          "Below 620px the sidebar hides; put the same links in a drawer opened from the top bar."],
     classes=[".orca-app", ".orca-app__main", ".orca-sidebar", ".orca-sidebar__section", ".orca-sidebar__label", ".orca-sidebar__tools", ".orca-sidebar__foot"],
     laws=["miller", "tesler", "jakob"],
-    uses=["sidebar-link", "nav-tree", "collapse-toggle"],
+    uses=["sidebar-link", "nav-tree", "collapse-toggle", "text-input", "search-input"],
     examples=[("Sidebar with collapse", """<div class="orca-app" style="min-height: 22rem; border: var(--orca-border-width) solid var(--orca-border)">
   <nav class="orca-sidebar" id="sb-demo" aria-label="Sections" data-collapsed="false">
     <div class="orca-sidebar__section"><ul class="orca-side-nav">
@@ -108,10 +115,10 @@ add(Pattern(
     examples=[("Footer", """<footer class="orca-footer">
   {% orca_logo href="" %}
   <div class="orca-footer__cols">
-    <ul class="orca-footer__col"><li class="orca-footer__col-title">Product</li><li><a href="#">Features</a></li><li><a href="#">Pricing</a></li></ul>
-    <ul class="orca-footer__col"><li class="orca-footer__col-title">Help</li><li><a href="#">Documentation</a></li><li><a href="#">Contact support</a></li></ul>
+    <ul class="orca-footer__col"><li class="orca-footer__col-title">Product</li><li><a class="orca-link" href="#">Features</a></li><li><a class="orca-link" href="#">Pricing</a></li></ul>
+    <ul class="orca-footer__col"><li class="orca-footer__col-title">Help</li><li><a class="orca-link" href="#">Documentation</a></li><li><a class="orca-link" href="#">Contact support</a></li></ul>
   </div>
-  <p class="orca-footer__legal">© 2026 Acme · <a href="#">Privacy</a> · <a href="#">Terms</a> · Version 0.3.0</p>
+  <p class="orca-footer__legal">© 2026 Acme · <a class="orca-link" href="#">Privacy</a> · <a class="orca-link" href="#">Terms</a> · Version 0.3.0</p>
 </footer>""")],
     guide=["Footer"],
 ))
@@ -125,12 +132,16 @@ add(Pattern(
          "Actions: secondary buttons first, then the primary or create button; on phones they stretch full width."],
     classes=[".orca-page-head", ".orca-page-head__text", ".orca-page-head__meta", ".orca-page-head__actions"],
     laws=["jakob", "B03", "L03"],
-    uses=["page-heading", "breadcrumbs", "create-button"],
+    uses=["page-heading", "breadcrumbs", "create-button", "status-dot"],
     examples=[("Page head", """<div class="orca-page-head">
-  <div class="orca-page-head__text"><nav class="orca-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#">Sites</a></li><li><span aria-current="page">North building</span></li></ol></nav>
+  <div class="orca-page-head__text"><nav class="orca-breadcrumbs" aria-label="Breadcrumb"><ol><li><a class="orca-link" href="#">Sites</a></li><li><span aria-current="page">North building</span></li></ol></nav>
     <h1 class="orca-page-title">Videos</h1><p class="orca-page-subtitle">Every video from North building.</p>
     <p class="orca-page-head__meta"><span class="orca-status"><span class="orca-dot orca-dot--positive"></span>11 online</span><span class="orca-status"><span class="orca-dot orca-dot--negative"></span>1 offline</span></p></div>
   <div class="orca-page-head__actions"><button class="orca-button" type="button">{% icon "upload" %}Export</button><a class="orca-button orca-button--primary orca-create orca-create--static" href="#">{% icon "plus" %}Add video</a></div>
+</div>"""),
+              ("Title and one action", """<div class="orca-page-head">
+  <div class="orca-page-head__text"><h1 class="orca-page-title">North building</h1><p class="orca-page-subtitle">12 Rue de la Gare, Lille</p></div>
+  <div class="orca-page-head__actions"><a class="orca-button" href="#">{% icon "edit" %}Edit site</a></div>
 </div>""")],
     guide=["Page head"], source="Tangerine",
 ))
@@ -161,7 +172,7 @@ add(Pattern(
          "Open with `data-orca-dialog-open=\"id\"`; `--left` for navigation. A click on the backdrop closes it."],
     classes=[".orca-drawer", ".orca-drawer--left", ".orca-drawer__header", ".orca-drawer__body", ".orca-drawer__footer"],
     laws=["L14", "postel", "fitts"],
-    uses=["dialog", "form-actions"],
+    uses=["dialog-title", "icon-button", "button", "icon"],
     examples=[("Details drawer", """<button class="orca-button" type="button" data-orca-dialog-open="dr-demo">Show video details</button>
 <dialog class="orca-drawer" id="dr-demo" aria-labelledby="dr-demo-t" data-orca-light-dismiss>
   <div class="orca-drawer__header"><h2 class="orca-dialog-title" id="dr-demo-t">Entrance A</h2><button class="orca-icon-button" type="button" aria-label="Close" data-orca-dialog-close>{% icon "close" %}</button></div>
@@ -180,7 +191,7 @@ add(Pattern(
     classes=[".orca-top-actions", ".orca-top-actions__end"],
     laws=["fitts", "B09"],
     uses=["back-link", "record-actions"],
-    examples=[("Top actions", """<div class="orca-top-actions"><a class="orca-back-link" href="#">{% icon "chevron-left" size="xs" %}Back to videos</a><div class="orca-top-actions__end"><a class="orca-button orca-button--dense" href="#">{% icon "edit" %}Edit</a><button class="orca-icon-button orca-icon-button--dense orca-icon-button--outlined" type="button" aria-label="More actions">{% icon "more" %}</button></div></div>""")],
+    examples=[("Top actions", """<div class="orca-top-actions"><a class="orca-back-link" href="#">{% icon "chevron-left" size="xs" %}Back to videos</a><div class="orca-top-actions__end"><div class="orca-record-actions orca-anchor"><a class="orca-button orca-button--dense" href="#">{% icon "edit" %}Edit</a><button class="orca-icon-button orca-icon-button--dense orca-icon-button--outlined" type="button" aria-label="More actions for Entrance A" aria-haspopup="menu" aria-expanded="false" aria-controls="tah-menu" data-orca-menu>{% icon "more" %}</button><ul class="orca-popover orca-popover--end" role="menu" id="tah-menu" hidden><li role="none"><button class="orca-menu__item" role="menuitem" type="button">{% icon "pin" %}Pin to dashboard</button></li><li role="none"><button class="orca-menu__item orca-menu__item--danger" role="menuitem" type="button">{% icon "delete" %}Delete video</button></li></ul></div></div></div>""")],
     guide=["Top actions header (back link + actions)"], source="Tangerine",
 ))
 
@@ -193,10 +204,10 @@ add(Pattern(
          "Apply at once and remember per person. Brand colour, accent and rounding are project settings (brand tokens), not personal: ORCA keeps one shape language."],
     classes=[".orca-settings-panel", ".orca-settings-panel__group"],
     laws=["tesler", "doherty", "R14"],
-    uses=["theme-toggle", "toggle-field", "settings-toggle"],
+    uses=["theme-toggle", "switch"],
     examples=[("Panel", """<div class="orca-settings-panel" style="max-width: 24rem">
-  <fieldset class="orca-segmented orca-settings-panel__group" data-orca-theme-choice style="flex-direction: row"><legend>Theme</legend>
-    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="auto" checked>Auto</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="light">Light</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="dark">Dark</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="paper">Paper</label></fieldset>
+  <fieldset class="orca-segmented orca-settings-panel__group" data-orca-theme-choice style="flex-direction: row"><legend class="orca-label">Theme</legend>
+    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="auto" checked>Auto</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="light">{% icon "sun" %}Light</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="dark">{% icon "moon" %}Dark</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="paper">Paper</label></fieldset>
   <fieldset class="orca-settings-panel__group"><legend>Tables</legend><label class="orca-switch"><input type="checkbox" role="switch"><span class="orca-switch__track"></span><span>Compact rows</span></label></fieldset>
 </div>""")],
     guide=["Settings panel (appearance, theme, accent, rounding, card shadow)"], source="Tangerine",
@@ -213,16 +224,21 @@ add(Pattern(
          "Announce the number of results; the drawer footer's primary button repeats it ('Show 11 videos')."],
     classes=[".orca-filter-panel", ".orca-filter-panel__head", ".orca-filter-panel__group"],
     laws=["miller", "doherty", "S04"],
-    uses=["choice-group", "panel-header", "search-field"],
+    uses=["choice-group", "muted-text", "small-text", "button", "link-action", "panel-title"],
     examples=[("Panel", """<form class="orca-filter-panel" method="get" aria-label="Filters" style="max-width: 15rem" onsubmit="return false">
   <div class="orca-filter-panel__head"><span class="orca-panel-title">Filters</span><button class="orca-button orca-button--link" type="reset">Clear all</button></div>
-  <fieldset class="orca-filter-panel__group"><legend>Status</legend><div class="orca-choice-group__items">
+  <fieldset class="orca-filter-panel__group"><legend class="orca-label">Status</legend><div class="orca-choice-group__items">
     <label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Online <span class="orca-muted">11</span></label>
     <label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Offline <span class="orca-muted">1</span></label></div></fieldset>
-  <fieldset class="orca-filter-panel__group"><legend>Site</legend><div class="orca-choice-group__items">
+  <fieldset class="orca-filter-panel__group"><legend class="orca-label">Site</legend><div class="orca-choice-group__items">
     <label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>North building</label><label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Warehouse</label></div></fieldset>
   <p class="orca-small orca-muted" role="status">11 videos match</p>
-</form>""")],
+</form>"""),
+              ("Groups only, in a drawer body", """<div class="orca-filter-panel" style="max-width: 15rem">
+  <fieldset class="orca-filter-panel__group"><legend class="orca-label">Status</legend><div class="orca-choice-group__items">
+    <label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Published</label>
+    <label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Draft</label></div></fieldset>
+</div>""")],
     guide=["Filter panel"], source="Tangerine",
 ))
 
@@ -242,12 +258,12 @@ add(Pattern(
          "Above the results, the `filter-bar` lists the applied filters as removable tags."],
     classes=[".orca-drawer", ".orca-filter-panel"],
     laws=["S04", "hick", "jakob", "doherty"],
-    uses=["filter-button", "dialog", "filter-panel"],
+    uses=["filter-button", "drawer", "filter-panel"],
     examples=[("Filters from the page actions", """<div class="orca-page-head"><div class="orca-page-head__text"><h1 class="orca-page-title">Videos</h1><p class="orca-page-subtitle">128 videos in the library.</p></div>
   <div class="orca-page-head__actions"><button class="orca-button" type="button" data-orca-dialog-open="fd-demo">{% icon "filter" %}Filters<span class="orca-count orca-count--accent" aria-hidden="true">1</span><span class="orca-sr-only">, 1 active</span></button><a class="orca-button orca-button--primary" href="#">{% icon "plus" %}Add video</a></div></div>
 <dialog class="orca-drawer" id="fd-demo" aria-labelledby="fd-demo-t" data-orca-light-dismiss><form method="dialog" style="display: contents">
   <div class="orca-drawer__header"><h2 class="orca-dialog-title" id="fd-demo-t">Filters</h2><button class="orca-icon-button" type="button" aria-label="Close" data-orca-dialog-close>{% icon "close" %}</button></div>
-  <div class="orca-drawer__body orca-filter-panel"><fieldset class="orca-filter-panel__group"><legend>Status</legend><div class="orca-choice-group__items"><label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Published</label><label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Draft</label></div></fieldset></div>
+  <div class="orca-drawer__body orca-filter-panel"><fieldset class="orca-filter-panel__group"><legend class="orca-label">Status</legend><div class="orca-choice-group__items"><label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Published</label><label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Draft</label></div></fieldset></div>
   <div class="orca-drawer__footer"><button class="orca-button orca-button--primary" type="submit" value="apply">Show 11 videos</button><button class="orca-button orca-button--ghost" type="reset">Clear all</button></div>
 </form></dialog>""")],
     guide=["Filter drawer"], source="Tangerine",

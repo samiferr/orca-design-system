@@ -19,8 +19,9 @@ add(Component(
     uses=["checkbox", "assignee-chip", "due-date-chip", "priority-chip"],
     examples=[("Tasks", """<div style="max-width: 36rem">
   <div class="orca-task"><label class="orca-check"><input type="checkbox" aria-label="Trim Entrance A video"><span class="orca-check__box"></span></label><span class="orca-task__title">Trim Entrance A video</span>
-    <div class="orca-task__meta"><span class="orca-chip"><span class="orca-avatar orca-avatar--xs" aria-hidden="true">AL</span><span class="orca-chip__text">Ada Lovelace</span></span><span class="orca-chip orca-chip--soon">{% icon "calendar" %}Due tomorrow</span><span class="orca-chip"><span class="orca-priority orca-priority--high"><span class="orca-priority__bars" aria-hidden="true"><i></i><i></i><i></i></span>High</span></span></div></div>
+    <div class="orca-task__meta"><span class="orca-chip"><span class="orca-avatar orca-avatar--xs" aria-hidden="true">AL</span><span class="orca-chip__text">Ada Lovelace</span></span><span class="orca-chip orca-chip--soon">{% icon "calendar" %}Due <time class="orca-date" datetime="2026-11-07">tomorrow</time></span><span class="orca-chip"><span class="orca-priority orca-priority--high"><span class="orca-priority__bars" aria-hidden="true"><i></i><i></i><i></i></span>High</span></span></div></div>
   <div class="orca-task orca-task--done"><label class="orca-check"><input type="checkbox" checked aria-label="Draw zones for Gate 1"><span class="orca-check__box"></span></label><span class="orca-task__title">Draw zones for Gate 1</span><div class="orca-task__meta"><span class="orca-chip orca-chip--done">Done</span></div></div>
+  <div class="orca-task"><label class="orca-check"><input type="checkbox" aria-label="Check exposure at night"><span class="orca-check__box"></span></label><span class="orca-task__title">Check exposure at night</span><div class="orca-task__meta"><span class="orca-chip"><span class="orca-avatar orca-avatar--xs" aria-hidden="true">GH</span><span class="orca-chip__text">Grace Hopper</span></span></div></div>
 </div>""")],
     guide=["Task item"],
 ))
@@ -52,8 +53,8 @@ add(Component(
     laws=["jakob", "C03"],
     uses=["milestone-marker", "date-label", "status-chip"],
     examples=[("Milestones", """<div style="max-width: 32rem">
-  <div class="orca-plan-row"><span class="orca-milestone orca-milestone--done" aria-hidden="true"></span><span class="orca-plan-row__body"><span>Pilot live</span><span class="orca-plan-row__meta">3 March 2026</span></span><span class="orca-chip orca-chip--done">Reached</span></div>
-  <div class="orca-plan-row"><span class="orca-milestone orca-milestone--upcoming" aria-hidden="true"></span><span class="orca-plan-row__body"><span>All sites live</span><span class="orca-plan-row__meta">1 December 2026 · in 25 days</span></span><span class="orca-chip orca-chip--planned">Planned</span></div>
+  <div class="orca-plan-row"><span class="orca-milestone orca-milestone--done" aria-hidden="true"></span><span class="orca-plan-row__body"><span>Pilot live</span><span class="orca-plan-row__meta"><time class="orca-date" datetime="2026-03-03">3 March 2026</time></span></span><span class="orca-chip orca-chip--done">Reached</span></div>
+  <div class="orca-plan-row"><span class="orca-milestone orca-milestone--upcoming" aria-hidden="true"></span><span class="orca-plan-row__body"><span>All sites live</span><span class="orca-plan-row__meta"><time class="orca-date" datetime="2026-12-01">1 December 2026</time> · in 25 days</span></span><span class="orca-chip orca-chip--planned">Planned</span></div>
 </div>""")],
     guide=["Milestone item"],
 ))
@@ -66,9 +67,9 @@ add(Component(
     how=["`.orca-plan-row` with the deadline marker icon, the body (name + due date) and a due-date chip (`--soon`) or an overdue marker."],
     classes=[".orca-plan-row"],
     laws=["tesler", "peak-end", "C03"],
-    uses=["deadline-marker", "overdue-marker", "due-date-chip"],
+    uses=["overdue-marker", "due-date-chip"],
     examples=[("Deadlines", """<div style="max-width: 32rem">
-  <div class="orca-plan-row">{% icon "flag" %}<span class="orca-plan-row__body"><span>Licence renewal</span><span class="orca-plan-row__meta">Due 9 November 2026</span></span><span class="orca-chip orca-chip--soon">{% icon "calendar" %}In 3 days</span></div>
+  <div class="orca-plan-row">{% icon "flag" %}<span class="orca-plan-row__body"><span>Licence renewal</span><span class="orca-plan-row__meta">Due 9 November 2026</span></span><span class="orca-chip orca-chip--soon">{% icon "calendar" %}<time class="orca-date" datetime="2026-11-09">In 3 days</time></span></div>
   <div class="orca-plan-row">{% icon "flag" %}<span class="orca-plan-row__body"><span>Quarterly report</span><span class="orca-plan-row__meta">Due 4 November 2026</span></span><span class="orca-overdue">{% icon "error" %}Overdue by 2 days</span></div>
 </div>""")],
     guide=["Deadline item"],
@@ -83,7 +84,7 @@ add(Component(
     classes=[".orca-plan-row"],
     laws=["fitts", "postel"],
     uses=["planning-icons", "button", "relative-time"],
-    examples=[("Reminder", """<div class="orca-plan-row" style="max-width: 34rem">{% icon "notifications" %}<span class="orca-plan-row__body"><span>Check Gate 1 framing after install</span><span class="orca-plan-row__meta"><time datetime="2026-11-06T09:00">Today, 09:00</time></span></span><span class="orca-row"><button class="orca-button orca-button--sm" type="button">Snooze</button><button class="orca-button orca-button--sm" type="button">Done</button></span></div>""")],
+    examples=[("Reminder", """<div class="orca-plan-row" style="max-width: 34rem">{% icon "notifications" %}<span class="orca-plan-row__body"><span>Check Gate 1 framing after install</span><span class="orca-plan-row__meta"><time class="orca-relative-time" datetime="2026-11-06T09:00">Today, 09:00</time></span></span><span class="orca-row"><button class="orca-button orca-button--sm" type="button">Snooze</button><button class="orca-button orca-button--sm" type="button">Done</button></span></div>""")],
     guide=["Reminder item"],
 ))
 
@@ -95,7 +96,7 @@ add(Component(
     how=["`<span class=\"orca-chip\"><span class=\"orca-avatar orca-avatar--xs\" aria-hidden=\"true\">AL</span><span class=\"orca-chip__text\">Ada Lovelace</span></span>`; if unassigned, show the user icon and 'Unassigned'."],
     classes=[".orca-chip", ".orca-chip__text"],
     laws=["miller", "S06"],
-    uses=["avatar"],
+    uses=["chip", "avatar", "icon"],
     examples=[("Chips", """<div class="orca-row"><span class="orca-chip"><span class="orca-avatar orca-avatar--xs" aria-hidden="true">AL</span><span class="orca-chip__text">Ada Lovelace</span></span><span class="orca-chip">{% icon "user" %}<span class="orca-chip__text">Unassigned</span></span></div>""")],
     guide=["Assignee chip"],
 ))
@@ -108,8 +109,8 @@ add(Component(
     how=["`<span class=\"orca-chip\">{% templatetag openblock %} icon \"calendar\" {% templatetag closeblock %}<time datetime=…>Fri 13 Nov</time></span>`; `--soon` within 2 days; `--overdue` with 'Overdue, 4 Nov'."],
     classes=[".orca-chip", ".orca-chip--soon", ".orca-chip--overdue"],
     laws=["C03", "peak-end", "tesler"],
-    uses=["planning-icons", "date-label"],
-    examples=[("Due dates", """<div class="orca-row"><span class="orca-chip">{% icon "calendar" %}<time datetime="2026-11-13">Fri 13 Nov</time></span><span class="orca-chip orca-chip--soon">{% icon "calendar" %}Tomorrow</span><span class="orca-chip orca-chip--overdue">{% icon "calendar" %}Overdue, 4 Nov</span></div>""")],
+    uses=["chip", "planning-icons", "date-label"],
+    examples=[("Due dates", """<div class="orca-row"><span class="orca-chip">{% icon "calendar" %}<time class="orca-date" datetime="2026-11-13">Fri 13 Nov</time></span><span class="orca-chip orca-chip--soon">{% icon "calendar" %}<time class="orca-date" datetime="2026-11-07">Tomorrow</time></span><span class="orca-chip orca-chip--overdue">{% icon "calendar" %}Overdue, <time class="orca-date" datetime="2026-11-04">4 Nov</time></span></div>""")],
     guide=["Due-date chip"],
 ))
 
@@ -121,7 +122,7 @@ add(Component(
     how=["`<span class=\"orca-chip orca-chip--planned\">Planned</span>`, `--progress` (In progress), `--done` (Done), `--blocked` (Blocked), `--overdue` (Overdue)."],
     classes=[".orca-chip--planned", ".orca-chip--progress", ".orca-chip--done", ".orca-chip--blocked", ".orca-chip--overdue"],
     laws=["C03", "W10"],
-    uses=["badge"],
+    uses=["chip"],
     examples=[("States", """<div class="orca-row"><span class="orca-chip orca-chip--planned">Planned</span><span class="orca-chip orca-chip--progress">In progress</span><span class="orca-chip orca-chip--done">Done</span><span class="orca-chip orca-chip--blocked">Blocked</span><span class="orca-chip orca-chip--overdue">Overdue</span></div>""")],
     guide=["Status chip (planned, in progress, done, overdue)"],
 ))
@@ -134,7 +135,7 @@ add(Component(
     how=["`<span class=\"orca-chip\"><span class=\"orca-priority orca-priority--medium\">…bars…Medium</span></span>`. Omit it for 'normal' priority to cut noise."],
     classes=[".orca-chip"],
     laws=["C03", "F09", "restorff"],
-    uses=["priority-marker"],
+    uses=["chip", "priority-marker"],
     examples=[("Priorities", """<div class="orca-row"><span class="orca-chip"><span class="orca-priority orca-priority--medium"><span class="orca-priority__bars" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></span><span class="orca-chip"><span class="orca-priority orca-priority--urgent"><span class="orca-priority__bars" aria-hidden="true"><i></i><i></i><i></i></span>Urgent</span></span></div>""")],
     guide=["Priority chip"],
 ))
@@ -147,7 +148,7 @@ add(Component(
     how=["`<span class=\"orca-chip\"><span class=\"orca-chip__bar\" style=\"--orca-value: 60%\"><span></span></span>3/5</span>` with an `aria-label` '3 of 5 steps done'."],
     classes=[".orca-chip", ".orca-chip__bar"],
     laws=["doherty", "W11"],
-    uses=["progress-bar"],
+    uses=["chip"],
     examples=[("Progress", """<span class="orca-chip" aria-label="3 of 5 steps done"><span class="orca-chip__bar" style="--orca-value: 60%"><span></span></span>3/5</span>""")],
     guide=["Progress chip"],
 ))
@@ -161,7 +162,7 @@ add(Component(
          "Variants `--done`, `--late`; milestones are milestone markers with `--orca-start`. Wrap in `.orca-table-wrap` to scroll sideways, and offer a list view for screen readers."],
     classes=[".orca-gantt", ".orca-gantt-row", ".orca-gantt-row__label", ".orca-gantt-row__lane", ".orca-gantt-bar", ".orca-gantt-bar--done", ".orca-gantt-bar--late"],
     laws=["L03", "C03"],
-    uses=["milestone-marker", "progress-bar"],
+    uses=["milestone-marker"],
     examples=[("Timeline", """<div class="orca-table-wrap"><div class="orca-gantt" style="--orca-cols: 7" role="list" aria-label="Installation plan, week 45">
   <div class="orca-gantt-row" role="listitem"><span class="orca-gantt-row__label">Upload videos</span><span class="orca-gantt-row__lane"><a class="orca-gantt-bar orca-gantt-bar--done" href="#" style="--orca-start: 0%; --orca-span: 28%; --orca-progress: 100%">Done</a></span></div>
   <div class="orca-gantt-row" role="listitem"><span class="orca-gantt-row__label">Connect media servers</span><span class="orca-gantt-row__lane"><a class="orca-gantt-bar" href="#" style="--orca-start: 28%; --orca-span: 43%; --orca-progress: 60%">60%</a></span></div>
@@ -178,7 +179,7 @@ add(Component(
     how=["A linked card with the name, the period (as date labels), progress with counts, and a footer of status chips with counts."],
     classes=[".orca-card", ".orca-card--link"],
     laws=["miller", "peak-end"],
-    uses=["linked-card", "progress-with-counts", "status-chip"],
+    uses=["linked-card", "progress-bar", "status-chip"],
     examples=[("Plan", """<article class="orca-card orca-card--link" style="max-width: 22rem"><div class="orca-card__body"><p class="orca-card-kicker">Rollout</p><h3 class="orca-card-title"><a class="orca-card__link" href="#">North building go-live</a></h3><p class="orca-card-meta"><time datetime="2026-11-02">2 Nov</time>–<time datetime="2026-12-01">1 Dec 2026</time></p>
   <progress class="orca-progress" value="12" max="20" aria-label="12 of 20 tasks done" style="margin-top: var(--orca-space-8)"></progress></div>
   <div class="orca-card__footer"><span class="orca-chip orca-chip--done">12 done</span><span class="orca-chip orca-chip--progress">6 open</span><span class="orca-chip orca-chip--overdue">2 late</span></div></article>""")],
@@ -197,7 +198,7 @@ add(Component(
     uses=["drag-handle", "tag", "due-date-chip", "avatar"],
     examples=[("Card", """<article class="orca-board-card" style="max-width: 18rem"><div class="orca-board-card__head"><button class="orca-drag-handle" type="button" aria-label="Move Trim Entrance A video">{% icon "drag" %}</button><h3 class="orca-board-card__title"><a href="#">Trim Entrance A video</a></h3></div>
   <div class="orca-row"><span class="orca-tag">Video</span><span class="orca-tag">North building</span></div>
-  <div class="orca-board-card__foot"><span class="orca-chip orca-chip--soon">{% icon "calendar" %}Tomorrow</span><span class="orca-avatar orca-avatar--xs" title="Ada Lovelace">AL</span></div></article>""")],
+  <div class="orca-board-card__foot"><span class="orca-chip orca-chip--soon">{% icon "calendar" %}<time class="orca-date" datetime="2026-11-07">Tomorrow</time></span><span class="orca-avatar orca-avatar--xs" title="Ada Lovelace">AL</span></div></article>""")],
     guide=["Board card"],
 ))
 
@@ -210,7 +211,7 @@ add(Component(
          "Give each slot an accessible label ('Monday, 8 h, busy')."],
     classes=[".orca-resource-row", ".orca-resource-row__who", ".orca-resource-row__load", ".orca-resource-row__slots"],
     laws=["miller", "C03"],
-    uses=["avatar", "availability-color"],
+    uses=["avatar", "availability-color", "small-text"],
     examples=[("Two people", """<div style="max-width: 40rem">
   <div class="orca-resource-row" style="--orca-cols: 5"><div class="orca-resource-row__who"><span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span><span><span>Ada Lovelace</span><br><span class="orca-resource-row__load">32 of 40 h</span></span></div>
     <div class="orca-resource-row__slots"><span class="orca-avail-fill--busy" aria-label="Monday, 8 h, busy">8</span><span class="orca-avail-fill--busy" aria-label="Tuesday, 8 h, busy">8</span><span class="orca-avail-fill--free" aria-label="Wednesday, free">0</span><span class="orca-avail-fill--tentative" aria-label="Thursday, 8 h, tentative">8</span><span class="orca-avail-fill--busy" aria-label="Friday, 8 h, busy">8</span></div></div>

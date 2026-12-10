@@ -8,7 +8,45 @@ Sections of marketing and documentation pages: hero, feature grid, docs page hea
 
 A documentation sidebar: an optional filter box and an optional Collapse all button above a tree of sections and pages.
 
-Built from: `nav-tree`, `search-field`
+Built from: `nav-tree`, `search-input`, `icon-button`, `text-input`
+
+Composition: A documentation sidebar: an optional filter box and an optional Collapse all button above a tree of sections and pages. Docs navigation tree is a simple component composed of 4 parts: Nav tree, Search input, Icon button and Text input. Nav tree is itself composed of Accordion chevron, Count badge and Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Docs navigation tree"] {
+    <<simple component>>
+  }
+  class n1["Nav tree"] {
+    <<simple component>>
+  }
+  class n2["Accordion chevron"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Search input"] {
+    <<primitive>>
+  }
+  class n6["Icon button"] {
+    <<primitive>>
+  }
+  class n7["Text input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1..*" n3
+  n1 *-- "1..*" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+```
 
 ### General description
 
@@ -82,6 +120,7 @@ A side menu for documentation that groups pages into sections and often has a se
         <summary>
           {% icon "grid" %}
           Forms
+          <span class="orca-count orca-count--neutral">2</span>
           <span class="orca-chevron">
             {% icon "chevron-down" size="xs" %}
           </span>
@@ -114,7 +153,37 @@ A side menu for documentation that groups pages into sections and often has a se
 
 The full-width opening band of a landing page: headline, lead, actions, proof points and image, edged with the brand bar.
 
-Built from: `hero`
+Built from: `hero`, `icon`
+
+Composition: The full-width opening band of a landing page: headline, lead, actions, proof points and image, edged with the brand bar. Marketing hero is a simple component composed of 2 parts: Hero and Icon. Icon comes one or more times (1..*); every other part is there exactly once (1). Hero is itself composed of Button, Hero image and Card kicker. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Marketing hero"] {
+    <<simple component>>
+  }
+  class n1["Hero"] {
+    <<simple component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Hero image"] {
+    <<primitive>>
+  }
+  class n4["Card kicker"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1..*" n5
+```
 
 ### General description
 
@@ -172,7 +241,7 @@ A hero is the large opening section at the top of a landing page. It states the 
       </ul>
     </div>
     <div class="orca-hero__media">
-      <img src="{% static "orca/img/sample-street.svg" %}" alt="A shop entrance seen from above">
+      <img class="orca-hero-img" src="{% static "orca/img/sample-street.svg" %}" alt="A shop entrance seen from above">
     </div>
   </div>
 </section>
@@ -193,6 +262,24 @@ A hero is the large opening section at the top of a landing page. It states the 
 Three to six features, each an icon, a short title and one sentence.
 
 Built from: `feature-item`
+
+Composition: Three to six features, each an icon, a short title and one sentence. Feature grid is a simple component composed of 1 simple component: Feature item. Feature item comes one or more times (1..*). Feature item is itself composed of Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 1 distinct primitive.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Feature grid"] {
+    <<simple component>>
+  }
+  class n1["Feature item"] {
+    <<simple component>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+```
 
 ### General description
 
@@ -261,7 +348,37 @@ A feature grid is a set of small blocks, each with an icon, a short title and a 
 
 A documentation page's breadcrumb, title, short introduction and meta (status, source, version).
 
-Built from: `breadcrumbs`, `page-heading`
+Built from: `breadcrumbs`, `page-title`, `paragraph`, `badge`
+
+Composition: A documentation page's breadcrumb, title, short introduction and meta (status, source, version). Docs page header is a simple component composed of 4 parts: Breadcrumbs, Page title, Paragraph and Badge. Badge comes one or more times (1..*); every other part is there exactly once (1). Breadcrumbs is itself composed of Text link. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Docs page header"] {
+    <<simple component>>
+  }
+  class n1["Breadcrumbs"] {
+    <<simple component>>
+  }
+  class n2["Text link"] {
+    <<primitive>>
+  }
+  class n3["Page title"] {
+    <<primitive>>
+  }
+  class n4["Paragraph"] {
+    <<primitive>>
+  }
+  class n5["Badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1..*" n5
+```
 
 ### General description
 
@@ -300,7 +417,7 @@ A documentation page header sits at the top of a docs page. It gives the trail, 
   <nav class="orca-breadcrumbs" aria-label="Breadcrumb">
     <ol>
       <li>
-        <a href="#">Components</a>
+        <a class="orca-link" href="#">Components</a>
       </li>
       <li>
         <span aria-current="page">Forms</span>
@@ -330,7 +447,25 @@ A documentation page header sits at the top of a docs page. It gives the trail, 
 
 An "On this page" list of a long page's sections, marking the one being read.
 
-Built from: `nav-tree`
+Built from: `icon`, `chevron`
+
+Composition: An "On this page" list of a long page's sections, marking the one being read. Table of contents is a simple component composed of 2 primitives: Icon and Accordion chevron. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Table of contents"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Accordion chevron"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 

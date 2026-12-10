@@ -8,7 +8,53 @@ Controls that need orca.js: dropdown selects, comboboxes, pickers for long lists
 
 A dropdown with a filter and a checkbox list, showing the chosen values as removable tags.
 
-Built from: `checkbox`, `search-input`, `tag`
+Built from: `checkbox`, `search-input`, `tag`, `icon`, `button`, `text-input`, `button-size`, `link-action`, `popover`
+
+Composition: A dropdown with a filter and a checkbox list, showing the chosen values as removable tags. Multi-picker is a complex component composed of 9 primitives: Checkbox, Search input, Tag, Icon, Button, Text input, Button sizes, Link (tertiary action) and Popover surface. Checkbox, Tag, Icon and Button come one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-filter-list).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Multi-picker"] {
+    <<complex component>>
+  }
+  class n1["Checkbox"] {
+    <<primitive>>
+  }
+  class n2["Search input"] {
+    <<primitive>>
+  }
+  class n3["Tag"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Button sizes"] {
+    <<primitive>>
+  }
+  class n8["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n9["Popover surface"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1..*" n4
+  n0 *-- "1..*" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n0 *-- "1" n8
+  n0 *-- "1" n9
+```
 
 ### General description
 
@@ -110,7 +156,37 @@ A dropdown that lets people filter a long list and tick several items. The chose
 
 A select of languages, each named in its own language, posting to Django's set_language view.
 
-Built from: `select`, `button`
+Built from: `select`, `button`, `icon`, `label`, `sr-only`
+
+Composition: A select of languages, each named in its own language, posting to Django's set_language view. Language switcher is a complex component composed of 5 primitives: Select (native), Button, Icon, Label and Screen-reader-only text. It is complex rather than simple because it needs orca.js (data-orca-autosubmit) and server code.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Language switcher"] {
+    <<complex component>>
+  }
+  class n1["Select (native)"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+```
 
 ### General description
 
@@ -202,7 +278,33 @@ LANGUAGES = [("en", "English"), ("fr", "Français"), ("de", "Deutsch")]
 
 A button that opens the filters, showing how many are active.
 
-Built from: `button`, `count-badge`, `icon`
+Built from: `button`, `count-badge`, `icon`, `sr-only`
+
+Composition: A button that opens the filters, showing how many are active. Filter button is a complex component composed of 4 primitives: Button, Count badge, Icon and Screen-reader-only text. It is complex rather than simple because it needs orca.js (data-orca-disclose).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Filter button"] {
+    <<complex component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+```
 
 ### General description
 
@@ -267,7 +369,29 @@ A button that opens a panel of filters and shows how many are active. It keeps t
 
 A select-style button that opens a listbox whose options can have a description.
 
-Built from: `select`
+Built from: `popover`, `icon`, `label`
+
+Composition: A select-style button that opens a listbox whose options can have a description. Dropdown select (picker) is a complex component composed of 3 primitives: Popover surface, Icon and Label. It is complex rather than simple because it needs orca.js (data-orca-listbox and data-orca-listbox-wrap).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Dropdown select (picker)"] {
+    <<complex component>>
+  }
+  class n1["Popover surface"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+```
 
 ### General description
 
@@ -349,7 +473,61 @@ A button that opens a list of options, where each option can include a short des
 
 A text input that suggests matching options as people type. The value must be one of them.
 
-Built from: `text-input`
+Built from: `popover`, `sr-only`, `form-field`
+
+Composition: A text input that suggests matching options as people type. The value must be one of them. Combobox (autocomplete) is a complex component composed of 3 parts: Popover surface, Screen-reader-only text and Form field. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is complex rather than simple because it needs orca.js (data-orca-combobox and 2 more). Altogether it comes down to 10 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Combobox (autocomplete)"] {
+    <<complex component>>
+  }
+  class n1["Popover surface"] {
+    <<primitive>>
+  }
+  class n2["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n3["Form field"] {
+    <<simple component>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Required marker"] {
+    <<primitive>>
+  }
+  class n6["Help text"] {
+    <<primitive>>
+  }
+  class n7["Error text"] {
+    <<primitive>>
+  }
+  class n8["Text input"] {
+    <<primitive>>
+  }
+  class n9["Select (native)"] {
+    <<primitive>>
+  }
+  class n10["Textarea"] {
+    <<primitive>>
+  }
+  class n11["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "0..1" n5
+  n3 *-- "0..1" n6
+  n3 *-- "0..1" n7
+  n3 *-- "0..1" n8
+  n3 *-- "0..1" n9
+  n3 *-- "0..1" n10
+  n3 *-- "0..1" n11
+```
 
 ### General description
 
@@ -431,7 +609,49 @@ A text box that suggests matching options as people type. The final value must b
 
 A one-time-code field: label, digit boxes, hint, error and a resend link.
 
-Built from: `otp-digit`, `help-text`, `countdown-label`
+Built from: `otp-digit`, `help-text`, `countdown-label`, `button`, `text-input`, `label`, `link-action`, `small-text`
+
+Composition: A one-time-code field: label, digit boxes, hint, error and a resend link. OTP input is a complex component composed of 8 primitives: OTP digit box, Help text, Countdown label, Button, Text input, Label, Link (tertiary action) and Small text. OTP digit box and Text input come one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-otp).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["OTP input"] {
+    <<complex component>>
+  }
+  class n1["OTP digit box"] {
+    <<primitive>>
+  }
+  class n2["Help text"] {
+    <<primitive>>
+  }
+  class n3["Countdown label"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Text input"] {
+    <<primitive>>
+  }
+  class n6["Label"] {
+    <<primitive>>
+  }
+  class n7["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n8["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1..*" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n0 *-- "1" n8
+```
 
 ### General description
 
@@ -470,7 +690,7 @@ A set of boxes for typing a one-time code, such as a six-digit number sent by te
 ```django
 <fieldset class="orca-choice-group" aria-describedby="otp-help">
   <legend class="orca-label">Verification code</legend>
-  <p class="orca-help" id="otp-help">We sent a 6-digit code to a••••@acme.com. It expires in 10 minutes.</p>
+  <p class="orca-help" id="otp-help">We sent a 6-digit code to a••••@acme.com. It expires in <span class="orca-countdown" role="timer">9:41</span>.</p>
   <div class="orca-row" data-orca-otp>
     {% for i in "123456" %}
       <input class="orca-input orca-otp-digit" inputmode="numeric" maxlength="1" aria-label="Digit {{ i }} of 6"{% if forloop.first %} autocomplete="one-time-code"{% endif %}>
@@ -494,7 +714,33 @@ A set of boxes for typing a one-time code, such as a six-digit number sent by te
 
 An editable key and value pair with a remove button, repeated to edit free-form properties.
 
-Built from: `text-input`, `icon-button`, `label`
+Built from: `text-input`, `icon-button`, `label`, `icon`
+
+Composition: An editable key and value pair with a remove button, repeated to edit free-form properties. Property row is a complex component composed of 4 primitives: Text input, Icon button, Label and Icon. Text input and Label come one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more) and server code.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Property row"] {
+    <<complex component>>
+  }
+  class n1["Text input"] {
+    <<primitive>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1" n4
+```
 
 ### General description
 
@@ -617,7 +863,66 @@ def edit_chapters(request, pk):
 
 A weekly schedule of rows (day, start, end) with presets, add and remove, and overlap checks.
 
-Built from: `add-row-button`, `overlap-warning`, `preset-buttons`
+Built from: `add-row-button`, `preset-buttons`, `text-input`, `schedule-row`
+
+Composition: A weekly schedule of rows (day, start, end) with presets, add and remove, and overlap checks. Schedule editor is a complex component composed of 4 parts: Add-row button, Preset buttons, Text input and Schedule row. Text input comes one or more times (1..*); every other part is there exactly once (1). Add-row button is itself composed of Button and Icon. Preset buttons is itself composed of Tag. Schedule row is itself composed of Select (native), Time input, Remove-row button and Error text. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Add-row button, Schedule row and Remove-row button. Altogether it comes down to 8 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Schedule editor"] {
+    <<complex component>>
+  }
+  class n1["Add-row button"] {
+    <<complex component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Preset buttons"] {
+    <<simple component>>
+  }
+  class n5["Tag"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Schedule row"] {
+    <<complex component>>
+  }
+  class n8["Select (native)"] {
+    <<primitive>>
+  }
+  class n9["Time input"] {
+    <<primitive>>
+  }
+  class n10["Remove-row button"] {
+    <<complex component>>
+  }
+  class n11["Icon button"] {
+    <<primitive>>
+  }
+  class n12["Error text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1..*" n5
+  n0 *-- "1..*" n6
+  n0 *-- "1" n7
+  n7 *-- "0..1" n8
+  n7 *-- "1..*" n9
+  n7 *-- "1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n3
+  n7 *-- "0..1" n12
+```
 
 ### General description
 
@@ -760,7 +1065,57 @@ def edit_hourss(request, pk):
 
 Draw a counting zone by clicking its corners on the video image, with the zone list beside it.
 
-Built from: `zone-row`, `captioned-media`
+Built from: `zone-row`, `panel-title`, `button`, `button-size`
+
+Composition: Draw a counting zone by clicking its corners on the video image, with the zone list beside it. Zone/line editor is a complex component composed of 4 parts: Zone row, Panel title, Button and Button sizes. Button and Button sizes come one or more times (1..*); every other part is there exactly once (1). Zone row is itself composed of Zone swatch, Badge, Muted text, Tabular number, Icon and Icon button. It is complex rather than simple because it needs orca.js (data-orca-zone-action and 2 more) and server code. Altogether it comes down to 9 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Zone/line editor"] {
+    <<complex component>>
+  }
+  class n1["Zone row"] {
+    <<simple component>>
+  }
+  class n2["Zone swatch"] {
+    <<primitive>>
+  }
+  class n3["Badge"] {
+    <<primitive>>
+  }
+  class n4["Muted text"] {
+    <<primitive>>
+  }
+  class n5["Tabular number"] {
+    <<primitive>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Icon button"] {
+    <<primitive>>
+  }
+  class n8["Panel title"] {
+    <<primitive>>
+  }
+  class n9["Button"] {
+    <<primitive>>
+  }
+  class n10["Button sizes"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..1" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n0 *-- "1" n8
+  n0 *-- "1..*" n9
+  n0 *-- "1..*" n10
+```
 
 ### General description
 
@@ -824,7 +1179,9 @@ A tool for drawing shapes or lines over an image or map by clicking points, next
       <span class="orca-zone-swatch" style="--orca-zone: var(--orca-teal-400)"></span>
       <span class="orca-zone-row__name">Door line</span>
       <span class="orca-zone-row__count orca-num">4 points</span>
-      <span></span>
+      <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Door line">
+        {% icon "edit" %}
+      </button>
     </div>
   </div>
 </div>
@@ -872,6 +1229,45 @@ class RegionForm(forms.Form):
 A list of key and value rows with add and remove, for free-form metadata.
 
 Built from: `property-row`, `add-row-button`
+
+Composition: A list of key and value rows with add and remove, for free-form metadata. Properties editor is a complex component composed of 2 complex components: Property row and Add-row button. Property row is itself composed of Text input, Icon button, Label and Icon. Add-row button is itself composed of Button and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Property row and Add-row button. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Properties editor"] {
+    <<complex component>>
+  }
+  class n1["Property row"] {
+    <<complex component>>
+  }
+  class n2["Text input"] {
+    <<primitive>>
+  }
+  class n3["Icon button"] {
+    <<primitive>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Add-row button"] {
+    <<complex component>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1" n3
+  n1 *-- "1..*" n4
+  n1 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n5
+```
 
 ### General description
 
@@ -1001,6 +1397,65 @@ def edit_propertys(request, pk):
 A text area with a small formatting toolbar (bold, italic, lists, link) that saves HTML to a field.
 
 Built from: `form-field`, `formatting-toolbar`
+
+Composition: A text area with a small formatting toolbar (bold, italic, lists, link) that saves HTML to a field. Rich text editor is a complex component composed of 2 simple components: Form field and Formatting toolbar. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. Formatting toolbar is itself composed of Icon button, Divider and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-richtext and data-orca-rt) and server code. Altogether it comes down to 10 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Rich text editor"] {
+    <<complex component>>
+  }
+  class n1["Form field"] {
+    <<simple component>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  class n3["Required marker"] {
+    <<primitive>>
+  }
+  class n4["Help text"] {
+    <<primitive>>
+  }
+  class n5["Error text"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Select (native)"] {
+    <<primitive>>
+  }
+  class n8["Textarea"] {
+    <<primitive>>
+  }
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  class n10["Formatting toolbar"] {
+    <<simple component>>
+  }
+  class n11["Icon button"] {
+    <<primitive>>
+  }
+  class n12["Divider"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..1" n5
+  n1 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n1 *-- "0..1" n8
+  n1 *-- "0..1" n9
+  n0 *-- "1" n10
+  n10 *-- "1..*" n11
+  n10 *-- "1" n12
+  n10 *-- "1" n9
+```
 
 ### General description
 

@@ -8,7 +8,33 @@ The fixed parts of a page: site header, top bar, page head with its actions, foo
 
 Header of public pages: logo, a few section links and one or two actions, sticky at the top.
 
-Built from: `logo-link`, `primary-navigation`, `call-to-action`
+Built from: `logo-link`, `call-to-action`
+
+Composition: Header of public pages: logo, a few section links and one or two actions, sticky at the top. Header is a simple component composed of 2 simple components: Logo link and Call to action. Logo link is itself composed of Logo. Call to action is itself composed of Button. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Header"] {
+    <<simple component>>
+  }
+  class n1["Logo link"] {
+    <<simple component>>
+  }
+  class n2["Logo"] {
+    <<primitive>>
+  }
+  class n3["Call to action"] {
+    <<simple component>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1..*" n4
+```
 
 ### General description
 
@@ -79,101 +105,6 @@ The bar at the top of a website with the logo, a few main links and one or two a
 
 ---
 
-## Top bar
-
-`id: top-bar` · level: simple components · source: Tangerine
-
-The application's top bar: menu button, logo, main sections, search and user tools.
-
-Built from: `logo-link`, `primary-navigation`, `utility-navigation`, `search-field`
-
-### General description
-
-The bar across the top of a web application. It usually holds the menu, the logo, main sections, search and tools for the signed-in person.
-
-#### Use cases
-
-- Every signed-in page of an application.
-- Giving quick access to search and notifications.
-- Showing the signed-in person and their menu.
-
-#### When not to use it
-
-- Public marketing pages suit a simple site header.
-- Long lists of sections fit better in a sidebar.
-
-#### Best practices
-
-- Keep it the same on every page.
-- Keep it low in height so content stays in view.
-- Move links into a menu on small screens.
-- Label icon-only buttons for screen readers.
-- Make sure text stays readable against the bar colour.
-
-### When to use
-
-- Every authenticated page of an application.
-
-### How to use
-
-- `<header class="orca-topbar">` with `.orca-topbar__start` (menu or sidebar toggle, logo, primary navigation) and `.orca-topbar__end` (search, utility navigation).
-- It is the wise_people_analyzer bar: `--orca-brand-bar` (the brand colour mixed with 30% black, darkened further if white text would fall below 4.5:1) with `--orca-brand-bar-on` text.
-- Below 1036px, navigation and search move into the drawer, opened by the menu button.
-
-#### Example: Top bar
-
-```django
-<div class="orca-stack" style="gap: var(--orca-space-16)">
-  <header class="orca-topbar" style="position: static">
-    <div class="orca-topbar__start">
-      <button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Open menu">
-        {% icon "menu" %}
-      </button>
-      {% orca_logo href="#" %}
-      <nav aria-label="Main">
-        <ul class="orca-topnav">
-          <li>
-            <a href="#" aria-current="page">Dashboard</a>
-          </li>
-          <li>
-            <a href="#">Videos</a>
-          </li>
-          <li>
-            <a href="#">Reports</a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-    <div class="orca-topbar__end">
-      <div class="orca-search">
-        {% icon "search" %}
-        <input class="orca-input orca-input--dense" type="search" placeholder="Search" aria-label="Search">
-      </div>
-      <a class="orca-icon-button orca-has-count" href="#" aria-label="Notifications, 3 unread">
-        {% icon "notifications" %}
-        <span class="orca-count" aria-hidden="true">3</span>
-      </a>
-      <button class="orca-user-chip" type="button">
-        <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
-        <span class="orca-user-chip__text">
-          <span class="orca-user-chip__name">Ada Lovelace</span>
-        </span>
-      </button>
-    </div>
-  </header>
-</div>
-```
-
-**Classes:** `.orca-topbar`, `.orca-topbar__start`, `.orca-topbar__end`
-
-**Tokens:** `--orca-brand-bar`, `--orca-brand-bar-on`, `--orca-brand-bar-hover`
-
-**Principles applied:** Jakob's law: work the way products people already know work; Practical UI F03: Reduce the total effort of a task; Fitts's law: big, close, well-spaced targets are faster and safer
-
-**ORCA guide items covered:** Top bar
-
----
-
 ## Footer
 
 `id: footer` · level: simple components · source: ORCA
@@ -181,6 +112,37 @@ The bar across the top of a web application. It usually holds the menu, the logo
 The bottom of public pages: link columns, legal text and version.
 
 Built from: `logo-link`, `link-column`, `fine-print`
+
+Composition: The bottom of public pages: link columns, legal text and version. Footer is a simple component composed of 3 simple components: Logo link, Link column and Fine print. Link column comes one or more times (1..*); every other part is there exactly once (1). Logo link is itself composed of Logo. Link column is itself composed of Text link. Fine print is itself composed of Text link. Text link is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Footer"] {
+    <<simple component>>
+  }
+  class n1["Logo link"] {
+    <<simple component>>
+  }
+  class n2["Logo"] {
+    <<primitive>>
+  }
+  class n3["Link column"] {
+    <<simple component>>
+  }
+  class n4["Text link"] {
+    <<primitive>>
+  }
+  class n5["Fine print"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1..*" n3
+  n3 *-- "1..*" n4
+  n0 *-- "1" n5
+  n5 *-- "1..*" n4
+```
 
 ### General description
 
@@ -221,23 +183,23 @@ The area at the bottom of a page with links, legal text and company details. Peo
     <ul class="orca-footer__col">
       <li class="orca-footer__col-title">Product</li>
       <li>
-        <a href="#">Features</a>
+        <a class="orca-link" href="#">Features</a>
       </li>
       <li>
-        <a href="#">Pricing</a>
+        <a class="orca-link" href="#">Pricing</a>
       </li>
     </ul>
     <ul class="orca-footer__col">
       <li class="orca-footer__col-title">Help</li>
       <li>
-        <a href="#">Documentation</a>
+        <a class="orca-link" href="#">Documentation</a>
       </li>
       <li>
-        <a href="#">Contact support</a>
+        <a class="orca-link" href="#">Contact support</a>
       </li>
     </ul>
   </div>
-  <p class="orca-footer__legal">© 2026 Acme · <a href="#">Privacy</a> · <a href="#">Terms</a> · Version 0.3.0</p>
+  <p class="orca-footer__legal">© 2026 Acme · <a class="orca-link" href="#">Privacy</a> · <a class="orca-link" href="#">Terms</a> · Version 0.3.0</p>
 </footer>
 ```
 
@@ -255,7 +217,62 @@ The area at the bottom of a page with links, legal text and company details. Peo
 
 The top of a page's content: breadcrumbs or back link, title, subtitle, meta info and page actions.
 
-Built from: `page-heading`, `breadcrumbs`, `create-button`
+Built from: `page-heading`, `breadcrumbs`, `create-button`, `status-dot`
+
+Composition: The top of a page's content: breadcrumbs or back link, title, subtitle, meta info and page actions. Page head is a simple component composed of 4 parts: Page heading, Breadcrumbs, Create button (floating on phones) and Status dot. Breadcrumbs and Create button (floating on phones) are optional (0..1); Status dot can appear any number of times, or not at all (0..*); every other part is there exactly once (1). Page heading is itself composed of Page title, Page subtitle, Small text, Badge and Icon. Breadcrumbs is itself composed of Text link. Create button (floating on phones) is itself composed of Button and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 8 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Page head"] {
+    <<simple component>>
+  }
+  class n1["Page heading"] {
+    <<simple component>>
+  }
+  class n2["Page title"] {
+    <<primitive>>
+  }
+  class n3["Page subtitle"] {
+    <<primitive>>
+  }
+  class n4["Small text"] {
+    <<primitive>>
+  }
+  class n5["Badge"] {
+    <<primitive>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Breadcrumbs"] {
+    <<simple component>>
+  }
+  class n8["Text link"] {
+    <<primitive>>
+  }
+  class n9["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n10["Button"] {
+    <<primitive>>
+  }
+  class n11["Status dot"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..1" n5
+  n1 *-- "0..1" n6
+  n0 *-- "0..1" n7
+  n7 *-- "1..*" n8
+  n0 *-- "0..1" n9
+  n9 *-- "1" n10
+  n9 *-- "1" n6
+  n0 *-- "0..*" n11
+```
 
 ### General description
 
@@ -296,7 +313,7 @@ The top part of a page's content. It tells people where they are with a title an
     <nav class="orca-breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li>
-          <a href="#">Sites</a>
+          <a class="orca-link" href="#">Sites</a>
         </li>
         <li>
           <span aria-current="page">North building</span>
@@ -323,6 +340,23 @@ The top part of a page's content. It tells people where they are with a title an
 </div>
 ```
 
+#### Example: Title and one action
+
+```django
+<div class="orca-page-head">
+  <div class="orca-page-head__text">
+    <h1 class="orca-page-title">North building</h1>
+    <p class="orca-page-subtitle">12 Rue de la Gare, Lille</p>
+  </div>
+  <div class="orca-page-head__actions">
+    <a class="orca-button" href="#">
+      {% icon "edit" %}
+      Edit site
+    </a>
+  </div>
+</div>
+```
+
 **Classes:** `.orca-page-head`, `.orca-page-head__text`, `.orca-page-head__meta`, `.orca-page-head__actions`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI B03: One primary action; Practical UI L03: Establish an order of importance
@@ -338,6 +372,40 @@ The top part of a page's content. It tells people where they are with a title an
 A region under the page head that shows the result of the last action, announced politely.
 
 Built from: `flash-message`
+
+Composition: A region under the page head that shows the result of the last action, announced politely. Messages region is a simple component composed of 1 simple component: Flash message. Flash message is itself composed of Alert. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Messages region"] {
+    <<simple component>>
+  }
+  class n1["Flash message"] {
+    <<simple component>>
+  }
+  class n2["Alert"] {
+    <<simple component>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Icon button"] {
+    <<primitive>>
+  }
+  class n6["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "0..1" n3
+  n2 *-- "1..*" n4
+  n2 *-- "0..1" n5
+  n2 *-- "1" n6
+```
 
 ### General description
 
@@ -416,7 +484,57 @@ messages.error(request, "The export failed. Try again in a few minutes.")
 
 Labelled groups of filters with a result count and Clear all: the content of the filter drawer.
 
-Built from: `choice-group`, `panel-header`, `search-field`
+Built from: `choice-group`, `muted-text`, `small-text`, `button`, `link-action`, `panel-title`
+
+Composition: Labelled groups of filters with a result count and Clear all: the content of the filter drawer. Filter panel is a simple component composed of 6 parts: Choice group, Muted text, Small text, Button, Link (tertiary action) and Panel title. Small text, Button, Link (tertiary action) and Panel title are optional (0..1); Choice group comes one or more times (1..*); Muted text can appear any number of times, or not at all (0..*). Choice group is itself composed of Radio, Checkbox, Label and Help text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 9 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Filter panel"] {
+    <<simple component>>
+  }
+  class n1["Choice group"] {
+    <<simple component>>
+  }
+  class n2["Radio"] {
+    <<primitive>>
+  }
+  class n3["Checkbox"] {
+    <<primitive>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Help text"] {
+    <<primitive>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Small text"] {
+    <<primitive>>
+  }
+  class n8["Button"] {
+    <<primitive>>
+  }
+  class n9["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n10["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "0..*" n2
+  n1 *-- "0..*" n3
+  n1 *-- "1" n4
+  n1 *-- "0..1" n5
+  n0 *-- "0..*" n6
+  n0 *-- "0..1" n7
+  n0 *-- "0..1" n8
+  n0 *-- "0..1" n9
+  n0 *-- "0..1" n10
+```
 
 ### General description
 
@@ -464,14 +582,14 @@ A set of filters in labelled groups with the number of matching results. People 
     <button class="orca-button orca-button--link" type="reset">Clear all</button>
   </div>
   <fieldset class="orca-filter-panel__group">
-    <legend>Status</legend>
+    <legend class="orca-label">Status</legend>
     <div class="orca-choice-group__items">
       <label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Online <span class="orca-muted">11</span></label>
       <label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Offline <span class="orca-muted">1</span></label>
     </div>
   </fieldset>
   <fieldset class="orca-filter-panel__group">
-    <legend>Site</legend>
+    <legend class="orca-label">Site</legend>
     <div class="orca-choice-group__items">
       <label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>North building</label>
       <label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Warehouse</label>
@@ -479,6 +597,20 @@ A set of filters in labelled groups with the number of matching results. People 
   </fieldset>
   <p class="orca-small orca-muted" role="status">11 videos match</p>
 </form>
+```
+
+#### Example: Groups only, in a drawer body
+
+```django
+<div class="orca-filter-panel" style="max-width: 15rem">
+  <fieldset class="orca-filter-panel__group">
+    <legend class="orca-label">Status</legend>
+    <div class="orca-choice-group__items">
+      <label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Published</label>
+      <label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Draft</label>
+    </div>
+  </fieldset>
+</div>
 ```
 
 ### Server code
@@ -547,13 +679,134 @@ class VideoList(OrcaPageMixin, ListView):
 
 ---
 
+## Page landmarks
+
+`id: page-landmarks` · level: simple components · source: ORCA
+
+The regions every page has: skip navigation, the main landmark and a place for dialogs.
+
+Built from: `skip-navigation`
+
+Composition: The regions every page has: skip navigation, the main landmark and a place for dialogs. Page landmarks is a simple component composed of 1 simple component: Skip navigation. Skip navigation is itself composed of Skip link. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 1 distinct primitive.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Page landmarks"] {
+    <<simple component>>
+  }
+  class n1["Skip navigation"] {
+    <<simple component>>
+  }
+  class n2["Skip link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+```
+
+### General description
+
+Page landmarks are the main regions every page has, such as a skip link, the main content and navigation. They let assistive technology jump straight to the content.
+
+#### Use cases
+
+- Letting keyboard users skip repeated navigation.
+- Helping screen-reader users move between regions.
+- Giving dialogs one place to open.
+
+#### When not to use it
+
+- Dividing content for looks only: use plain containers.
+- Multiple main areas: use only one per page.
+
+#### Best practices
+
+- Use one main region per page.
+- Make the skip link the first thing to tab to.
+- Label regions that appear more than once.
+- Use real landmark elements.
+
+### When to use
+
+- Every page: the base layout writes them, so pages never do.
+
+### How to use
+
+- `<body>` starts with the skip navigation; `<main id="main" tabindex="-1">` holds the content; dialogs and drawers go in `{% block modal %}` after `</main>`.
+
+### Accessibility
+
+- One `<main>` per page; dialogs outside it are opened with `showModal()` so the page behind is inert.
+
+#### Example: Landmarks (press Tab inside this example)
+
+```django
+<div style="position: relative; overflow: hidden; border: var(--orca-border-width) solid var(--orca-border)">
+  <a class="orca-skip-link" href="#pl-main">Skip to main content</a>
+  <div id="pl-main" tabindex="-1" style="padding: var(--orca-space-16)">
+    <p class="orca-p">Main content.</p>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-skip-link`
+
+**Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system; Practical UI F01: Design for a diverse audience
+
+**Related:** `base-layout`
+
+---
+
 ## Error message
 
 `id: error-message` · level: simple components · source: ORCA
 
 What an error page says: the code, what happened in plain words, what to do, and a way back.
 
-Built from: `empty-state`, `logo-link`, `back-link`
+Built from: `logo-link`, `back-link`, `illustration`, `empty-title`, `empty-text`, `button`
+
+Composition: What an error page says: the code, what happened in plain words, what to do, and a way back. Error message is a simple component composed of 6 parts: Logo link, Back link, Illustration (empty, search, error), Empty-state title, Empty-state text and Button. Logo link is itself composed of Logo. Back link is itself composed of Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Error message"] {
+    <<simple component>>
+  }
+  class n1["Logo link"] {
+    <<simple component>>
+  }
+  class n2["Logo"] {
+    <<primitive>>
+  }
+  class n3["Back link"] {
+    <<simple component>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Illustration (empty, search, error)"] {
+    <<primitive>>
+  }
+  class n6["Empty-state title"] {
+    <<primitive>>
+  }
+  class n7["Empty-state text"] {
+    <<primitive>>
+  }
+  class n8["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n0 *-- "1" n8
+```
 
 ### General description
 
@@ -597,6 +850,10 @@ An error page tells people that something went wrong, such as a missing page or 
     <h1 class="orca-empty-title">This page does not exist</h1>
     <p class="orca-empty-text">The link may be old, or the page was moved.</p>
     <a class="orca-button orca-button--primary" href="#">Go to the dashboard</a>
+    <a class="orca-back-link" href="#">
+      {% icon "chevron-left" size="xs" %}
+      Back to the previous page
+    </a>
   </div>
 </div>
 ```

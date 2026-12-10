@@ -8,7 +8,45 @@ Pages built around one complex component: dashboard, calendar, scheduler, planni
 
 An overview page: period switch, stat grid, two columns of charts and room for lists below.
 
-Built from: `app-shell`, `kpi-grid`, `bar-chart`, `line-chart`, `two-column-grid`
+Built from: `app-shell`, `bar-chart`, `line-chart`, `two-column-grid`, `segmented-control`, `stat-grid`, `vertical-stack`
+
+Composition: An overview page: period switch, stat grid, two columns of charts and room for lists below. Dashboard is a page template composed of 7 components: App shell, Bar chart, Line chart, Two-column grid, Segmented control, Stat grid and Vertical stack. Select a component to open its own composition.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Dashboard"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Bar chart"] {
+    <<complex component>>
+  }
+  class n3["Line chart"] {
+    <<complex component>>
+  }
+  class n4["Two-column grid"] {
+    <<simple component>>
+  }
+  class n5["Segmented control"] {
+    <<primitive>>
+  }
+  class n6["Stat grid"] {
+    <<simple component>>
+  }
+  class n7["Vertical stack"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+```
 
 ### General description
 
@@ -104,7 +142,49 @@ class Dashboard(TemplateView):
 
 A full calendar: toolbar (previous, Today, next, period, view switch), a side panel with a mini calendar and legend, and a month, week, day or agenda view.
 
-Built from: `calendar-toolbar`, `mini-calendar-sidebar`, `calendar-legend`, `month-calendar`, `week-view`, `agenda-view`
+Built from: `app-shell`, `calendar-header`, `mini-calendar-sidebar`, `month-calendar`, `week-view`, `table`, `vertical-stack`, `now-indicator`
+
+Composition: A full calendar: toolbar (previous, Today, next, period, view switch), a side panel with a mini calendar and legend, and a month, week, day or agenda view. Calendar page is a page template composed of 8 components: App shell, Calendar header, Mini-calendar sidebar, Month calendar, Week view, Table, Vertical stack and Now indicator. Month calendar, Week view and Now indicator are optional (0..1); every other part is there exactly once (1). Select a component to open its own composition.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Calendar page"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Calendar header"] {
+    <<simple component>>
+  }
+  class n3["Mini-calendar sidebar"] {
+    <<complex component>>
+  }
+  class n4["Month calendar"] {
+    <<complex component>>
+  }
+  class n5["Week view"] {
+    <<complex component>>
+  }
+  class n6["Table"] {
+    <<primitive>>
+  }
+  class n7["Vertical stack"] {
+    <<simple component>>
+  }
+  class n8["Now indicator"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "0..1" n4
+  n0 *-- "0..1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n0 *-- "0..1" n8
+```
 
 ### General description
 
@@ -219,7 +299,45 @@ class CalendarPage(TemplateView):
 
 One day by resource: a date toolbar, a row per person, room or vehicle with bookings placed by time, and a legend.
 
-Built from: `resource-scheduler`, `calendar-toolbar`
+Built from: `app-shell`, `resource-scheduler`, `calendar-header`, `sr-only`, `table`, `vertical-stack`, `availability-legend`
+
+Composition: One day by resource: a date toolbar, a row per person, room or vehicle with bookings placed by time, and a legend. Scheduler page is a page template composed of 7 components: App shell, Resource scheduler, Calendar header, Screen-reader-only text, Table, Vertical stack and Availability legend. Select a component to open its own composition.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Scheduler page"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Resource scheduler"] {
+    <<complex component>>
+  }
+  class n3["Calendar header"] {
+    <<simple component>>
+  }
+  class n4["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n5["Table"] {
+    <<primitive>>
+  }
+  class n6["Vertical stack"] {
+    <<simple component>>
+  }
+  class n7["Availability legend"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+```
 
 ### General description
 
@@ -319,7 +437,41 @@ class Scheduler(TemplateView):
 
 A kanban board: filters on top and columns of cards you drag between stages.
 
-Built from: `kanban-board`, `plan-filter-bar`
+Built from: `app-shell`, `kanban-board`, `drawer`, `filter-panel`, `vertical-stack`, `form-field`
+
+Composition: A kanban board: filters on top and columns of cards you drag between stages. Planning board page is a page template composed of 6 components: App shell, Kanban board, Drawer, Filter panel, Vertical stack and Form field. Select a component to open its own composition.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Planning board page"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Kanban board"] {
+    <<complex component>>
+  }
+  class n3["Drawer"] {
+    <<complex component>>
+  }
+  class n4["Filter panel"] {
+    <<simple component>>
+  }
+  class n5["Vertical stack"] {
+    <<simple component>>
+  }
+  class n6["Form field"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+```
 
 ### General description
 
@@ -440,7 +592,37 @@ def move_task(request):
 
 A Gantt timeline: period toolbar, task bars on a day scale with progress, milestones and a today line.
 
-Built from: `gantt-chart`, `milestone-timeline`
+Built from: `app-shell`, `gantt-chart`, `table`, `calendar-header`, `vertical-stack`
+
+Composition: A Gantt timeline: period toolbar, task bars on a day scale with progress, milestones and a today line. Timeline page is a page template composed of 5 components: App shell, Gantt chart, Table, Calendar header and Vertical stack. Select a component to open its own composition.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Timeline page"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Gantt chart"] {
+    <<complex component>>
+  }
+  class n3["Table"] {
+    <<primitive>>
+  }
+  class n4["Calendar header"] {
+    <<simple component>>
+  }
+  class n5["Vertical stack"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+```
 
 ### General description
 
@@ -539,7 +721,41 @@ class Timeline(TemplateView):
 
 A step-by-step booking page: steps on top, the current step's choices, and a booking summary beside them.
 
-Built from: `booking-slot-picker`, `appointment-picker`, `split-layout`
+Built from: `app-shell`, `steps`, `booking-slot-picker`, `split-layout`, `vertical-stack`, `key-value-list`
+
+Composition: A step-by-step booking page: steps on top, the current step's choices, and a booking summary beside them. Booking flow is a page template composed of 6 components: App shell, Steps, Booking slot picker, Split (main + aside), Vertical stack and Key/value list. Select a component to open its own composition.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Booking flow"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Steps"] {
+    <<simple component>>
+  }
+  class n3["Booking slot picker"] {
+    <<simple component>>
+  }
+  class n4["Split (main + aside)"] {
+    <<simple component>>
+  }
+  class n5["Vertical stack"] {
+    <<simple component>>
+  }
+  class n6["Key/value list"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+```
 
 ### General description
 
@@ -666,7 +882,41 @@ def book_time(request):
 
 A full page to create or edit an event: form on the left, conflicts and attendees on the right, Delete apart from Save.
 
-Built from: `event-editor`, `attendee-list`, `split-layout`
+Built from: `app-shell`, `split-layout`, `form-stack`, `form-actions`, `conflict-warning`, `vertical-stack`
+
+Composition: A full page to create or edit an event: form on the left, conflicts and attendees on the right, Delete apart from Save. Event editor page is a page template composed of 6 components: App shell, Split (main + aside), Form stack, Form actions, Conflict warning and Vertical stack. Select a component to open its own composition.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Event editor page"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Split (main + aside)"] {
+    <<simple component>>
+  }
+  class n3["Form stack"] {
+    <<simple component>>
+  }
+  class n4["Form actions"] {
+    <<simple component>>
+  }
+  class n5["Conflict warning"] {
+    <<simple component>>
+  }
+  class n6["Vertical stack"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+```
 
 ### General description
 
@@ -765,7 +1015,53 @@ class EventEdit(OrcaPageMixin, UpdateView):
 
 A data page with title bar, summary tiles that filter, search, a filter drawer and the table.
 
-Built from: `summary-tiles`, `list-header`, `filter-drawer`, `data-table`, `no-results`
+Built from: `app-shell`, `summary-tiles`, `list-header`, `filter-drawer`, `data-table`, `no-results`, `form-field`, `pagination`, `vertical-stack`
+
+Composition: A data page with title bar, summary tiles that filter, search, a filter drawer and the table. Simple data page is a page template composed of 9 components: App shell, Summary tiles, List header, Filter drawer, Data table, No results, Form field, Pagination and Vertical stack. Select a component to open its own composition.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Simple data page"] {
+    <<page template>>
+  }
+  class n1["App shell"] {
+    <<page template>>
+  }
+  class n2["Summary tiles"] {
+    <<simple component>>
+  }
+  class n3["List header"] {
+    <<simple component>>
+  }
+  class n4["Filter drawer"] {
+    <<complex component>>
+  }
+  class n5["Data table"] {
+    <<complex component>>
+  }
+  class n6["No results"] {
+    <<simple component>>
+  }
+  class n7["Form field"] {
+    <<simple component>>
+  }
+  class n8["Pagination"] {
+    <<simple component>>
+  }
+  class n9["Vertical stack"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n0 *-- "1" n8
+  n0 *-- "1" n9
+```
 
 ### General description
 

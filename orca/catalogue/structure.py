@@ -30,6 +30,30 @@ add(Element(
 ))
 
 add(Element(
+    "table", "Table", C,
+    "Rows and columns of records: a header row of labels, hairline row separators and right-aligned numbers.",
+    why="A table lets people compare records along one column and read one record along its row (Miller's law: one comparison at a time); "
+        "aligned numbers are compared at a glance (Practical UI L12).",
+    when=["Records people compare on several attributes: lists, schedules, data behind a chart."],
+    avoid=["One or two attributes: use a list.", "Layout: tables are for data only."],
+    how=["`<div class=\"orca-table-wrap\">` > `<table class=\"orca-table\">` with `<thead>` labels (`<th scope=\"col\">`) and `<tbody>` rows; "
+         "the wrapper scrolls sideways on narrow screens.",
+         "Right-align numbers with `.orca-num` or `.is-num` on the cell; `--compact` tightens the rows for dense data.",
+         "Give the table a caption or a heading it is labelled by."],
+    classes=[".orca-table-wrap", ".orca-table", ".orca-table--compact"],
+    tokens=["border", "border-weak", "hairline", "bg-panel", "bg-hover", "type-label"],
+    laws=["miller", "L12"],
+    examples=[("Table", """<div class="orca-table-wrap">
+  <table class="orca-table">
+    <caption class="orca-sr-only">Visitors per entrance</caption>
+    <thead><tr><th scope="col">Entrance</th><th scope="col" class="is-num">Visitors</th></tr></thead>
+    <tbody><tr><td>Entrance A</td><td class="is-num">1,204</td></tr><tr><td>Entrance B</td><td class="is-num">980</td></tr></tbody>
+  </table>
+</div>""")],
+    guide=[],
+))
+
+add(Element(
     "chevron-separator", "Chevron separator", C,
     "A small muted chevron between breadcrumb items or path segments.",
     why="The chevron reads as 'inside' by convention (Jakob's law) and is mirrored in right-to-left languages (Postel's law).",
@@ -202,4 +226,58 @@ add(Element(
   <aside class="orca-elevation-2" style="position: absolute; top: 0; bottom: 0; right: 0; width: 60%; padding: var(--orca-space-16); z-index: calc(var(--orca-layer-drawer) + 1)"><p class="orca-dialog-title">Filters</p></aside>
 </div>""")],
     guide=["Drawer backdrop"],
+))
+
+add(Element(
+    "popover", "Popover surface", C,
+    "A raised surface anchored below a control, holding a menu, options or a short form.",
+    why="A surface that opens next to its control keeps the choice where the eye already is (Fitts's law) and lifts above the page with the dropdown layer and elevation (Practical UI C12).",
+    when=["Menus, option lists and pickers that open from a button or field."],
+    avoid=["Long forms or content that needs scrolling twice: use a dialog or drawer."],
+    how=["Wrap the control and the surface in `<div class=\"orca-anchor\">`; the surface is `<div class=\"orca-popover\">` (or a `<ul>` of options), hidden with `hidden` until opened.",
+         "`--end` aligns it to the end of the control; `--up` opens it above when there is no room below."],
+    classes=[".orca-anchor", ".orca-popover", ".orca-popover--end", ".orca-popover--up"],
+    tokens=["bg-elevated", "shadow-elevated", "layer-dropdown"],
+    laws=["fitts", "C12"],
+    examples=[("Popover", """<div class="orca-anchor" style="min-height: 7rem">
+  <button class="orca-button" type="button" aria-expanded="true" aria-controls="pop-demo">Open</button>
+  <div class="orca-popover" id="pop-demo"><p class="orca-p" style="padding: var(--orca-space-8) var(--orca-space-12)">A short note or a list of options.</p></div>
+</div>""")],
+    guide=[],
+))
+
+
+add(Element(
+    "primary-navigation", "Primary navigation", C,
+    "Top-bar links to the product's main sections.",
+    why="A short, always-visible set of sections in the familiar top position lets people know where they are and where they can go (Jakob's law); the 3px bar marks the current section without colour alone (C03).",
+    when=["Products with 2 to about 6 top-level sections."],
+    avoid=["More sections: use the sidebar."],
+    how=["`<nav aria-label=\"Main\"><ul class=\"orca-topnav\">` with links; the current link gets `aria-current=\"page\"` (or `\"true\"` for a section).",
+         "Use nouns people know ('Videos', 'Reports'). Icons are optional, never alone.",
+         "Below 1036px, move the links into the sidebar drawer (pattern level)."],
+    classes=[".orca-topnav"],
+    laws=["jakob", "C03", "hick"],
+    examples=[("Top-bar links", """<nav aria-label="Main"><ul class="orca-topnav" style="min-height: var(--orca-nav-height)">
+  <li><a href="#" aria-current="page">Dashboard</a></li><li><a href="#">Videos</a></li><li><a href="#">Reports</a></li><li><a href="#">Alerts</a></li>
+</ul></nav>""")],
+    guide=["Primary navigation"],
+    source="ORCA",
+))
+
+
+add(Element(
+    "roadmap", "Roadmap", C,
+    "Lanes of themes or teams across quarters or months, with each item in its planned period.",
+    why="A roadmap communicates intent, not dates: coarse periods (Now, Next, Later or quarters) set honest expectations (Peak–end rule), and lanes group work by theme (Practical UI L01, grouping).",
+    when=["Product and rollout plans shared with stakeholders."],
+    avoid=["Day-level scheduling: use a Gantt chart."],
+    how=["`<div class=\"orca-roadmap\" style=\"--orca-cols: 4\">`: a corner then `.orca-roadmap__head` per period (current one `is-now`), then per lane `.orca-roadmap__lane` and one `.orca-roadmap__cell` per period holding `.orca-roadmap__item` links (`--orca-event` for the theme colour)."],
+    classes=[".orca-roadmap", ".orca-roadmap__head", ".orca-roadmap__lane", ".orca-roadmap__cell", ".orca-roadmap__item"],
+    laws=["L01", "peak-end"],
+    examples=[("2026–27", """<div class="orca-table-wrap"><div class="orca-roadmap" style="--orca-cols: 4"><span></span><span class="orca-roadmap__head">Q3 2026</span><span class="orca-roadmap__head is-now">Q4 2026</span><span class="orca-roadmap__head">Q1 2027</span><span class="orca-roadmap__head">Q2 2027</span>
+  <span class="orca-roadmap__lane">Counting</span><div class="orca-roadmap__cell"><a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Zone counts</a></div><div class="orca-roadmap__cell"><a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Dwell time</a></div><div class="orca-roadmap__cell"><a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Queue length</a></div><div class="orca-roadmap__cell"></div>
+  <span class="orca-roadmap__lane">Sites</span><div class="orca-roadmap__cell"></div><div class="orca-roadmap__cell"><a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-3)">Warehouse live</a><a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-3)">Car park live</a></div><div class="orca-roadmap__cell"><a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-3)">Second city</a></div><div class="orca-roadmap__cell"></div></div></div>""")],
+    guide=["Roadmap"],
+    source="ORCA",
 ))

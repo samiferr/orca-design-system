@@ -8,7 +8,57 @@ Date and time ranges that keep their order, the timezone selector, the mini cale
 
 Start and end dates with presets, always in order, and the length in days.
 
-Built from: `date-input`, `preset-buttons`
+Built from: `date-input`, `form-field`
+
+Composition: Start and end dates with presets, always in order, and the length in days. Date-range picker is a complex component composed of 2 parts: Date input and Form field. Date input and Form field come one or more times (1..*). Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is complex rather than simple because it needs orca.js (data-orca-range and data-orca-range-output). Altogether it comes down to 9 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Date-range picker"] {
+    <<complex component>>
+  }
+  class n1["Date input"] {
+    <<primitive>>
+  }
+  class n2["Form field"] {
+    <<simple component>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  class n4["Required marker"] {
+    <<primitive>>
+  }
+  class n5["Help text"] {
+    <<primitive>>
+  }
+  class n6["Error text"] {
+    <<primitive>>
+  }
+  class n7["Text input"] {
+    <<primitive>>
+  }
+  class n8["Select (native)"] {
+    <<primitive>>
+  }
+  class n9["Textarea"] {
+    <<primitive>>
+  }
+  class n10["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+  n2 *-- "1" n3
+  n2 *-- "0..1" n4
+  n2 *-- "0..1" n5
+  n2 *-- "0..1" n6
+  n2 *-- "0..1" n7
+  n2 *-- "0..1" n8
+  n2 *-- "0..1" n9
+  n2 *-- "0..1" n10
+```
 
 ### General description
 
@@ -75,7 +125,61 @@ A control to choose a start and end date. Presets like Last 7 days make common p
 
 Start and end times with the duration, noting when it ends the next day.
 
-Built from: `time-input`, `duration-label`
+Built from: `time-input`, `duration-label`, `form-field`
+
+Composition: Start and end times with the duration, noting when it ends the next day. Time-range input (start and end) is a complex component composed of 3 parts: Time input, Duration label and Form field. Time input and Form field come one or more times (1..*); every other part is there exactly once (1). Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is complex rather than simple because it needs orca.js (data-orca-range and data-orca-range-output). Altogether it comes down to 10 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Time-range input (start and end)"] {
+    <<complex component>>
+  }
+  class n1["Time input"] {
+    <<primitive>>
+  }
+  class n2["Duration label"] {
+    <<primitive>>
+  }
+  class n3["Form field"] {
+    <<simple component>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Required marker"] {
+    <<primitive>>
+  }
+  class n6["Help text"] {
+    <<primitive>>
+  }
+  class n7["Error text"] {
+    <<primitive>>
+  }
+  class n8["Text input"] {
+    <<primitive>>
+  }
+  class n9["Select (native)"] {
+    <<primitive>>
+  }
+  class n10["Textarea"] {
+    <<primitive>>
+  }
+  class n11["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
+  n0 *-- "1..*" n3
+  n3 *-- "1" n4
+  n3 *-- "0..1" n5
+  n3 *-- "0..1" n6
+  n3 *-- "0..1" n7
+  n3 *-- "0..1" n8
+  n3 *-- "0..1" n9
+  n3 *-- "0..1" n10
+  n3 *-- "0..1" n11
+```
 
 ### General description
 
@@ -123,7 +227,7 @@ Two time fields for a start and an end, usually with the resulting length. It he
     <label class="orca-label" for="trg-b">End</label>
     <input class="orca-input" type="time" id="trg-b" value="06:00" step="900">
   </div>
-  <p class="orca-inline-fields__note" data-orca-range-output aria-live="polite">8 h, ends the next day</p>
+  <p class="orca-inline-fields__note orca-duration-label" data-orca-range-output aria-live="polite">8 h, ends the next day</p>
 </fieldset>
 ```
 
@@ -141,7 +245,61 @@ Two time fields for a start and an end, usually with the resulting length. It he
 
 A timezone select with a 'Use my timezone' button and the current offset.
 
-Built from: `timezone-select`, `button`
+Built from: `form-field`, `timezone-select`, `button`
+
+Composition: A timezone select with a 'Use my timezone' button and the current offset. Timezone selector is a complex component composed of 3 parts: Form field, Timezone select and Button. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is complex rather than simple because it needs orca.js (data-orca-detect-tz), the orca_timezone_options template tag to draw it from your data and server code. Altogether it comes down to 10 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Timezone selector"] {
+    <<complex component>>
+  }
+  class n1["Form field"] {
+    <<simple component>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  class n3["Required marker"] {
+    <<primitive>>
+  }
+  class n4["Help text"] {
+    <<primitive>>
+  }
+  class n5["Error text"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Select (native)"] {
+    <<primitive>>
+  }
+  class n8["Textarea"] {
+    <<primitive>>
+  }
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  class n10["Timezone select"] {
+    <<primitive>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..1" n5
+  n1 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n1 *-- "0..1" n8
+  n1 *-- "0..1" n9
+  n0 *-- "1" n10
+  n0 *-- "1" n11
+```
 
 ### General description
 
@@ -239,7 +397,57 @@ class TimezoneMiddleware:
 
 A server-rendered month grid with today, selected, outside, weekend and holiday days.
 
-Built from: `day-number`, `weekday-name`, `today-marker`, `selected-day-marker`, `outside-day-marker`, `weekend-marker`, `holiday-marker`, `event-dot`
+Built from: `weekday-name`, `today-marker`, `selected-day-marker`, `outside-day-marker`, `weekend-marker`, `holiday-marker`, `event-dot`, `icon`, `icon-button`, `month-name`
+
+Composition: A server-rendered month grid with today, selected, outside, weekend and holiday days. Mini calendar is a complex component composed of 10 primitives: Weekday name, Today marker, Selected-day marker, Out-of-month day marker, Weekend marker, Holiday marker, Event dot, Icon, Icon button and Month name. Selected-day marker, Holiday marker and Event dot are optional (0..1); Weekday name, Today marker, Out-of-month day marker and Weekend marker come one or more times (1..*); Icon and Icon button can appear any number of times, or not at all (0..*); every other part is there exactly once (1). It is complex rather than simple because it needs the orca_mini_calendar template tag to draw it from your data and server code.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Mini calendar"] {
+    <<complex component>>
+  }
+  class n1["Weekday name"] {
+    <<primitive>>
+  }
+  class n2["Today marker"] {
+    <<primitive>>
+  }
+  class n3["Selected-day marker"] {
+    <<primitive>>
+  }
+  class n4["Out-of-month day marker"] {
+    <<primitive>>
+  }
+  class n5["Weekend marker"] {
+    <<primitive>>
+  }
+  class n6["Holiday marker"] {
+    <<primitive>>
+  }
+  class n7["Event dot"] {
+    <<primitive>>
+  }
+  class n8["Icon"] {
+    <<primitive>>
+  }
+  class n9["Icon button"] {
+    <<primitive>>
+  }
+  class n10["Month name"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+  n0 *-- "0..1" n3
+  n0 *-- "1..*" n4
+  n0 *-- "1..*" n5
+  n0 *-- "0..1" n6
+  n0 *-- "0..1" n7
+  n0 *-- "0..*" n8
+  n0 *-- "0..*" n9
+  n0 *-- "1" n10
+```
 
 ### General description
 
@@ -280,7 +488,13 @@ A small month grid that shows dates in context. Days can be marked as today, sel
 #### Example: November 2026
 
 ```django
-{% orca_mini_calendar "2026-11-01" selected="2026-11-12" today="2026-11-06" url="#{date}" nav_url="#{month}" events="2026-11-04" week_numbers=True %}
+{% orca_mini_calendar "2026-11-01" selected="2026-11-12" today="2026-11-06" url="#{date}" nav_url="#{month}" events="2026-11-04" holidays=sample.holidays week_numbers=True %}
+```
+
+#### Example: December 2026, no holidays
+
+```django
+{% orca_mini_calendar "2026-12-01" today="2026-11-06" url="#{date}" %}
 ```
 
 ### Server code
@@ -317,7 +531,87 @@ ctx.update(
 
 A repeat select with common rules and a Custom option that reveals interval, days and end.
 
-Built from: `recurrence-select`, `weekday-toggle`, `number-input`, `radio`
+Built from: `recurrence-select`, `weekday-toggle`, `choice-group`, `muted-text`, `small-text`, `sr-only`, `form-field`
+
+Composition: A repeat select with common rules and a Custom option that reveals interval, days and end. Recurrence selector is a complex component composed of 7 parts: Recurrence select, Weekday toggle, Choice group, Muted text, Small text, Screen-reader-only text and Form field. Recurrence select and Screen-reader-only text come one or more times (1..*); every other part is there exactly once (1). Choice group is itself composed of Radio, Checkbox, Label and Help text. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. Label and Help text are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs orca.js (data-orca-reveal and data-orca-reveal-value). Altogether it comes down to 15 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Recurrence selector"] {
+    <<complex component>>
+  }
+  class n1["Recurrence select"] {
+    <<primitive>>
+  }
+  class n2["Weekday toggle"] {
+    <<primitive>>
+  }
+  class n3["Choice group"] {
+    <<simple component>>
+  }
+  class n4["Radio"] {
+    <<primitive>>
+  }
+  class n5["Checkbox"] {
+    <<primitive>>
+  }
+  class n6["Label"] {
+    <<primitive>>
+  }
+  class n7["Help text"] {
+    <<primitive>>
+  }
+  class n8["Muted text"] {
+    <<primitive>>
+  }
+  class n9["Small text"] {
+    <<primitive>>
+  }
+  class n10["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n11["Form field"] {
+    <<simple component>>
+  }
+  class n12["Required marker"] {
+    <<primitive>>
+  }
+  class n13["Error text"] {
+    <<primitive>>
+  }
+  class n14["Text input"] {
+    <<primitive>>
+  }
+  class n15["Select (native)"] {
+    <<primitive>>
+  }
+  class n16["Textarea"] {
+    <<primitive>>
+  }
+  class n17["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "0..*" n4
+  n3 *-- "0..*" n5
+  n3 *-- "1" n6
+  n3 *-- "0..1" n7
+  n0 *-- "1" n8
+  n0 *-- "1" n9
+  n0 *-- "1..*" n10
+  n0 *-- "1" n11
+  n11 *-- "1" n6
+  n11 *-- "0..1" n12
+  n11 *-- "0..1" n7
+  n11 *-- "0..1" n13
+  n11 *-- "0..1" n14
+  n11 *-- "0..1" n15
+  n11 *-- "0..1" n16
+  n11 *-- "0..1" n17
+```
 
 ### General description
 
@@ -438,6 +732,41 @@ One or more reminder offsets, each removable, with an Add reminder button.
 
 Built from: `reminder-select`, `add-row-button`, `remove-row-button`
 
+Composition: One or more reminder offsets, each removable, with an Add reminder button. Reminder selector is a complex component composed of 3 parts: Reminder select, Add-row button and Remove-row button. Add-row button is itself composed of Button and Icon. Remove-row button is itself composed of Icon button and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Add-row button and Remove-row button. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Reminder selector"] {
+    <<complex component>>
+  }
+  class n1["Reminder select"] {
+    <<primitive>>
+  }
+  class n2["Add-row button"] {
+    <<complex component>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Remove-row button"] {
+    <<complex component>>
+  }
+  class n6["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n4
+```
+
 ### General description
 
 A reminder selector lets people choose how long before an event or deadline they are notified, and add several reminders.
@@ -546,66 +875,5 @@ def edit_reminders(request, pk):
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Reminder selector
-
----
-
-## Period selector
-
-`id: period-selector` · level: complex components · source: ORCA
-
-A segmented choice of Today, This week, This month and Custom, revealing a date range for Custom.
-
-Built from: `date-range-picker`, `date-label`
-
-### General description
-
-A period selector lets people choose a time range for data, such as today, this week or a custom range.
-
-#### Use cases
-
-- Filtering reports and dashboards by time.
-- Switching between common time windows.
-- Choosing a custom date range.
-
-#### When not to use it
-
-- Picking one exact date; use a date picker.
-- Long lists of periods; use a select.
-
-#### Best practices
-
-- Show the common periods as one visible set.
-- Print the actual dates that result.
-- Make the selected period obvious.
-- Keep the custom option for exceptions.
-
-### When to use
-
-- Report and dashboard period filters.
-
-### How to use
-
-- Server-rendered links `<nav class="orca-segmented" aria-label="Period">` with `aria-current="page"`, or a radio fieldset.
-- Custom shows a date-range picker; always print the resolved dates below ('2–8 November 2026').
-
-#### Example: Period
-
-```django
-<div class="orca-stack" style="align-items: flex-start">
-  <nav class="orca-segmented" aria-label="Period">
-    <a class="orca-segmented__item" href="#">Today</a>
-    <a class="orca-segmented__item" href="#" aria-current="page">This week</a>
-    <a class="orca-segmented__item" href="#">This month</a>
-    <a class="orca-segmented__item" href="#">Custom</a>
-  </nav>
-  <p class="orca-small orca-muted"><time datetime="2026-11-02">2</time>–<time datetime="2026-11-08">8 November 2026</time></p>
-</div>
-```
-
-**Classes:** `.orca-segmented`, `.orca-segmented__item`
-
-**Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI R11: Visible choices for small sets; Practical UI S04: Reveal secondary information when needed
-
-**ORCA guide items covered:** Period selector
 
 ---

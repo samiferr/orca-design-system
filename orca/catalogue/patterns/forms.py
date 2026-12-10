@@ -16,9 +16,9 @@ add(Pattern(
          "The intro sits beside the fields from 1036px and above them below."],
     classes=[".orca-form-section", ".orca-form-section__intro", ".orca-form-section__fields"],
     laws=["R17", "miller", "tesler"],
-    uses=["form-field", "section-heading"],
+    uses=["form-field", "section-title", "input-addon", "paragraph"],
     examples=[("Section", """<section class="orca-form-section" aria-labelledby="fs-t">
-  <div class="orca-form-section__intro"><h2 class="orca-section-title" id="fs-t">Counting</h2><p>How often thumbnails are taken and how long videos are kept.</p></div>
+  <div class="orca-form-section__intro"><h2 class="orca-section-title" id="fs-t">Counting</h2><p class="orca-p">How often thumbnails are taken and how long videos are kept.</p></div>
   <div class="orca-form-section__fields">
     <div class="orca-field"><label class="orca-label" for="fs-int">Snapshot interval</label><div class="orca-input-group" style="max-width: 12rem"><input class="orca-input" id="fs-int" type="number" value="5" aria-describedby="fs-int-u"><span class="orca-addon" id="fs-int-u">minutes</span></div></div>
     <div class="orca-field"><label class="orca-label" for="fs-ret">Keep counts for</label><select class="orca-select" id="fs-ret" style="max-width: 16rem"><option>1 year</option><option selected>2 years</option></select></div>
@@ -36,7 +36,7 @@ add(Pattern(
          "Compact: `orca-form-stack--two`; a field that needs the full width gets `.orca-span-2`. On phones it falls back to one column."],
     classes=[".orca-form-stack", ".orca-form-stack--two", ".orca-span-2"],
     laws=["R01", "R10", "miller"],
-    uses=["form-field", "form-actions"],
+    uses=["form-field"],
     examples=[("One column and two columns", """<div class="orca-stack" style="gap: var(--orca-space-32)">
   <div class="orca-form-stack"><div class="orca-field"><label class="orca-label" for="fst-1">Video name</label><input class="orca-input" id="fst-1"></div><div class="orca-field"><label class="orca-label" for="fst-2">Stream address</label><input class="orca-input" id="fst-2"></div></div>
   <div class="orca-form-stack orca-form-stack--two"><div class="orca-field"><label class="orca-label" for="fst-3">Host</label><input class="orca-input" id="fst-3"></div><div class="orca-field"><label class="orca-label" for="fst-4">Port</label><input class="orca-input orca-input--w8" id="fst-4" inputmode="numeric"></div>
@@ -54,7 +54,7 @@ add(Pattern(
          "Django: a formset; the template uses `__prefix__` and `data-orca-total` points at TOTAL_FORMS."],
     classes=[".orca-schedule"],
     laws=["tesler", "peak-end", "R21"],
-    uses=["add-row-button", "overlap-warning", "preset-buttons"],
+    uses=["add-row-button", "preset-buttons", "text-input", "schedule-row"],
     examples=[("Capture schedule", """<fieldset class="orca-choice-group" style="max-width: 40rem"><legend class="orca-label">Capture schedule</legend>
   <div class="orca-presets" role="group" aria-label="Presets"><button class="orca-tag" type="button" aria-pressed="true">Opening hours</button><button class="orca-tag" type="button" aria-pressed="false">Around the clock</button></div>
   <div class="orca-schedule" id="se-rows">
@@ -77,13 +77,13 @@ add(Pattern(
     a11y=["Drawing needs a pointer; provide numeric corner fields for keyboard and screen-reader users."],
     classes=[".orca-zone-editor", ".orca-zone-editor__stage", ".orca-zone-editor__toolbar", ".orca-zone-editor__hint"],
     laws=["F03", "postel", "peak-end"],
-    uses=["zone-row", "captioned-media"],
+    uses=["zone-row", "panel-title", "button", "button-size"],
     examples=[("Draw a zone", """<div class="orca-zone-editor" data-orca-zone-editor>
   <div><div class="orca-zone-editor__stage" style="--orca-zone: var(--orca-teal-400)"><img src="{% static "orca/img/sample-street.svg" %}" alt="Entrance A video view"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
     <input type="hidden" name="points" value="[[30,62],[62,60],[66,92],[26,94]]">
     <div class="orca-zone-editor__toolbar"><button class="orca-button orca-button--dense" type="button" data-orca-zone-action="close">Close shape</button><button class="orca-button orca-button--dense" type="button" data-orca-zone-action="undo">{% icon "rotate-left" %}Undo point</button><button class="orca-button orca-button--ghost orca-button--dense" type="button" data-orca-zone-action="clear">Clear</button></div>
     <p class="orca-zone-editor__hint" data-orca-zone-status aria-live="polite"></p></div>
-  <div><p class="orca-panel-title">Zones</p><div class="orca-zone-row"><span class="orca-zone-swatch" style="--orca-zone: var(--orca-teal-400)"></span><span class="orca-zone-row__name">Door line</span><span class="orca-zone-row__count orca-num">4 points</span><span></span></div></div>
+  <div><p class="orca-panel-title">Zones</p><div class="orca-zone-row"><span class="orca-zone-swatch" style="--orca-zone: var(--orca-teal-400)"></span><span class="orca-zone-row__name">Door line</span><span class="orca-zone-row__count orca-num">4 points</span><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Door line">{% icon "edit" %}</button></div></div>
 </div>""")],
     guide=["Zone/line editor"], source="Tangerine",
 ))
@@ -97,7 +97,7 @@ add(Pattern(
          "Error: 'Email or password is incorrect. Check both, or reset your password.'"],
     classes=[".orca-login", ".orca-login__head", ".orca-login__title", ".orca-login__row", ".orca-login__foot"],
     laws=["jakob", "postel", "W15"],
-    uses=["logo-link", "form-field", "toggle-field", "form-actions", "form-alert"],
+    uses=["logo-link", "form-field", "form-alert", "small-text", "text-link", "button", "button-size", "checkbox"],
     examples=[("Sign in", """<form class="orca-login" method="post" action="#" onsubmit="return false">
   <div class="orca-login__head">{% orca_logo href="" %}<h1 class="orca-login__title">Sign in</h1></div>
   <div class="orca-callout orca-callout--negative" role="alert">{% icon "error" %}<p class="orca-callout__title">Email or password is incorrect</p><p class="orca-callout__body">Check both, or reset your password.</p></div>

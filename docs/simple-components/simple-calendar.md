@@ -8,7 +8,41 @@ The cells, rows, headers, event chips and legends calendars are made of. To draw
 
 One day of a month view: day number, up to three events and a '+N more' link.
 
-Built from: `day-number`, `today-marker`, `event-chip`, `more-events-link`, `holiday-label`
+Built from: `day-number`, `event-chip`, `more-events-link`, `holiday-label`
+
+Composition: One day of a month view: day number, up to three events and a '+N more' link. Day cell is a simple component composed of 4 parts: Day number, Event chip, More-events link and Holiday label. More-events link and Holiday label are optional (0..1); Event chip can appear any number of times, or not at all (0..*); every other part is there exactly once (1). Event chip is itself composed of Event dot and Time label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Day cell"] {
+    <<simple component>>
+  }
+  class n1["Day number"] {
+    <<primitive>>
+  }
+  class n2["Event chip"] {
+    <<simple component>>
+  }
+  class n3["Event dot"] {
+    <<primitive>>
+  }
+  class n4["Time label"] {
+    <<primitive>>
+  }
+  class n5["More-events link"] {
+    <<primitive>>
+  }
+  class n6["Holiday label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..*" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n0 *-- "0..1" n5
+  n0 *-- "0..1" n6
+```
 
 ### General description
 
@@ -50,7 +84,7 @@ One day in a month calendar. It shows the date number and a few events for that 
     <tr>
       <td class="orca-cal-cell">
         <div class="orca-cal-cell__inner">
-          <a class="orca-cal-cell__day" href="#" aria-label="Thursday 5 November">5</a>
+          <a class="orca-cal-cell__day orca-day-number" href="#" aria-label="Thursday 5 November">5</a>
           <button class="orca-event-chip" type="button">
             <span class="orca-event-dot" style="--orca-event: var(--orca-chart-1)"></span>
             <span class="orca-event-chip__time">09:00</span>
@@ -60,7 +94,7 @@ One day in a month calendar. It shows the date number and a few events for that 
       </td>
       <td class="orca-cal-cell orca-cal-cell--today">
         <div class="orca-cal-cell__inner">
-          <a class="orca-cal-cell__day" href="#" aria-current="date" aria-label="Friday 6 November, today">6</a>
+          <a class="orca-cal-cell__day orca-day-number" href="#" aria-current="date" aria-label="Friday 6 November, today">6</a>
           <button class="orca-event-chip" type="button">
             <span class="orca-event-dot" style="--orca-event: var(--orca-chart-2)"></span>
             <span class="orca-event-chip__time">10:00</span>
@@ -76,7 +110,7 @@ One day in a month calendar. It shows the date number and a few events for that 
       </td>
       <td class="orca-cal-cell orca-cal-cell--weekend orca-cal-cell--holiday">
         <div class="orca-cal-cell__inner">
-          <a class="orca-cal-cell__day" href="#" aria-label="Saturday 7 November, Founders day">7</a>
+          <a class="orca-cal-cell__day orca-day-number" href="#" aria-label="Saturday 7 November, Founders day">7</a>
           <span class="orca-holiday-label">Founders day</span>
         </div>
       </td>
@@ -100,6 +134,24 @@ One day in a month calendar. It shows the date number and a few events for that 
 The week number and its date range, heading a week view.
 
 Built from: `week-number`, `date-label`
+
+Composition: The week number and its date range, heading a week view. Week header is a simple component composed of 2 primitives: Week number and Date label. Date label comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Week header"] {
+    <<simple component>>
+  }
+  class n1["Week number"] {
+    <<primitive>>
+  }
+  class n2["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1..*" n2
+```
 
 ### General description
 
@@ -136,7 +188,7 @@ A heading for a week view that shows the week number and the dates it covers.
 ```django
 <div class="orca-week-header">
   <span class="orca-week-number" title="Week 45">W45</span>
-  <span class="orca-week-header__range"><time datetime="2026-11-02">2</time>–<time datetime="2026-11-08">8 November 2026</time></span>
+  <span class="orca-week-header__range"><time class="orca-date" datetime="2026-11-02">2</time>–<time class="orca-date" datetime="2026-11-08">8 November 2026</time></span>
 </div>
 ```
 
@@ -155,6 +207,20 @@ A heading for a week view that shows the week number and the dates it covers.
 The row of weekday names above a month or week grid.
 
 Built from: `weekday-name`
+
+Composition: The row of weekday names above a month or week grid. Weekday header is a simple component composed of 1 primitive: Weekday name. Weekday name comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Weekday header"] {
+    <<simple component>>
+  }
+  class n1["Weekday name"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+```
 
 ### General description
 
@@ -183,7 +249,7 @@ The row of day names, such as Mon to Sun, above the columns of a calendar grid.
 
 ### How to use
 
-- `<thead class="orca-cal-weekdays"><tr>` of `<th scope="col"><abbr title="Monday">Mon</abbr></th>`; weekend columns get `.is-weekend`.
+- `<thead class="orca-cal-weekdays"><tr>` of `<th scope="col"><abbr class="orca-weekday-name" title="Monday">Mon</abbr></th>`; weekend columns get `.is-weekend`.
 - Start on the locale's first weekday.
 
 #### Example: Header
@@ -193,25 +259,25 @@ The row of day names, such as Mon to Sun, above the columns of a calendar grid.
   <thead class="orca-cal-weekdays">
     <tr>
       <th scope="col">
-        <abbr title="Monday">Mon</abbr>
+        <abbr class="orca-weekday-name" title="Monday">Mon</abbr>
       </th>
       <th scope="col">
-        <abbr title="Tuesday">Tue</abbr>
+        <abbr class="orca-weekday-name" title="Tuesday">Tue</abbr>
       </th>
       <th scope="col">
-        <abbr title="Wednesday">Wed</abbr>
+        <abbr class="orca-weekday-name" title="Wednesday">Wed</abbr>
       </th>
       <th scope="col">
-        <abbr title="Thursday">Thu</abbr>
+        <abbr class="orca-weekday-name" title="Thursday">Thu</abbr>
       </th>
       <th scope="col">
-        <abbr title="Friday">Fri</abbr>
+        <abbr class="orca-weekday-name" title="Friday">Fri</abbr>
       </th>
       <th scope="col" class="is-weekend">
-        <abbr title="Saturday">Sat</abbr>
+        <abbr class="orca-weekday-name" title="Saturday">Sat</abbr>
       </th>
       <th scope="col" class="is-weekend">
-        <abbr title="Sunday">Sun</abbr>
+        <abbr class="orca-weekday-name" title="Sunday">Sun</abbr>
       </th>
     </tr>
   </thead>
@@ -233,6 +299,48 @@ The row of day names, such as Mon to Sun, above the columns of a calendar grid.
 One row of a month grid: the week number and seven day cells.
 
 Built from: `day-cell`, `week-number`
+
+Composition: One row of a month grid: the week number and seven day cells. Week row is a simple component composed of 2 parts: Day cell and Week number. Week number is optional (0..1); Day cell comes one or more times (1..*). Day cell is itself composed of Day number, Event chip, More-events link and Holiday label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Week row"] {
+    <<simple component>>
+  }
+  class n1["Day cell"] {
+    <<simple component>>
+  }
+  class n2["Day number"] {
+    <<primitive>>
+  }
+  class n3["Event chip"] {
+    <<simple component>>
+  }
+  class n4["Event dot"] {
+    <<primitive>>
+  }
+  class n5["Time label"] {
+    <<primitive>>
+  }
+  class n6["More-events link"] {
+    <<primitive>>
+  }
+  class n7["Holiday label"] {
+    <<primitive>>
+  }
+  class n8["Week number"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "0..*" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n1 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n0 *-- "0..1" n8
+```
 
 ### General description
 
@@ -270,12 +378,30 @@ One row of a month calendar covering seven days, often with its week number at t
   <tbody>
     <tr class="orca-cal-week">
       <th scope="row">
-        <abbr title="Week 45">45</abbr>
+        <abbr class="orca-week-number" title="Week 45">45</abbr>
       </th>
       {% for d in "2345678" %}
         <td class="orca-cal-cell{% if forloop.counter > 5 %} orca-cal-cell--weekend{% endif %}" style="height: 3rem">
           <div class="orca-cal-cell__inner">
-            <a class="orca-cal-cell__day" href="#">{{ d }}</a>
+            <a class="orca-cal-cell__day orca-day-number" href="#">{{ d }}</a>
+          </div>
+        </td>
+      {% endfor %}
+    </tr>
+  </tbody>
+</table>
+```
+
+#### Example: Without the week number
+
+```django
+<table class="orca-cal-month">
+  <tbody>
+    <tr class="orca-cal-week">
+      {% for d in "2345678" %}
+        <td class="orca-cal-cell{% if forloop.counter > 5 %} orca-cal-cell--weekend{% endif %}" style="height: 3rem">
+          <div class="orca-cal-cell__inner">
+            <a class="orca-cal-cell__day orca-day-number" href="#">{{ d }}</a>
           </div>
         </td>
       {% endfor %}
@@ -298,7 +424,25 @@ One row of a month calendar covering seven days, often with its week number at t
 
 One hour of a day or week view: the hour label and two half-hour slots.
 
-Built from: `hour-gridline`, `time-slot`, `time-label`
+Built from: `time-slot`, `time-label`
+
+Composition: One hour of a day or week view: the hour label and two half-hour slots. Hour row is a simple component composed of 2 primitives: Time slot and Time label. Time slot comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Hour row"] {
+    <<simple component>>
+  }
+  class n1["Time slot"] {
+    <<primitive>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -336,7 +480,7 @@ One hour of a day or week schedule, with a time label and space for events.
 ```django
 <div style="max-width: 24rem; padding-top: var(--orca-space-8)">
   <div class="orca-hour-row">
-    <time class="orca-hour-row__label" datetime="09:00">09:00</time>
+    <time class="orca-hour-row__label orca-time" datetime="09:00">09:00</time>
     <div class="orca-hour-row__slots">
       <button class="orca-slot" type="button" aria-label="Add event at 09:00">
         <span class="orca-slot__hint">+ Add</span>
@@ -347,7 +491,7 @@ One hour of a day or week schedule, with a time label and space for events.
     </div>
   </div>
   <div class="orca-hour-row">
-    <time class="orca-hour-row__label" datetime="10:00">10:00</time>
+    <time class="orca-hour-row__label orca-time" datetime="10:00">10:00</time>
     <div class="orca-hour-row__slots">
       <span class="orca-slot orca-slot--busy">Busy</span>
       <button class="orca-slot" type="button" aria-label="Add event at 10:30">
@@ -366,65 +510,6 @@ One hour of a day or week schedule, with a time label and space for events.
 
 ---
 
-## Time slot
-
-`id: time-slot` · level: simple components · source: ORCA
-
-An empty half-hour in a day view that creates an event when chosen; free, busy or selected.
-
-Built from: `availability-color`
-
-### General description
-
-A block of time, often half an hour, in a schedule. People pick it to book or add an event.
-
-#### Use cases
-
-- Booking an appointment at a free time.
-- Adding an event by clicking where it should go.
-- Showing which times are free or busy.
-
-#### When not to use it
-
-- Picking a date only: use a date picker.
-- Long events: show them as event blocks across the slots.
-
-#### Best practices
-
-- Make every free slot large enough to tap.
-- Show busy and selected slots without relying on colour alone.
-- Name each slot with its date and time for screen readers.
-- Reveal hints on hover or focus to keep the grid calm.
-
-### When to use
-
-- Day and week views, booking grids.
-
-### How to use
-
-- `<button class="orca-slot" type="button" aria-label="Add event at 09:30, Friday 6 November">` with a `.orca-slot__hint`; busy slots are spans with `--busy`; chosen slots use `aria-pressed="true"`.
-- Keep slots at least 24px high; snap new events to the slot.
-
-#### Example: Slots
-
-```django
-<div style="max-width: 16rem; border: var(--orca-hairline) solid var(--orca-border-weak)">
-  <button class="orca-slot" type="button" aria-label="Add event at 09:00">
-    <span class="orca-slot__hint">+ Add event</span>
-  </button>
-  <span class="orca-slot orca-slot--busy">Busy</span>
-  <button class="orca-slot" type="button" aria-pressed="true" aria-label="10:00, selected">10:00 selected</button>
-</div>
-```
-
-**Classes:** `.orca-slot`, `.orca-slot__hint`, `.orca-slot--busy`
-
-**Principles applied:** Practical UI F03: Reduce the total effort of a task; Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI C03: Communicate meaning beyond colour
-
-**ORCA guide items covered:** Time slot
-
----
-
 ## All-day row
 
 `id: all-day-row` · level: simple components · source: ORCA
@@ -432,6 +517,20 @@ A block of time, often half an hour, in a schedule. People pick it to book or ad
 The strip above a week view's hours that holds all-day and multi-day bars.
 
 Built from: `allday-bar`
+
+Composition: The strip above a week view's hours that holds all-day and multi-day bars. All-day row is a simple component composed of 1 primitive: All-day bar. All-day bar comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["All-day row"] {
+    <<simple component>>
+  }
+  class n1["All-day bar"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+```
 
 ### General description
 
@@ -490,6 +589,24 @@ A one-line event in a month cell: colour dot, time and title.
 
 Built from: `event-dot`, `time-label`
 
+Composition: A one-line event in a month cell: colour dot, time and title. Event chip is a simple component composed of 2 primitives: Event dot and Time label. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Event chip"] {
+    <<simple component>>
+  }
+  class n1["Event dot"] {
+    <<primitive>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
+
 ### General description
 
 A small one-line label for an event, usually with a colour dot, a time and a title. It fits in a tight space.
@@ -527,12 +644,12 @@ A small one-line label for an event, usually with a colour dot, a time and a tit
 <div class="orca-stack" style="max-width: 10rem; gap: 2px">
   <button class="orca-event-chip" type="button" aria-label="Delivery, 09:00 to 10:00">
     <span class="orca-event-dot" style="--orca-event: var(--orca-chart-1)"></span>
-    <span class="orca-event-chip__time">09:00</span>
+    <span class="orca-event-chip__time orca-time">09:00</span>
     <span class="orca-event-chip__title">Delivery window</span>
   </button>
   <button class="orca-event-chip orca-event-chip--cancelled" type="button" aria-label="Training, cancelled">
     <span class="orca-event-dot" style="--orca-event: var(--orca-chart-4)"></span>
-    <span class="orca-event-chip__time">14:00</span>
+    <span class="orca-event-chip__time orca-time">14:00</span>
     <span class="orca-event-chip__title">Training</span>
   </button>
 </div>
@@ -552,7 +669,25 @@ A small one-line label for an event, usually with a colour dot, a time and a tit
 
 An event block in a day or week view: title, time, place and its calendar colour edge.
 
-Built from: `event-bar`, `time-label`
+Built from: `time-label`, `icon`
+
+Composition: An event block in a day or week view: title, time, place and its calendar colour edge. Event card is a simple component composed of 2 primitives: Time label and Icon. Icon is optional (0..1); Time label can appear any number of times, or not at all (0..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Event card"] {
+    <<simple component>>
+  }
+  class n1["Time label"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "0..*" n1
+  n0 *-- "0..1" n2
+```
 
 ### General description
 
@@ -592,7 +727,7 @@ A block that represents an event in a day or week calendar, showing its title, t
 <div class="orca-row" style="align-items: stretch; max-width: 30rem">
   <button class="orca-event-card" type="button" style="--orca-event: var(--orca-chart-1); height: 5rem; width: 12rem">
     <span class="orca-event-card__title">Delivery window</span>
-    <span class="orca-event-card__meta"><time datetime="09:00">09:00</time>–<time datetime="10:30">10:30</time></span>
+    <span class="orca-event-card__meta"><time class="orca-time" datetime="09:00">09:00</time>–<time class="orca-time" datetime="10:30">10:30</time></span>
     <span class="orca-event-card__meta">
       {% icon "location" size="xs" %}
       Loading dock
@@ -619,7 +754,25 @@ A block that represents an event in a day or week calendar, showing its title, t
 
 One event in a list view: time column, colour dot, title and details.
 
-Built from: `event-dot`, `time-label`, `date-badge`
+Built from: `event-dot`, `time-label`
+
+Composition: One event in a list view: time column, colour dot, title and details. Agenda item is a simple component composed of 2 primitives: Event dot and Time label. Time label can appear any number of times, or not at all (0..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Agenda item"] {
+    <<simple component>>
+  }
+  class n1["Event dot"] {
+    <<primitive>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..*" n2
+```
 
 ### General description
 
@@ -664,7 +817,7 @@ One entry in a list of events, usually with the time on the left and the title a
     </span>
   </li>
   <li class="orca-agenda-item">
-    <span class="orca-agenda-item__when"><time datetime="09:00">09:00</time>–<time datetime="10:30">10:30</time></span>
+    <span class="orca-agenda-item__when"><time class="orca-time" datetime="09:00">09:00</time>–<time class="orca-time" datetime="10:30">10:30</time></span>
     <span class="orca-agenda-item__body">
       <span class="orca-event-dot" style="--orca-event: var(--orca-chart-1)"></span>
       <span class="orca-agenda-item__title">Delivery window</span>
@@ -688,7 +841,25 @@ One entry in a list of events, usually with the time on the left and the title a
 
 A small calendar-page box with month, day number and weekday.
 
-Built from: `month-name`, `day-number`, `weekday-name`
+Built from: `month-name`, `day-number`
+
+Composition: A small calendar-page box with month, day number and weekday. Date badge is a simple component composed of 2 primitives: Month name and Day number. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Date badge"] {
+    <<simple component>>
+  }
+  class n1["Month name"] {
+    <<primitive>>
+  }
+  class n2["Day number"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -724,8 +895,8 @@ A small box that looks like a calendar page, showing the month, day number and w
 
 ```django
 <time class="orca-date-badge" datetime="2026-11-06" aria-label="Friday 6 November 2026">
-  <span class="orca-date-badge__month" aria-hidden="true">Nov</span>
-  <span class="orca-date-badge__day" aria-hidden="true">6</span>
+  <span class="orca-date-badge__month orca-month-name" aria-hidden="true">Nov</span>
+  <span class="orca-date-badge__day orca-day-number" aria-hidden="true">6</span>
   <span class="orca-date-badge__weekday" aria-hidden="true">Fri</span>
 </time>
 ```
@@ -738,116 +909,47 @@ A small box that looks like a calendar page, showing the month, day number and w
 
 ---
 
-## Holiday label
-
-`id: holiday-label` · level: simple components · source: ORCA
-
-The holiday's name on a purple tint with a diamond mark.
-
-Built from: `holiday-marker`
-
-### General description
-
-A short label naming a public holiday or closure on a calendar day.
-
-#### Use cases
-
-- Marking public holidays in a month view.
-- Explaining why a site or office is closed.
-- Showing closures in schedules.
-
-#### When not to use it
-
-- Personal events: use an event chip.
-- Normal working days: show nothing extra.
-
-#### Best practices
-
-- Use the holiday's name, not just a colour.
-- Add a mark or pattern so it is not colour-only.
-- Say clearly when the place is closed.
-- Keep the label short enough to fit the cell.
-
-### When to use
-
-- Day cells, agenda days and schedules on public holidays and closures.
-
-### How to use
-
-- `<span class="orca-holiday-label">Armistice Day</span>`; add '(closed)' when the site is closed.
-
-#### Example: Holiday
-
-```django
-<span class="orca-holiday-label">Armistice Day (closed)</span>
-```
-
-**Classes:** `.orca-holiday-label`
-
-**Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI C03: Communicate meaning beyond colour
-
-**ORCA guide items covered:** Holiday label
-
----
-
-## More-events link
-
-`id: more-events-link` · level: simple components · source: ORCA
-
-'+3 more' at the bottom of a crowded day cell; opens that day's full list.
-
-Built from: `link-action`
-
-### General description
-
-A short link such as '+3 more' that shows when a calendar day has more events than fit.
-
-#### Use cases
-
-- Crowded cells in a month calendar.
-- Opening the full list of one day.
-- Showing that events are hidden, not missing.
-
-#### When not to use it
-
-- Days with space: show all events directly.
-
-#### Best practices
-
-- Show the exact number of hidden events.
-- Open a popover or the day view with the full list.
-- Give the link a spoken name that includes the date.
-- Make it big enough to tap on phones.
-
-### When to use
-
-- Month cells with more events than fit.
-
-### How to use
-
-- `<button class="orca-more-link" type="button" aria-label="3 more events on 6 November">+3 more</button>` opening a popover or the day view.
-
-#### Example: Link
-
-```django
-<button class="orca-more-link" type="button" aria-label="3 more events on 6 November">+3 more</button>
-```
-
-**Classes:** `.orca-more-link`
-
-**Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI S06: Make essential content visible or discoverable
-
-**ORCA guide items covered:** More-events link ("+3 more")
-
----
-
 ## Calendar header
 
 `id: calendar-header` · level: simple components · source: ORCA
 
 The month or period title with navigation and the view switcher.
 
-Built from: `calendar-navigation`, `calendar-view-switcher`, `month-name`
+Built from: `calendar-navigation`, `calendar-view-switcher`
+
+Composition: The month or period title with navigation and the view switcher. Calendar header is a simple component composed of 2 simple components: Calendar navigation and Calendar view switcher. Calendar navigation is itself composed of Icon button, Button and Planning icons. Calendar view switcher is itself composed of Segmented control. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Calendar header"] {
+    <<simple component>>
+  }
+  class n1["Calendar navigation"] {
+    <<simple component>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Planning icons"] {
+    <<primitive>>
+  }
+  class n5["Calendar view switcher"] {
+    <<simple component>>
+  }
+  class n6["Segmented control"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1" n3
+  n1 *-- "1..*" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+```
 
 ### General description
 
@@ -916,6 +1018,53 @@ The bar above a calendar view: previous, Today, next, period title, view switche
 
 Built from: `calendar-header`, `create-button`
 
+Composition: The bar above a calendar view: previous, Today, next, period title, view switcher and create button. Calendar toolbar is a simple component composed of 2 simple components: Calendar header and Create button (floating on phones). Calendar header is itself composed of Calendar navigation and Calendar view switcher. Create button (floating on phones) is itself composed of Button and Icon. Button is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Calendar toolbar"] {
+    <<simple component>>
+  }
+  class n1["Calendar header"] {
+    <<simple component>>
+  }
+  class n2["Calendar navigation"] {
+    <<simple component>>
+  }
+  class n3["Icon button"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Planning icons"] {
+    <<primitive>>
+  }
+  class n6["Calendar view switcher"] {
+    <<simple component>>
+  }
+  class n7["Segmented control"] {
+    <<primitive>>
+  }
+  class n8["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1..*" n3
+  n2 *-- "1" n4
+  n2 *-- "1..*" n5
+  n1 *-- "1" n6
+  n6 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n4
+  n8 *-- "1" n9
+```
+
 ### General description
 
 The control bar above a calendar, used to move between periods, switch views and add events.
@@ -969,7 +1118,7 @@ The control bar above a calendar, used to move between periods, switch views and
       <a class="orca-segmented__item" href="#">Month</a>
       <a class="orca-segmented__item" href="#">Agenda</a>
     </nav>
-    <a class="orca-button orca-button--primary" href="#">
+    <a class="orca-button orca-button--primary orca-create orca-create--static" href="#">
       {% icon "plus" %}
       New event
     </a>
@@ -991,7 +1140,21 @@ The control bar above a calendar, used to move between periods, switch views and
 
 A list of calendars, each a coloured checkbox that shows or hides its events.
 
-Built from: `choice-group`, `legend-item`
+Built from: `checkbox`
+
+Composition: A list of calendars, each a coloured checkbox that shows or hides its events. Calendar legend is a simple component composed of 1 primitive: Checkbox. Checkbox comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Calendar legend"] {
+    <<simple component>>
+  }
+  class n1["Checkbox"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+```
 
 ### General description
 

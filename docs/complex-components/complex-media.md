@@ -8,7 +8,33 @@ Players with chapters, live streams, image galleries and carousels.
 
 One slide at a time with previous and next buttons, dots and a count.
 
-Built from: `carousel-dot`, `icon-button`, `media-frame`
+Built from: `carousel-dot`, `icon-button`, `media-frame`, `icon`
+
+Composition: One slide at a time with previous and next buttons, dots and a count. Carousel is a complex component composed of 4 primitives: Carousel dot, Icon button, Aspect-ratio frame and Icon. Carousel dot, Icon button, Aspect-ratio frame and Icon come one or more times (1..*). It is complex rather than simple because it needs orca.js (data-orca-carousel and 3 more).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Carousel"] {
+    <<complex component>>
+  }
+  class n1["Carousel dot"] {
+    <<primitive>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Aspect-ratio frame"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1..*" n4
+```
 
 ### General description
 
@@ -100,6 +126,40 @@ A recorded clip with the native player, a timeline of event marks and an event l
 
 Built from: `video-player`
 
+Composition: A recorded clip with the native player, a timeline of event marks and an event list that jumps to each moment. Recording player is a complex component composed of 1 simple component: Video player. Video player is itself composed of Video frame, Recording frame, Time label, Aspect-ratio utilities and Status dot. It is complex rather than simple because it needs orca.js (data-orca-seek). Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Recording player"] {
+    <<complex component>>
+  }
+  class n1["Video player"] {
+    <<simple component>>
+  }
+  class n2["Video frame"] {
+    <<primitive>>
+  }
+  class n3["Recording frame"] {
+    <<primitive>>
+  }
+  class n4["Time label"] {
+    <<primitive>>
+  }
+  class n5["Aspect-ratio utilities"] {
+    <<primitive>>
+  }
+  class n6["Status dot"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "1" n5
+  n1 *-- "0..1" n6
+```
+
 ### General description
 
 A recording player plays a saved video and shows marks on a timeline for important moments. A list of events lets people jump straight to each one.
@@ -167,7 +227,37 @@ A recording player plays a saved video and shows marks on a timeline for importa
 
 A large main image with a row of thumbnails and a count; clicking a thumbnail swaps the image.
 
-Built from: `captioned-media`, `thumbnail-strip`
+Built from: `media-frame`, `thumbnail-strip`, `muted-text`, `small-text`
+
+Composition: A large main image with a row of thumbnails and a count; clicking a thumbnail swaps the image. Image gallery is a complex component composed of 4 parts: Aspect-ratio frame, Thumbnail strip, Muted text and Small text. Thumbnail strip is itself composed of Image. It is complex rather than simple because it needs orca.js (data-orca-gallery and 4 more). Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Image gallery"] {
+    <<complex component>>
+  }
+  class n1["Aspect-ratio frame"] {
+    <<primitive>>
+  }
+  class n2["Thumbnail strip"] {
+    <<simple component>>
+  }
+  class n3["Image"] {
+    <<primitive>>
+  }
+  class n4["Muted text"] {
+    <<primitive>>
+  }
+  class n5["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1..*" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+```
 
 ### General description
 
@@ -211,12 +301,12 @@ An image gallery shows one large image with a row of small previews below. Click
   <ul class="orca-gallery__thumbs">
     <li>
       <button class="orca-gallery__thumb" type="button" aria-current="true" aria-label="Image 1, 08:14" data-orca-gallery-src="{% static "orca/img/sample-street.svg" %}" data-orca-gallery-alt="08:14, two people at the door">
-        <img src="{% static "orca/img/sample-street.svg" %}" alt="">
+        <img class="orca-img orca-img--cover" src="{% static "orca/img/sample-street.svg" %}" alt="">
       </button>
     </li>
     <li>
       <button class="orca-gallery__thumb" type="button" aria-label="Image 2, floor plan" data-orca-gallery-src="{% static "orca/img/sample-floor.svg" %}" data-orca-gallery-alt="Floor plan with the door marked">
-        <img src="{% static "orca/img/sample-floor.svg" %}" alt="">
+        <img class="orca-img orca-img--cover" src="{% static "orca/img/sample-floor.svg" %}" alt="">
       </button>
     </li>
   </ul>

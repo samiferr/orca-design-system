@@ -18,10 +18,11 @@ add(Component(
          "Django: `{% templatetag openblock %} orca_field form.due {% templatetag closeblock %}` renders a DateField as a native date input."],
     classes=[".orca-field", ".orca-shortcuts"],
     laws=["jakob", "tesler", "fitts"],
-    uses=["date-input", "tag", "help-text"],
+    uses=["form-field", "date-input", "tag"],
     examples=[("Due date", """<div class="orca-field" style="max-width: 20rem">
   <label class="orca-label" for="dp-1">Due date</label>
-  <input class="orca-input" type="date" id="dp-1" name="due">
+  <p class="orca-help" id="dp-1-help">Any day from today to 31 December 2026.</p>
+  <input class="orca-input" type="date" id="dp-1" name="due" min="2026-11-06" max="2026-12-31" aria-describedby="dp-1-help">
   <div class="orca-shortcuts" role="group" aria-label="Quick dates"><button class="orca-tag" type="button" aria-pressed="false" data-orca-set-date="0" aria-controls="dp-1">Today</button><button class="orca-tag" type="button" aria-pressed="false" data-orca-set-date="1" aria-controls="dp-1">Tomorrow</button><button class="orca-tag" type="button" aria-pressed="false" data-orca-set-date="7" aria-controls="dp-1">In a week</button></div>
 </div>""")],
     guide=["Date picker"],
@@ -37,7 +38,7 @@ add(Component(
          "Leave out the timezone label when all times on the page use the reader's zone."],
     classes=[".orca-field"],
     laws=["postel", "jakob"],
-    uses=["time-input", "timezone-label"],
+    uses=["form-field", "time-input", "timezone-label"],
     examples=[("Opening time", """<div class="orca-field" style="max-width: 20rem"><label class="orca-label" for="tp-1">Opens at</label><div class="orca-row"><input class="orca-input" type="time" id="tp-1" value="08:30" step="900" style="max-width: 9rem"><abbr class="orca-tz" title="Europe/Paris (UTC+01:00)">CET</abbr></div></div>""")],
     guide=["Time picker"],
 ))
@@ -51,7 +52,7 @@ add(Component(
          "Combine on the server in the site's timezone; store UTC."],
     classes=[".orca-inline-fields"],
     laws=["postel", "tesler"],
-    uses=["date-input", "time-input", "timezone-label"],
+    uses=["date-input", "time-input", "timezone-label", "form-field"],
     examples=[("Run start", """<fieldset class="orca-inline-fields"><legend class="orca-label">Start the run</legend>
   <div class="orca-field"><label class="orca-label" for="dtp-d">Date</label><input class="orca-input" type="date" id="dtp-d" value="2026-11-07"></div>
   <div class="orca-field"><label class="orca-label" for="dtp-t">Time</label><input class="orca-input" type="time" id="dtp-t" value="07:00" step="900"></div>
@@ -70,7 +71,7 @@ add(Component(
          "orca.js sets the end field's `min` to the start and moves the end when needed."],
     classes=[".orca-inline-fields", ".orca-inline-fields__note"],
     laws=["hick", "postel", "doherty"],
-    uses=["date-input", "preset-buttons"],
+    uses=["date-input", "form-field"],
     examples=[("Report period", """<fieldset class="orca-inline-fields" data-orca-range><legend class="orca-label">Report period</legend>
   <div class="orca-field"><label class="orca-label" for="dr-a">From</label><input class="orca-input" type="date" id="dr-a" value="2026-11-02"></div>
   <span class="orca-inline-fields__sep" aria-hidden="true">–</span>
@@ -89,12 +90,12 @@ add(Component(
          "Also validate on the server; decide whether overnight ranges are allowed and say so."],
     classes=[".orca-inline-fields"],
     laws=["doherty", "postel"],
-    uses=["time-input", "duration-label"],
+    uses=["time-input", "duration-label", "form-field"],
     examples=[("Shift", """<fieldset class="orca-inline-fields" data-orca-range><legend class="orca-label">Shift</legend>
   <div class="orca-field"><label class="orca-label" for="trg-a">Start</label><input class="orca-input" type="time" id="trg-a" value="22:00" step="900"></div>
   <span class="orca-inline-fields__sep" aria-hidden="true">–</span>
   <div class="orca-field"><label class="orca-label" for="trg-b">End</label><input class="orca-input" type="time" id="trg-b" value="06:00" step="900"></div>
-  <p class="orca-inline-fields__note" data-orca-range-output aria-live="polite">8 h, ends the next day</p>
+  <p class="orca-inline-fields__note orca-duration-label" data-orca-range-output aria-live="polite">8 h, ends the next day</p>
 </fieldset>""")],
     guide=["Time-range input (start and end)"],
 ))
@@ -125,7 +126,7 @@ add(Component(
          "Store the IANA name."],
     classes=[".orca-field"],
     laws=["tesler", "postel"],
-    uses=["timezone-select", "button"],
+    uses=["form-field", "timezone-select", "button"],
     examples=[("Site timezone", """<div class="orca-field" style="max-width: 30rem"><label class="orca-label" for="tzs">Site timezone</label><p class="orca-help" id="tzs-help">Reports and schedules use this zone.</p>
   <div class="orca-row" style="flex-wrap: nowrap"><select class="orca-select" id="tzs" aria-describedby="tzs-help">{% orca_timezone_options "Europe/Paris" %}</select><button class="orca-button orca-button--ghost" type="button" data-orca-detect-tz aria-controls="tzs">Use my timezone</button></div></div>""")],
     guide=["Timezone selector"], source="Tangerine",
@@ -140,7 +141,7 @@ add(Component(
          "Server-rendered: a GET form with `data-orca-autosubmit` on the selects and links for the arrows."],
     classes=[".orca-month-switcher"],
     laws=["fitts", "hick"],
-    uses=["icon-button", "select", "month-name", "year-label"],
+    uses=["icon-button", "select", "icon"],
     examples=[("Switcher", """<form class="orca-month-switcher" role="group" aria-label="Month" onsubmit="return false">
   <a class="orca-icon-button" href="#" aria-label="Previous month, October 2026">{% icon "chevron-left" %}</a>
   <select class="orca-select orca-select--dense" aria-label="Month"><option>October</option><option selected>November</option><option>December</option></select>
@@ -161,7 +162,8 @@ add(Component(
          "Each day is named by its full date plus any today, holiday or 'has events' note."],
     classes=[".orca-mini-calendar", ".orca-mini-calendar__head", ".orca-calendar", ".orca-calendar__week"],
     laws=["jakob", "tesler", "C03"],
-    uses=["day-number", "weekday-name", "today-marker", "selected-day-marker", "outside-day-marker", "weekend-marker", "holiday-marker", "event-dot"],
-    examples=[("November 2026", """{% orca_mini_calendar "2026-11-01" selected="2026-11-12" today="2026-11-06" url="#{date}" nav_url="#{month}" events="2026-11-04" week_numbers=True %}""")],
+    uses=["weekday-name", "today-marker", "selected-day-marker", "outside-day-marker", "weekend-marker", "holiday-marker", "event-dot", "icon", "icon-button", "month-name"],
+    examples=[("November 2026", """{% orca_mini_calendar "2026-11-01" selected="2026-11-12" today="2026-11-06" url="#{date}" nav_url="#{month}" events="2026-11-04" holidays=sample.holidays week_numbers=True %}"""),
+              ("December 2026, no holidays", """{% orca_mini_calendar "2026-12-01" today="2026-11-06" url="#{date}" %}""")],
     guide=["Mini calendar"], source="Tangerine",
 ))

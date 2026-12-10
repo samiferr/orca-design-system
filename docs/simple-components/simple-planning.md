@@ -10,6 +10,58 @@ A task row with a checkbox, a title, and chips for assignee, due date and priori
 
 Built from: `checkbox`, `assignee-chip`, `due-date-chip`, `priority-chip`
 
+Composition: A task row with a checkbox, a title, and chips for assignee, due date and priority. Task item is a simple component composed of 4 parts: Checkbox, Assignee chip, Due-date chip and Priority chip. Due-date chip and Priority chip are optional (0..1); Assignee chip can appear any number of times, or not at all (0..*); every other part is there exactly once (1). Assignee chip is itself composed of Chip, Avatar and Icon. Due-date chip is itself composed of Chip, Planning icons and Date label. Priority chip is itself composed of Chip and Priority marker. Chip is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Task item"] {
+    <<simple component>>
+  }
+  class n1["Checkbox"] {
+    <<primitive>>
+  }
+  class n2["Assignee chip"] {
+    <<simple component>>
+  }
+  class n3["Chip"] {
+    <<primitive>>
+  }
+  class n4["Avatar"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Due-date chip"] {
+    <<simple component>>
+  }
+  class n7["Planning icons"] {
+    <<primitive>>
+  }
+  class n8["Date label"] {
+    <<primitive>>
+  }
+  class n9["Priority chip"] {
+    <<simple component>>
+  }
+  class n10["Priority marker"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..*" n2
+  n2 *-- "1" n3
+  n2 *-- "0..1" n4
+  n2 *-- "0..1" n5
+  n0 *-- "0..1" n6
+  n6 *-- "1" n3
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n0 *-- "0..1" n9
+  n9 *-- "1" n3
+  n9 *-- "1" n10
+```
+
 ### General description
 
 A single to-do entry in a list, with a way to mark it done and a short description of what needs doing.
@@ -58,7 +110,8 @@ A single to-do entry in a list, with a way to mark it done and a short descripti
       </span>
       <span class="orca-chip orca-chip--soon">
         {% icon "calendar" %}
-        Due tomorrow
+        Due
+        <time class="orca-date" datetime="2026-11-07">tomorrow</time>
       </span>
       <span class="orca-chip">
         <span class="orca-priority orca-priority--high"><span class="orca-priority__bars" aria-hidden="true"><i></i><i></i><i></i></span>High</span>
@@ -73,6 +126,19 @@ A single to-do entry in a list, with a way to mark it done and a short descripti
     <span class="orca-task__title">Draw zones for Gate 1</span>
     <div class="orca-task__meta">
       <span class="orca-chip orca-chip--done">Done</span>
+    </div>
+  </div>
+  <div class="orca-task">
+    <label class="orca-check">
+      <input type="checkbox" aria-label="Check exposure at night">
+      <span class="orca-check__box"></span>
+    </label>
+    <span class="orca-task__title">Check exposure at night</span>
+    <div class="orca-task__meta">
+      <span class="orca-chip">
+        <span class="orca-avatar orca-avatar--xs" aria-hidden="true">GH</span>
+        <span class="orca-chip__text">Grace Hopper</span>
+      </span>
     </div>
   </div>
 </div>
@@ -93,6 +159,67 @@ A single to-do entry in a list, with a way to mark it done and a short descripti
 A smaller indented task under its parent, joined by a line.
 
 Built from: `task-item`, `progress-chip`
+
+Composition: A smaller indented task under its parent, joined by a line. Subtask item is a simple component composed of 2 simple components: Task item and Progress chip. Task item is itself composed of Checkbox, Assignee chip, Due-date chip and Priority chip. Progress chip is itself composed of Chip. Chip is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Subtask item"] {
+    <<simple component>>
+  }
+  class n1["Task item"] {
+    <<simple component>>
+  }
+  class n2["Checkbox"] {
+    <<primitive>>
+  }
+  class n3["Assignee chip"] {
+    <<simple component>>
+  }
+  class n4["Chip"] {
+    <<primitive>>
+  }
+  class n5["Avatar"] {
+    <<primitive>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Due-date chip"] {
+    <<simple component>>
+  }
+  class n8["Planning icons"] {
+    <<primitive>>
+  }
+  class n9["Date label"] {
+    <<primitive>>
+  }
+  class n10["Priority chip"] {
+    <<simple component>>
+  }
+  class n11["Priority marker"] {
+    <<primitive>>
+  }
+  class n12["Progress chip"] {
+    <<simple component>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "0..*" n3
+  n3 *-- "1" n4
+  n3 *-- "0..1" n5
+  n3 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n7 *-- "1" n4
+  n7 *-- "1" n8
+  n7 *-- "1" n9
+  n1 *-- "0..1" n10
+  n10 *-- "1" n4
+  n10 *-- "1" n11
+  n0 *-- "1" n12
+  n12 *-- "1" n4
+```
 
 ### General description
 
@@ -171,6 +298,32 @@ A milestone row: diamond marker, name, date and state in words.
 
 Built from: `milestone-marker`, `date-label`, `status-chip`
 
+Composition: A milestone row: diamond marker, name, date and state in words. Milestone item is a simple component composed of 3 parts: Milestone marker, Date label and Status chip (planned, in progress, done, overdue). Status chip (planned, in progress, done, overdue) is itself composed of Chip. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Milestone item"] {
+    <<simple component>>
+  }
+  class n1["Milestone marker"] {
+    <<primitive>>
+  }
+  class n2["Date label"] {
+    <<primitive>>
+  }
+  class n3["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n4["Chip"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+```
+
 ### General description
 
 A marker for an important point in a plan, such as a launch or approval, shown with its name, date and state.
@@ -209,7 +362,9 @@ A marker for an important point in a plan, such as a launch or approval, shown w
     <span class="orca-milestone orca-milestone--done" aria-hidden="true"></span>
     <span class="orca-plan-row__body">
       <span>Pilot live</span>
-      <span class="orca-plan-row__meta">3 March 2026</span>
+      <span class="orca-plan-row__meta">
+        <time class="orca-date" datetime="2026-03-03">3 March 2026</time>
+      </span>
     </span>
     <span class="orca-chip orca-chip--done">Reached</span>
   </div>
@@ -217,7 +372,7 @@ A marker for an important point in a plan, such as a launch or approval, shown w
     <span class="orca-milestone orca-milestone--upcoming" aria-hidden="true"></span>
     <span class="orca-plan-row__body">
       <span>All sites live</span>
-      <span class="orca-plan-row__meta">1 December 2026 · in 25 days</span>
+      <span class="orca-plan-row__meta"><time class="orca-date" datetime="2026-12-01">1 December 2026</time> · in 25 days</span>
     </span>
     <span class="orca-chip orca-chip--planned">Planned</span>
   </div>
@@ -238,7 +393,37 @@ A marker for an important point in a plan, such as a launch or approval, shown w
 
 A deadline row: flag, name, due date and time left or overdue.
 
-Built from: `deadline-marker`, `overdue-marker`, `due-date-chip`
+Built from: `overdue-marker`, `due-date-chip`
+
+Composition: A deadline row: flag, name, due date and time left or overdue. Deadline item is a simple component composed of 2 parts: Overdue marker and Due-date chip. Overdue marker and Due-date chip are optional (0..1). Due-date chip is itself composed of Chip, Planning icons and Date label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Deadline item"] {
+    <<simple component>>
+  }
+  class n1["Overdue marker"] {
+    <<primitive>>
+  }
+  class n2["Due-date chip"] {
+    <<simple component>>
+  }
+  class n3["Chip"] {
+    <<primitive>>
+  }
+  class n4["Planning icons"] {
+    <<primitive>>
+  }
+  class n5["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n0 *-- "0..1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+```
 
 ### General description
 
@@ -282,7 +467,7 @@ An entry for a date by which something must be done, showing what is due and how
     </span>
     <span class="orca-chip orca-chip--soon">
       {% icon "calendar" %}
-      In 3 days
+      <time class="orca-date" datetime="2026-11-09">In 3 days</time>
     </span>
   </div>
   <div class="orca-plan-row">
@@ -314,6 +499,28 @@ An entry for a date by which something must be done, showing what is due and how
 A reminder that has come due: bell, text, time and Snooze or Done.
 
 Built from: `planning-icons`, `button`, `relative-time`
+
+Composition: A reminder that has come due: bell, text, time and Snooze or Done. Reminder item is a simple component composed of 3 primitives: Planning icons, Button and Relative time label. Button comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Reminder item"] {
+    <<simple component>>
+  }
+  class n1["Planning icons"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Relative time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1" n3
+```
 
 ### General description
 
@@ -353,7 +560,7 @@ A prompt that reminds someone about something at a set time, with quick ways to 
   <span class="orca-plan-row__body">
     <span>Check Gate 1 framing after install</span>
     <span class="orca-plan-row__meta">
-      <time datetime="2026-11-06T09:00">Today, 09:00</time>
+      <time class="orca-relative-time" datetime="2026-11-06T09:00">Today, 09:00</time>
     </span>
   </span>
   <span class="orca-row">
@@ -377,7 +584,29 @@ A prompt that reminds someone about something at a set time, with quick ways to 
 
 A small avatar and name showing who owns the item.
 
-Built from: `avatar`
+Built from: `chip`, `avatar`, `icon`
+
+Composition: A small avatar and name showing who owns the item. Assignee chip is a simple component composed of 3 primitives: Chip, Avatar and Icon. Avatar and Icon are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Assignee chip"] {
+    <<simple component>>
+  }
+  class n1["Chip"] {
+    <<primitive>>
+  }
+  class n2["Avatar"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..1" n2
+  n0 *-- "0..1" n3
+```
 
 ### General description
 
@@ -438,7 +667,29 @@ A small tag showing who is responsible for an item, usually a picture or initial
 
 A calendar icon and the due date, amber when close, red and bold when overdue.
 
-Built from: `planning-icons`, `date-label`
+Built from: `chip`, `planning-icons`, `date-label`
+
+Composition: A calendar icon and the due date, amber when close, red and bold when overdue. Due-date chip is a simple component composed of 3 primitives: Chip, Planning icons and Date label. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Due-date chip"] {
+    <<simple component>>
+  }
+  class n1["Chip"] {
+    <<primitive>>
+  }
+  class n2["Planning icons"] {
+    <<primitive>>
+  }
+  class n3["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+```
 
 ### General description
 
@@ -476,15 +727,16 @@ A small tag that shows the date something is due, and changes its look as the da
 <div class="orca-row">
   <span class="orca-chip">
     {% icon "calendar" %}
-    <time datetime="2026-11-13">Fri 13 Nov</time>
+    <time class="orca-date" datetime="2026-11-13">Fri 13 Nov</time>
   </span>
   <span class="orca-chip orca-chip--soon">
     {% icon "calendar" %}
-    Tomorrow
+    <time class="orca-date" datetime="2026-11-07">Tomorrow</time>
   </span>
   <span class="orca-chip orca-chip--overdue">
     {% icon "calendar" %}
-    Overdue, 4 Nov
+    Overdue,
+    <time class="orca-date" datetime="2026-11-04">4 Nov</time>
   </span>
 </div>
 ```
@@ -503,7 +755,21 @@ A small tag that shows the date something is due, and changes its look as the da
 
 A plan item's state, each with its own shape: empty circle, half circle, full circle, square.
 
-Built from: `badge`
+Built from: `chip`
+
+Composition: A plan item's state, each with its own shape: empty circle, half circle, full circle, square. Status chip (planned, in progress, done, overdue) is a simple component composed of 1 primitive: Chip. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n1["Chip"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 
@@ -561,7 +827,25 @@ A small tag that says what state an item is in, such as planned, in progress, do
 
 A priority marker in chip form, to sit beside other chips.
 
-Built from: `priority-marker`
+Built from: `chip`, `priority-marker`
+
+Composition: A priority marker in chip form, to sit beside other chips. Priority chip is a simple component composed of 2 primitives: Chip and Priority marker. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Priority chip"] {
+    <<simple component>>
+  }
+  class n1["Chip"] {
+    <<primitive>>
+  }
+  class n2["Priority marker"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -620,7 +904,21 @@ A small tag that shows how important or urgent an item is, such as low, medium, 
 
 A tiny bar and a count ('3/5') of finished sub-items.
 
-Built from: `progress-bar`
+Built from: `chip`
+
+Composition: A tiny bar and a count ('3/5') of finished sub-items. Progress chip is a simple component composed of 1 primitive: Chip. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Progress chip"] {
+    <<simple component>>
+  }
+  class n1["Chip"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 
@@ -672,7 +970,21 @@ A small tag showing how much of an item is finished, with a tiny bar and a count
 
 A task drawn as a bar on a time grid, with a progress line and milestone diamonds.
 
-Built from: `milestone-marker`, `progress-bar`
+Built from: `milestone-marker`
+
+Composition: A task drawn as a bar on a time grid, with a progress line and milestone diamonds. Gantt bar is a simple component composed of 1 primitive: Milestone marker. Milestone marker is optional (0..1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Gantt bar"] {
+    <<simple component>>
+  }
+  class n1["Milestone marker"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+```
 
 ### General description
 
@@ -747,7 +1059,49 @@ A horizontal bar on a calendar-like grid, showing when a task starts and ends, a
 
 A plan summary: name, period, progress and counts of open, done and late items.
 
-Built from: `linked-card`, `progress-with-counts`, `status-chip`
+Built from: `linked-card`, `progress-bar`, `status-chip`
+
+Composition: A plan summary: name, period, progress and counts of open, done and late items. Plan card is a simple component composed of 3 parts: Linked card, Progress bar and Status chip (planned, in progress, done, overdue). Status chip (planned, in progress, done, overdue) comes one or more times (1..*); every other part is there exactly once (1). Linked card is itself composed of Card. Status chip (planned, in progress, done, overdue) is itself composed of Chip. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Plan card"] {
+    <<simple component>>
+  }
+  class n1["Linked card"] {
+    <<simple component>>
+  }
+  class n2["Card"] {
+    <<simple component>>
+  }
+  class n3["Card kicker"] {
+    <<primitive>>
+  }
+  class n4["Card title"] {
+    <<primitive>>
+  }
+  class n5["Card meta"] {
+    <<primitive>>
+  }
+  class n6["Progress bar"] {
+    <<primitive>>
+  }
+  class n7["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n8["Chip"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "0..1" n3
+  n2 *-- "1" n4
+  n2 *-- "0..1" n5
+  n0 *-- "1" n6
+  n0 *-- "1..*" n7
+  n7 *-- "1" n8
+```
 
 ### General description
 
@@ -815,6 +1169,44 @@ A card on a kanban board: title, labels, due date, assignee and a drag handle.
 
 Built from: `drag-handle`, `tag`, `due-date-chip`, `avatar`
 
+Composition: A card on a kanban board: title, labels, due date, assignee and a drag handle. Board card is a simple component composed of 4 parts: Drag handle, Tag, Due-date chip and Avatar. Tag comes one or more times (1..*); every other part is there exactly once (1). Due-date chip is itself composed of Chip, Planning icons and Date label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Board card"] {
+    <<simple component>>
+  }
+  class n1["Drag handle"] {
+    <<primitive>>
+  }
+  class n2["Tag"] {
+    <<primitive>>
+  }
+  class n3["Due-date chip"] {
+    <<simple component>>
+  }
+  class n4["Chip"] {
+    <<primitive>>
+  }
+  class n5["Planning icons"] {
+    <<primitive>>
+  }
+  class n6["Date label"] {
+    <<primitive>>
+  }
+  class n7["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n3 *-- "1" n6
+  n0 *-- "1" n7
+```
+
 ### General description
 
 A small card for one piece of work on a board of columns, such as a kanban board.
@@ -865,7 +1257,7 @@ A small card for one piece of work on a board of columns, such as a kanban board
   <div class="orca-board-card__foot">
     <span class="orca-chip orca-chip--soon">
       {% icon "calendar" %}
-      Tomorrow
+      <time class="orca-date" datetime="2026-11-07">Tomorrow</time>
     </span>
     <span class="orca-avatar orca-avatar--xs" title="Ada Lovelace">AL</span>
   </div>
@@ -886,7 +1278,29 @@ A small card for one piece of work on a board of columns, such as a kanban board
 
 A person or resource with their workload and a row of day cells showing availability.
 
-Built from: `avatar`, `availability-color`
+Built from: `avatar`, `availability-color`, `small-text`
+
+Composition: A person or resource with their workload and a row of day cells showing availability. Resource row is a simple component composed of 3 primitives: Avatar, Availability colour (free, busy, tentative) and Small text. Availability colour (free, busy, tentative) is optional (0..1); Small text can appear any number of times, or not at all (0..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Resource row"] {
+    <<simple component>>
+  }
+  class n1["Avatar"] {
+    <<primitive>>
+  }
+  class n2["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  class n3["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..1" n2
+  n0 *-- "0..*" n3
+```
 
 ### General description
 
@@ -972,7 +1386,80 @@ A row for one person, team or piece of equipment, showing how busy they are acro
 
 Tasks grouped by status or due date, each with checkbox, assignee, due date and status, plus a row to add more.
 
-Built from: `task-item`, `status-chip`
+Built from: `task-item`, `status-chip`, `button`, `text-input`, `button-size`
+
+Composition: Tasks grouped by status or due date, each with checkbox, assignee, due date and status, plus a row to add more. Task list is a simple component composed of 5 parts: Task item, Status chip (planned, in progress, done, overdue), Button, Text input and Button sizes. Task item and Status chip (planned, in progress, done, overdue) come one or more times (1..*); every other part is there exactly once (1). Task item is itself composed of Checkbox, Assignee chip, Due-date chip and Priority chip. Status chip (planned, in progress, done, overdue) is itself composed of Chip. Chip is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 10 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Task list"] {
+    <<simple component>>
+  }
+  class n1["Task item"] {
+    <<simple component>>
+  }
+  class n2["Checkbox"] {
+    <<primitive>>
+  }
+  class n3["Assignee chip"] {
+    <<simple component>>
+  }
+  class n4["Chip"] {
+    <<primitive>>
+  }
+  class n5["Avatar"] {
+    <<primitive>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Due-date chip"] {
+    <<simple component>>
+  }
+  class n8["Planning icons"] {
+    <<primitive>>
+  }
+  class n9["Date label"] {
+    <<primitive>>
+  }
+  class n10["Priority chip"] {
+    <<simple component>>
+  }
+  class n11["Priority marker"] {
+    <<primitive>>
+  }
+  class n12["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n13["Button"] {
+    <<primitive>>
+  }
+  class n14["Text input"] {
+    <<primitive>>
+  }
+  class n15["Button sizes"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "0..*" n3
+  n3 *-- "1" n4
+  n3 *-- "0..1" n5
+  n3 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n7 *-- "1" n4
+  n7 *-- "1" n8
+  n7 *-- "1" n9
+  n1 *-- "0..1" n10
+  n10 *-- "1" n4
+  n10 *-- "1" n11
+  n0 *-- "1..*" n12
+  n12 *-- "1" n4
+  n0 *-- "1" n13
+  n0 *-- "1" n14
+  n0 *-- "1" n15
+```
 
 ### General description
 
@@ -1023,7 +1510,7 @@ A list of things to do, each with a checkbox so people can tick them off. Tasks 
         {% if t.status != "done" %}
           <span class="orca-chip{% if t.due_state %} orca-chip--{{ t.due_state }}{% endif %}">
             {% icon "calendar" %}
-            {{ t.due }}
+            <time class="orca-date" datetime="{{ t.due_on }}">{{ t.due }}</time>
           </span>
         {% endif %}
         <span class="orca-chip orca-chip--{{ t.status }}">{{ t.status|capfirst }}</span>
@@ -1045,99 +1532,31 @@ A list of things to do, each with a checkbox so people can tick them off. Tasks 
 
 ---
 
-## Roadmap
-
-`id: roadmap` · level: simple components · source: ORCA
-
-Lanes of themes or teams across quarters or months, with each item in its planned period.
-
-Built from: `gantt-bar`
-
-### General description
-
-A high-level plan showing what is planned for which period, such as quarters or Now, Next and Later. It shares direction without promising exact dates.
-
-#### Use cases
-
-- Sharing product or rollout plans with stakeholders.
-- Showing themes of work across the year.
-- Aligning teams on priorities.
-
-#### When not to use it
-
-- Day-level scheduling belongs on a Gantt chart.
-- A single list of to-dos belongs in a task list.
-
-#### Best practices
-
-- Use coarse periods so the plan does not promise too much.
-- Group work into lanes by theme or team.
-- Highlight the current period.
-- Keep item names short and in plain words.
-- Update it regularly so it stays trusted.
-
-### When to use
-
-- Product and rollout plans shared with stakeholders.
-
-### When not to use
-
-- Day-level scheduling: use a Gantt chart.
-
-### How to use
-
-- `<div class="orca-roadmap" style="--orca-cols: 4">`: a corner then `.orca-roadmap__head` per period (current one `is-now`), then per lane `.orca-roadmap__lane` and one `.orca-roadmap__cell` per period holding `.orca-roadmap__item` links (`--orca-event` for the theme colour).
-
-#### Example: 2026–27
-
-```django
-<div class="orca-table-wrap">
-  <div class="orca-roadmap" style="--orca-cols: 4">
-    <span></span>
-    <span class="orca-roadmap__head">Q3 2026</span>
-    <span class="orca-roadmap__head is-now">Q4 2026</span>
-    <span class="orca-roadmap__head">Q1 2027</span>
-    <span class="orca-roadmap__head">Q2 2027</span>
-    <span class="orca-roadmap__lane">Counting</span>
-    <div class="orca-roadmap__cell">
-      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Zone counts</a>
-    </div>
-    <div class="orca-roadmap__cell">
-      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Dwell time</a>
-    </div>
-    <div class="orca-roadmap__cell">
-      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Queue length</a>
-    </div>
-    <div class="orca-roadmap__cell"></div>
-    <span class="orca-roadmap__lane">Sites</span>
-    <div class="orca-roadmap__cell"></div>
-    <div class="orca-roadmap__cell">
-      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-3)">Warehouse live</a>
-      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-3)">Car park live</a>
-    </div>
-    <div class="orca-roadmap__cell">
-      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-3)">Second city</a>
-    </div>
-    <div class="orca-roadmap__cell"></div>
-  </div>
-</div>
-```
-
-**Classes:** `.orca-roadmap`, `.orca-roadmap__head`, `.orca-roadmap__lane`, `.orca-roadmap__cell`, `.orca-roadmap__item`
-
-**Principles applied:** Practical UI L01: Group related information; Peak–end rule: people judge an experience by its peak and its end
-
-**ORCA guide items covered:** Roadmap
-
----
-
 ## Milestone timeline
 
 `id: milestone-timeline` · level: simple components · source: ORCA
 
 Key dates on one line: reached, next and upcoming milestones with their dates.
 
-Built from: `milestone-item`
+Built from: `muted-text`, `milestone-marker`
+
+Composition: Key dates on one line: reached, next and upcoming milestones with their dates. Milestone timeline is a simple component composed of 2 primitives: Muted text and Milestone marker. Muted text and Milestone marker come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Milestone timeline"] {
+    <<simple component>>
+  }
+  class n1["Muted text"] {
+    <<primitive>>
+  }
+  class n2["Milestone marker"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+```
 
 ### General description
 
@@ -1207,13 +1626,187 @@ A line of key dates that marks important points in a project, showing which are 
 
 ---
 
+## Sprint or period overview
+
+`id: period-overview` · level: simple components · source: ORCA
+
+A sprint or period at a glance: dates, days left, goal, progress, plan summary and open work.
+
+Built from: `summary-tiles`, `segmented-control`, `callout`, `heading`, `muted-text`, `progress-bar`, `small-text`
+
+Composition: A sprint or period at a glance: dates, days left, goal, progress, plan summary and open work. Sprint or period overview is a simple component composed of 7 parts: Summary tiles, Segmented control, Callout (info, success, warning, danger), Heading (h1–h6), Muted text, Progress bar and Small text. Summary tiles is itself composed of Summary tile. Callout (info, success, warning, danger) is itself composed of Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 8 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Sprint or period overview"] {
+    <<simple component>>
+  }
+  class n1["Summary tiles"] {
+    <<simple component>>
+  }
+  class n2["Summary tile"] {
+    <<simple component>>
+  }
+  class n3["Tabular number"] {
+    <<primitive>>
+  }
+  class n4["Status dot"] {
+    <<primitive>>
+  }
+  class n5["Segmented control"] {
+    <<primitive>>
+  }
+  class n6["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n7["Icon"] {
+    <<primitive>>
+  }
+  class n8["Heading (h1–h6)"] {
+    <<primitive>>
+  }
+  class n9["Muted text"] {
+    <<primitive>>
+  }
+  class n10["Progress bar"] {
+    <<primitive>>
+  }
+  class n11["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n0 *-- "1" n8
+  n0 *-- "1" n9
+  n0 *-- "1" n10
+  n0 *-- "1" n11
+```
+
+### General description
+
+A summary page for a sprint, month or other period. It shows the dates, the goal, progress and the work still open.
+
+#### Use cases
+
+- Sprint pages in software teams.
+- Monthly plans and reviews.
+- Campaign periods with a goal and a deadline.
+
+#### When not to use it
+
+- A single task list is enough when there is no goal or period.
+- Long-term direction belongs on a roadmap.
+
+#### Best practices
+
+- Show days left next to progress.
+- State the goal in one sentence.
+- Count done, open and late work separately.
+- Let people switch to the previous or next period.
+- Link each number to the tasks behind it.
+
+### When to use
+
+- Sprint pages, monthly plans, campaign periods.
+
+### How to use
+
+- `<div class="orca-period-overview">` with a page head (period name, dates, period selector), summary tiles (done, open, late, days left), the goal callout, the planning summary and a task list or board.
+
+#### Example: Sprint 45
+
+```django
+<div class="orca-period-overview" style="max-width: 44rem">
+  <div class="orca-row" style="justify-content: space-between">
+    <div>
+      <h2 class="orca-h3" style="margin: 0">Sprint 45</h2>
+      <p class="orca-small orca-muted">2–13 November · 5 working days left</p>
+    </div>
+    <nav class="orca-segmented orca-segmented--dense" aria-label="Sprint">
+      <a class="orca-segmented__item" href="#">44</a>
+      <a class="orca-segmented__item" href="#" aria-current="page">45</a>
+      <a class="orca-segmented__item" href="#">46</a>
+    </nav>
+  </div>
+  <div class="orca-callout">
+    {% icon "flag" %}
+    <p class="orca-callout__title">Goal: Warehouse videos published by Friday 13</p>
+  </div>
+  <ul class="orca-summary-tiles">
+    <li>
+      <span class="orca-summary-tile">
+        <span class="orca-summary-tile__value orca-num">12</span>
+        <span class="orca-summary-tile__label"><span class="orca-dot orca-dot--positive"></span>Done</span>
+      </span>
+    </li>
+    <li>
+      <span class="orca-summary-tile">
+        <span class="orca-summary-tile__value orca-num">6</span>
+        <span class="orca-summary-tile__label"><span class="orca-dot"></span>Open</span>
+      </span>
+    </li>
+    <li>
+      <span class="orca-summary-tile">
+        <span class="orca-summary-tile__value orca-num">2</span>
+        <span class="orca-summary-tile__label"><span class="orca-dot orca-dot--negative"></span>Late</span>
+      </span>
+    </li>
+  </ul>
+  <progress class="orca-progress" value="12" max="20" aria-label="12 of 20 tasks done"></progress>
+</div>
+```
+
+**Classes:** `.orca-period-overview`
+
+**Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
+
+**ORCA guide items covered:** Sprint or period overview
+
+---
+
 ## Capacity planner
 
 `id: capacity-planner` · level: simple components · source: ORCA
 
 One row per person showing booked hours per day against capacity, with totals and over-allocation flagged.
 
-Built from: `resource-row`, `availability-legend`
+Built from: `resource-row`, `icon`
+
+Composition: One row per person showing booked hours per day against capacity, with totals and over-allocation flagged. Capacity planner is a simple component composed of 2 parts: Resource row and Icon. Resource row comes one or more times (1..*); every other part is there exactly once (1). Resource row is itself composed of Avatar, Availability colour (free, busy, tentative) and Small text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Capacity planner"] {
+    <<simple component>>
+  }
+  class n1["Resource row"] {
+    <<simple component>>
+  }
+  class n2["Avatar"] {
+    <<primitive>>
+  }
+  class n3["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  class n4["Small text"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "0..*" n4
+  n0 *-- "1" n5
+```
 
 ### General description
 
@@ -1305,6 +1898,40 @@ Deadlines grouped as Overdue, This week and Later, each with its date and time l
 
 Built from: `deadline-item`
 
+Composition: Deadlines grouped as Overdue, This week and Later, each with its date and time left. Deadline list is a simple component composed of 1 simple component: Deadline item. Deadline item comes one or more times (1..*). Deadline item is itself composed of Overdue marker and Due-date chip. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Deadline list"] {
+    <<simple component>>
+  }
+  class n1["Deadline item"] {
+    <<simple component>>
+  }
+  class n2["Overdue marker"] {
+    <<primitive>>
+  }
+  class n3["Due-date chip"] {
+    <<simple component>>
+  }
+  class n4["Chip"] {
+    <<primitive>>
+  }
+  class n5["Planning icons"] {
+    <<primitive>>
+  }
+  class n6["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "0..1" n2
+  n1 *-- "0..1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n3 *-- "1" n6
+```
+
 ### General description
 
 A list of upcoming due dates, usually grouped as overdue, this week and later. It helps people see what needs attention first.
@@ -1360,7 +1987,7 @@ A list of upcoming due dates, usually grouped as overdue, this week and later. I
     </span>
     <span class="orca-chip orca-chip--soon">
       {% icon "calendar" %}
-      In 3 days
+      <time class="orca-date" datetime="2026-11-09">In 3 days</time>
     </span>
   </div>
   <h3 class="orca-deadline-list__group">Later</h3>
@@ -1372,7 +1999,7 @@ A list of upcoming due dates, usually grouped as overdue, this week and later. I
     </span>
     <span class="orca-chip">
       {% icon "calendar" %}
-      In 25 days
+      <time class="orca-date" datetime="2026-12-01">In 25 days</time>
     </span>
   </div>
 </div>
@@ -1392,7 +2019,21 @@ A list of upcoming due dates, usually grouped as overdue, this week and later. I
 
 Paired bars comparing planned with done for each team, person or category, with the numbers.
 
-Built from: `legend-item`
+Built from: `tabular-number`
+
+Composition: Paired bars comparing planned with done for each team, person or category, with the numbers. Planning summary is a simple component composed of 1 primitive: Tabular number. Tabular number comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Planning summary"] {
+    <<simple component>>
+  }
+  class n1["Tabular number"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+```
 
 ### General description
 
@@ -1434,7 +2075,7 @@ A summary that compares what was planned with what was done, usually as paired b
       <span class="orca-plan-summary__planned" style="--orca-planned: 100%"></span>
       <span class="orca-plan-summary__done" style="--orca-done: 80%"></span>
     </span>
-    <span class="orca-plan-summary__value">12 of 15</span>
+    <span class="orca-plan-summary__value orca-num">12 of 15</span>
   </li>
   <li class="orca-plan-summary__row">
     <span>Grace Hopper</span>
@@ -1442,7 +2083,7 @@ A summary that compares what was planned with what was done, usually as paired b
       <span class="orca-plan-summary__planned" style="--orca-planned: 67%"></span>
       <span class="orca-plan-summary__done" style="--orca-done: 67%"></span>
     </span>
-    <span class="orca-plan-summary__value">10 of 10</span>
+    <span class="orca-plan-summary__value orca-num">10 of 10</span>
   </li>
   <li class="orca-plan-summary__row">
     <span>Alan Turing</span>
@@ -1450,7 +2091,7 @@ A summary that compares what was planned with what was done, usually as paired b
       <span class="orca-plan-summary__planned" style="--orca-planned: 53%"></span>
       <span class="orca-plan-summary__done" style="--orca-done: 20%"></span>
     </span>
-    <span class="orca-plan-summary__value">3 of 8</span>
+    <span class="orca-plan-summary__value orca-num">3 of 8</span>
   </li>
 </ul>
 ```
@@ -1460,5 +2101,130 @@ A summary that compares what was planned with what was done, usually as paired b
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Planning summary (planned vs done)
+
+---
+
+## Plan filter bar
+
+`id: plan-filter-bar` · level: simple components · source: ORCA
+
+A bar above a plan showing the period, applied assignee and status filters as removable chips, and the result count.
+
+Built from: `filter-bar`, `period-selector`
+
+Composition: A bar above a plan showing the period, applied assignee and status filters as removable chips, and the result count. Plan filter bar is a simple component composed of 2 simple components: Filter bar and Period selector. Filter bar is itself composed of Applied filters. Period selector is itself composed of Segmented control and Date label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 8 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Plan filter bar"] {
+    <<simple component>>
+  }
+  class n1["Filter bar"] {
+    <<simple component>>
+  }
+  class n2["Applied filters"] {
+    <<simple component>>
+  }
+  class n3["Tag"] {
+    <<primitive>>
+  }
+  class n4["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Button"] {
+    <<primitive>>
+  }
+  class n7["Muted text"] {
+    <<primitive>>
+  }
+  class n8["Small text"] {
+    <<primitive>>
+  }
+  class n9["Period selector"] {
+    <<simple component>>
+  }
+  class n10["Segmented control"] {
+    <<primitive>>
+  }
+  class n11["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "0..1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1" n5
+  n2 *-- "1" n6
+  n2 *-- "1..*" n7
+  n2 *-- "1..*" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
+  n9 *-- "1..*" n11
+```
+
+### General description
+
+A bar above a plan that shows the period being viewed and the filters applied, with a count of results. It keeps the plan's current view clear.
+
+#### Use cases
+
+- Above task lists, boards and Gantt charts.
+- Narrowing a plan by period, person or status.
+- Showing which filters are currently active.
+
+#### When not to use it
+
+- Pages with no filters do not need it.
+- Many filters at once belong in a filter panel.
+
+#### Best practices
+
+- Show applied filters as chips that can be removed one by one.
+- Offer one 'Clear all' action.
+- Show the number of results.
+- Keep the period control always visible.
+
+### When to use
+
+- Above task lists, boards, Gantt charts and deadline lists.
+
+### How to use
+
+- A row with the period selector, the applied filters as removable chips with 'Clear all', and a result count announced politely.
+- Assignee and status are chosen in the `filter-drawer`, opened by the Filters button in the page actions.
+
+#### Example: Plan filters
+
+```django
+<div class="orca-filter-bar">
+  <nav class="orca-segmented orca-segmented--dense" aria-label="Period">
+    <a class="orca-segmented__item" href="#" aria-current="page">This week</a>
+    <a class="orca-segmented__item" href="#">Next week</a>
+    <a class="orca-segmented__item" href="#">This month</a>
+  </nav>
+  <p class="orca-small orca-muted" style="margin: 0"><time class="orca-date" datetime="2026-11-02">2</time>–<time class="orca-date" datetime="2026-11-08">8 November 2026</time></p>
+  <div class="orca-filter-bar__applied">
+    <span class="orca-small orca-muted">Filtered by</span>
+    <span class="orca-tag">
+      <span class="orca-tag__text">Assignee: Alan Turing</span>
+      <button class="orca-tag__remove" type="button" aria-label="Remove filter Assignee: Alan Turing">
+        {% icon "close" %}
+      </button>
+    </span>
+    <button class="orca-button orca-button--link" type="button">Clear all</button>
+    <span class="orca-small orca-muted" aria-live="polite">2 tasks</span>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-filter-bar`, `.orca-filter-bar__applied`
+
+**Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI S08: Simplify decisions: remove, group, stage, recommend
+
+**ORCA guide items covered:** Plan filter bar (period, assignee, status)
 
 ---

@@ -614,5 +614,22 @@
    "Show the selected state with more than colour.",
    "Shorten long values and give the full text on hover."
   ]
+ },
+ "segmented-control": {
+  "what": "A segmented control joins two to five options into one row, with exactly one current, so people see every choice at once.",
+  "uses": [
+   "Switching between views of the same content.",
+   "Choosing a period or grouping.",
+   "Choosing a setting with few values."
+  ],
+  "avoid": [
+   "More than five options: use a select.",
+   "Triggering actions: use buttons."
+  ],
+  "practices": [
+   "Keep labels to one or two words.",
+   "Mark the current option clearly.",
+   "Use it for choices that apply at once."
+  ]
  }
 }

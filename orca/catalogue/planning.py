@@ -271,6 +271,48 @@ _mark("holiday-marker", "Holiday marker", "A purple tint and underline on holida
       ["`.orca-day--holiday` with `title` and an `aria-label` that include the holiday name.", "List the name in the day cell or agenda (holiday label component)."],
       """<button class="orca-day orca-day--holiday" type="button" title="Armistice Day" aria-label="11 November, Armistice Day, closed">11</button>""",
       "Holiday marker", [".orca-day--holiday"], ["holiday-bg", "purple"], ("C03",))
+
+add(Element(
+    "holiday-label", "Holiday label", MRK,
+    "The holiday's name on a purple tint with a diamond mark.",
+    why="Naming the holiday explains why a day is closed or quiet (Peak–end rule); the mark and tint make it findable without colour alone.",
+    when=["Day cells, agenda days and schedules on public holidays and closures."],
+    how=["`<span class=\"orca-holiday-label\">Armistice Day</span>`; add '(closed)' when the site is closed."],
+    classes=[".orca-holiday-label"],
+    laws=["peak-end", "C03"],
+    examples=[("Holiday", """<span class="orca-holiday-label">Armistice Day (closed)</span>""")],
+    guide=["Holiday label"], source="ORCA",
+))
+
+
+add(Element(
+    "more-events-link", "More-events link", MRK,
+    "'+3 more' at the bottom of a crowded day cell; opens that day's full list.",
+    why="Capping a cell's events keeps the month legible (Miller's law) while the link proves nothing is hidden (Practical UI S06).",
+    when=["Month cells with more events than fit."],
+    how=["`<button class=\"orca-more-link\" type=\"button\" aria-label=\"3 more events on 6 November\">+3 more</button>` opening a popover or the day view."],
+    classes=[".orca-more-link"],
+    laws=["miller", "S06"],
+    examples=[("Link", """<button class="orca-more-link" type="button" aria-label="3 more events on 6 November">+3 more</button>""")],
+    guide=['More-events link ("+3 more")'], source="ORCA",
+))
+
+
+add(Element(
+    "time-slot", "Time slot", MRK,
+    "An empty half-hour in a day view that creates an event when chosen; free, busy or selected.",
+    why="Clicking where the event should go is the most direct way to create it (Practical UI F03, Fitts's law); the hint appears on hover and focus only, so the grid stays calm.",
+    when=["Day and week views, booking grids."],
+    how=["`<button class=\"orca-slot\" type=\"button\" aria-label=\"Add event at 09:30, Friday 6 November\">` with a `.orca-slot__hint`; busy slots are spans with `--busy`; chosen slots use `aria-pressed=\"true\"`.",
+         "Keep slots at least 24px high; snap new events to the slot."],
+    classes=[".orca-slot", ".orca-slot__hint", ".orca-slot--busy"],
+    laws=["F03", "fitts", "C03"],
+    examples=[("Slots", """<div style="max-width: 16rem; border: var(--orca-hairline) solid var(--orca-border-weak)"><button class="orca-slot" type="button" aria-label="Add event at 09:00"><span class="orca-slot__hint">+ Add event</span></button><span class="orca-slot orca-slot--busy">Busy</span><button class="orca-slot" type="button" aria-pressed="true" aria-label="10:00, selected">10:00 selected</button></div>""")],
+    guide=["Time slot"],
+    source="ORCA",
+))
+
+
 _mark("event-dot", "Event dot", "A small dot showing a day has events, or marking an event's calendar.",
       "In small cells a dot shows presence without text (Miller's law); the count or list must be one tap away.",
       ["Mini calendars (day has events), agenda rows (calendar colour)."],

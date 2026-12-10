@@ -8,7 +8,33 @@ Panels, grids of cards, filter bars, list headers, summary tiles, no-results sta
 
 Product items in a responsive grid whose column count adapts to the screen.
 
-Built from: `product-item`, `list-header`, `pagination`
+Built from: `product-item`
+
+Composition: Product items in a responsive grid whose column count adapts to the screen. Product grid is a simple component composed of 1 simple component: Product item. Product item comes one or more times (1..*). Product item is itself composed of Image, Button and Screen-reader-only text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Product grid"] {
+    <<simple component>>
+  }
+  class n1["Product item"] {
+    <<simple component>>
+  }
+  class n2["Image"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+```
 
 ### General description
 
@@ -50,7 +76,7 @@ A grid of product tiles, each with a picture, name and price. The number of colu
     <li>
       <article class="orca-product">
         <div class="orca-product__image">
-          <img src="{% static "orca/img/sample-street.svg" %}" alt="">
+          <img class="orca-img" src="{% static "orca/img/sample-street.svg" %}" alt="">
         </div>
         <h3 class="orca-product__name">
           <a href="#">Dome video {{ n }}, 4 MP</a>
@@ -76,7 +102,81 @@ A grid of product tiles, each with a picture, name and price. The number of colu
 
 Video cards in a grid, pinned videos first, offline videos clearly marked.
 
-Built from: `video-card`, `view-toggle`, `card-skeleton`
+Built from: `video-card`
+
+Composition: Video cards in a grid, pinned videos first, offline videos clearly marked. Video grid is a simple component composed of 1 simple component: Video card. Video card comes one or more times (1..*). Video card is itself composed of Linked card, Snapshot image, Status dot, Pin button, Icon and 6 more. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 13 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Video grid"] {
+    <<simple component>>
+  }
+  class n1["Video card"] {
+    <<simple component>>
+  }
+  class n2["Linked card"] {
+    <<simple component>>
+  }
+  class n3["Card"] {
+    <<simple component>>
+  }
+  class n4["Card kicker"] {
+    <<primitive>>
+  }
+  class n5["Card title"] {
+    <<primitive>>
+  }
+  class n6["Card meta"] {
+    <<primitive>>
+  }
+  class n7["Snapshot image"] {
+    <<primitive>>
+  }
+  class n8["Status dot"] {
+    <<primitive>>
+  }
+  class n9["Pin button"] {
+    <<primitive>>
+  }
+  class n10["Icon"] {
+    <<primitive>>
+  }
+  class n11["Aspect-ratio utilities"] {
+    <<primitive>>
+  }
+  class n12["Badge"] {
+    <<primitive>>
+  }
+  class n13["Icon button"] {
+    <<primitive>>
+  }
+  class n14["Muted text"] {
+    <<primitive>>
+  }
+  class n15["Small text"] {
+    <<primitive>>
+  }
+  class n16["Tabular number"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n3 *-- "0..1" n4
+  n3 *-- "1" n5
+  n3 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n1 *-- "1" n8
+  n1 *-- "0..1" n9
+  n1 *-- "0..1" n10
+  n1 *-- "1" n11
+  n1 *-- "0..1" n12
+  n1 *-- "0..1" n13
+  n1 *-- "0..1" n14
+  n1 *-- "1..*" n15
+  n1 *-- "0..1" n16
+```
 
 ### General description
 
@@ -150,7 +250,41 @@ A grid of video cards showing a preview image, name and status for each video or
 
 A row of stat cards that summarise current state, each linking to its detail.
 
-Built from: `stat-card`
+Built from: `stat-card`, `status-icon`
+
+Composition: A row of stat cards that summarise current state, each linking to its detail. KPI grid is a simple component composed of 2 parts: Stat card and Status icon. Stat card comes one or more times (1..*); every other part is there exactly once (1). Stat card is itself composed of Stat label, Delta (up, down, flat), Icon and Stat value. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["KPI grid"] {
+    <<simple component>>
+  }
+  class n1["Stat card"] {
+    <<simple component>>
+  }
+  class n2["Stat label"] {
+    <<primitive>>
+  }
+  class n3["Delta (up, down, flat)"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Stat value"] {
+    <<primitive>>
+  }
+  class n6["Status icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "1..*" n4
+  n1 *-- "1" n5
+  n0 *-- "1" n6
+```
 
 ### General description
 
@@ -258,7 +392,25 @@ A row of cards showing the most important numbers, each often with a change over
 
 Occupancy by weekday and hour as shaded cells with printed values and a scale legend.
 
-Built from: `heat-row`, `legend-item`
+Built from: `heat-row`
+
+Composition: Occupancy by weekday and hour as shaded cells with printed values and a scale legend. Capacity heat map is a simple component composed of 1 simple component: Heat-map row. Heat-map row is itself composed of Heat-map cell. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 1 distinct primitive.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Capacity heat map"] {
+    <<simple component>>
+  }
+  class n1["Heat-map row"] {
+    <<simple component>>
+  }
+  class n2["Heat-map cell"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+```
 
 ### General description
 
@@ -356,7 +508,33 @@ A table of shaded cells showing how busy something is across days and hours. Dar
 
 Alerts and events grouped by day, newest first, each with its status, time and snapshot.
 
-Built from: `timeline-item`, `media-object`
+Built from: `timeline-item`, `text-link`
+
+Composition: Alerts and events grouped by day, newest first, each with its status, time and snapshot. Event timeline is a simple component composed of 2 parts: Timeline item and Text link. Timeline item and Text link come one or more times (1..*). Timeline item is itself composed of Status dot and Time label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Event timeline"] {
+    <<simple component>>
+  }
+  class n1["Timeline item"] {
+    <<simple component>>
+  }
+  class n2["Status dot"] {
+    <<primitive>>
+  }
+  class n3["Time label"] {
+    <<primitive>>
+  }
+  class n4["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1..*" n4
+```
 
 ### General description
 
@@ -402,7 +580,7 @@ A list of events in time order, grouped by day, with markers showing the sequenc
         <div>
           <div class="orca-timeline__head">
             <a class="orca-timeline__title orca-link orca-link--plain" href="#">Loading dock offline</a>
-            <time class="orca-timeline__time" datetime="2026-11-06T08:14">08:14</time>
+            <time class="orca-timeline__time orca-time" datetime="2026-11-06T08:14">08:14</time>
           </div>
           <p class="orca-timeline__desc">No stream for 5 minutes. Email sent to 2 people.</p>
         </div>
@@ -412,7 +590,7 @@ A list of events in time order, grouped by day, with markers showing the sequenc
         <div>
           <div class="orca-timeline__head">
             <a class="orca-timeline__title orca-link orca-link--plain" href="#">Over capacity, Entrance A</a>
-            <time class="orca-timeline__time" datetime="2026-11-06T07:55">07:55</time>
+            <time class="orca-timeline__time orca-time" datetime="2026-11-06T07:55">07:55</time>
           </div>
           <p class="orca-timeline__desc">1,560 inside, limit 1,500.</p>
         </div>
@@ -427,7 +605,7 @@ A list of events in time order, grouped by day, with markers showing the sequenc
         <div>
           <div class="orca-timeline__head">
             <span class="orca-timeline__title">Gate 1 back online</span>
-            <time class="orca-timeline__time" datetime="2026-11-05T16:02">16:02</time>
+            <time class="orca-timeline__time orca-time" datetime="2026-11-05T16:02">16:02</time>
           </div>
         </div>
       </li>
@@ -450,7 +628,29 @@ A list of events in time order, grouped by day, with markers showing the sequenc
 
 Counted and reference values per video, with the difference and an accuracy bar coloured by threshold.
 
-Built from: `table-card`, `progress-with-counts`
+Built from: `table`, `muted-text`, `small-text`
+
+Composition: Counted and reference values per video, with the difference and an accuracy bar coloured by threshold. Accuracy table is a simple component composed of 3 primitives: Table, Muted text and Small text. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Accuracy table"] {
+    <<simple component>>
+  }
+  class n1["Table"] {
+    <<primitive>>
+  }
+  class n2["Muted text"] {
+    <<primitive>>
+  }
+  class n3["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+```
 
 ### General description
 
@@ -547,6 +747,44 @@ The row above results showing applied filters as removable tags, the result coun
 
 Built from: `applied-filters`
 
+Composition: The row above results showing applied filters as removable tags, the result count and Clear all. Filter bar is a simple component composed of 1 simple component: Applied filters. Applied filters is optional (0..1). Applied filters is itself composed of Tag, Link (tertiary action), Icon, Button, Muted text and Small text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Filter bar"] {
+    <<simple component>>
+  }
+  class n1["Applied filters"] {
+    <<simple component>>
+  }
+  class n2["Tag"] {
+    <<primitive>>
+  }
+  class n3["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  class n6["Muted text"] {
+    <<primitive>>
+  }
+  class n7["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n1 *-- "1..*" n6
+  n1 *-- "1..*" n7
+```
+
 ### General description
 
 A row above a list or table that shows which filters are active, usually as removable tags, with the result count and a way to clear them all.
@@ -604,6 +842,14 @@ A row above a list or table that shows which filters are active, usually as remo
     <button class="orca-button orca-button--link" type="button">Clear all</button>
     <span class="orca-small orca-muted" role="status">14 videos</span>
   </div>
+</div>
+```
+
+#### Example: Nothing applied yet
+
+```django
+<div class="orca-filter-bar">
+  <p class="orca-small orca-muted" style="margin: 0">No filters applied. Use Filters to narrow the list.</p>
 </div>
 ```
 
@@ -681,6 +927,32 @@ A bordered page section with a header, a body and optional footer actions.
 
 Built from: `panel-header`
 
+Composition: A bordered page section with a header, a body and optional footer actions. Panel is a simple component composed of 1 simple component: Panel header. Panel header is itself composed of Panel title, Button and Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Panel"] {
+    <<simple component>>
+  }
+  class n1["Panel header"] {
+    <<simple component>>
+  }
+  class n2["Panel title"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "0..*" n3
+  n1 *-- "0..1" n4
+```
+
 ### General description
 
 A bordered section of a page with a header and a body, grouping related content into one clearly labelled block. It may have actions in a footer.
@@ -752,13 +1024,150 @@ A bordered section of a page with a header and a body, grouping related content 
 
 ---
 
+## Card list
+
+`id: card-list` · level: simple components · source: Tangerine
+
+Records as a vertical list of cards with name, key facts and actions; a phone-friendly alternative to a table.
+
+Built from: `status-dot`, `tabular-number`, `icon`, `icon-button`
+
+Composition: Records as a vertical list of cards with name, key facts and actions; a phone-friendly alternative to a table. Card list is a simple component composed of 4 primitives: Status dot, Tabular number, Icon and Icon button. Status dot, Tabular number, Icon and Icon button come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Card list"] {
+    <<simple component>>
+  }
+  class n1["Status dot"] {
+    <<primitive>>
+  }
+  class n2["Tabular number"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1..*" n4
+```
+
+### General description
+
+A vertical list where each record is a card showing its name, a few key facts and actions. It reads well on narrow screens.
+
+#### Use cases
+
+- Showing records on phones.
+- Browsing items with long names.
+- Lists where people read more than they compare.
+
+#### When not to use it
+
+- Comparing many attributes across rows: use a table.
+- Image-led browsing: use a card grid.
+
+#### Best practices
+
+- Make the whole card easy to tap.
+- Put the most important fact first.
+- Keep every card in the same layout.
+- Keep actions few and clearly labelled.
+
+### When to use
+
+- Phones; lists people browse more than compare; records with long names.
+
+### How to use
+
+- `<ul class="orca-card-list">` of `<li class="orca-record-card">`: a leading visual, `.orca-record-card__title` with the link (it covers the card), `.orca-record-card__meta` and `.orca-record-card__end` actions.
+- Offer it as the 'Cards' side of the view toggle, or use `orca-table--cards` to switch automatically.
+
+#### Example: Record cards
+
+```django
+<ul class="orca-card-list" style="max-width: 32rem">
+  {% for c in sample.videos|slice:":3" %}
+    <li class="orca-record-card">
+      <span class="orca-dot orca-dot--{{ c.status }}" aria-hidden="true"></span>
+      <h3 class="orca-record-card__title">
+        <a href="#">{{ c.name }}</a>
+      </h3>
+      <div class="orca-record-card__end">
+        <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="More actions for {{ c.name }}">
+          {% icon "more" %}
+        </button>
+      </div>
+      <p class="orca-record-card__meta">
+        <span>{{ c.status_text }}</span>
+        <span>{{ c.site }}</span>
+        <span class="orca-num">{{ c.today }} today</span>
+      </p>
+    </li>
+  {% endfor %}
+</ul>
+```
+
+**Classes:** `.orca-card-list`, `.orca-record-card`, `.orca-record-card__title`, `.orca-record-card__meta`, `.orca-record-card__end`
+
+**Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Postel's law: accept varied input, output reliable and accessible UI; Miller's law: chunk information so working memory is not overloaded
+
+**ORCA guide items covered:** Card list (record cards)
+
+---
+
 ## List header
 
 `id: list-header` · level: simple components · source: Tangerine
 
 The bar above a list: title with count, search, view toggle and, for a list panel in a page, its create action.
 
-Built from: `search-field`, `view-toggle`, `create-button`
+Built from: `search-input`, `view-toggle`, `create-button`, `text-input`
+
+Composition: The bar above a list: title with count, search, view toggle and, for a list panel in a page, its create action. List header is a simple component composed of 4 parts: Search input, View toggle (cards, table), Create button (floating on phones) and Text input. Search input, View toggle (cards, table) and Text input are optional (0..1); every other part is there exactly once (1). View toggle (cards, table) is itself composed of Segmented control and Icon. Create button (floating on phones) is itself composed of Button and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["List header"] {
+    <<simple component>>
+  }
+  class n1["Search input"] {
+    <<primitive>>
+  }
+  class n2["View toggle (cards, table)"] {
+    <<simple component>>
+  }
+  class n3["Segmented control"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n6["Button"] {
+    <<primitive>>
+  }
+  class n7["Text input"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n0 *-- "0..1" n2
+  n2 *-- "1" n3
+  n2 *-- "1..*" n4
+  n0 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n4
+  n0 *-- "0..1" n7
+```
 
 ### General description
 
@@ -821,6 +1230,20 @@ The area above a list with its title, item count, search, view options and creat
 </div>
 ```
 
+#### Example: Title and create action only
+
+```django
+<div class="orca-list-header">
+  <h2 class="orca-list-header__title">Users <span class="orca-list-header__count">4</span></h2>
+  <div class="orca-list-header__tools">
+    <a class="orca-button orca-button--primary orca-button--dense orca-create orca-create--static" href="#">
+      {% icon "plus" %}
+      Add user
+    </a>
+  </div>
+</div>
+```
+
 ### Server code
 
 What your views, forms, URLs or settings provide for this element.
@@ -861,6 +1284,28 @@ A row of small counts by status that also act as quick filters.
 
 Built from: `summary-tile`
 
+Composition: A row of small counts by status that also act as quick filters. Summary tiles is a simple component composed of 1 simple component: Summary tile. Summary tile comes one or more times (1..*). Summary tile is itself composed of Tabular number and Status dot. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Summary tiles"] {
+    <<simple component>>
+  }
+  class n1["Summary tile"] {
+    <<simple component>>
+  }
+  class n2["Tabular number"] {
+    <<primitive>>
+  }
+  class n3["Status dot"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+```
+
 ### General description
 
 A row of small tiles, each showing a count for a status or group. They give a quick overview and often act as shortcuts to filter a list.
@@ -898,25 +1343,25 @@ A row of small tiles, each showing a count for a status or group. They give a qu
 <ul class="orca-summary-tiles">
   <li>
     <a class="orca-summary-tile" href="#" aria-current="true">
-      <span class="orca-summary-tile__value">12</span>
+      <span class="orca-summary-tile__value orca-num">12</span>
       <span class="orca-summary-tile__label">All videos</span>
     </a>
   </li>
   <li>
     <a class="orca-summary-tile" href="#">
-      <span class="orca-summary-tile__value">10</span>
+      <span class="orca-summary-tile__value orca-num">10</span>
       <span class="orca-summary-tile__label"><span class="orca-dot orca-dot--positive"></span>Online</span>
     </a>
   </li>
   <li>
     <a class="orca-summary-tile" href="#">
-      <span class="orca-summary-tile__value">1</span>
+      <span class="orca-summary-tile__value orca-num">1</span>
       <span class="orca-summary-tile__label"><span class="orca-dot orca-dot--caution"></span>Degraded</span>
     </a>
   </li>
   <li>
     <a class="orca-summary-tile" href="#">
-      <span class="orca-summary-tile__value">1</span>
+      <span class="orca-summary-tile__value orca-num">1</span>
       <span class="orca-summary-tile__label"><span class="orca-dot orca-dot--negative"></span>Offline</span>
     </a>
   </li>
@@ -969,7 +1414,41 @@ ctx["tiles"] = [{"label": "All videos", "value": sum(counts.values()), "url": ti
 
 Search-as-you-type results shown as a compact table with the matched text highlighted.
 
-Built from: `search-field`, `table-card`
+Built from: `search-field`, `table`, `text-link`
+
+Composition: Search-as-you-type results shown as a compact table with the matched text highlighted. Autocomplete results table is a simple component composed of 3 parts: Search field, Table and Text link. Text link comes one or more times (1..*); every other part is there exactly once (1). Search field is itself composed of Search input, Icon and Text input. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Autocomplete results table"] {
+    <<simple component>>
+  }
+  class n1["Search field"] {
+    <<simple component>>
+  }
+  class n2["Search input"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Text input"] {
+    <<primitive>>
+  }
+  class n5["Table"] {
+    <<primitive>>
+  }
+  class n6["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1..*" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1..*" n6
+```
 
 ### General description
 
@@ -1057,6 +1536,90 @@ A parent record's summary above tabs, one per kind of child, each with its count
 
 Built from: `page-head`, `child-tabs`, `stat-card`
 
+Composition: A parent record's summary above tabs, one per kind of child, each with its count. Parent record with child tabs is a simple component composed of 3 simple components: Page head, Child tabs (with counts) and Stat card. Stat card comes one or more times (1..*); every other part is there exactly once (1). Page head is itself composed of Page heading, Breadcrumbs, Create button (floating on phones) and Status dot. Child tabs (with counts) is itself composed of Count badge. Stat card is itself composed of Stat label, Delta (up, down, flat), Icon and Stat value. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 12 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Parent record with child tabs"] {
+    <<simple component>>
+  }
+  class n1["Page head"] {
+    <<simple component>>
+  }
+  class n2["Page heading"] {
+    <<simple component>>
+  }
+  class n3["Page title"] {
+    <<primitive>>
+  }
+  class n4["Page subtitle"] {
+    <<primitive>>
+  }
+  class n5["Small text"] {
+    <<primitive>>
+  }
+  class n6["Badge"] {
+    <<primitive>>
+  }
+  class n7["Icon"] {
+    <<primitive>>
+  }
+  class n8["Breadcrumbs"] {
+    <<simple component>>
+  }
+  class n9["Text link"] {
+    <<primitive>>
+  }
+  class n10["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  class n12["Status dot"] {
+    <<primitive>>
+  }
+  class n13["Child tabs (with counts)"] {
+    <<simple component>>
+  }
+  class n14["Count badge"] {
+    <<primitive>>
+  }
+  class n15["Stat card"] {
+    <<simple component>>
+  }
+  class n16["Stat label"] {
+    <<primitive>>
+  }
+  class n17["Delta (up, down, flat)"] {
+    <<primitive>>
+  }
+  class n18["Stat value"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "0..1" n5
+  n2 *-- "0..1" n6
+  n2 *-- "0..1" n7
+  n1 *-- "0..1" n8
+  n8 *-- "1..*" n9
+  n1 *-- "0..1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n7
+  n1 *-- "0..*" n12
+  n0 *-- "1" n13
+  n13 *-- "0..1" n14
+  n0 *-- "1..*" n15
+  n15 *-- "1" n16
+  n15 *-- "0..1" n17
+  n15 *-- "1..*" n7
+  n15 *-- "1" n18
+```
+
 ### General description
 
 A page for one record with tabs for the related records it owns, such as a project with tabs for tasks and members. The main record stays visible while people browse its parts.
@@ -1141,13 +1704,169 @@ A page for one record with tabs for the related records it owns, such as a proje
 
 ---
 
+## Child list tab
+
+`id: child-list-tab` · level: simple components · source: ORCA
+
+One child tab's content: a list header for the parent, the children's table and an empty state.
+
+Built from: `list-header`, `empty-state`
+
+Composition: One child tab's content: a list header for the parent, the children's table and an empty state. Child list tab is a simple component composed of 2 simple components: List header and Empty state. List header is itself composed of Search input, View toggle (cards, table), Create button (floating on phones) and Text input. Empty state is itself composed of Illustration (empty, search, error), Empty-state title, Empty-state text, Button and Icon. Icon and Button are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 8 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Child list tab"] {
+    <<simple component>>
+  }
+  class n1["List header"] {
+    <<simple component>>
+  }
+  class n2["Search input"] {
+    <<primitive>>
+  }
+  class n3["View toggle (cards, table)"] {
+    <<simple component>>
+  }
+  class n4["Segmented control"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  class n8["Text input"] {
+    <<primitive>>
+  }
+  class n9["Empty state"] {
+    <<simple component>>
+  }
+  class n10["Illustration (empty, search, error)"] {
+    <<primitive>>
+  }
+  class n11["Empty-state title"] {
+    <<primitive>>
+  }
+  class n12["Empty-state text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "0..1" n2
+  n1 *-- "0..1" n3
+  n3 *-- "1" n4
+  n3 *-- "1..*" n5
+  n1 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n5
+  n1 *-- "0..1" n8
+  n0 *-- "1" n9
+  n9 *-- "1" n10
+  n9 *-- "1" n11
+  n9 *-- "1" n12
+  n9 *-- "1" n7
+  n9 *-- "0..1" n5
+```
+
+### General description
+
+The content of a tab that lists records belonging to a parent. It looks and works like a normal list but is limited to that parent.
+
+#### Use cases
+
+- Showing a customer's orders.
+- Listing the people in a team.
+- Showing items in a folder or project.
+
+#### When not to use it
+
+- Lists of unrelated records; use a regular list page.
+- Records that rarely have children; show a short list on the main page.
+
+#### Best practices
+
+- Use the same tools as other lists, such as search and sorting.
+- Make Add pre-fill the parent.
+- Show an empty state with a way to add the first item.
+- Show the count in the header.
+
+### When to use
+
+- Inside parent-with-child-tabs pages.
+
+### How to use
+
+- A list header ('Videos 12', search, 'Add video' linking to the form with `?site=…`), then a data table or card list; when empty, an empty state with the same create action.
+
+#### Example: Empty child list
+
+```django
+<div>
+  <div class="orca-list-header">
+    <h2 class="orca-list-header__title">Users <span class="orca-list-header__count">0</span></h2>
+    <div class="orca-list-header__tools">
+      <a class="orca-button orca-button--primary orca-button--dense orca-create orca-create--static" href="#">
+        {% icon "plus" %}
+        Add user to North building
+      </a>
+    </div>
+  </div>
+  <div class="orca-empty">
+    {% orca_illustration "empty" %}
+    <h3 class="orca-empty-title">No users for this site</h3>
+    <p class="orca-empty-text">Add the people who should see North building's counts.</p>
+  </div>
+</div>
+```
+
+**Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system
+
+**ORCA guide items covered:** Child list tab
+
+---
+
 ## Activity feed
 
 `id: activity-feed` · level: simple components · source: ORCA
 
 Changes to a record or site, grouped by day, each showing who, what, when and the before and after values.
 
-Built from: `activity-entry`
+Built from: `activity-entry`, `button`
+
+Composition: Changes to a record or site, grouped by day, each showing who, what, when and the before and after values. Activity feed is a simple component composed of 2 parts: Activity entry and Button. Activity entry comes one or more times (1..*); every other part is there exactly once (1). Activity entry is itself composed of Avatar, Badge and Time label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Activity feed"] {
+    <<simple component>>
+  }
+  class n1["Activity entry"] {
+    <<simple component>>
+  }
+  class n2["Avatar"] {
+    <<primitive>>
+  }
+  class n3["Badge"] {
+    <<primitive>>
+  }
+  class n4["Time label"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+```
 
 ### General description
 
@@ -1187,7 +1906,7 @@ A timeline of changes to a record, showing who did what and when. It builds trus
   <h3 class="orca-activity-feed__day">Today</h3>
   <div class="orca-activity">
     <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
-    <div class="orca-activity__head"><span class="orca-badge orca-badge--subtle orca-badge--info">Updated</span><strong>Ada Lovelace</strong> changed Entrance A<time class="orca-activity__time" datetime="2026-11-06T08:14">08:14</time></div>
+    <div class="orca-activity__head"><span class="orca-badge orca-badge--subtle orca-badge--info">Updated</span><strong>Ada Lovelace</strong> changed Entrance A<time class="orca-activity__time orca-time" datetime="2026-11-06T08:14">08:14</time></div>
     <dl class="orca-activity__change">
       <dt>Interval</dt>
       <dd><del>15 min</del> → <ins>5 min</ins></dd>
@@ -1196,7 +1915,7 @@ A timeline of changes to a record, showing who did what and when. It builds trus
   <h3 class="orca-activity-feed__day">Yesterday</h3>
   <div class="orca-activity">
     <span class="orca-avatar orca-avatar--s" aria-hidden="true">GH</span>
-    <div class="orca-activity__head"><span class="orca-badge orca-badge--subtle orca-badge--positive">Created</span><strong>Grace Hopper</strong> added Gate 1<time class="orca-activity__time" datetime="2026-11-05T16:02">16:02</time></div>
+    <div class="orca-activity__head"><span class="orca-badge orca-badge--subtle orca-badge--positive">Created</span><strong>Grace Hopper</strong> added Gate 1<time class="orca-activity__time orca-time" datetime="2026-11-05T16:02">16:02</time></div>
   </div>
   <div style="padding-top: var(--orca-space-12)">
     <button class="orca-button orca-button--ghost" type="button">Load older activity</button>
@@ -1218,7 +1937,41 @@ A timeline of changes to a record, showing who did what and when. It builds trus
 
 Why a record cannot be deleted yet, what depends on it and what to do next.
 
-Built from: `callout`, `list`, `button-group`
+Built from: `callout`, `text-link`, `button`, `button-size`, `paragraph`
+
+Composition: Why a record cannot be deleted yet, what depends on it and what to do next. Delete-blocked notice is a simple component composed of 5 parts: Callout (info, success, warning, danger), Text link, Button, Button sizes and Paragraph. Text link comes one or more times (1..*); every other part is there exactly once (1). Callout (info, success, warning, danger) is itself composed of Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Delete-blocked notice"] {
+    <<simple component>>
+  }
+  class n1["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Text link"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Button sizes"] {
+    <<primitive>>
+  }
+  class n6["Paragraph"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+```
 
 ### General description
 
@@ -1278,13 +2031,138 @@ A message that explains why something cannot be deleted because other records de
 
 ---
 
+## Confirm action panel
+
+`id: confirm-action-panel` · level: simple components · source: Tangerine
+
+A full-page confirmation for serious actions: what will happen, what is kept and a button naming the action.
+
+Built from: `form-actions`, `paragraph`, `checkbox`
+
+Composition: A full-page confirmation for serious actions: what will happen, what is kept and a button naming the action. Confirm action panel is a simple component composed of 3 parts: Form actions, Paragraph and Checkbox. Paragraph comes one or more times (1..*); every other part is there exactly once (1). Form actions is itself composed of Button. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Confirm action panel"] {
+    <<simple component>>
+  }
+  class n1["Form actions"] {
+    <<simple component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Paragraph"] {
+    <<primitive>>
+  }
+  class n4["Checkbox"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1" n4
+```
+
+### General description
+
+A full page that asks people to confirm a serious action. It has room to explain what will happen, what is kept and to name the action on the button.
+
+#### Use cases
+
+- Deleting an account, site or project.
+- Revoking access for a user.
+- Stopping a process that affects many people.
+
+#### When not to use it
+
+- Small, easily undone actions; use undo or a quick dialog.
+- Routine actions; skip the confirmation to avoid habit clicking.
+
+#### Best practices
+
+- Say what will be lost and what will be kept.
+- Name the action on the button, such as Delete site.
+- Add a Cancel link that goes back.
+- Ask for an extra check for irreversible actions.
+- Make the danger button look different.
+
+### When to use
+
+- Deleting a site, revoking a user, stopping all runs; also the fallback for a confirm dialog.
+
+### How to use
+
+- `<form class="orca-confirm-panel" method="post">` with a `.orca-confirm-panel__title` question, a list of what is removed and what is kept, an acknowledgement checkbox for irreversible cases, and form actions (danger button naming the action, Cancel link back).
+- `--neutral` for non-destructive confirmations.
+
+#### Example: Delete site
+
+```django
+<form class="orca-confirm-panel" method="post" onsubmit="return false">
+  <h1 class="orca-confirm-panel__title">Delete North building?</h1>
+  <div>
+    <p class="orca-p">
+      <strong>Deleted:</strong>
+    </p>
+    <ul>
+      <li>12 videos and their zones</li>
+      <li>5 alert rules</li>
+    </ul>
+  </div>
+  <div>
+    <p class="orca-p"><strong>Kept:</strong> counts in past reports.</p>
+  </div>
+  <label class="orca-check"><input type="checkbox" required><span class="orca-check__box"></span>I understand this cannot be undone</label>
+  <div class="orca-form-actions">
+    <button class="orca-button orca-button--danger" type="submit">Delete site</button>
+    <a class="orca-button" href="#">Cancel</a>
+  </div>
+</form>
+```
+
+**Classes:** `.orca-confirm-panel`, `.orca-confirm-panel__title`, `.orca-confirm-panel--neutral`
+
+**Principles applied:** Practical UI B13: Scale friction to the consequence; Doherty threshold: respond within 400 ms; show progress for anything slower; Peak–end rule: people judge an experience by its peak and its end
+
+**ORCA guide items covered:** Confirm action panel
+
+---
+
 ## Card grid
 
 `id: card-grid` · level: simple components · source: ORCA
 
 Cards for records, products or people in as many equal columns as fit.
 
-Built from: `linked-card`, `person-block`
+Built from: `card`
+
+Composition: Cards for records, products or people in as many equal columns as fit. Card grid is a simple component composed of 1 simple component: Card. Card is itself composed of Card kicker, Card title and Card meta. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Card grid"] {
+    <<simple component>>
+  }
+  class n1["Card"] {
+    <<simple component>>
+  }
+  class n2["Card kicker"] {
+    <<primitive>>
+  }
+  class n3["Card title"] {
+    <<primitive>>
+  }
+  class n4["Card meta"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "0..1" n2
+  n1 *-- "1" n3
+  n1 *-- "0..1" n4
+```
 
 ### General description
 
@@ -1339,13 +2217,8 @@ A card grid arranges cards in equal columns that adjust to the screen width. It 
   </li>
   <li class="orca-card">
     <div class="orca-card__body">
-      <div class="orca-person">
-        <span class="orca-avatar" aria-hidden="true">AL</span>
-        <span class="orca-person__text">
-          <span class="orca-person__name">Ada Lovelace</span>
-          <span class="orca-person__role">Editor</span>
-        </span>
-      </div>
+      <h3 class="orca-card-title">Ada Lovelace</h3>
+      <p class="orca-card-meta">Editor · 14 videos</p>
     </div>
   </li>
 </ul>
@@ -1366,6 +2239,28 @@ A card grid arranges cards in equal columns that adjust to the screen width. It 
 Placeholder cards shaped like the content while a grid or feed loads, announced to screen readers.
 
 Built from: `card-skeleton`
+
+Composition: Placeholder cards shaped like the content while a grid or feed loads, announced to screen readers. Loading placeholder is a simple component composed of 1 simple component: Card skeleton. Card skeleton comes one or more times (1..*). Card skeleton is itself composed of Skeleton and Aspect-ratio utilities. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Loading placeholder"] {
+    <<simple component>>
+  }
+  class n1["Card skeleton"] {
+    <<simple component>>
+  }
+  class n2["Skeleton"] {
+    <<primitive>>
+  }
+  class n3["Aspect-ratio utilities"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+```
 
 ### General description
 
@@ -1434,6 +2329,62 @@ What a list, table or feed shows when empty: the empty state, plus the applied f
 
 Built from: `empty-state`, `applied-filters`
 
+Composition: What a list, table or feed shows when empty: the empty state, plus the applied filters when filters hide everything. No results is a simple component composed of 2 simple components: Empty state and Applied filters. Empty state is itself composed of Illustration (empty, search, error), Empty-state title, Empty-state text, Button and Icon. Applied filters is itself composed of Tag, Link (tertiary action), Icon, Button, Muted text and Small text. Button and Icon are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 9 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["No results"] {
+    <<simple component>>
+  }
+  class n1["Empty state"] {
+    <<simple component>>
+  }
+  class n2["Illustration (empty, search, error)"] {
+    <<primitive>>
+  }
+  class n3["Empty-state title"] {
+    <<primitive>>
+  }
+  class n4["Empty-state text"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Applied filters"] {
+    <<simple component>>
+  }
+  class n8["Tag"] {
+    <<primitive>>
+  }
+  class n9["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n10["Muted text"] {
+    <<primitive>>
+  }
+  class n11["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n1 *-- "0..1" n6
+  n0 *-- "1" n7
+  n7 *-- "1" n8
+  n7 *-- "1" n9
+  n7 *-- "1" n6
+  n7 *-- "1" n5
+  n7 *-- "1..*" n10
+  n7 *-- "1..*" n11
+```
+
 ### General description
 
 A no-results state is what a list, table or search shows when there is nothing to display. It explains why and what to do next.
@@ -1473,6 +2424,7 @@ A no-results state is what a list, table or search shows when there is nothing t
   <h2 class="orca-empty-title">No videos match these filters</h2>
   <p class="orca-empty-text">Remove a filter, or clear them all to see every video.</p>
   <div class="orca-filter-bar__applied" style="justify-content: center">
+    <span class="orca-small orca-muted">Filtered by</span>
     <span class="orca-tag">
       <span class="orca-tag__text">Album: Summer 2026</span>
       <button class="orca-tag__remove" type="button" aria-label="Remove filter Album: Summer 2026">

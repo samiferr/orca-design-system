@@ -2,13 +2,171 @@
 
 A sidebar that collapses and opens on phones, drawers, tab bars, the account menu and the theme settings.
 
+## Utility navigation
+
+`id: utility-navigation` · level: complex components · source: ORCA
+
+Help, notifications and the user chip at the end of the top bar.
+
+Built from: `icon-button`, `count-badge`, `user-chip`
+
+Composition: Help, notifications and the user chip at the end of the top bar. Utility navigation is a complex component composed of 3 parts: Icon button, Count badge and User chip. Icon button comes one or more times (1..*); every other part is there exactly once (1). User chip is itself composed of Avatar and Dropdown menu. It is complex rather than simple because it needs orca.js (data-orca-menu) and the complex components User chip and Dropdown menu. Altogether it comes down to 7 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Utility navigation"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  class n3["User chip"] {
+    <<complex component>>
+  }
+  class n4["Avatar"] {
+    <<primitive>>
+  }
+  class n5["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n6["Popover surface"] {
+    <<primitive>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  class n8["Dropdown item"] {
+    <<simple component>>
+  }
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  class n10["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "0..1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1..*" n8
+  n8 *-- "1" n9
+  n8 *-- "0..1" n10
+```
+
+### General description
+
+A small group of links and buttons, usually at the far end of the header, for account, help, notifications and other tools that are not main sections.
+
+#### Use cases
+
+- Opening the user account menu or signing out.
+- Showing notifications and a help link.
+- Offering search, language or settings shortcuts in the header.
+
+#### When not to use it
+
+- Main sections of the product: put them in the primary navigation.
+- Long lists of options: use a menu or a settings page.
+
+#### Best practices
+
+- Keep it to a few well-known items.
+- Place it in the same corner on every page.
+- Give icon-only items a text label for screen readers.
+- Show a count only when something needs attention.
+
+### When to use
+
+- End of the top bar on every signed-in page.
+
+### How to use
+
+- `<ul class="orca-utility-nav">` with icon buttons (each with `aria-label`; the notifications one with a count) and the user chip.
+- Use dense icon buttons on desktop; they grow to 44px on touch.
+
+#### Example: Utility links
+
+```django
+<ul class="orca-utility-nav">
+  <li>
+    <a class="orca-icon-button" href="#" aria-label="Help">
+      {% icon "help" %}
+    </a>
+  </li>
+  <li>
+    <a class="orca-icon-button orca-has-count" href="#" aria-label="Notifications, 3 unread">
+      {% icon "notifications" %}
+      <span class="orca-count" aria-hidden="true">3</span>
+    </a>
+  </li>
+  <li>
+    <div class="orca-anchor">
+      <button class="orca-user-chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="un-menu" data-orca-menu>
+        <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
+        <span class="orca-user-chip__text">
+          <span class="orca-user-chip__name">Ada Lovelace</span>
+          <span class="orca-user-chip__role">Administrator</span>
+        </span>
+        {% icon "chevron-down" size="xs" %}
+      </button>
+      <ul class="orca-popover orca-popover--end" role="menu" id="un-menu" hidden>
+        <li role="none">
+          <a class="orca-menu__item" role="menuitem" href="#">
+            {% icon "user" %}
+            Profile
+          </a>
+        </li>
+        <li role="separator" class="orca-menu__separator"></li>
+        <li role="none">
+          <a class="orca-menu__item" role="menuitem" href="#">
+            {% icon "log-out" %}
+            Sign out
+          </a>
+        </li>
+      </ul>
+    </div>
+  </li>
+</ul>
+```
+
+**Classes:** `.orca-utility-nav`
+
+**Principles applied:** Jakob's law: work the way products people already know work; Miller's law: chunk information so working memory is not overloaded
+
+**Related:** `user-chip`
+
+**ORCA guide items covered:** Utility navigation
+
+---
+
 ## Tab bar
 
 `id: tab-bar` · level: complex components · source: Tangerine
 
 Tabs that switch between views of one object, in place or by page.
 
-Built from: `focus-ring`, `count-badge`, `text-link`
+Built from: `count-badge`
+
+Composition: Tabs that switch between views of one object, in place or by page. Tab bar is a complex component composed of 1 primitive: Count badge. Count badge is optional (0..1). It is complex rather than simple because it needs orca.js (data-orca-tabs).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Tab bar"] {
+    <<complex component>>
+  }
+  class n1["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+```
 
 ### General description
 
@@ -53,7 +211,7 @@ A row of labelled tabs that switches between related views of the same content o
 <div class="orca-tabs">
   <div class="orca-tabs__list" role="tablist" aria-label="Video" data-orca-tabs>
     <button class="orca-tab" role="tab" type="button" id="tb-1" aria-controls="tp-1" aria-selected="true">Overview</button>
-    <button class="orca-tab" role="tab" type="button" id="tb-2" aria-controls="tp-2" aria-selected="false">Zones</button>
+    <button class="orca-tab" role="tab" type="button" id="tb-2" aria-controls="tp-2" aria-selected="false">Zones<span class="orca-count orca-count--neutral">2</span></button>
     <button class="orca-tab" role="tab" type="button" id="tb-3" aria-controls="tp-3" aria-selected="false">Recordings</button>
   </div>
   <div class="orca-tabs__panel" role="tabpanel" id="tp-1" aria-labelledby="tb-1" tabindex="0">
@@ -66,6 +224,16 @@ A row of labelled tabs that switches between related views of the same content o
     <p class="orca-p">No recordings in the last 24 hours.</p>
   </div>
 </div>
+```
+
+#### Example: Tabs by page
+
+```django
+<nav class="orca-tabs__list" aria-label="North building">
+  <a class="orca-tab" href="#" aria-current="page">Overview</a>
+  <a class="orca-tab" href="#">Videos</a>
+  <a class="orca-tab" href="#">Zones</a>
+</nav>
 ```
 
 **Classes:** `.orca-tabs`, `.orca-tabs__list`, `.orca-tab`, `.orca-tabs__panel`, `.orca-tabs--brand`
@@ -84,7 +252,25 @@ A row of labelled tabs that switches between related views of the same content o
 
 An icon button that opens the display settings panel (theme, density).
 
-Built from: `icon-button`
+Built from: `icon-button`, `icon`
+
+Composition: An icon button that opens the display settings panel (theme, density). Settings toggle is a complex component composed of 2 primitives: Icon button and Icon. It is complex rather than simple because it needs orca.js (data-orca-disclose and data-orca-theme-choice).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Settings toggle"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -150,6 +336,44 @@ A button, usually an icon, that opens or closes a panel of display or app settin
 Avatar, name and role of the signed-in person; opens the account menu.
 
 Built from: `avatar`, `dropdown-menu`
+
+Composition: Avatar, name and role of the signed-in person; opens the account menu. User chip is a complex component composed of 2 parts: Avatar and Dropdown menu. Dropdown menu is optional (0..1); every other part is there exactly once (1). Dropdown menu is itself composed of Popover surface, Button and Dropdown item. It is complex rather than simple because it needs orca.js (data-orca-menu) and the complex component Dropdown menu. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["User chip"] {
+    <<complex component>>
+  }
+  class n1["Avatar"] {
+    <<primitive>>
+  }
+  class n2["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n3["Popover surface"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Dropdown item"] {
+    <<simple component>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1..*" n5
+  n5 *-- "1" n6
+  n5 *-- "0..1" n7
+```
 
 ### General description
 
@@ -218,6 +442,17 @@ A small element in the top corner showing the signed-in person's avatar, name an
 </div>
 ```
 
+#### Example: Without a menu
+
+```django
+<span class="orca-user-chip">
+  <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
+  <span class="orca-user-chip__text">
+    <span class="orca-user-chip__name">Ada Lovelace</span>
+  </span>
+</span>
+```
+
 **Classes:** `.orca-user-chip`, `.orca-user-chip__text`, `.orca-user-chip__name`, `.orca-user-chip__role`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Peak–end rule: people judge an experience by its peak and its end
@@ -232,7 +467,29 @@ A small element in the top corner showing the signed-in person's avatar, name an
 
 A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser.
 
-Built from: `radio`
+Built from: `segmented-control`, `icon`, `label`
+
+Composition: A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser. Theme toggle is a complex component composed of 3 primitives: Segmented control, Icon and Label. Icon comes one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-theme-choice).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Theme toggle"] {
+    <<complex component>>
+  }
+  class n1["Segmented control"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1" n3
+```
 
 ### General description
 
@@ -302,7 +559,29 @@ A control to switch the look of an interface between themes such as light and da
 
 An email button with the address shown and a Copy button, for when no mail app opens.
 
-Built from: `email-button`, `copy-button`
+Built from: `copy-button`, `icon`
+
+Composition: An email button with the address shown and a Copy button, for when no mail app opens. Email button (with fallback link) is a complex component composed of 2 parts: Copy button and Icon. Icon comes one or more times (1..*); every other part is there exactly once (1). Copy button is itself composed of Button. It is complex rather than simple because it needs orca.js (data-orca-copy and data-orca-copy-label) and the complex component Copy button. Altogether it comes down to 2 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Email button (with fallback link)"] {
+    <<complex component>>
+  }
+  class n1["Copy button"] {
+    <<complex component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1..*" n3
+```
 
 ### General description
 
@@ -368,7 +647,25 @@ An email link paired with the visible address and a Copy button. It covers peopl
 
 An icon button that collapses or expands a region and remembers the choice. Its label says what a press will do.
 
-Built from: `icon-button`
+Built from: `icon-button`, `icon`
+
+Composition: An icon button that collapses or expands a region and remembers the choice. Its label says what a press will do. Collapse toggle is a complex component composed of 2 primitives: Icon button and Icon. It is complex rather than simple because it needs orca.js (data-orca-sidebar-toggle).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Collapse toggle"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -421,13 +718,255 @@ A button that folds a panel or sidebar away and brings it back. It gives people 
 
 ---
 
+## Top bar
+
+`id: top-bar` · level: complex components · source: Tangerine
+
+The application's top bar: menu button, logo, main sections, search and user tools.
+
+Built from: `logo-link`, `primary-navigation`, `utility-navigation`, `search-input`, `text-input`
+
+Composition: The application's top bar: menu button, logo, main sections, search and user tools. Top bar is a complex component composed of 5 parts: Logo link, Primary navigation, Utility navigation, Search input and Text input. Logo link is itself composed of Logo. Utility navigation is itself composed of Icon button, Count badge and User chip. It is complex rather than simple because it needs orca.js (data-orca-menu) and the complex components Utility navigation, User chip and Dropdown menu. Altogether it comes down to 11 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Top bar"] {
+    <<complex component>>
+  }
+  class n1["Logo link"] {
+    <<simple component>>
+  }
+  class n2["Logo"] {
+    <<primitive>>
+  }
+  class n3["Primary navigation"] {
+    <<primitive>>
+  }
+  class n4["Utility navigation"] {
+    <<complex component>>
+  }
+  class n5["Icon button"] {
+    <<primitive>>
+  }
+  class n6["Count badge"] {
+    <<primitive>>
+  }
+  class n7["User chip"] {
+    <<complex component>>
+  }
+  class n8["Avatar"] {
+    <<primitive>>
+  }
+  class n9["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n10["Popover surface"] {
+    <<primitive>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  class n12["Dropdown item"] {
+    <<simple component>>
+  }
+  class n13["Icon"] {
+    <<primitive>>
+  }
+  class n14["Keyboard key"] {
+    <<primitive>>
+  }
+  class n15["Search input"] {
+    <<primitive>>
+  }
+  class n16["Text input"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "1..*" n5
+  n4 *-- "1" n6
+  n4 *-- "1" n7
+  n7 *-- "1" n8
+  n7 *-- "0..1" n9
+  n9 *-- "1" n10
+  n9 *-- "1" n11
+  n9 *-- "1..*" n12
+  n12 *-- "1" n13
+  n12 *-- "0..1" n14
+  n0 *-- "1" n15
+  n0 *-- "1" n16
+```
+
+### General description
+
+The bar across the top of a web application. It usually holds the menu, the logo, main sections, search and tools for the signed-in person.
+
+#### Use cases
+
+- Every signed-in page of an application.
+- Giving quick access to search and notifications.
+- Showing the signed-in person and their menu.
+
+#### When not to use it
+
+- Public marketing pages suit a simple site header.
+- Long lists of sections fit better in a sidebar.
+
+#### Best practices
+
+- Keep it the same on every page.
+- Keep it low in height so content stays in view.
+- Move links into a menu on small screens.
+- Label icon-only buttons for screen readers.
+- Make sure text stays readable against the bar colour.
+
+### When to use
+
+- Every authenticated page of an application.
+
+### How to use
+
+- `<header class="orca-topbar">` with `.orca-topbar__start` (menu or sidebar toggle, logo, primary navigation) and `.orca-topbar__end` (search, utility navigation).
+- It is the wise_people_analyzer bar: `--orca-brand-bar` (the brand colour mixed with 30% black, darkened further if white text would fall below 4.5:1) with `--orca-brand-bar-on` text.
+- Below 1036px, navigation and search move into the drawer, opened by the menu button.
+
+#### Example: Top bar
+
+```django
+<div class="orca-stack" style="gap: var(--orca-space-16)">
+  <header class="orca-topbar" style="position: static">
+    <div class="orca-topbar__start">
+      <button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Open menu">
+        {% icon "menu" %}
+      </button>
+      {% orca_logo href="#" %}
+      <nav aria-label="Main">
+        <ul class="orca-topnav">
+          <li>
+            <a href="#" aria-current="page">Dashboard</a>
+          </li>
+          <li>
+            <a href="#">Videos</a>
+          </li>
+          <li>
+            <a href="#">Reports</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="orca-topbar__end">
+      <div class="orca-search">
+        {% icon "search" %}
+        <input class="orca-input orca-input--dense" type="search" placeholder="Search" aria-label="Search">
+      </div>
+      <ul class="orca-utility-nav">
+        <li>
+          <a class="orca-icon-button orca-has-count" href="#" aria-label="Notifications, 3 unread">
+            {% icon "notifications" %}
+            <span class="orca-count" aria-hidden="true">3</span>
+          </a>
+        </li>
+        <li>
+          <div class="orca-anchor">
+            <button class="orca-user-chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-menu" data-orca-menu>
+              <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
+              <span class="orca-user-chip__text">
+                <span class="orca-user-chip__name">Ada Lovelace</span>
+              </span>
+              {% icon "chevron-down" size="xs" %}
+            </button>
+            <ul class="orca-popover orca-popover--end" role="menu" id="tb-menu" hidden>
+              <li role="none">
+                <a class="orca-menu__item" role="menuitem" href="#">
+                  {% icon "user" %}
+                  Profile
+                </a>
+              </li>
+              <li role="separator" class="orca-menu__separator"></li>
+              <li role="none">
+                <a class="orca-menu__item" role="menuitem" href="#">
+                  {% icon "log-out" %}
+                  Sign out
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </header>
+</div>
+```
+
+**Classes:** `.orca-topbar`, `.orca-topbar__start`, `.orca-topbar__end`
+
+**Tokens:** `--orca-brand-bar`, `--orca-brand-bar-on`, `--orca-brand-bar-hover`
+
+**Principles applied:** Jakob's law: work the way products people already know work; Practical UI F03: Reduce the total effort of a task; Fitts's law: big, close, well-spaced targets are faster and safer
+
+**ORCA guide items covered:** Top bar
+
+---
+
 ## Sidebar
 
 `id: sidebar` · level: complex components · source: Tangerine
 
 Side navigation for an application: grouped section links that collapse to an icon rail, remembered per person.
 
-Built from: `sidebar-link`, `nav-tree`, `collapse-toggle`
+Built from: `sidebar-link`, `nav-tree`, `collapse-toggle`, `text-input`, `search-input`
+
+Composition: Side navigation for an application: grouped section links that collapse to an icon rail, remembered per person. Sidebar is a complex component composed of 5 parts: Sidebar link, Nav tree, Collapse toggle, Text input and Search input. Nav tree, Text input and Search input are optional (0..1); Sidebar link comes one or more times (1..*); every other part is there exactly once (1). Sidebar link is itself composed of Icon and Count badge. Nav tree is itself composed of Accordion chevron, Count badge and Icon. Collapse toggle is itself composed of Icon button and Icon. Icon and Count badge are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs orca.js (data-orca-filter-list and 2 more) and the complex component Collapse toggle. Altogether it comes down to 6 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Sidebar"] {
+    <<complex component>>
+  }
+  class n1["Sidebar link"] {
+    <<simple component>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  class n4["Nav tree"] {
+    <<simple component>>
+  }
+  class n5["Accordion chevron"] {
+    <<primitive>>
+  }
+  class n6["Collapse toggle"] {
+    <<complex component>>
+  }
+  class n7["Icon button"] {
+    <<primitive>>
+  }
+  class n8["Text input"] {
+    <<primitive>>
+  }
+  class n9["Search input"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1..*" n3
+  n0 *-- "0..1" n4
+  n4 *-- "1..*" n5
+  n4 *-- "1..*" n3
+  n4 *-- "1..*" n2
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n2
+  n0 *-- "0..1" n8
+  n0 *-- "0..1" n9
+```
 
 ### General description
 
@@ -619,7 +1158,33 @@ A vertical list of links down the side of an application. It shows the main sect
 
 A panel that slides in over the page from one edge, built on the native dialog.
 
-Built from: `dialog`, `form-actions`
+Built from: `dialog-title`, `icon-button`, `button`, `icon`
+
+Composition: A panel that slides in over the page from one edge, built on the native dialog. Drawer is a complex component composed of 4 primitives: Dialog title, Icon button, Button and Icon. Button comes one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-dialog-close and 2 more).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Drawer"] {
+    <<complex component>>
+  }
+  class n1["Dialog title"] {
+    <<primitive>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1" n4
+```
 
 ### General description
 
@@ -703,6 +1268,53 @@ A thin row above a detail or form page with a back link on one side and page act
 
 Built from: `back-link`, `record-actions`
 
+Composition: A thin row above a detail or form page with a back link on one side and page actions on the other. Top actions header is a complex component composed of 2 parts: Back link and Record actions. Back link is itself composed of Icon. Record actions is itself composed of Icon button and Dropdown menu. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-menu) and the complex components Record actions and Dropdown menu. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Top actions header"] {
+    <<complex component>>
+  }
+  class n1["Back link"] {
+    <<simple component>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Record actions"] {
+    <<complex component>>
+  }
+  class n4["Icon button"] {
+    <<primitive>>
+  }
+  class n5["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n6["Popover surface"] {
+    <<primitive>>
+  }
+  class n7["Button"] {
+    <<primitive>>
+  }
+  class n8["Dropdown item"] {
+    <<simple component>>
+  }
+  class n9["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n5 *-- "1" n6
+  n5 *-- "1" n7
+  n5 *-- "1..*" n8
+  n8 *-- "1" n2
+  n8 *-- "0..1" n9
+```
+
 ### General description
 
 A thin row at the top of a detail or form page with a back link on one side and the page's actions on the other.
@@ -742,13 +1354,29 @@ A thin row at the top of a detail or form page with a back link on one side and 
     Back to videos
   </a>
   <div class="orca-top-actions__end">
-    <a class="orca-button orca-button--dense" href="#">
-      {% icon "edit" %}
-      Edit
-    </a>
-    <button class="orca-icon-button orca-icon-button--dense orca-icon-button--outlined" type="button" aria-label="More actions">
-      {% icon "more" %}
-    </button>
+    <div class="orca-record-actions orca-anchor">
+      <a class="orca-button orca-button--dense" href="#">
+        {% icon "edit" %}
+        Edit
+      </a>
+      <button class="orca-icon-button orca-icon-button--dense orca-icon-button--outlined" type="button" aria-label="More actions for Entrance A" aria-haspopup="menu" aria-expanded="false" aria-controls="tah-menu" data-orca-menu>
+        {% icon "more" %}
+      </button>
+      <ul class="orca-popover orca-popover--end" role="menu" id="tah-menu" hidden>
+        <li role="none">
+          <button class="orca-menu__item" role="menuitem" type="button">
+            {% icon "pin" %}
+            Pin to dashboard
+          </button>
+        </li>
+        <li role="none">
+          <button class="orca-menu__item orca-menu__item--danger" role="menuitem" type="button">
+            {% icon "delete" %}
+            Delete video
+          </button>
+        </li>
+      </ul>
+    </div>
   </div>
 </div>
 ```
@@ -767,7 +1395,37 @@ A thin row at the top of a detail or form page with a back link on one side and 
 
 Grouped display preferences, theme and density, applied live. ORCA has one appearance; the project sets brand colours.
 
-Built from: `theme-toggle`, `toggle-field`, `settings-toggle`
+Built from: `theme-toggle`, `switch`
+
+Composition: Grouped display preferences, theme and density, applied live. ORCA has one appearance; the project sets brand colours. Settings panel is a complex component composed of 2 parts: Theme toggle and Switch. Theme toggle is itself composed of Segmented control, Icon and Label. It is complex rather than simple because it needs orca.js (data-orca-theme-choice) and the complex component Theme toggle. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Settings panel"] {
+    <<complex component>>
+  }
+  class n1["Theme toggle"] {
+    <<complex component>>
+  }
+  class n2["Segmented control"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Label"] {
+    <<primitive>>
+  }
+  class n5["Switch"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1..*" n3
+  n1 *-- "1" n4
+  n0 *-- "1" n5
+```
 
 ### General description
 
@@ -806,10 +1464,18 @@ A panel where people adjust how the interface looks and behaves, such as theme, 
 ```django
 <div class="orca-settings-panel" style="max-width: 24rem">
   <fieldset class="orca-segmented orca-settings-panel__group" data-orca-theme-choice style="flex-direction: row">
-    <legend>Theme</legend>
+    <legend class="orca-label">Theme</legend>
     <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="auto" checked>Auto</label>
-    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="light">Light</label>
-    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="dark">Dark</label>
+    <label class="orca-segmented__item">
+      <input type="radio" name="sp-theme" value="light">
+      {% icon "sun" %}
+      Light
+    </label>
+    <label class="orca-segmented__item">
+      <input type="radio" name="sp-theme" value="dark">
+      {% icon "moon" %}
+      Dark
+    </label>
     <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="paper">Paper</label>
   </fieldset>
   <fieldset class="orca-settings-panel__group">
@@ -837,7 +1503,92 @@ A panel where people adjust how the interface looks and behaves, such as theme, 
 
 Page filters in a right drawer opened by a Filters button in the page actions, with Show results and Clear all.
 
-Built from: `filter-button`, `dialog`, `filter-panel`
+Built from: `filter-button`, `drawer`, `filter-panel`
+
+Composition: Page filters in a right drawer opened by a Filters button in the page actions, with Show results and Clear all. Filter drawer is a complex component composed of 3 parts: Filter button, Drawer and Filter panel. Filter button is itself composed of Button, Count badge, Icon and Screen-reader-only text. Drawer is itself composed of Dialog title, Icon button, Button and Icon. Filter panel is itself composed of Choice group, Muted text, Small text, Button, Link (tertiary action) and Panel title. Button and Icon are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs orca.js (data-orca-dialog-close and 2 more), server code and the complex components Filter button and Drawer. Altogether it comes down to 14 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Filter drawer"] {
+    <<complex component>>
+  }
+  class n1["Filter button"] {
+    <<complex component>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Count badge"] {
+    <<primitive>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n6["Drawer"] {
+    <<complex component>>
+  }
+  class n7["Dialog title"] {
+    <<primitive>>
+  }
+  class n8["Icon button"] {
+    <<primitive>>
+  }
+  class n9["Filter panel"] {
+    <<simple component>>
+  }
+  class n10["Choice group"] {
+    <<simple component>>
+  }
+  class n11["Radio"] {
+    <<primitive>>
+  }
+  class n12["Checkbox"] {
+    <<primitive>>
+  }
+  class n13["Label"] {
+    <<primitive>>
+  }
+  class n14["Help text"] {
+    <<primitive>>
+  }
+  class n15["Muted text"] {
+    <<primitive>>
+  }
+  class n16["Small text"] {
+    <<primitive>>
+  }
+  class n17["Link (tertiary action)"] {
+    <<primitive>>
+  }
+  class n18["Panel title"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n1 *-- "1" n4
+  n1 *-- "1" n5
+  n0 *-- "1" n6
+  n6 *-- "1" n7
+  n6 *-- "1" n8
+  n6 *-- "1..*" n2
+  n6 *-- "1" n4
+  n0 *-- "1" n9
+  n9 *-- "1..*" n10
+  n10 *-- "0..*" n11
+  n10 *-- "0..*" n12
+  n10 *-- "1" n13
+  n10 *-- "0..1" n14
+  n9 *-- "0..*" n15
+  n9 *-- "0..1" n16
+  n9 *-- "0..1" n2
+  n9 *-- "0..1" n17
+  n9 *-- "0..1" n18
+```
 
 ### General description
 
@@ -908,7 +1659,7 @@ A drawer that holds a page's filters. A button opens it, people choose filters, 
     </div>
     <div class="orca-drawer__body orca-filter-panel">
       <fieldset class="orca-filter-panel__group">
-        <legend>Status</legend>
+        <legend class="orca-label">Status</legend>
         <div class="orca-choice-group__items">
           <label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Published</label>
           <label class="orca-check"><input type="checkbox"><span class="orca-check__box"></span>Draft</label>
@@ -986,66 +1737,5 @@ class VideoList(OrcaPageMixin, ListView):
 **Principles applied:** Practical UI S04: Reveal secondary information when needed; Hick's law: fewer, clearer choices mean faster decisions; Jakob's law: work the way products people already know work; Doherty threshold: respond within 400 ms; show progress for anything slower
 
 **ORCA guide items covered:** Filter drawer
-
----
-
-## Page landmarks
-
-`id: page-landmarks` · level: complex components · source: ORCA
-
-The regions every page has: skip navigation, the main landmark and a place for dialogs.
-
-Built from: `skip-navigation`, `dialog`
-
-### General description
-
-Page landmarks are the main regions every page has, such as a skip link, the main content and navigation. They let assistive technology jump straight to the content.
-
-#### Use cases
-
-- Letting keyboard users skip repeated navigation.
-- Helping screen-reader users move between regions.
-- Giving dialogs one place to open.
-
-#### When not to use it
-
-- Dividing content for looks only: use plain containers.
-- Multiple main areas: use only one per page.
-
-#### Best practices
-
-- Use one main region per page.
-- Make the skip link the first thing to tab to.
-- Label regions that appear more than once.
-- Use real landmark elements.
-
-### When to use
-
-- Every page: the base layout writes them, so pages never do.
-
-### How to use
-
-- `<body>` starts with the skip navigation; `<main id="main" tabindex="-1">` holds the content; dialogs and drawers go in `{% block modal %}` after `</main>`.
-
-### Accessibility
-
-- One `<main>` per page; dialogs outside it are opened with `showModal()` so the page behind is inert.
-
-#### Example: Landmarks (press Tab inside this example)
-
-```django
-<div style="position: relative; overflow: hidden; border: var(--orca-border-width) solid var(--orca-border)">
-  <a class="orca-skip-link" href="#pl-main">Skip to main content</a>
-  <div id="pl-main" tabindex="-1" style="padding: var(--orca-space-16)">
-    <p class="orca-p">Main content.</p>
-  </div>
-</div>
-```
-
-**Classes:** `.orca-skip-link`
-
-**Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system; Practical UI F01: Design for a diverse audience
-
-**Related:** `base-layout`
 
 ---
