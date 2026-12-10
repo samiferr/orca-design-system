@@ -173,6 +173,8 @@ SEMANTIC = [
     T("bg-elevated", "#ffffff", "#2c2c2c", "#ffffff", group="Grounds",
       usage="ORCA: floating surfaces (menus, dialogs, drawers, toasts). Dark lifts one step so elevation shows without a shadow (Practical UI C12)."),
     T("bg-code", "rgba(0,0,0,0.03)", "rgba(255,255,255,0.15)", group="Grounds", usage="Inline code and keyboard keys."),
+    T("bg-snippet", "#fdfdea", "#2f2d1e", group="Grounds",
+      usage="ORCA: the pale cream of code snippets (code blocks). Every syntax colour holds 4.5:1 on it; a muted olive in dark."),
     T("bg-overlay", "rgba(17,17,17,0.85)", group="Grounds", usage="The scrim behind dialogs and drawers."),
     # Code: syntax colours for code blocks. Each reads at 4.5:1 or more on every ground code sits on, in every theme.
     T("code-keyword", "#70449c", "#c297f2", group="Code", usage="ORCA: keywords and literals in code (purple)."),

@@ -214,6 +214,7 @@
   --orca-bg-active: #ebebeb;
   --orca-bg-elevated: #ffffff;
   --orca-bg-code: rgba(0,0,0,0.03);
+  --orca-bg-snippet: #fdfdea;
   --orca-bg-overlay: rgba(17,17,17,0.85);
   --orca-code-keyword: #70449c;
   --orca-code-tag: #195daa;
@@ -298,6 +299,7 @@
     --orca-bg-active: #373737;
     --orca-bg-elevated: #2c2c2c;
     --orca-bg-code: rgba(255,255,255,0.15);
+    --orca-bg-snippet: #2f2d1e;
     --orca-bg-overlay: rgba(17,17,17,0.85);
     --orca-code-keyword: #c297f2;
     --orca-code-tag: #74b1fe;
@@ -382,6 +384,7 @@
   --orca-bg-active: #373737;
   --orca-bg-elevated: #2c2c2c;
   --orca-bg-code: rgba(255,255,255,0.15);
+  --orca-bg-snippet: #2f2d1e;
   --orca-bg-overlay: rgba(17,17,17,0.85);
   --orca-code-keyword: #c297f2;
   --orca-code-tag: #74b1fe;
