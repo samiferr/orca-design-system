@@ -8,7 +8,61 @@ Native date, time and duration inputs, and the period, granularity and calendar-
 
 A native date input with shortcut buttons for common dates.
 
-Built from: `date-input`, `tag`, `help-text`
+Built from: `form-field`, `date-input`, `tag`
+
+Composition: A native date input with shortcut buttons for common dates. Date picker is a simple component composed of 3 parts: Form field, Date input and Tag. Tag comes one or more times (1..*); every other part is there exactly once (1). Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 10 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Date picker"] {
+    <<simple component>>
+  }
+  class n1["Form field"] {
+    <<simple component>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  class n3["Required marker"] {
+    <<primitive>>
+  }
+  class n4["Help text"] {
+    <<primitive>>
+  }
+  class n5["Error text"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Select (native)"] {
+    <<primitive>>
+  }
+  class n8["Textarea"] {
+    <<primitive>>
+  }
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  class n10["Date input"] {
+    <<primitive>>
+  }
+  class n11["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..1" n5
+  n1 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n1 *-- "0..1" n8
+  n1 *-- "0..1" n9
+  n0 *-- "1" n10
+  n0 *-- "1..*" n11
+```
 
 ### General description
 
@@ -52,7 +106,8 @@ A field for choosing a date, usually through the browser's calendar or typing. S
 ```django
 <div class="orca-field" style="max-width: 20rem">
   <label class="orca-label" for="dp-1">Due date</label>
-  <input class="orca-input" type="date" id="dp-1" name="due">
+  <p class="orca-help" id="dp-1-help">Any day from today to 31 December 2026.</p>
+  <input class="orca-input" type="date" id="dp-1" name="due" min="2026-11-06" max="2026-12-31" aria-describedby="dp-1-help">
   <div class="orca-shortcuts" role="group" aria-label="Quick dates">
     <button class="orca-tag" type="button" aria-pressed="false" data-orca-set-date="0" aria-controls="dp-1">Today</button>
     <button class="orca-tag" type="button" aria-pressed="false" data-orca-set-date="1" aria-controls="dp-1">Tomorrow</button>
@@ -93,7 +148,61 @@ class PublishForm(forms.Form):
 
 A labelled native time input with a step and its timezone.
 
-Built from: `time-input`, `timezone-label`
+Built from: `form-field`, `time-input`, `timezone-label`
+
+Composition: A labelled native time input with a step and its timezone. Time picker is a simple component composed of 3 parts: Form field, Time input and Timezone label. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 10 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Time picker"] {
+    <<simple component>>
+  }
+  class n1["Form field"] {
+    <<simple component>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  class n3["Required marker"] {
+    <<primitive>>
+  }
+  class n4["Help text"] {
+    <<primitive>>
+  }
+  class n5["Error text"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Select (native)"] {
+    <<primitive>>
+  }
+  class n8["Textarea"] {
+    <<primitive>>
+  }
+  class n9["Icon"] {
+    <<primitive>>
+  }
+  class n10["Time input"] {
+    <<primitive>>
+  }
+  class n11["Timezone label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "0..1" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..1" n5
+  n1 *-- "0..1" n6
+  n1 *-- "0..1" n7
+  n1 *-- "0..1" n8
+  n1 *-- "0..1" n9
+  n0 *-- "1" n10
+  n0 *-- "1" n11
+```
 
 ### General description
 
@@ -152,7 +261,65 @@ A field for choosing a time of day. It follows the person's 12 or 24 hour habit 
 
 A date field and a time field in one group, with the timezone.
 
-Built from: `date-input`, `time-input`, `timezone-label`
+Built from: `date-input`, `time-input`, `timezone-label`, `form-field`
+
+Composition: A date field and a time field in one group, with the timezone. Date-time picker is a simple component composed of 4 parts: Date input, Time input, Timezone label and Form field. Form field comes one or more times (1..*); every other part is there exactly once (1). Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 11 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Date-time picker"] {
+    <<simple component>>
+  }
+  class n1["Date input"] {
+    <<primitive>>
+  }
+  class n2["Time input"] {
+    <<primitive>>
+  }
+  class n3["Timezone label"] {
+    <<primitive>>
+  }
+  class n4["Form field"] {
+    <<simple component>>
+  }
+  class n5["Label"] {
+    <<primitive>>
+  }
+  class n6["Required marker"] {
+    <<primitive>>
+  }
+  class n7["Help text"] {
+    <<primitive>>
+  }
+  class n8["Error text"] {
+    <<primitive>>
+  }
+  class n9["Text input"] {
+    <<primitive>>
+  }
+  class n10["Select (native)"] {
+    <<primitive>>
+  }
+  class n11["Textarea"] {
+    <<primitive>>
+  }
+  class n12["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1..*" n4
+  n4 *-- "1" n5
+  n4 *-- "0..1" n6
+  n4 *-- "0..1" n7
+  n4 *-- "0..1" n8
+  n4 *-- "0..1" n9
+  n4 *-- "0..1" n10
+  n4 *-- "0..1" n11
+  n4 *-- "0..1" n12
+```
 
 ### General description
 
@@ -217,6 +384,24 @@ A pair of fields for a date and a time, together describing one moment. Keeping 
 Hours and minutes fields with quick choices for common durations.
 
 Built from: `duration-input`, `tag`
+
+Composition: Hours and minutes fields with quick choices for common durations. Duration picker is a simple component composed of 2 primitives: Duration input and Tag. Tag comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Duration picker"] {
+    <<simple component>>
+  }
+  class n1["Duration input"] {
+    <<primitive>>
+  }
+  class n2["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1..*" n2
+```
 
 ### General description
 
@@ -286,7 +471,29 @@ A control for entering a length of time, such as hours and minutes. Quick choice
 
 Previous and next buttons around a month select and a year select.
 
-Built from: `icon-button`, `select`, `month-name`, `year-label`
+Built from: `icon-button`, `select`, `icon`
+
+Composition: Previous and next buttons around a month select and a year select. Month and year switcher is a simple component composed of 3 primitives: Icon button, Select (native) and Icon. Icon button, Select (native) and Icon come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Month and year switcher"] {
+    <<simple component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Select (native)"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1..*" n3
+```
 
 ### General description
 
@@ -379,6 +586,24 @@ Seven weekday toggles with presets for weekdays, every day and clear.
 
 Built from: `weekday-toggle`, `tag`
 
+Composition: Seven weekday toggles with presets for weekdays, every day and clear. Weekday selector is a simple component composed of 2 primitives: Weekday toggle and Tag. Tag comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Weekday selector"] {
+    <<simple component>>
+  }
+  class n1["Weekday toggle"] {
+    <<primitive>>
+  }
+  class n2["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1..*" n2
+```
+
 ### General description
 
 A weekday selector lets people pick one or more days of the week, usually with seven toggles and shortcuts for common sets.
@@ -468,13 +693,110 @@ A weekday selector lets people pick one or more days of the week, usually with s
 
 ---
 
+## Period selector
+
+`id: period-selector` · level: simple components · source: ORCA
+
+A segmented choice of Today, This week, This month and Custom, revealing a date range for Custom.
+
+Built from: `segmented-control`, `date-label`
+
+Composition: A segmented choice of Today, This week, This month and Custom, revealing a date range for Custom. Period selector is a simple component composed of 2 primitives: Segmented control and Date label. Date label comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Period selector"] {
+    <<simple component>>
+  }
+  class n1["Segmented control"] {
+    <<primitive>>
+  }
+  class n2["Date label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1..*" n2
+```
+
+### General description
+
+A period selector lets people choose a time range for data, such as today, this week or a custom range.
+
+#### Use cases
+
+- Filtering reports and dashboards by time.
+- Switching between common time windows.
+- Choosing a custom date range.
+
+#### When not to use it
+
+- Picking one exact date; use a date picker.
+- Long lists of periods; use a select.
+
+#### Best practices
+
+- Show the common periods as one visible set.
+- Print the actual dates that result.
+- Make the selected period obvious.
+- Keep the custom option for exceptions.
+
+### When to use
+
+- Report and dashboard period filters.
+
+### How to use
+
+- Server-rendered links `<nav class="orca-segmented" aria-label="Period">` with `aria-current="page"`, or a radio fieldset.
+- Custom shows a date-range picker; always print the resolved dates below ('2–8 November 2026').
+
+#### Example: Period
+
+```django
+<div class="orca-stack" style="align-items: flex-start">
+  <nav class="orca-segmented" aria-label="Period">
+    <a class="orca-segmented__item" href="#">Today</a>
+    <a class="orca-segmented__item" href="#" aria-current="page">This week</a>
+    <a class="orca-segmented__item" href="#">This month</a>
+    <a class="orca-segmented__item" href="#">Custom</a>
+  </nav>
+  <p class="orca-small orca-muted"><time class="orca-date" datetime="2026-11-02">2</time>–<time class="orca-date" datetime="2026-11-08">8 November 2026</time></p>
+</div>
+```
+
+**Classes:** `.orca-segmented`, `.orca-segmented__item`
+
+**Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI R11: Visible choices for small sets; Practical UI S04: Reveal secondary information when needed
+
+**ORCA guide items covered:** Period selector
+
+---
+
 ## Granularity selector
 
 `id: granularity-selector` · level: simple components · source: Tangerine
 
 A segmented choice of how data is grouped: hour, day, week or month.
 
-Built from: `radio`
+Built from: `segmented-control`, `sr-only`
+
+Composition: A segmented choice of how data is grouped: hour, day, week or month. Granularity selector is a simple component composed of 2 primitives: Segmented control and Screen-reader-only text. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Granularity selector"] {
+    <<simple component>>
+  }
+  class n1["Segmented control"] {
+    <<primitive>>
+  }
+  class n2["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -533,7 +855,21 @@ A granularity selector lets people choose how time-based data is grouped, such a
 
 Day, Week, Month and Agenda views as a segmented control.
 
-Built from: `button`
+Built from: `segmented-control`
+
+Composition: Day, Week, Month and Agenda views as a segmented control. Calendar view switcher is a simple component composed of 1 primitive: Segmented control. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Calendar view switcher"] {
+    <<simple component>>
+  }
+  class n1["Segmented control"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 
@@ -593,6 +929,20 @@ A row of one-tap choices (Today, Weekdays, This week, Next 7 days) that fill a m
 
 Built from: `tag`
 
+Composition: A row of one-tap choices (Today, Weekdays, This week, Next 7 days) that fill a more detailed control. Preset buttons is a simple component composed of 1 primitive: Tag. Tag comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Preset buttons"] {
+    <<simple component>>
+  }
+  class n1["Tag"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+```
+
 ### General description
 
 Preset buttons are a row of one-tap shortcuts that fill in a more detailed control with common values.
@@ -650,6 +1000,28 @@ Preset buttons are a row of one-tap shortcuts that fill in a more detailed contr
 Previous, Today and Next buttons with the visible period's label.
 
 Built from: `icon-button`, `button`, `planning-icons`
+
+Composition: Previous, Today and Next buttons with the visible period's label. Calendar navigation is a simple component composed of 3 primitives: Icon button, Button and Planning icons. Icon button and Planning icons come one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Calendar navigation"] {
+    <<simple component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Planning icons"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
+  n0 *-- "1..*" n3
+```
 
 ### General description
 

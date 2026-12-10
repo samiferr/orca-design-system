@@ -8,7 +8,21 @@ Booking slots, availability legends, conflict warnings, time-off entries, shift 
 
 The key to the availability marks: free, busy, tentative, not working.
 
-Built from: `availability-color`, `legend-item`
+Built from: `availability-color`
+
+Composition: The key to the availability marks: free, busy, tentative, not working. Availability legend is a simple component composed of 1 primitive: Availability colour (free, busy, tentative). Availability colour (free, busy, tentative) comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Availability legend"] {
+    <<simple component>>
+  }
+  class n1["Availability colour (free, busy, tentative)"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+```
 
 ### General description
 
@@ -67,6 +81,123 @@ An availability legend is a small key that explains the marks used in a calendar
 
 ---
 
+## Exception entry
+
+`id: exception-entry` · level: simple components · source: ORCA
+
+A one-day override of the usual schedule: date, new hours or Closed, and the reason.
+
+Built from: `date-badge`, `badge`, `icon`, `icon-button`
+
+Composition: A one-day override of the usual schedule: date, new hours or Closed, and the reason. Exception entry is a simple component composed of 4 parts: Date badge, Badge, Icon and Icon button. Badge is optional (0..1); every other part is there exactly once (1). Date badge is itself composed of Month name and Day number. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Exception entry"] {
+    <<simple component>>
+  }
+  class n1["Date badge"] {
+    <<simple component>>
+  }
+  class n2["Month name"] {
+    <<primitive>>
+  }
+  class n3["Day number"] {
+    <<primitive>>
+  }
+  class n4["Badge"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "0..1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+```
+
+### General description
+
+An exception entry records a single day that differs from the usual schedule, such as a holiday closure or special opening hours, with the reason.
+
+#### Use cases
+
+- Marking public holidays as closed.
+- Setting special hours for an event day.
+- Listing maintenance days.
+
+#### When not to use it
+
+- Do not use it for regular weekly changes; edit the weekly schedule.
+- Do not use it for long absences; use a date range.
+
+#### Best practices
+
+- Show the date clearly.
+- Give the reason in plain words.
+- Sort entries by date.
+- Let people edit or remove an entry.
+
+### When to use
+
+- Holidays, special openings, maintenance days.
+
+### How to use
+
+- `<div class="orca-exception">` with a date badge, `.orca-exception__body` (hours or 'Closed' badge + `.orca-exception__meta` reason) and row actions.
+
+#### Example: Exceptions
+
+```django
+<div style="max-width: 30rem">
+  <div class="orca-exception">
+    <time class="orca-date-badge" datetime="2026-11-11">
+      <span class="orca-date-badge__month orca-month-name">Nov</span>
+      <span class="orca-date-badge__day orca-day-number">11</span>
+      <span class="orca-date-badge__weekday">Wed</span>
+    </time>
+    <div class="orca-exception__body">
+      <span>
+        <span class="orca-badge orca-badge--grey">Closed</span>
+      </span>
+      <span class="orca-exception__meta">Armistice Day</span>
+    </div>
+    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 11 November">
+      {% icon "edit" %}
+    </button>
+  </div>
+  <div class="orca-exception">
+    <time class="orca-date-badge" datetime="2026-12-24">
+      <span class="orca-date-badge__month orca-month-name">Dec</span>
+      <span class="orca-date-badge__day orca-day-number">24</span>
+      <span class="orca-date-badge__weekday">Thu</span>
+    </time>
+    <div class="orca-exception__body">
+      <span class="orca-num">08:00–14:00</span>
+      <span class="orca-exception__meta">Christmas Eve, short day</span>
+    </div>
+    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 24 December">
+      {% icon "edit" %}
+    </button>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-exception`, `.orca-exception__body`, `.orca-exception__meta`
+
+**Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI S06: Make essential content visible or discoverable
+
+**ORCA guide items covered:** Exception entry (date override)
+
+---
+
 ## Time-off entry
 
 `id: time-off-entry` · level: simple components · source: ORCA
@@ -74,6 +205,32 @@ An availability legend is a small key that explains the marks used in a calendar
 A person's absence: who, dates, type and approval status.
 
 Built from: `avatar`, `date-label`, `status-chip`
+
+Composition: A person's absence: who, dates, type and approval status. Time-off entry is a simple component composed of 3 parts: Avatar, Date label and Status chip (planned, in progress, done, overdue). Date label comes one or more times (1..*); every other part is there exactly once (1). Status chip (planned, in progress, done, overdue) is itself composed of Chip. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Time-off entry"] {
+    <<simple component>>
+  }
+  class n1["Avatar"] {
+    <<primitive>>
+  }
+  class n2["Date label"] {
+    <<primitive>>
+  }
+  class n3["Status chip (planned, in progress, done, overdue)"] {
+    <<simple component>>
+  }
+  class n4["Chip"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1" n3
+  n3 *-- "1" n4
+```
 
 ### General description
 
@@ -113,7 +270,7 @@ A time-off entry is a row describing a person's absence: who is away, on which d
     <span class="orca-avatar orca-avatar--s" aria-hidden="true">GH</span>
     <div class="orca-time-off__body">
       <span>Grace Hopper · Holiday</span>
-      <span class="orca-time-off__meta"><time datetime="2026-11-16">16</time>–<time datetime="2026-11-20">20 November</time> · 5 days</span>
+      <span class="orca-time-off__meta"><time class="orca-date" datetime="2026-11-16">16</time>–<time class="orca-date" datetime="2026-11-20">20 November</time> · 5 days</span>
     </div>
     <span class="orca-chip orca-chip--done">Approved</span>
   </div>
@@ -121,7 +278,7 @@ A time-off entry is a row describing a person's absence: who is away, on which d
     <span class="orca-avatar orca-avatar--s" aria-hidden="true">AT</span>
     <div class="orca-time-off__body">
       <span>Alan Turing · Training</span>
-      <span class="orca-time-off__meta"><time datetime="2026-11-23">23 November</time> · 1 day</span>
+      <span class="orca-time-off__meta"><time class="orca-date" datetime="2026-11-23">23 November</time> · 1 day</span>
     </div>
     <span class="orca-chip orca-chip--planned">Requested</span>
   </div>
@@ -143,6 +300,20 @@ A time-off entry is a row describing a person's absence: who is away, on which d
 A bookable time as a large button: free, limited ('2 left'), full or chosen.
 
 Built from: `time-label`
+
+Composition: A bookable time as a large button: free, limited ('2 left'), full or chosen. Booking slot is a simple component composed of 1 primitive: Time label. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Booking slot"] {
+    <<simple component>>
+  }
+  class n1["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 
@@ -180,16 +351,28 @@ A booking slot is a button showing one time someone can book, with its state: fr
 ```django
 <ul class="orca-booking-slots" style="max-width: 32rem">
   <li>
-    <button class="orca-booking-slot" type="button" aria-pressed="false">09:00<span class="orca-booking-slot__note">Free</span></button>
+    <button class="orca-booking-slot" type="button" aria-pressed="false">
+      <span class="orca-time">09:00</span>
+      <span class="orca-booking-slot__note">Free</span>
+    </button>
   </li>
   <li>
-    <button class="orca-booking-slot" type="button" aria-pressed="true">09:30<span class="orca-booking-slot__note">Your choice</span></button>
+    <button class="orca-booking-slot" type="button" aria-pressed="true">
+      <span class="orca-time">09:30</span>
+      <span class="orca-booking-slot__note">Your choice</span>
+    </button>
   </li>
   <li>
-    <button class="orca-booking-slot orca-booking-slot--limited" type="button" aria-pressed="false">10:00<span class="orca-booking-slot__note">2 left</span></button>
+    <button class="orca-booking-slot orca-booking-slot--limited" type="button" aria-pressed="false">
+      <span class="orca-time">10:00</span>
+      <span class="orca-booking-slot__note">2 left</span>
+    </button>
   </li>
   <li>
-    <button class="orca-booking-slot" type="button" disabled>10:30<span class="orca-booking-slot__note">Full</span></button>
+    <button class="orca-booking-slot" type="button" disabled>
+      <span class="orca-time">10:30</span>
+      <span class="orca-booking-slot__note">Full</span>
+    </button>
   </li>
 </ul>
 ```
@@ -209,6 +392,28 @@ A booking slot is a button showing one time someone can book, with its state: fr
 A caution message naming what the plan conflicts with and how to fix it.
 
 Built from: `callout`, `button`
+
+Composition: A caution message naming what the plan conflicts with and how to fix it. Conflict warning is a simple component composed of 2 parts: Callout (info, success, warning, danger) and Button. Button comes one or more times (1..*); every other part is there exactly once (1). Callout (info, success, warning, danger) is itself composed of Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 2 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Conflict warning"] {
+    <<simple component>>
+  }
+  class n1["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n0 *-- "1..*" n3
+```
 
 ### General description
 
@@ -265,6 +470,80 @@ A conflict warning is a message that tells someone their plan clashes with somet
 
 ---
 
+## Overlap warning
+
+`id: overlap-warning` · level: simple components · source: ORCA
+
+An inline message under a schedule row that overlaps another row.
+
+Built from: `error-text`, `icon`
+
+Composition: An inline message under a schedule row that overlaps another row. Overlap warning is a simple component composed of 2 primitives: Error text and Icon. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Overlap warning"] {
+    <<simple component>>
+  }
+  class n1["Error text"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
+
+### General description
+
+An overlap warning is a short message next to a schedule row saying its times overlap another row, so the person can fix it right there.
+
+#### Use cases
+
+- Checking opening hours rows while editing.
+- Catching overlapping shifts.
+- Validating time ranges in forms.
+
+#### When not to use it
+
+- Do not wait until the form is submitted to report it.
+- Do not use it for unrelated errors; use normal field messages.
+
+#### Best practices
+
+- Show it next to the row it affects.
+- Name the other row it overlaps.
+- Tell people how to fix it.
+- Connect it to the fields for screen readers.
+
+### When to use
+
+- Schedule editors, as rows change (after leaving the field).
+
+### How to use
+
+- A `.orca-error` (or caution `.orca-help` with the warning icon when allowed) as `.orca-schedule-row__msg` inside the row: 'Overlaps Monday 08:00–12:00. Change the start or remove one row.'
+- Link it with `aria-describedby` from both time inputs.
+
+#### Example: Overlap
+
+```django
+<p class="orca-error orca-schedule-row__msg">
+  {% icon "error" %}
+  <span>Overlaps Monday 08:00–12:00. Change the start or remove one of the rows.</span>
+</p>
+```
+
+**Classes:** `.orca-schedule-row__msg`
+
+**Principles applied:** Practical UI R21: Validate after leaving a field when context matters; Practical UI W15: Help people recover from errors
+
+**ORCA guide items covered:** Overlap warning
+
+---
+
 ## Working-hours label
 
 `id: working-hours-label` · level: simple components · source: ORCA
@@ -272,6 +551,24 @@ A conflict warning is a message that tells someone their plan clashes with somet
 'Open now, closes at 18:00' or 'Closed, opens Monday 08:00', with a status dot.
 
 Built from: `status-dot`, `time-label`
+
+Composition: 'Open now, closes at 18:00' or 'Closed, opens Monday 08:00', with a status dot. Working-hours label is a simple component composed of 2 primitives: Status dot and Time label. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Working-hours label"] {
+    <<simple component>>
+  }
+  class n1["Status dot"] {
+    <<primitive>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -308,8 +605,8 @@ A working-hours label is a short line saying whether a place is open right now a
 
 ```django
 <div class="orca-stack">
-  <span class="orca-working-hours"><span class="orca-dot orca-dot--positive"></span><span class="orca-working-hours__state">Open</span>closes at <time datetime="18:00">18:00</time></span>
-  <span class="orca-working-hours"><span class="orca-dot"></span><span class="orca-working-hours__state">Closed</span>opens Monday at <time datetime="08:00">08:00</time></span>
+  <span class="orca-working-hours"><span class="orca-dot orca-dot--positive"></span><span class="orca-working-hours__state">Open</span>closes at <time class="orca-time" datetime="18:00">18:00</time></span>
+  <span class="orca-working-hours"><span class="orca-dot"></span><span class="orca-working-hours__state">Closed</span>opens Monday at <time class="orca-time" datetime="08:00">08:00</time></span>
 </div>
 ```
 
@@ -321,13 +618,190 @@ A working-hours label is a short line saying whether a place is open right now a
 
 ---
 
+## Exception and holiday editor
+
+`id: exception-editor` · level: simple components · source: ORCA
+
+A list of dates that differ from regular hours (closed or short days), with a form to add one.
+
+Built from: `exception-entry`, `panel`
+
+Composition: A list of dates that differ from regular hours (closed or short days), with a form to add one. Exception and holiday editor is a simple component composed of 2 simple components: Exception entry and Panel. Exception entry comes one or more times (1..*); every other part is there exactly once (1). Exception entry is itself composed of Date badge, Badge, Icon and Icon button. Panel is itself composed of Panel header. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Exception and holiday editor"] {
+    <<simple component>>
+  }
+  class n1["Exception entry"] {
+    <<simple component>>
+  }
+  class n2["Date badge"] {
+    <<simple component>>
+  }
+  class n3["Month name"] {
+    <<primitive>>
+  }
+  class n4["Day number"] {
+    <<primitive>>
+  }
+  class n5["Badge"] {
+    <<primitive>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Icon button"] {
+    <<primitive>>
+  }
+  class n8["Panel"] {
+    <<simple component>>
+  }
+  class n9["Panel header"] {
+    <<simple component>>
+  }
+  class n10["Panel title"] {
+    <<primitive>>
+  }
+  class n11["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n1 *-- "0..1" n5
+  n1 *-- "1" n6
+  n1 *-- "1" n7
+  n0 *-- "1" n8
+  n8 *-- "1" n9
+  n9 *-- "1" n10
+  n9 *-- "0..*" n11
+  n9 *-- "0..1" n6
+```
+
+### General description
+
+A list of dates that break from the usual schedule, such as holidays, closures or short days, with a way to add another.
+
+#### Use cases
+
+- Listing public holidays and closing days.
+- Setting special opening hours for an event or season.
+- Recording planned absences of a person or place.
+
+#### When not to use it
+
+- Changing the regular weekly pattern: edit the regular hours instead.
+- Recurring changes: use a repeat rule.
+
+#### Best practices
+
+- Sort by date and hide past entries by default.
+- Show the date prominently and the reason beside it.
+- Offer to import public holidays for the user's country.
+- Let people edit or remove an entry in one step.
+
+### When to use
+
+- Public holidays, closures, special opening hours for a site or person.
+
+### How to use
+
+- A panel of exception entries sorted by date (past ones behind 'Show past'), then an add form: date, 'Closed all day' switch or time range, and a reason.
+- Offer 'Import public holidays' for the site's country.
+
+#### Example: Exceptions
+
+```django
+<section class="orca-panel" style="max-width: 32rem" aria-labelledby="ex-t">
+  <div class="orca-panel-header">
+    <div class="orca-panel-header__text">
+      <h2 class="orca-panel-title" id="ex-t">Exceptions</h2>
+    </div>
+    <div class="orca-panel-header__actions">
+      <button class="orca-button orca-button--dense" type="button">Import public holidays</button>
+    </div>
+  </div>
+  <div class="orca-exception">
+    <time class="orca-date-badge" datetime="2026-11-11">
+      <span class="orca-date-badge__month orca-month-name">Nov</span>
+      <span class="orca-date-badge__day orca-day-number">11</span>
+      <span class="orca-date-badge__weekday">Wed</span>
+    </time>
+    <div class="orca-exception__body">
+      <span>
+        <span class="orca-badge orca-badge--grey">Closed</span>
+      </span>
+      <span class="orca-exception__meta">Armistice Day</span>
+    </div>
+    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 11 November">
+      {% icon "edit" %}
+    </button>
+  </div>
+  <div class="orca-exception">
+    <time class="orca-date-badge" datetime="2026-12-24">
+      <span class="orca-date-badge__month orca-month-name">Dec</span>
+      <span class="orca-date-badge__day orca-day-number">24</span>
+      <span class="orca-date-badge__weekday">Thu</span>
+    </time>
+    <div class="orca-exception__body">
+      <span class="orca-num">08:00–14:00</span>
+      <span class="orca-exception__meta">Christmas Eve, short day</span>
+    </div>
+    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit 24 December">
+      {% icon "edit" %}
+    </button>
+  </div>
+  <button class="orca-button orca-button--ghost" type="button" style="align-self: flex-start">
+    {% icon "plus" %}
+    Add exception
+  </button>
+</section>
+```
+
+**Classes:** `.orca-exception`
+
+**Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI L09: Set spacing by relationship
+
+**ORCA guide items covered:** Exception and holiday editor
+
+---
+
 ## Shift planner
 
 `id: shift-planner` · level: simple components · source: ORCA
 
 A roster table of people by day, with shifts in each cell, weekly totals and over-hours highlighted.
 
-Built from: `resource-row`
+Built from: `icon`, `overdue-marker`, `sr-only`, `small-text`
+
+Composition: A roster table of people by day, with shifts in each cell, weekly totals and over-hours highlighted. Shift planner is a simple component composed of 4 primitives: Icon, Overdue marker, Screen-reader-only text and Small text. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Shift planner"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Overdue marker"] {
+    <<primitive>>
+  }
+  class n3["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n4["Small text"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+```
 
 ### General description
 
@@ -443,7 +917,37 @@ A table of people against days showing each person's shifts, with totals per wee
 
 A date strip and the free slots on the chosen date, grouped by part of day.
 
-Built from: `booking-slot`, `button-group`
+Built from: `booking-slot`, `muted-text`, `small-text`, `button`
+
+Composition: A date strip and the free slots on the chosen date, grouped by part of day. Booking slot picker is a simple component composed of 4 parts: Booking slot, Muted text, Small text and Button. Booking slot comes one or more times (1..*); every other part is there exactly once (1). Booking slot is itself composed of Time label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Booking slot picker"] {
+    <<simple component>>
+  }
+  class n1["Booking slot"] {
+    <<simple component>>
+  }
+  class n2["Time label"] {
+    <<primitive>>
+  }
+  class n3["Muted text"] {
+    <<primitive>>
+  }
+  class n4["Small text"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n1 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+```
 
 ### General description
 
@@ -502,13 +1006,20 @@ A way for visitors to choose a date, then pick from the free time slots on that 
     <h3 class="orca-booking__group">Morning</h3>
     <ul class="orca-booking-slots">
       <li>
-        <button class="orca-booking-slot" type="button" aria-pressed="false">09:00</button>
+        <button class="orca-booking-slot" type="button" aria-pressed="false">
+          <span class="orca-time">09:00</span>
+        </button>
       </li>
       <li>
-        <button class="orca-booking-slot" type="button" aria-pressed="true">09:30</button>
+        <button class="orca-booking-slot" type="button" aria-pressed="true">
+          <span class="orca-time">09:30</span>
+        </button>
       </li>
       <li>
-        <button class="orca-booking-slot" type="button" disabled>10:00<span class="orca-booking-slot__note">Booked</span></button>
+        <button class="orca-booking-slot" type="button" disabled>
+          <span class="orca-time">10:00</span>
+          <span class="orca-booking-slot__note">Booked</span>
+        </button>
       </li>
     </ul>
   </div>
@@ -516,10 +1027,15 @@ A way for visitors to choose a date, then pick from the free time slots on that 
     <h3 class="orca-booking__group">Afternoon</h3>
     <ul class="orca-booking-slots">
       <li>
-        <button class="orca-booking-slot" type="button" aria-pressed="false">14:00</button>
+        <button class="orca-booking-slot" type="button" aria-pressed="false">
+          <span class="orca-time">14:00</span>
+        </button>
       </li>
       <li>
-        <button class="orca-booking-slot orca-booking-slot--limited" type="button" aria-pressed="false">15:30<span class="orca-booking-slot__note">Last one</span></button>
+        <button class="orca-booking-slot orca-booking-slot--limited" type="button" aria-pressed="false">
+          <span class="orca-time">15:30</span>
+          <span class="orca-booking-slot__note">Last one</span>
+        </button>
       </li>
     </ul>
   </div>
@@ -543,7 +1059,83 @@ A way for visitors to choose a date, then pick from the free time slots on that 
 
 Booking in steps: service and person, then date and time, then confirm, with a running summary.
 
-Built from: `steps`, `booking-slot`, `key-value-list`
+Built from: `steps`, `choice-group`, `button`, `form-field`
+
+Composition: Booking in steps: service and person, then date and time, then confirm, with a running summary. Appointment picker is a simple component composed of 4 parts: Steps, Choice group, Button and Form field. Steps is itself composed of Step marker and Screen-reader-only text. Choice group is itself composed of Radio, Checkbox, Label and Help text. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. Label and Help text are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 13 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Appointment picker"] {
+    <<simple component>>
+  }
+  class n1["Steps"] {
+    <<simple component>>
+  }
+  class n2["Step marker"] {
+    <<primitive>>
+  }
+  class n3["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n4["Choice group"] {
+    <<simple component>>
+  }
+  class n5["Radio"] {
+    <<primitive>>
+  }
+  class n6["Checkbox"] {
+    <<primitive>>
+  }
+  class n7["Label"] {
+    <<primitive>>
+  }
+  class n8["Help text"] {
+    <<primitive>>
+  }
+  class n9["Button"] {
+    <<primitive>>
+  }
+  class n10["Form field"] {
+    <<simple component>>
+  }
+  class n11["Required marker"] {
+    <<primitive>>
+  }
+  class n12["Error text"] {
+    <<primitive>>
+  }
+  class n13["Text input"] {
+    <<primitive>>
+  }
+  class n14["Select (native)"] {
+    <<primitive>>
+  }
+  class n15["Textarea"] {
+    <<primitive>>
+  }
+  class n16["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1..*" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n4 *-- "0..*" n5
+  n4 *-- "0..*" n6
+  n4 *-- "1" n7
+  n4 *-- "0..1" n8
+  n0 *-- "1" n9
+  n0 *-- "1" n10
+  n10 *-- "1" n7
+  n10 *-- "0..1" n11
+  n10 *-- "0..1" n8
+  n10 *-- "0..1" n12
+  n10 *-- "0..1" n13
+  n10 *-- "0..1" n14
+  n10 *-- "0..1" n15
+  n10 *-- "0..1" n16
+```
 
 ### General description
 
@@ -587,7 +1179,7 @@ A step-by-step booking flow: choose a service and person, then a date and time, 
   <ol class="orca-steps">
     <li class="orca-steps__item" aria-current="step">
       <span class="orca-step-marker orca-step-marker--current" aria-hidden="true"></span>
-      <span class="orca-steps__title">Service</span>
+      <span class="orca-steps__title">Service<span class="orca-sr-only">, current step</span></span>
     </li>
     <li class="orca-steps__item">
       <span class="orca-step-marker" aria-hidden="true"></span>
@@ -633,7 +1225,50 @@ A step-by-step booking flow: choose a service and person, then a date and time, 
 
 Shows two clashing bookings side by side, with what conflicts and clear choices to resolve it.
 
-Built from: `conflict-warning`, `event-card`, `choice-group`
+Built from: `conflict-warning`, `event-card`, `paragraph`, `radio`
+
+Composition: Shows two clashing bookings side by side, with what conflicts and clear choices to resolve it. Conflict resolver is a simple component composed of 4 parts: Conflict warning, Event card, Paragraph and Radio. Event card and Radio come one or more times (1..*); every other part is there exactly once (1). Conflict warning is itself composed of Callout (info, success, warning, danger) and Button. Event card is itself composed of Time label and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Conflict resolver"] {
+    <<simple component>>
+  }
+  class n1["Conflict warning"] {
+    <<simple component>>
+  }
+  class n2["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Event card"] {
+    <<simple component>>
+  }
+  class n6["Time label"] {
+    <<primitive>>
+  }
+  class n7["Paragraph"] {
+    <<primitive>>
+  }
+  class n8["Radio"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n1 *-- "1..*" n4
+  n0 *-- "1..*" n5
+  n5 *-- "0..*" n6
+  n5 *-- "0..1" n3
+  n0 *-- "1" n7
+  n0 *-- "1..*" n8
+```
 
 ### General description
 
@@ -714,7 +1349,45 @@ A view that shows two bookings that overlap, side by side, and gives clear optio
 
 A small card over the calendar when an event is clicked, showing title, time, place, people and quick actions.
 
-Built from: `event-chip`, `panel-header`, `button-group`
+Built from: `event-chip`, `icon-button`, `icon`, `button`, `button-size`
+
+Composition: A small card over the calendar when an event is clicked, showing title, time, place, people and quick actions. Event detail popover is a simple component composed of 5 parts: Event chip, Icon button, Icon, Button and Button sizes. Icon, Button and Button sizes come one or more times (1..*); every other part is there exactly once (1). Event chip is itself composed of Event dot and Time label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 6 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Event detail popover"] {
+    <<simple component>>
+  }
+  class n1["Event chip"] {
+    <<simple component>>
+  }
+  class n2["Event dot"] {
+    <<primitive>>
+  }
+  class n3["Time label"] {
+    <<primitive>>
+  }
+  class n4["Icon button"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Button"] {
+    <<primitive>>
+  }
+  class n7["Button sizes"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1..*" n5
+  n0 *-- "1..*" n6
+  n0 *-- "1..*" n7
+```
 
 ### General description
 
@@ -756,7 +1429,7 @@ A small card that opens over the calendar when someone clicks an event. It shows
 ```django
 <button class="orca-event-chip" type="button" popovertarget="ep-1" style="max-width: 12rem">
   <span class="orca-event-dot" style="--orca-event: var(--orca-chart-2)"></span>
-  <span class="orca-event-chip__time">10:00</span>
+  <span class="orca-event-chip__time orca-time">10:00</span>
   <span class="orca-event-chip__title">Audit</span>
 </button>
 <div class="orca-event-popover" id="ep-1" popover style="--orca-event: var(--orca-chart-2)">
@@ -795,13 +1468,164 @@ A small card that opens over the calendar when someone clicks an event. It shows
 
 ---
 
+## Event detail panel
+
+`id: event-detail-panel` · level: simple components · source: ORCA
+
+An event's full details in a panel or page: title, status, time, place, description, attendees and actions.
+
+Built from: `key-value-list`, `badge`, `heading`, `paragraph`, `icon`, `button`
+
+Composition: An event's full details in a panel or page: title, status, time, place, description, attendees and actions. Event detail panel is a simple component composed of 6 parts: Key/value list, Badge, Heading (h1–h6), Paragraph, Icon and Button. Button comes one or more times (1..*); every other part is there exactly once (1). Key/value list is itself composed of Muted text and Code text. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 7 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Event detail panel"] {
+    <<simple component>>
+  }
+  class n1["Key/value list"] {
+    <<simple component>>
+  }
+  class n2["Muted text"] {
+    <<primitive>>
+  }
+  class n3["Code text"] {
+    <<primitive>>
+  }
+  class n4["Badge"] {
+    <<primitive>>
+  }
+  class n5["Heading (h1–h6)"] {
+    <<primitive>>
+  }
+  class n6["Paragraph"] {
+    <<primitive>>
+  }
+  class n7["Icon"] {
+    <<primitive>>
+  }
+  class n8["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "0..1" n2
+  n1 *-- "0..1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+  n0 *-- "1" n6
+  n0 *-- "1" n7
+  n0 *-- "1..*" n8
+```
+
+### General description
+
+A panel or page that shows everything about one event: title, time, place, notes, guests and actions. It has room for the full detail.
+
+#### Use cases
+
+- Opening an event on a phone.
+- Showing an event from a notification or list.
+- A side panel next to a calendar.
+
+#### When not to use it
+
+- A quick peek at details suits a popover.
+- Editing needs the event editor.
+
+#### Best practices
+
+- Put time and place near the top.
+- Show guests and their answers.
+- Offer actions such as edit and duplicate.
+- Show the response bar if the person is invited.
+
+### When to use
+
+- Opening an event on phones, from notifications or from lists; a drawer beside the calendar.
+
+### How to use
+
+- `<article class="orca-event-panel" style="--orca-event: …">` with the title, a key–value list (when, where, calendar, repeat), the description, the attendee list and the invitation response bar at the bottom.
+
+#### Example: Audit
+
+```django
+<article class="orca-event-panel" style="--orca-event: var(--orca-chart-2)">
+  <div class="orca-row" style="justify-content: space-between">
+    <h2 class="orca-h3" style="margin: 0">Audit</h2>
+    <span class="orca-badge orca-badge--subtle orca-badge--caution">Tentative</span>
+  </div>
+  <dl class="orca-kv">
+    <div>
+      <dt>When</dt>
+      <dd>Friday 6 November, 10:00–11:30</dd>
+    </div>
+    <div>
+      <dt>Where</dt>
+      <dd>North building</dd>
+    </div>
+    <div>
+      <dt>Calendar</dt>
+      <dd>Installs and audits</dd>
+    </div>
+  </dl>
+  <p class="orca-p">Yearly count audit with the landlord. Bring the October reports.</p>
+  <div class="orca-row">
+    <button class="orca-button" type="button">
+      {% icon "edit" %}
+      Edit
+    </button>
+    <button class="orca-button orca-button--ghost" type="button">Duplicate</button>
+  </div>
+</article>
+```
+
+**Classes:** `.orca-event-panel`
+
+**Principles applied:** Practical UI L01: Group related information; Practical UI F09: Keep visual and functional behaviour consistent
+
+**ORCA guide items covered:** Event detail panel
+
+---
+
 ## Quick-add event
 
 `id: quick-add-event` · level: simple components · source: ORCA
 
 One text field that creates an event from a sentence ('Audit Friday 10:00 at North building') and shows what it understood before saving.
 
-Built from: `input-group`
+Built from: `icon`, `label`, `text-link`, `text-input`, `button`
+
+Composition: One text field that creates an event from a sentence ('Audit Friday 10:00 at North building') and shows what it understood before saving. Quick-add event is a simple component composed of 5 primitives: Icon, Label, Text link, Text input and Button. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Quick-add event"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Label"] {
+    <<primitive>>
+  }
+  class n3["Text link"] {
+    <<primitive>>
+  }
+  class n4["Text input"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+  n0 *-- "1" n4
+  n0 *-- "1" n5
+```
 
 ### General description
 
@@ -859,13 +1683,250 @@ A single text box where someone types a sentence like 'Lunch Friday 12:00' and t
 
 ---
 
+## Reminder manager
+
+`id: reminder-manager` · level: simple components · source: ORCA
+
+The list of upcoming reminders with Snooze and Done, and the defaults for new events.
+
+Built from: `reminder-item`
+
+Composition: The list of upcoming reminders with Snooze and Done, and the defaults for new events. Reminder manager is a simple component composed of 1 simple component: Reminder item. Reminder item is itself composed of Planning icons, Button and Relative time label. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 3 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Reminder manager"] {
+    <<simple component>>
+  }
+  class n1["Reminder item"] {
+    <<simple component>>
+  }
+  class n2["Planning icons"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Relative time label"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1..*" n3
+  n1 *-- "1" n4
+```
+
+### General description
+
+A list of upcoming reminders where people can snooze or mark them done, plus a place to set the defaults for new events.
+
+#### Use cases
+
+- A reminders page or panel.
+- Notification settings for events.
+- Acting on reminders when they fire.
+
+#### When not to use it
+
+- Reminders that need a message to the person belong in notifications.
+- Tasks with due dates belong in a task list.
+
+#### Best practices
+
+- Make Snooze and Done one tap each.
+- Group reminders by when they are due.
+- Offer common snooze times.
+- Show what each reminder is for and when.
+
+### When to use
+
+- A reminders page or panel; notification settings for events.
+
+### How to use
+
+- Groups ('Due now', 'Later today', 'Tomorrow') of reminder items; each has Snooze (with durations in a menu) and Done.
+- Below, the default reminders for new events using the reminder selector.
+
+#### Example: Reminders
+
+```django
+<div class="orca-stack" style="max-width: 34rem">
+  <h3 class="orca-task-list__group">Due now</h3>
+  <div class="orca-plan-row">
+    {% icon "notifications" %}
+    <span class="orca-plan-row__body">
+      <span>Audit at North building</span>
+      <span class="orca-plan-row__meta">
+        <time class="orca-relative-time" datetime="2026-11-06T09:15">Starts in 15 minutes</time>
+      </span>
+    </span>
+    <span class="orca-row">
+      <button class="orca-button orca-button--sm" type="button">Snooze</button>
+      <button class="orca-button orca-button--sm" type="button">Done</button>
+    </span>
+  </div>
+  <h3 class="orca-task-list__group">Tomorrow</h3>
+  <div class="orca-plan-row">
+    {% icon "notifications" %}
+    <span class="orca-plan-row__body">
+      <span>Licence renewal</span>
+      <span class="orca-plan-row__meta">
+        <time class="orca-relative-time" datetime="2026-11-07T09:00">Saturday, 09:00</time>
+      </span>
+    </span>
+    <span class="orca-row">
+      <button class="orca-button orca-button--sm" type="button">Snooze</button>
+      <button class="orca-button orca-button--sm" type="button">Done</button>
+    </span>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-plan-row`
+
+**Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI L03: Establish an order of importance
+
+**ORCA guide items covered:** Reminder manager
+
+---
+
+## Attendee list
+
+`id: attendee-list` · level: simple components · source: ORCA
+
+Invitees with their answers, a summary count and controls to add or remove people.
+
+Built from: `muted-text`, `small-text`, `icon`, `avatar`
+
+Composition: Invitees with their answers, a summary count and controls to add or remove people. Attendee list is a simple component composed of 4 primitives: Muted text, Small text, Icon and Avatar. Icon and Avatar come one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Attendee list"] {
+    <<simple component>>
+  }
+  class n1["Muted text"] {
+    <<primitive>>
+  }
+  class n2["Small text"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  class n4["Avatar"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1..*" n3
+  n0 *-- "1..*" n4
+```
+
+### General description
+
+A list of people invited to an event, with their answers and a count of how many are coming. Organisers use it to see who will attend.
+
+#### Use cases
+
+- Event details and editors.
+- Checking who has replied.
+- Adding or removing guests.
+
+#### When not to use it
+
+- Large groups are better summarised as counts.
+- A single contact list is a general people list.
+
+#### Best practices
+
+- Put the summary count first.
+- Show each answer as an icon and a word, not only colour.
+- Mark the organiser.
+- Let organisers add and remove guests easily.
+
+### When to use
+
+- Event editor and event detail panel.
+
+### How to use
+
+- `<p class="orca-attendees__summary">` then `<ul class="orca-attendees">` of `.orca-attendee`: avatar, name (and role 'Organiser'), and `.orca-attendee__resp--yes|no|maybe|waiting` with icon and text.
+- In the editor, add people with a multi picker and remove with an icon button per row.
+
+#### Example: Attendees
+
+```django
+<div style="max-width: 26rem">
+  <p class="orca-attendees__summary">2 going, 1 maybe, 1 waiting</p>
+  <ul class="orca-attendees">
+    <li class="orca-attendee">
+      <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
+      <span>Ada Lovelace <span class="orca-small orca-muted">Organiser</span></span>
+      <span class="orca-attendee__resp orca-attendee__resp--yes">
+        {% icon "success" size="xs" %}
+        Going
+      </span>
+    </li>
+    <li class="orca-attendee">
+      <span class="orca-avatar orca-avatar--s" aria-hidden="true">GH</span>
+      <span>Grace Hopper</span>
+      <span class="orca-attendee__resp orca-attendee__resp--yes">
+        {% icon "success" size="xs" %}
+        Going
+      </span>
+    </li>
+    <li class="orca-attendee">
+      <span class="orca-avatar orca-avatar--s" aria-hidden="true">AT</span>
+      <span>Alan Turing</span>
+      <span class="orca-attendee__resp orca-attendee__resp--maybe">
+        {% icon "help" size="xs" %}
+        Maybe
+      </span>
+    </li>
+    <li class="orca-attendee">
+      <span class="orca-avatar orca-avatar--s" aria-hidden="true">KJ</span>
+      <span>Katherine Johnson</span>
+      <span class="orca-attendee__resp orca-attendee__resp--waiting">
+        {% icon "hourglass" size="xs" %}
+        Waiting
+      </span>
+    </li>
+  </ul>
+</div>
+```
+
+**Classes:** `.orca-attendees`, `.orca-attendee`, `.orca-attendee__resp`, `.orca-attendees__summary`
+
+**Principles applied:** Practical UI W05: Order explanations as an inverted pyramid; Practical UI C03: Communicate meaning beyond colour
+
+**ORCA guide items covered:** Attendee list
+
+---
+
 ## Invitation response bar
 
 `id: invitation-response-bar` · level: simple components · source: ORCA
 
 A bar on an invitation asking 'Going?' with Yes, Maybe and No buttons, showing the current answer.
 
-Built from: `button-group`, `choice-group`
+Built from: `segmented-control`
+
+Composition: A bar on an invitation asking 'Going?' with Yes, Maybe and No buttons, showing the current answer. Invitation response bar is a simple component composed of 1 primitive: Segmented control. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Invitation response bar"] {
+    <<simple component>>
+  }
+  class n1["Segmented control"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 

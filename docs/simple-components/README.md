@@ -24,19 +24,17 @@ Containers that place other elements: stacks, grids, columns and split views. Pl
 The fixed parts of a page: site header, top bar, page head with its actions, footer, messages and error messages.
 
 - `site-header` **Header**: Header of public pages: logo, a few section links and one or two actions, sticky at the top.
-- `top-bar` **Top bar**: The application's top bar: menu button, logo, main sections, search and user tools.
 - `footer` **Footer**: The bottom of public pages: link columns, legal text and version.
 - `page-head` **Page head**: The top of a page's content: breadcrumbs or back link, title, subtitle, meta info and page actions.
 - `messages-region` **Messages region**: A region under the page head that shows the result of the last action, announced politely.
 - `filter-panel` **Filter panel**: Labelled groups of filters with a result count and Clear all: the content of the filter drawer.
+- `page-landmarks` **Page landmarks**: The regions every page has: skip navigation, the main landmark and a place for dialogs.
 - `error-message` **Error message**: What an error page says: the code, what happened in plain words, what to do, and a way back.
 
-## [Navigation](simple-navigation.md) (15)
+## [Navigation](simple-navigation.md) (13)
 
 Links that move between pages and views: primary and utility navigation, breadcrumbs, pagination, back links and view switches.
 
-- `primary-navigation` **Primary navigation**: Top-bar links to the product's main sections.
-- `utility-navigation` **Utility navigation**: Help, notifications and the user chip at the end of the top bar.
 - `sidebar-link` **Sidebar link**: One sidebar destination: icon, label and optional count.
 - `breadcrumbs` **Breadcrumbs**: The path from the top level down to the current page.
 - `pagination` **Pagination**: Previous, page numbers with gaps, next, and a summary of what is shown.
@@ -75,7 +73,7 @@ Fields with their labels, help and errors, groups of choices, form sections, the
 - `form-stack` **Form stack**: Fields in one column (the default), or two columns for short, closely related fields.
 - `login-card` **Login card**: The sign-in form: logo, title, email, password, remember me, sign-in button and recovery link.
 
-## [Date and time inputs](simple-dates.md) (10)
+## [Date and time inputs](simple-dates.md) (11)
 
 Native date, time and duration inputs, and the period, granularity and calendar-view selectors around them.
 
@@ -85,6 +83,7 @@ Native date, time and duration inputs, and the period, granularity and calendar-
 - `duration-picker` **Duration picker**: Hours and minutes fields with quick choices for common durations.
 - `month-year-switcher` **Month and year switcher**: Previous and next buttons around a month select and a year select.
 - `weekday-selector` **Weekday selector**: Seven weekday toggles with presets for weekdays, every day and clear.
+- `period-selector` **Period selector**: A segmented choice of Today, This week, This month and Custom, revealing a date range for Custom.
 - `granularity-selector` **Granularity selector**: A segmented choice of how data is grouped: hour, day, week or month.
 - `calendar-view-switcher` **Calendar view switcher**: Day, Week, Month and Agenda views as a segmented control.
 - `preset-buttons` **Preset buttons**: A row of one-tap choices (Today, Weekdays, This week, Next 7 days) that fill a more detailed control.
@@ -100,7 +99,7 @@ Groups of buttons, menu items, panel headers, the logo link and the pin control.
 - `pin-control` **Pin control**: A pin toggle that shows 'Pinned' in words and announces changes.
 - `logo-link` **Logo link**: The product logo as a link to the home page.
 
-## [Feedback](simple-feedback.md) (9)
+## [Feedback](simple-feedback.md) (10)
 
 Messages that stay on the page: alerts, callouts, empty and no-data states, status lights, progress with counts and tooltips.
 
@@ -113,18 +112,20 @@ Messages that stay on the page: alerts, callouts, empty and no-data states, stat
 - `flash-message` **Flash message**: Django messages shown as dismissible alerts at the top of the next page.
 - `tooltip` **Tooltip**: A short label that appears on hover and keyboard focus, naming an icon-only control.
 - `card-skeleton` **Card skeleton**: The grey shape of a card (image, title, two lines) while it loads.
+- `capture-run-progress` **Video export progress**: A running job's progress: overall bar with counts and time left, the steps, and each video's state.
 
-## [Data display](simple-data.md) (24)
+## [Data display](simple-data.md) (25)
 
 Values and records: stat cards, key/value lists, lists, cards, timelines, steps, trees and table parts.
 
-- `stat-card` **Stat card**: One measured value with its label, icon, change and comparison, optionally with a sparkline.
+- `stat-card` **Stat card**: One measured value with its label, icon, change and comparison.
 - `key-value-list` **Key/value list**: Properties of a record as label and value pairs.
 - `list` **List**: A divided list of items with optional visual, text and end detail.
 - `list-item` **List item**: One row of a list: leading visual, title and description, trailing detail; static, link, button or selected.
 - `timeline-item` **Timeline item**: One event in a vertical timeline: status dot, title, time and description.
 - `sortable-header` **Sortable column header**: A table header that sorts its column and shows the direction with an arrow and aria-sort.
 - `legend-item` **Legend item**: A swatch, series name and optional value that key a chart.
+- `zone-row` **Zone row**: A counting zone in a list: its swatch, name, type, count and actions.
 - `line-count-item` **Line-count item**: A counting line with people in and out, each with a direction arrow.
 - `media-object` **Media object**: An image or avatar beside a block of text.
 - `card` **Card**: A container for one object: optional media, body and footer. Outlined (default), elevated or filled.
@@ -143,7 +144,7 @@ Values and records: stat cards, key/value lists, lists, cards, timelines, steps,
 - `heat-row` **Heat-map row**: One labelled row of heat-map cells, each with its value printed.
 - `column-header` **Column header**: A board column's title with its card count and, when set, its limit.
 
-## [Collections and filtering](simple-collections.md) (17)
+## [Collections and filtering](simple-collections.md) (20)
 
 Panels, grids of cards, filter bars, list headers, summary tiles, no-results states and record summaries.
 
@@ -155,12 +156,15 @@ Panels, grids of cards, filter bars, list headers, summary tiles, no-results sta
 - `accuracy-table` **Accuracy table**: Counted and reference values per video, with the difference and an accuracy bar coloured by threshold.
 - `filter-bar` **Filter bar**: The row above results showing applied filters as removable tags, the result count and Clear all.
 - `panel` **Panel**: A bordered page section with a header, a body and optional footer actions.
+- `card-list` **Card list**: Records as a vertical list of cards with name, key facts and actions; a phone-friendly alternative to a table.
 - `list-header` **List header**: The bar above a list: title with count, search, view toggle and, for a list panel in a page, its create action.
 - `summary-tiles` **Summary tiles**: A row of small counts by status that also act as quick filters.
 - `autocomplete-results-table` **Autocomplete results table**: Search-as-you-type results shown as a compact table with the matched text highlighted.
 - `parent-child-tabs` **Parent record with child tabs**: A parent record's summary above tabs, one per kind of child, each with its count.
+- `child-list-tab` **Child list tab**: One child tab's content: a list header for the parent, the children's table and an empty state.
 - `activity-feed` **Activity feed**: Changes to a record or site, grouped by day, each showing who, what, when and the before and after values.
 - `delete-blocked-notice` **Delete-blocked notice**: Why a record cannot be deleted yet, what depends on it and what to do next.
+- `confirm-action-panel` **Confirm action panel**: A full-page confirmation for serious actions: what will happen, what is kept and a button naming the action.
 - `card-grid` **Card grid**: Cards for records, products or people in as many equal columns as fit.
 - `loading-placeholder` **Loading placeholder**: Placeholder cards shaped like the content while a grid or feed loads, announced to screen readers.
 - `no-results` **No results**: What a list, table or feed shows when empty: the empty state, plus the applied filters when filters hide everything.
@@ -198,7 +202,7 @@ Sections of marketing and documentation pages: hero, feature grid, docs page hea
 - `docs-page-header` **Docs page header**: A documentation page's breadcrumb, title, short introduction and meta (status, source, version).
 - `table-of-contents` **Table of contents**: An "On this page" list of a long page's sections, marking the one being read.
 
-## [Calendar parts](simple-calendar.md) (16)
+## [Calendar parts](simple-calendar.md) (13)
 
 The cells, rows, headers, event chips and legends calendars are made of. To draw a whole calendar from events, use a calendar in Complex components.
 
@@ -207,36 +211,39 @@ The cells, rows, headers, event chips and legends calendars are made of. To draw
 - `weekday-header` **Weekday header**: The row of weekday names above a month or week grid.
 - `week-row` **Week row**: One row of a month grid: the week number and seven day cells.
 - `hour-row` **Hour row**: One hour of a day or week view: the hour label and two half-hour slots.
-- `time-slot` **Time slot**: An empty half-hour in a day view that creates an event when chosen; free, busy or selected.
 - `all-day-row` **All-day row**: The strip above a week view's hours that holds all-day and multi-day bars.
 - `event-chip` **Event chip**: A one-line event in a month cell: colour dot, time and title.
 - `event-card` **Event card**: An event block in a day or week view: title, time, place and its calendar colour edge.
 - `agenda-item` **Agenda item**: One event in a list view: time column, colour dot, title and details.
 - `date-badge` **Date badge**: A small calendar-page box with month, day number and weekday.
-- `holiday-label` **Holiday label**: The holiday's name on a purple tint with a diamond mark.
-- `more-events-link` **More-events link**: '+3 more' at the bottom of a crowded day cell; opens that day's full list.
 - `calendar-header` **Calendar header**: The month or period title with navigation and the view switcher.
 - `calendar-toolbar` **Calendar toolbar**: The bar above a calendar view: previous, Today, next, period title, view switcher and create button.
 - `calendar-legend` **Calendar legend**: A list of calendars, each a coloured checkbox that shows or hides its events.
 
-## [Scheduling and events](simple-scheduling.md) (12)
+## [Scheduling and events](simple-scheduling.md) (18)
 
 Booking slots, availability legends, conflict warnings, time-off entries, shift and appointment pickers and event summaries.
 
 - `availability-legend` **Availability legend**: The key to the availability marks: free, busy, tentative, not working.
+- `exception-entry` **Exception entry**: A one-day override of the usual schedule: date, new hours or Closed, and the reason.
 - `time-off-entry` **Time-off entry**: A person's absence: who, dates, type and approval status.
 - `booking-slot` **Booking slot**: A bookable time as a large button: free, limited ('2 left'), full or chosen.
 - `conflict-warning` **Conflict warning**: A caution message naming what the plan conflicts with and how to fix it.
+- `overlap-warning` **Overlap warning**: An inline message under a schedule row that overlaps another row.
 - `working-hours-label` **Working-hours label**: 'Open now, closes at 18:00' or 'Closed, opens Monday 08:00', with a status dot.
+- `exception-editor` **Exception and holiday editor**: A list of dates that differ from regular hours (closed or short days), with a form to add one.
 - `shift-planner` **Shift planner**: A roster table of people by day, with shifts in each cell, weekly totals and over-hours highlighted.
 - `booking-slot-picker` **Booking slot picker**: A date strip and the free slots on the chosen date, grouped by part of day.
 - `appointment-picker` **Appointment picker**: Booking in steps: service and person, then date and time, then confirm, with a running summary.
 - `conflict-resolver` **Conflict resolver**: Shows two clashing bookings side by side, with what conflicts and clear choices to resolve it.
 - `event-popover` **Event detail popover**: A small card over the calendar when an event is clicked, showing title, time, place, people and quick actions.
+- `event-detail-panel` **Event detail panel**: An event's full details in a panel or page: title, status, time, place, description, attendees and actions.
 - `quick-add-event` **Quick-add event**: One text field that creates an event from a sentence ('Audit Friday 10:00 at North building') and shows what it understood before saving.
+- `reminder-manager` **Reminder manager**: The list of upcoming reminders with Snooze and Done, and the defaults for new events.
+- `attendee-list` **Attendee list**: Invitees with their answers, a summary count and controls to add or remove people.
 - `invitation-response-bar` **Invitation response bar**: A bar on an invitation asking 'Going?' with Yes, Maybe and No buttons, showing the current answer.
 
-## [Planning](simple-planning.md) (20)
+## [Planning](simple-planning.md) (21)
 
 Tasks, milestones, deadlines, status and priority chips, plan cards, roadmaps, task lists and planning summaries.
 
@@ -255,8 +262,9 @@ Tasks, milestones, deadlines, status and priority chips, plan cards, roadmaps, t
 - `board-card` **Board card**: A card on a kanban board: title, labels, due date, assignee and a drag handle.
 - `resource-row` **Resource row**: A person or resource with their workload and a row of day cells showing availability.
 - `task-list` **Task list**: Tasks grouped by status or due date, each with checkbox, assignee, due date and status, plus a row to add more.
-- `roadmap` **Roadmap**: Lanes of themes or teams across quarters or months, with each item in its planned period.
 - `milestone-timeline` **Milestone timeline**: Key dates on one line: reached, next and upcoming milestones with their dates.
+- `period-overview` **Sprint or period overview**: A sprint or period at a glance: dates, days left, goal, progress, plan summary and open work.
 - `capacity-planner` **Capacity planner**: One row per person showing booked hours per day against capacity, with totals and over-allocation flagged.
 - `deadline-list` **Deadline list**: Deadlines grouped as Overdue, This week and Later, each with its date and time left.
 - `planning-summary` **Planning summary**: Paired bars comparing planned with done for each team, person or category, with the numbers.
+- `plan-filter-bar` **Plan filter bar**: A bar above a plan showing the period, applied assignee and status filters as removable chips, and the result count.

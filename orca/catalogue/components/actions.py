@@ -17,7 +17,7 @@ add(Component(
          "Keep the same variant within a joined group; never join a destructive button."],
     classes=[".orca-button-group", ".orca-button-group--spaced"],
     laws=["L01", "fitts"],
-    uses=["button"],
+    uses=["button", "icon"],
     examples=[("Joined and spaced", """<div class="orca-row orca-row--16">
   <div class="orca-button-group" role="group" aria-label="Zoom"><button class="orca-button orca-button--dense" type="button" aria-label="Zoom out">{% icon "minus" %}</button><button class="orca-button orca-button--dense" type="button">100%</button><button class="orca-button orca-button--dense" type="button" aria-label="Zoom in">{% icon "plus" %}</button></div>
   <div class="orca-button-group orca-button-group--spaced" role="group" aria-label="Report"><button class="orca-button" type="button">Export CSV</button><button class="orca-button" type="button">Schedule</button></div>
@@ -37,7 +37,7 @@ add(Component(
     a11y=["orca.js: Enter/Space/Down open on the first item, Up on the last; arrows move; Escape closes and returns focus."],
     classes=[".orca-anchor", ".orca-popover", ".orca-popover--end", ".orca-popover--up", ".orca-menu__separator", ".orca-menu__group"],
     laws=["hick", "S04", "jakob"],
-    uses=["button", "dropdown-item"],
+    uses=["popover", "button", "dropdown-item"],
     examples=[("Actions menu", """<div class="orca-anchor">
   <button class="orca-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dm-1" data-orca-menu>Actions{% icon "chevron-down" %}</button>
   <ul class="orca-popover" role="menu" id="dm-1" hidden>
@@ -80,7 +80,7 @@ add(Component(
          "For 1.5 s the label reads 'Copied', the copy icon becomes a check mark and the change is announced. Where the clipboard is blocked, the value is selected instead."],
     classes=[".orca-copy", ".orca-copy__value", ".orca-icon--copy", ".orca-icon--copied"],
     laws=["doherty", "tesler"],
-    uses=["button", "code-text"],
+    uses=["button"],
     examples=[("Copy a stream address", """<div class="orca-copy"><code class="orca-copy__value" id="cp-1">https://media.example.com/v/4821</code><button class="orca-button" type="button" data-orca-copy="cp-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div>""")],
     guide=["Copy button (copied confirmation)"],
 ))
@@ -119,6 +119,7 @@ add(Component(
     laws=["L14", "B05", "fitts"],
     uses=["icon-button", "dropdown-menu"],
     examples=[("In a row", """<table class="orca-table" style="max-width: 32rem"><tbody><tr><td>Entrance A</td><td><span class="orca-status"><span class="orca-dot orca-dot--positive"></span>Online</span></td>
-  <td><div class="orca-row-actions"><a class="orca-button orca-button--ghost orca-button--sm" href="#">Edit</a><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="More actions for Entrance A">{% icon "more" %}</button></div></td></tr></tbody></table>""")],
+  <td><div class="orca-row-actions orca-anchor"><a class="orca-button orca-button--ghost orca-button--sm" href="#">Edit</a><button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="More actions for Entrance A" aria-haspopup="menu" aria-expanded="false" aria-controls="rwa-menu" data-orca-menu>{% icon "more" %}</button><ul class="orca-popover orca-popover--end" role="menu" id="rwa-menu" hidden><li role="none"><button class="orca-menu__item" role="menuitem" type="button">{% icon "pin" %}Pin to dashboard</button></li><li role="none"><button class="orca-menu__item orca-menu__item--danger" role="menuitem" type="button">{% icon "delete" %}Delete video</button></li></ul></div></td></tr></tbody></table>"""),
+              ("Two visible actions, no menu", """<table class="orca-table" style="max-width: 32rem"><tbody><tr><td>Gate 1</td><td><div class="orca-row-actions"><a class="orca-button orca-button--ghost orca-button--sm" href="#">Edit</a><button class="orca-button orca-button--ghost orca-button--sm" type="button">Disable</button></div></td></tr></tbody></table>""")],
     guide=["Row actions"],
 ))

@@ -2,82 +2,116 @@
 
 Data tables with sorting and bulk actions, card lists, tabbed panels, record detail views and their action menus.
 
-## Zone row
-
-`id: zone-row` · level: complex components · source: ORCA
-
-A counting zone in a list: its swatch, name, type, count and actions.
-
-Built from: `zone-swatch`, `badge`, `row-actions`
-
-### General description
-
-A row in a list of areas drawn on a video or image, showing the area's colour, name, type, count and actions. It ties the list to the shapes on screen.
-
-#### Use cases
-
-- Listing the counting areas of a camera view.
-- Managing regions drawn on a map or floor plan.
-- Showing a count for each named area.
-
-#### When not to use it
-
-- Generic lists of records; use a standard list item.
-- Comparing many numbers per area; use a table.
-
-#### Best practices
-
-- Match the row's colour to the area shown on the image.
-- State the area type in words, not just by colour or pattern.
-- Align counts to the right with consistent number formatting.
-- Give each action a clear accessible name that includes the area.
-
-### When to use
-
-- Zone lists beside the zone editor and on video pages.
-
-### How to use
-
-- `<div class="orca-zone-row">` with a zone swatch, `.orca-zone-row__name` (name + type badge), `.orca-zone-row__count` and row actions.
-
-#### Example: Zones
-
-```django
-<div style="max-width: 30rem">
-  <div class="orca-zone-row">
-    <span class="orca-zone-swatch" style="--orca-zone: var(--orca-teal-500)"></span>
-    <span class="orca-zone-row__name">Door line <span class="orca-badge orca-badge--grey">Count</span></span>
-    <span class="orca-zone-row__count orca-num">1,204</span>
-    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Door line">
-      {% icon "edit" %}
-    </button>
-  </div>
-  <div class="orca-zone-row">
-    <span class="orca-zone-swatch orca-zone-swatch--exclude" style="--orca-zone: var(--orca-orange-500)"></span>
-    <span class="orca-zone-row__name">Staff area <span class="orca-badge orca-badge--grey">Excluded</span></span>
-    <span class="orca-zone-row__count orca-muted">–</span>
-    <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="Edit Staff area">
-      {% icon "edit" %}
-    </button>
-  </div>
-</div>
-```
-
-**Classes:** `.orca-zone-row`, `.orca-zone-row__name`, `.orca-zone-row__count`
-
-**Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
-
-**ORCA guide items covered:** Zone row
-
----
-
 ## Data table
 
 `id: data-table` · level: complex components · source: Tangerine
 
 A table of records with a toolbar, selectable rows, sortable headers, row actions and a pager; rows become cards on phones.
 
-Built from: `table-toolbar`, `sortable-header`, `row-actions`, `table-pager`, `row-select`, `status-light`
+Built from: `table-toolbar`, `sortable-header`, `row-actions`, `table-pager`, `row-select`, `status-dot`, `sr-only`, `table`
+
+Composition: A table of records with a toolbar, selectable rows, sortable headers, row actions and a pager; rows become cards on phones. Data table is a complex component composed of 8 parts: Table toolbar, Sortable column header, Row actions, Table pager, Row selection, Status dot, Screen-reader-only text and Table. Sortable column header, Row actions, Row selection and 2 more come one or more times (1..*); every other part is there exactly once (1). Table toolbar is itself composed of Search input, Button, Count badge, Icon and Text input. Sortable column header is itself composed of Icon. Row actions is itself composed of Icon button and Dropdown menu. Table pager and Row selection add their own parts, shown in the diagram. Button, Icon and Icon button are used by more than one part, so each is drawn once, with a composition from each part that owns one. It is complex rather than simple because it needs server code and the complex components Row actions and Dropdown menu. Altogether it comes down to 14 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Data table"] {
+    <<complex component>>
+  }
+  class n1["Table toolbar"] {
+    <<simple component>>
+  }
+  class n2["Search input"] {
+    <<primitive>>
+  }
+  class n3["Button"] {
+    <<primitive>>
+  }
+  class n4["Count badge"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Text input"] {
+    <<primitive>>
+  }
+  class n7["Sortable column header"] {
+    <<simple component>>
+  }
+  class n8["Row actions"] {
+    <<complex component>>
+  }
+  class n9["Icon button"] {
+    <<primitive>>
+  }
+  class n10["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n11["Popover surface"] {
+    <<primitive>>
+  }
+  class n12["Dropdown item"] {
+    <<simple component>>
+  }
+  class n13["Keyboard key"] {
+    <<primitive>>
+  }
+  class n14["Table pager"] {
+    <<simple component>>
+  }
+  class n15["Select (native)"] {
+    <<primitive>>
+  }
+  class n16["Pagination summary"] {
+    <<simple component>>
+  }
+  class n17["Tabular number"] {
+    <<primitive>>
+  }
+  class n18["Row selection"] {
+    <<simple component>>
+  }
+  class n19["Checkbox"] {
+    <<primitive>>
+  }
+  class n20["Status dot"] {
+    <<primitive>>
+  }
+  class n21["Screen-reader-only text"] {
+    <<primitive>>
+  }
+  class n22["Table"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "0..1" n2
+  n1 *-- "1..*" n3
+  n1 *-- "0..1" n4
+  n1 *-- "0..*" n5
+  n1 *-- "0..1" n6
+  n0 *-- "1..*" n7
+  n7 *-- "1" n5
+  n0 *-- "1..*" n8
+  n8 *-- "0..1" n9
+  n8 *-- "0..1" n10
+  n10 *-- "1" n11
+  n10 *-- "1" n3
+  n10 *-- "1..*" n12
+  n12 *-- "1" n5
+  n12 *-- "0..1" n13
+  n0 *-- "1" n14
+  n14 *-- "0..1" n15
+  n14 *-- "1..*" n9
+  n14 *-- "1" n16
+  n16 *-- "1..*" n17
+  n14 *-- "1..*" n5
+  n0 *-- "1..*" n18
+  n18 *-- "1" n19
+  n0 *-- "1..*" n20
+  n0 *-- "1..*" n21
+  n0 *-- "1" n22
+```
 
 ### General description
 
@@ -188,7 +222,7 @@ A grid of rows and columns for comparing records across several attributes. It u
     </table>
   </div>
   <div class="orca-table-pager">
-    <span class="orca-num">1–5 of 12</span>
+    <span class="orca-pagination-summary"><span class="orca-num">1–5</span> of <span class="orca-num">12</span></span>
     <span class="orca-table-pager__nav">
       <button class="orca-icon-button orca-icon-button--dense" type="button" aria-label="Previous page" disabled>
         {% icon "chevron-left" %}
@@ -257,6 +291,44 @@ def bulk_archive(request):
 One panel whose body switches between related views with tabs.
 
 Built from: `panel`, `tab-bar`
+
+Composition: One panel whose body switches between related views with tabs. Tabbed panel set is a complex component composed of 2 parts: Panel and Tab bar. Panel is itself composed of Panel header. Tab bar is itself composed of Count badge. It is complex rather than simple because it needs orca.js (data-orca-tabs), the orca_chart template tag to draw it from your data, server code and the complex component Tab bar. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Tabbed panel set"] {
+    <<complex component>>
+  }
+  class n1["Panel"] {
+    <<simple component>>
+  }
+  class n2["Panel header"] {
+    <<simple component>>
+  }
+  class n3["Panel title"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  class n6["Tab bar"] {
+    <<complex component>>
+  }
+  class n7["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "0..*" n4
+  n2 *-- "0..1" n5
+  n0 *-- "1" n6
+  n6 *-- "0..1" n7
+```
 
 ### General description
 
@@ -360,85 +432,87 @@ class ReportView(TemplateView):
 
 ---
 
-## Card list
-
-`id: card-list` · level: complex components · source: Tangerine
-
-Records as a vertical list of cards with name, key facts and actions; a phone-friendly alternative to a table.
-
-Built from: `status-light`, `linked-card`, `record-actions`
-
-### General description
-
-A vertical list where each record is a card showing its name, a few key facts and actions. It reads well on narrow screens.
-
-#### Use cases
-
-- Showing records on phones.
-- Browsing items with long names.
-- Lists where people read more than they compare.
-
-#### When not to use it
-
-- Comparing many attributes across rows: use a table.
-- Image-led browsing: use a card grid.
-
-#### Best practices
-
-- Make the whole card easy to tap.
-- Put the most important fact first.
-- Keep every card in the same layout.
-- Keep actions few and clearly labelled.
-
-### When to use
-
-- Phones; lists people browse more than compare; records with long names.
-
-### How to use
-
-- `<ul class="orca-card-list">` of `<li class="orca-record-card">`: a leading visual, `.orca-record-card__title` with the link (it covers the card), `.orca-record-card__meta` and `.orca-record-card__end` actions.
-- Offer it as the 'Cards' side of the view toggle, or use `orca-table--cards` to switch automatically.
-
-#### Example: Record cards
-
-```django
-<ul class="orca-card-list" style="max-width: 32rem">
-  {% for c in sample.videos|slice:":3" %}
-    <li class="orca-record-card">
-      <span class="orca-dot orca-dot--{{ c.status }}" aria-hidden="true"></span>
-      <h3 class="orca-record-card__title">
-        <a href="#">{{ c.name }}</a>
-      </h3>
-      <div class="orca-record-card__end">
-        <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="More actions for {{ c.name }}">
-          {% icon "more" %}
-        </button>
-      </div>
-      <p class="orca-record-card__meta">
-        <span>{{ c.status_text }}</span>
-        <span>{{ c.site }}</span>
-        <span class="orca-num">{{ c.today }} today</span>
-      </p>
-    </li>
-  {% endfor %}
-</ul>
-```
-
-**Classes:** `.orca-card-list`, `.orca-record-card`, `.orca-record-card__title`, `.orca-record-card__meta`, `.orca-record-card__end`
-
-**Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Postel's law: accept varied input, output reliable and accessible UI; Miller's law: chunk information so working memory is not overloaded
-
-**ORCA guide items covered:** Card list (record cards)
-
----
-
 ## Detail panel
 
 `id: detail-panel` · level: complex components · source: Tangerine
 
 A record's title, status, actions and a table of its properties.
 
-Built from: `record-actions`, `key-value-list`, `status-light`
+Built from: `record-actions`, `key-value-list`, `status-light`, `small-text`, `tabular-number`
+
+Composition: A record's title, status, actions and a table of its properties. Detail panel is a complex component composed of 5 parts: Record actions, Key/value list, Status light, Small text and Tabular number. Record actions is itself composed of Icon button and Dropdown menu. Key/value list is itself composed of Muted text and Code text. Status light is itself composed of Status dot and Time label. It is complex rather than simple because it needs orca.js (data-orca-menu) and the complex components Record actions and Dropdown menu. Altogether it comes down to 11 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Detail panel"] {
+    <<complex component>>
+  }
+  class n1["Record actions"] {
+    <<complex component>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n4["Popover surface"] {
+    <<primitive>>
+  }
+  class n5["Button"] {
+    <<primitive>>
+  }
+  class n6["Dropdown item"] {
+    <<simple component>>
+  }
+  class n7["Icon"] {
+    <<primitive>>
+  }
+  class n8["Keyboard key"] {
+    <<primitive>>
+  }
+  class n9["Key/value list"] {
+    <<simple component>>
+  }
+  class n10["Muted text"] {
+    <<primitive>>
+  }
+  class n11["Code text"] {
+    <<primitive>>
+  }
+  class n12["Status light"] {
+    <<simple component>>
+  }
+  class n13["Status dot"] {
+    <<primitive>>
+  }
+  class n14["Time label"] {
+    <<primitive>>
+  }
+  class n15["Small text"] {
+    <<primitive>>
+  }
+  class n16["Tabular number"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+  n1 *-- "1" n3
+  n3 *-- "1" n4
+  n3 *-- "1" n5
+  n3 *-- "1..*" n6
+  n6 *-- "1" n7
+  n6 *-- "0..1" n8
+  n0 *-- "1" n9
+  n9 *-- "0..1" n10
+  n9 *-- "0..1" n11
+  n0 *-- "1" n12
+  n12 *-- "1" n13
+  n12 *-- "0..1" n14
+  n0 *-- "1" n15
+  n0 *-- "1" n16
+```
 
 ### General description
 
@@ -479,14 +553,28 @@ A block that shows everything about a single record: its name, status, actions a
       <h2 id="dp-t">Entrance A</h2>
       <span class="orca-status orca-small"><span class="orca-dot orca-dot--positive"></span>Online <span class="orca-status__meta">for 12 days</span></span>
     </div>
-    <div class="orca-record-actions">
+    <div class="orca-record-actions orca-anchor">
       <a class="orca-button orca-button--dense" href="#">
         {% icon "edit" %}
         Edit video
       </a>
-      <button class="orca-icon-button orca-icon-button--dense orca-icon-button--outlined" type="button" aria-label="More actions for Entrance A">
+      <button class="orca-icon-button orca-icon-button--dense orca-icon-button--outlined" type="button" aria-label="More actions for Entrance A" aria-haspopup="menu" aria-expanded="false" aria-controls="dp-menu" data-orca-menu>
         {% icon "more" %}
       </button>
+      <ul class="orca-popover orca-popover--end" role="menu" id="dp-menu" hidden>
+        <li role="none">
+          <button class="orca-menu__item" role="menuitem" type="button">
+            {% icon "restart" %}
+            Restart stream
+          </button>
+        </li>
+        <li role="none">
+          <button class="orca-menu__item orca-menu__item--danger" role="menuitem" type="button">
+            {% icon "delete" %}
+            Delete video
+          </button>
+        </li>
+      </ul>
     </div>
   </div>
   <dl class="orca-kv">
@@ -517,239 +605,5 @@ A block that shows everything about a single record: its name, status, actions a
 **Principles applied:** Practical UI L03: Establish an order of importance; Miller's law: chunk information so working memory is not overloaded; Practical UI B03: One primary action
 
 **ORCA guide items covered:** Detail panel (header + actions + table)
-
----
-
-## Child list tab
-
-`id: child-list-tab` · level: complex components · source: ORCA
-
-One child tab's content: a list header for the parent, the children's table and an empty state.
-
-Built from: `list-header`, `data-table`, `empty-state`
-
-### General description
-
-The content of a tab that lists records belonging to a parent. It looks and works like a normal list but is limited to that parent.
-
-#### Use cases
-
-- Showing a customer's orders.
-- Listing the people in a team.
-- Showing items in a folder or project.
-
-#### When not to use it
-
-- Lists of unrelated records; use a regular list page.
-- Records that rarely have children; show a short list on the main page.
-
-#### Best practices
-
-- Use the same tools as other lists, such as search and sorting.
-- Make Add pre-fill the parent.
-- Show an empty state with a way to add the first item.
-- Show the count in the header.
-
-### When to use
-
-- Inside parent-with-child-tabs pages.
-
-### How to use
-
-- A list header ('Videos 12', search, 'Add video' linking to the form with `?site=…`), then a data table or card list; when empty, an empty state with the same create action.
-
-#### Example: Empty child list
-
-```django
-<div>
-  <div class="orca-list-header">
-    <h2 class="orca-list-header__title">Users <span class="orca-list-header__count">0</span></h2>
-    <div class="orca-list-header__tools">
-      <a class="orca-button orca-button--primary orca-button--dense" href="#">
-        {% icon "plus" %}
-        Add user to North building
-      </a>
-    </div>
-  </div>
-  <div class="orca-empty">
-    {% orca_illustration "empty" %}
-    <h3 class="orca-empty-title">No users for this site</h3>
-    <p class="orca-empty-text">Add the people who should see North building's counts.</p>
-  </div>
-</div>
-```
-
-**Classes:** `.orca-list-header`, `.orca-data-table`
-
-**Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system
-
-**ORCA guide items covered:** Child list tab
-
----
-
-## Confirm action panel
-
-`id: confirm-action-panel` · level: complex components · source: Tangerine
-
-A full-page confirmation for serious actions: what will happen, what is kept and a button naming the action.
-
-Built from: `confirm-dialog`, `form-actions`
-
-### General description
-
-A full page that asks people to confirm a serious action. It has room to explain what will happen, what is kept and to name the action on the button.
-
-#### Use cases
-
-- Deleting an account, site or project.
-- Revoking access for a user.
-- Stopping a process that affects many people.
-
-#### When not to use it
-
-- Small, easily undone actions; use undo or a quick dialog.
-- Routine actions; skip the confirmation to avoid habit clicking.
-
-#### Best practices
-
-- Say what will be lost and what will be kept.
-- Name the action on the button, such as Delete site.
-- Add a Cancel link that goes back.
-- Ask for an extra check for irreversible actions.
-- Make the danger button look different.
-
-### When to use
-
-- Deleting a site, revoking a user, stopping all runs; also the fallback for a confirm dialog.
-
-### How to use
-
-- `<form class="orca-confirm-panel" method="post">` with a `.orca-confirm-panel__title` question, a list of what is removed and what is kept, an acknowledgement checkbox for irreversible cases, and form actions (danger button naming the action, Cancel link back).
-- `--neutral` for non-destructive confirmations.
-
-#### Example: Delete site
-
-```django
-<form class="orca-confirm-panel" method="post" onsubmit="return false">
-  <h1 class="orca-confirm-panel__title">Delete North building?</h1>
-  <div>
-    <p class="orca-p">
-      <strong>Deleted:</strong>
-    </p>
-    <ul>
-      <li>12 videos and their zones</li>
-      <li>5 alert rules</li>
-    </ul>
-  </div>
-  <div>
-    <p class="orca-p"><strong>Kept:</strong> counts in past reports.</p>
-  </div>
-  <label class="orca-check"><input type="checkbox" required><span class="orca-check__box"></span>I understand this cannot be undone</label>
-  <div class="orca-form-actions">
-    <button class="orca-button orca-button--danger" type="submit">Delete site</button>
-    <a class="orca-button" href="#">Cancel</a>
-  </div>
-</form>
-```
-
-**Classes:** `.orca-confirm-panel`, `.orca-confirm-panel__title`, `.orca-confirm-panel--neutral`
-
-**Principles applied:** Practical UI B13: Scale friction to the consequence; Doherty threshold: respond within 400 ms; show progress for anything slower; Peak–end rule: people judge an experience by its peak and its end
-
-**ORCA guide items covered:** Confirm action panel
-
----
-
-## Video export progress
-
-`id: capture-run-progress` · level: complex components · source: Tangerine
-
-A running job's progress: overall bar with counts and time left, the steps, and each video's state.
-
-Built from: `progress-with-counts`, `steps`, `status-light`, `confirm-dialog`
-
-### General description
-
-A view of a long-running job, such as an export, that shows overall progress, the current step, time left and the result for each item.
-
-#### Use cases
-
-- Following exports, imports and bulk updates.
-- Showing which items finished or failed.
-- Letting people cancel or retry a job.
-
-#### When not to use it
-
-- Quick actions under about 10 seconds: a simple spinner is enough.
-- Jobs that run in the background for hours: send a notification when done.
-
-#### Best practices
-
-- Show progress, the current step and an estimate.
-- Tell screen readers about updates politely.
-- Update at a calm pace, not every frame.
-- End with a clear summary and a way to retry failures.
-
-### When to use
-
-- Video exports, imports, bulk updates: anything running longer than ~10 seconds.
-
-### How to use
-
-- `<section class="orca-run-progress" aria-live="polite">` with progress-with-counts, steps (done, current), and `<ul class="orca-run-progress__cams">` with each item's status light.
-- Offer 'Cancel run' (confirmed) while it runs and 'Retry failed' at the end; refresh with htmx polling every few seconds, not every frame.
-- End with an alert stating what was done and what failed.
-
-#### Example: Run
-
-```django
-<section class="orca-run-progress" aria-live="polite" aria-labelledby="crp-t" style="max-width: 40rem">
-  <div class="orca-panel-header">
-    <div class="orca-panel-header__text">
-      <h2 class="orca-panel-title" id="crp-t">Morning video export</h2>
-      <p class="orca-panel-header__desc">Started 08:00 by Ada Lovelace</p>
-    </div>
-    <div class="orca-panel-header__actions">
-      <button class="orca-button orca-button--outline-danger orca-button--dense" type="button">Cancel run</button>
-    </div>
-  </div>
-  <div class="orca-progress-counts" style="max-width: none">
-    <div class="orca-progress-counts__head">
-      <span>Taking snapshots</span>
-      <span class="orca-progress-counts__value">64%</span>
-    </div>
-    <progress class="orca-progress orca-progress--lg" value="77" max="120" aria-label="77 of 120 shots"></progress>
-    <div class="orca-progress-counts__meta">
-      <span>77 of 120 shots</span>
-      <span>About 4 minutes left</span>
-    </div>
-  </div>
-  <ol class="orca-steps">
-    <li class="orca-steps__item orca-steps__item--done">
-      <span class="orca-step-marker orca-step-marker--done" aria-hidden="true"></span>
-      <span class="orca-steps__title">Connect</span>
-    </li>
-    <li class="orca-steps__item" aria-current="step">
-      <span class="orca-step-marker orca-step-marker--current" aria-hidden="true"></span>
-      <span class="orca-steps__title">Capture</span>
-    </li>
-    <li class="orca-steps__item">
-      <span class="orca-step-marker" aria-hidden="true"></span>
-      <span class="orca-steps__title">Count</span>
-    </li>
-  </ol>
-  <ul class="orca-run-progress__cams">
-    <li>Entrance A <span class="orca-status"><span class="orca-dot orca-dot--positive"></span>Done</span></li>
-    <li>Gate 1 <span class="orca-status"><span class="orca-spinner orca-spinner--sm" aria-hidden="true"></span>Capturing</span></li>
-    <li>Loading dock <span class="orca-status"><span class="orca-dot orca-dot--negative"></span>Failed</span></li>
-  </ul>
-</section>
-```
-
-**Classes:** `.orca-run-progress`, `.orca-run-progress__cams`
-
-**Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Peak–end rule: people judge an experience by its peak and its end; Miller's law: chunk information so working memory is not overloaded
-
-**ORCA guide items covered:** Video export progress
 
 ---

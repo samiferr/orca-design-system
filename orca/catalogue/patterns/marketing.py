@@ -16,12 +16,12 @@ add(Pattern(
          "Headline under 10 words; one brand or primary button and one secondary."],
     classes=[".orca-marketing-hero", ".orca-marketing-hero__proof"],
     laws=["restorff", "hick", "peak-end"],
-    uses=["hero"],
+    uses=["hero", "icon"],
     examples=[("Landing hero", """<section class="orca-marketing-hero"><div class="orca-hero">
   <div class="orca-hero__text"><p class="orca-card-kicker">People counting</p><h1 class="orca-hero__title">Know how busy every door is, right now.</h1><p class="orca-hero__lead">Publish the videos you already have. Nothing to install.</p>
     <div class="orca-row"><a class="orca-button orca-button--brand" href="#">Start free trial</a><a class="orca-button" href="#">See a demo</a></div>
     <ul class="orca-marketing-hero__proof"><li>{% icon "success" size="xs" %} 97% average accuracy</li><li>{% icon "success" size="xs" %} Works with ONVIF videos</li></ul></div>
-  <div class="orca-hero__media"><img src="{% static "orca/img/sample-street.svg" %}" alt="A shop entrance seen from above"></div></div></section>""")],
+  <div class="orca-hero__media"><img class="orca-hero-img" src="{% static "orca/img/sample-street.svg" %}" alt="A shop entrance seen from above"></div></div></section>""")],
     guide=["Marketing hero"],
 ))
 
@@ -52,7 +52,7 @@ add(Pattern(
          "The preview only shows the effect; ORCA adjusts contrast when the value is saved in `settings.ORCA['BRAND']`. Show the resulting contrast next to the input."],
     classes=[".orca-token-panel", ".orca-token-panel__controls", ".orca-token-panel__preview"],
     laws=["C08", "C09", "doherty"],
-    uses=["form-field", "live-example"],
+    uses=["form-field", "badge", "paragraph", "switch", "color-input", "button", "text-link"],
     examples=[("Try a brand colour", """<div class="orca-token-panel">
   <div class="orca-token-panel__controls"><div class="orca-field"><label class="orca-label" for="tp-brand">Brand fill</label><div class="orca-color"><input type="color" id="tp-brand" value="#0f95a1" data-orca-token="--orca-brand-strong" aria-controls="tp-preview"></div></div>
     <div class="orca-field"><label class="orca-label" for="tp-accent">Accent</label><div class="orca-color"><input type="color" id="tp-accent" value="#0066cc" data-orca-token="--orca-accent" aria-controls="tp-preview"></div></div></div>
@@ -84,8 +84,8 @@ add(Pattern(
     how=["`<header class=\"orca-docs-head\">` with breadcrumbs, the page title, a lead paragraph (max 2 sentences) and `.orca-docs-head__meta` badges."],
     classes=[".orca-docs-head", ".orca-docs-head__meta"],
     laws=["W05", "W04"],
-    uses=["breadcrumbs", "page-heading"],
-    examples=[("Header", """<header class="orca-docs-head"><nav class="orca-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#">Components</a></li><li><span aria-current="page">Forms</span></li></ol></nav>
+    uses=["breadcrumbs", "page-title", "paragraph", "badge"],
+    examples=[("Header", """<header class="orca-docs-head"><nav class="orca-breadcrumbs" aria-label="Breadcrumb"><ol><li><a class="orca-link" href="#">Components</a></li><li><span aria-current="page">Forms</span></li></ol></nav>
   <h1 class="orca-page-title">Form field</h1><p class="orca-p orca-p--lead">Label, hint, error and one control, wired together. Use it for every single-value field.</p>
   <div class="orca-docs-head__meta"><span class="orca-badge orca-badge--subtle orca-badge--positive">Released</span><span class="orca-badge orca-badge--grey">Since 0.2.0</span></div></header>""")],
     guide=["Docs page header (title + intro)"],
@@ -99,10 +99,10 @@ add(Pattern(
     how=["`<nav class=\"orca-docs-sidebar\" aria-label=\"Documentation\">` with an optional dense search input (`data-orca-filter-list`), an optional Collapse all button (`data-orca-tree-toggle`) and the docs navigation tree, the first two in one `.orca-docs-sidebar__tools` row; on narrow screens it moves into a left drawer."],
     classes=[".orca-docs-sidebar", ".orca-docs-sidebar__tools"],
     laws=["miller", "hick"],
-    uses=["docs-nav-tree", "drawer"],
+    uses=["docs-nav-tree"],
     examples=[("Sidebar", """<nav class="orca-docs-sidebar" aria-label="Documentation"><div class="orca-docs-sidebar__tools"><div class="orca-search">{% icon "search" %}<input class="orca-input orca-input--dense" type="search" placeholder="Filter pages" aria-label="Filter pages" data-orca-filter-list="dsb"></div><button class="orca-icon-button orca-icon-button--dense" type="button" aria-controls="dsb" aria-label="Collapse all sections" title="Collapse all sections" data-orca-tree-toggle>{% icon "collapse" class="orca-icon--collapse" %}{% icon "expand" class="orca-icon--expand" %}</button></div>
   <ul class="orca-nav-tree" id="dsb"><li><details open><summary>{% icon "book" %}Get started<span class="orca-chevron">{% icon "chevron-down" size="xs" %}</span></summary><ul><li><a href="#">Installation</a></li><li><a href="#" aria-current="page">Usage</a></li></ul></details></li>
-    <li><details><summary>{% icon "blueprint" %}Patterns<span class="orca-chevron">{% icon "chevron-down" size="xs" %}</span></summary><ul><li><a href="#">Data table</a></li><li><a href="#">Month calendar</a></li></ul></details></li></ul></nav>""")],
+    <li><details><summary>{% icon "blueprint" %}Patterns<span class="orca-count orca-count--neutral">2</span><span class="orca-chevron">{% icon "chevron-down" size="xs" %}</span></summary><ul><li><a href="#">Data table</a></li><li><a href="#">Month calendar</a></li></ul></details></li></ul></nav>""")],
     guide=["Docs sidebar tree"],
 ))
 
@@ -120,7 +120,7 @@ add(Pattern(
     classes=[".orca-toc", ".orca-toc__title", ".orca-toc__list"],
     tokens=["brand", "text-inactive"],
     laws=["miller", "jakob"],
-    uses=["nav-tree"],
+    uses=["icon", "chevron"],
     examples=[("On this page", """<nav aria-label="On this page" style="max-width: 14rem"><details class="orca-toc" open><summary class="orca-toc__title"><span>On this page</span><span class="orca-chevron">{% icon "chevron-down" size="xs" %}</span></summary>
   <ol class="orca-toc__list"><li><a href="#">Install</a></li><li><a href="#" aria-current="location">Configure your brand</a></li><li><a href="#">Load ORCA in a template</a></li><li><a href="#">Check your templates</a></li></ol></details></nav>""")],
     guide=["Table of contents (On this page)"], source="ORCA",

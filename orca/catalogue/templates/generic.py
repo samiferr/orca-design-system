@@ -29,7 +29,7 @@ generic("generic-list", "Generic list template", "orca/generic/list.html",
         ["Any ListView: records people find, compare and open."],
         [MIXIN, "Set `template_name = \"orca/generic/list.html\"`, `list_columns` and `paginate_by`; filter the queryset on `request.GET[\"q\"]` for the search box.",
          "Pass a `filter_form` (a GET form) for the filter panel; override `list` to replace the rows, `list_actions` to change the buttons."],
-        ["jakob", "tesler", "miller", "L14"], ["app-shell", "list-header", "data-table", "filter-drawer", "no-results"],
+        ["jakob", "tesler", "miller", "L14"], ["app-shell", "list-header", "data-table", "filter-drawer", "no-results", "form-field", "pagination", "vertical-stack"],
         ["Generic list template", "List page"], APP_BLOCKS + ["list_actions", "filter_panel", "list_header", "list"],
         APP_CONTEXT + ["`object_list`, `page_obj`, `paginator` (from ListView).", "`columns`: `[{\"label\", \"name\", \"numeric\"}]`.", URLS,
                        "`filter_form`, `empty_title`, `empty_text`."],
@@ -40,7 +40,7 @@ generic("generic-detail", "Generic detail template", "orca/generic/detail.html",
         "Details read top to bottom as label and value pairs (Practical UI L01); Edit and Delete in the same place on every record make them findable without searching (Jakob's law).",
         ["Any DetailView: one record with its properties."],
         [MIXIN, "Set `detail_fields`; add related lists or history in `detail_extra`, change the buttons in `detail_actions`."],
-        ["L01", "jakob", "B08"], ["app-shell", "detail-panel"],
+        ["L01", "jakob", "B08"], ["app-shell", "detail-panel", "vertical-stack", "paragraph"],
         ["Generic detail template", "Detail page"], APP_BLOCKS + ["detail_actions", "detail", "detail_extra"],
         APP_CONTEXT + ["`object`, `fields`, `update_url`, `delete_url`."])
 
@@ -52,7 +52,7 @@ generic("profile-page", "User profile template", "orca/generic/profile.html",
         ["The signed-in user's own profile (My account).", "A colleague's or customer's page in a people directory."],
         ["Point a `DetailView` (or a `TemplateView` for the signed-in user) at the template and pass `profile`, `details` and `activity`.",
          "Add tabs with `extra_tabs` and `extra_panels`; replace the side panel with `profile_summary`, or a tab's content with `profile_details` or `profile_activity`."],
-        ["L01", "jakob", "miller", "restorff"], ["app-shell", "key-value-list", "tab-bar", "timeline-item"],
+        ["L01", "jakob", "miller", "restorff"], ["app-shell", "key-value-list", "tab-bar", "timeline-item", "split-layout", "vertical-stack"],
         [],
         APP_BLOCKS + ["profile_actions", "profile_summary", "profile_tabs", "profile_details", "profile_activity", "extra_tabs", "extra_panels", "profile_extra"],
         APP_CONTEXT + ["`profile`: `{\"name\", \"role\", \"email\", \"avatar_url\"}` (any object with those attributes works, a user model included).",
@@ -67,7 +67,7 @@ generic("generic-form", "Generic form template", "orca/generic/form.html",
         "make every form recover the same way (W15).",
         ["Any CreateView or UpdateView; any page whose main job is one form."],
         [MIXIN, "Help text on the model or form field shows under the label. Use `form_fields` to group fields in sections."],
-        ["R01", "W15", "R09"], ["app-shell", "narrow-form"],
+        ["R01", "W15", "R09"], ["app-shell", "narrow-form", "checkbox", "form-actions"],
         ["Generic form template", "Form page"], APP_BLOCKS + ["form_fields", "form_actions"],
         APP_CONTEXT + ["`form`, `object` (when editing), `submit_label`, `cancel_url`."])
 
@@ -79,7 +79,7 @@ generic("generic-confirm-delete", "Generic confirm (delete) template", "orca/gen
         ["Any DeleteView; any page confirming a destructive action."],
         [MIXIN + " On a DeleteView it also fills `blocked_by` from protected and restricted foreign keys.",
          "Pass `deleted` (a list) and `kept` (a sentence); `confirm_text` adds a required 'I understand' checkbox for severe deletes."],
-        ["B13", "W15", "B10"], ["app-shell", "confirm-action-panel", "delete-blocked-notice"],
+        ["B13", "W15", "B10"], ["app-shell", "confirm-action-panel", "delete-blocked-notice", "narrow-form"],
         ["Generic confirm (delete) template", "Confirm page"], APP_BLOCKS + ["consequences", "blocked_actions"],
         APP_CONTEXT + ["`object`, `deleted`, `kept`, `confirm_text`, `blocked_by`, `submit_label`, `cancel_url`."])
 
@@ -89,7 +89,7 @@ generic("generic-confirm-action", "Generic confirm-action template", "orca/gener
         ["Actions with wide effects that need a second look: send to everyone, disable a site, start a long run."],
         ["Pass `title` (a question), `text`, `items` and `submit_label` (the verb); set `danger=True` only when something is lost.",
          "Add a `form` for an optional reason or choice."],
-        ["B13", "B10", "W04"], ["app-shell", "confirm-action-panel"],
+        ["B13", "B10", "W04"], ["app-shell", "confirm-action-panel", "narrow-form"],
         ["Generic confirm-action template"], APP_BLOCKS + ["consequences"],
         APP_CONTEXT + ["`title`, `text`, `items`, `form`, `danger`, `submit_label`, `cancel_url`."])
 
@@ -99,7 +99,7 @@ generic("parent-base", "Parent base template", "orca/generic/parent_base.html",
         ["Records that own other records: a site and its videos, a project and its tasks."],
         ["Extend it for each tab and fill `child_content`; mark the current tab in `parent_tabs`.",
          "Each tab has its own URL and view, so it can be linked, bookmarked and refreshed."],
-        ["L05", "jakob", "miller"], ["parent-child-tabs"],
+        ["L05", "jakob", "miller"], ["app-shell", "parent-child-tabs"],
         ["Parent base template"], PARENT_BLOCKS, PARENT_CONTEXT, classes=[".orca-parent__panel"])
 
 generic("parent-detail", "Parent detail template", "orca/generic/parent_detail.html",
@@ -107,7 +107,7 @@ generic("parent-detail", "Parent detail template", "orca/generic/parent_detail.h
         "The overview answers 'what is this record' before any child list (Practical UI W04), so the first tab is always the parent itself.",
         ["The first tab of a parent record."],
         ["Pass `fields` (or use OrcaPageMixin's `detail_fields`); add panels in `overview_extra`."],
-        ["W04", "L01"], ["parent-base", "detail-panel"],
+        ["W04", "L01"], ["parent-base", "detail-panel", "vertical-stack"],
         ["Parent detail template (tabbed)", "Parent detail page (overview + child tabs)"], PARENT_BLOCKS + ["overview", "overview_extra"],
         PARENT_CONTEXT + ["`fields`."])
 
@@ -116,7 +116,7 @@ generic("parent-child-list", "Parent-child list template", "orca/generic/child_l
         "Naming the parent in the add button and the empty state ('No videos for North building') removes any doubt about where a new record goes (Practical UI W04, B10).",
         ["Each child tab of a parent record. The four parent-child templates (list, detail, form, confirm) make up its pages."],
         [MIXIN, "Filter the queryset by the parent from the URL; pass `parent` and `parent_tabs` with this tab current."],
-        ["W04", "B10", "jakob"], ["parent-base", "child-list-tab"],
+        ["W04", "B10", "jakob"], ["parent-base", "child-list-tab", "pagination", "vertical-stack", "data-table"],
         ["Parent-child list template", "Parent-child pages (list, detail, form, confirm)"], PARENT_BLOCKS + ["list_actions", "list"],
         PARENT_CONTEXT + ["`object_list`, `page_obj`, `columns`.", URLS])
 
@@ -125,7 +125,7 @@ generic("parent-child-detail", "Parent-child detail template", "orca/generic/chi
         "The back link and the parent's header keep the path home visible (Jakob's law); the child's own actions sit next to its title (Practical UI L14).",
         ["Opening a child record without leaving its parent."],
         [MIXIN, "Pass `list_url` for the back link; `detail` overrides the field list."],
-        ["jakob", "L14"], ["parent-base", "top-actions-header", "detail-panel"],
+        ["jakob", "L14"], ["parent-base", "top-actions-header", "detail-panel", "vertical-stack"],
         ["Parent-child detail template"], PARENT_BLOCKS + ["detail_actions", "detail"], PARENT_CONTEXT + ["`object`, `fields`, `list_url`, `update_url`, `delete_url`."])
 
 generic("parent-child-form", "Parent-child form template", "orca/generic/child_form.html",
@@ -133,7 +133,7 @@ generic("parent-child-form", "Parent-child form template", "orca/generic/child_f
         "A form that says 'Add video to North building' cannot be misread (Practical UI W04), and the parent's tabs stay one click away.",
         ["Adding and editing child records."],
         [MIXIN, "Set the parent on the new object in `form_valid` (do not show the parent as a field)."],
-        ["W04", "R01", "R02"], ["parent-base", "form-stack"],
+        ["W04", "R01", "R02"], ["parent-base", "checkbox", "section-title", "narrow-form", "form-actions"],
         ["Parent-child form template"], PARENT_BLOCKS + ["form_fields"], PARENT_CONTEXT + ["`form`, `object`, `model_name`, `cancel_url`."])
 
 generic("parent-child-confirm", "Parent-child confirm template", "orca/generic/child_confirm.html",
@@ -141,5 +141,5 @@ generic("parent-child-confirm", "Parent-child confirm template", "orca/generic/c
         "The question names both records ('Remove Gate 1 from Warehouse?') so the consequence is clear (Practical UI B13, W04).",
         ["Deleting a child record from inside its parent."],
         [MIXIN, "Pass `deleted` to list what goes with it; `blocked_by` is filled by the mixin on a DeleteView."],
-        ["B13", "W04"], ["parent-base", "confirm-action-panel", "delete-blocked-notice"],
+        ["B13", "W04"], ["parent-base", "confirm-action-panel", "delete-blocked-notice", "narrow-form"],
         ["Parent-child confirm template"], PARENT_BLOCKS + ["consequences"], PARENT_CONTEXT + ["`object`, `deleted`, `blocked_by`, `submit_label`, `cancel_url`."])

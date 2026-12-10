@@ -74,6 +74,83 @@ A divider is a thin line that separates groups of content, either across a page 
 
 ---
 
+## Table
+
+`id: table` · level: primitives · source: Tangerine
+
+Rows and columns of records: a header row of labels, hairline row separators and right-aligned numbers.
+
+### General description
+
+A table sets out records in rows and attributes in columns, so people can compare one attribute across records and read one record along its row.
+
+#### Use cases
+
+- Lists of records compared on several attributes.
+- The data behind a chart.
+- Schedules and timetables.
+
+#### When not to use it
+
+- Laying out a page: tables are for data.
+- Only one or two attributes: use a list.
+
+#### Best practices
+
+- Label every column.
+- Right-align numbers.
+- Keep row separators light.
+- Let wide tables scroll sideways.
+
+### When to use
+
+- Records people compare on several attributes: lists, schedules, data behind a chart.
+
+### When not to use
+
+- One or two attributes: use a list.
+- Layout: tables are for data only.
+
+### How to use
+
+- `<div class="orca-table-wrap">` > `<table class="orca-table">` with `<thead>` labels (`<th scope="col">`) and `<tbody>` rows; the wrapper scrolls sideways on narrow screens.
+- Right-align numbers with `.orca-num` or `.is-num` on the cell; `--compact` tightens the rows for dense data.
+- Give the table a caption or a heading it is labelled by.
+
+#### Example: Table
+
+```django
+<div class="orca-table-wrap">
+  <table class="orca-table">
+    <caption class="orca-sr-only">Visitors per entrance</caption>
+    <thead>
+      <tr>
+        <th scope="col">Entrance</th>
+        <th scope="col" class="is-num">Visitors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Entrance A</td>
+        <td class="is-num">1,204</td>
+      </tr>
+      <tr>
+        <td>Entrance B</td>
+        <td class="is-num">980</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+**Classes:** `.orca-table-wrap`, `.orca-table`, `.orca-table--compact`
+
+**Tokens:** `--orca-border`, `--orca-border-weak`, `--orca-hairline`, `--orca-bg-panel`, `--orca-bg-hover`, `--orca-type-label`
+
+**Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L12: Give text a stable alignment anchor
+
+---
+
 ## Chevron separator
 
 `id: chevron-separator` · level: primitives · source: Tangerine
@@ -697,5 +774,220 @@ A drawer backdrop is the dimmed layer behind a panel that slides in from the sid
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Drawer backdrop
+
+---
+
+## Popover surface
+
+`id: popover` · level: primitives · source: Tangerine
+
+A raised surface anchored below a control, holding a menu, options or a short form.
+
+### General description
+
+A popover is a raised surface that opens next to the control that opened it, holding a menu, a list of options or a short form.
+
+#### Use cases
+
+- Menus that open from a button.
+- Option lists of pickers and comboboxes.
+- Small forms that belong to one control.
+
+#### When not to use it
+
+- Long content: use a dialog or a drawer.
+- Information people must not miss: show it on the page.
+
+#### Best practices
+
+- Open it next to its control.
+- Close it with Escape and on outside clicks.
+- Return focus to the control.
+- Keep it short.
+
+### When to use
+
+- Menus, option lists and pickers that open from a button or field.
+
+### When not to use
+
+- Long forms or content that needs scrolling twice: use a dialog or drawer.
+
+### How to use
+
+- Wrap the control and the surface in `<div class="orca-anchor">`; the surface is `<div class="orca-popover">` (or a `<ul>` of options), hidden with `hidden` until opened.
+- `--end` aligns it to the end of the control; `--up` opens it above when there is no room below.
+
+#### Example: Popover
+
+```django
+<div class="orca-anchor" style="min-height: 7rem">
+  <button class="orca-button" type="button" aria-expanded="true" aria-controls="pop-demo">Open</button>
+  <div class="orca-popover" id="pop-demo">
+    <p class="orca-p" style="padding: var(--orca-space-8) var(--orca-space-12)">A short note or a list of options.</p>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-anchor`, `.orca-popover`, `.orca-popover--end`, `.orca-popover--up`
+
+**Tokens:** `--orca-bg-elevated`, `--orca-shadow-elevated`, `--orca-layer-dropdown`
+
+**Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI C12: Use elevation consistently
+
+---
+
+## Primary navigation
+
+`id: primary-navigation` · level: primitives · source: ORCA
+
+Top-bar links to the product's main sections.
+
+### General description
+
+A row of links, usually across the top of a site or app, that leads to its main sections. It is always visible so people know where they are.
+
+#### Use cases
+
+- Switching between the main areas of a website or application.
+- Showing the current section on every page.
+- Giving first-time visitors a quick overview of what the product offers.
+
+#### When not to use it
+
+- Many top-level sections that do not fit in one row: use a sidebar or a grouped menu.
+- Steps of a single task: use a stepper or back and next buttons.
+
+#### Best practices
+
+- Keep to a handful of clear, short labels.
+- Mark the current section visibly, not by colour alone.
+- Use the same links in the same order on every page.
+- Collapse to a menu on small screens.
+
+### When to use
+
+- Products with 2 to about 6 top-level sections.
+
+### When not to use
+
+- More sections: use the sidebar.
+
+### How to use
+
+- `<nav aria-label="Main"><ul class="orca-topnav">` with links; the current link gets `aria-current="page"` (or `"true"` for a section).
+- Use nouns people know ('Videos', 'Reports'). Icons are optional, never alone.
+- Below 1036px, move the links into the sidebar drawer (pattern level).
+
+#### Example: Top-bar links
+
+```django
+<nav aria-label="Main">
+  <ul class="orca-topnav" style="min-height: var(--orca-nav-height)">
+    <li>
+      <a href="#" aria-current="page">Dashboard</a>
+    </li>
+    <li>
+      <a href="#">Videos</a>
+    </li>
+    <li>
+      <a href="#">Reports</a>
+    </li>
+    <li>
+      <a href="#">Alerts</a>
+    </li>
+  </ul>
+</nav>
+```
+
+**Classes:** `.orca-topnav`
+
+**Principles applied:** Jakob's law: work the way products people already know work; Practical UI C03: Communicate meaning beyond colour; Hick's law: fewer, clearer choices mean faster decisions
+
+**ORCA guide items covered:** Primary navigation
+
+---
+
+## Roadmap
+
+`id: roadmap` · level: primitives · source: ORCA
+
+Lanes of themes or teams across quarters or months, with each item in its planned period.
+
+### General description
+
+A high-level plan showing what is planned for which period, such as quarters or Now, Next and Later. It shares direction without promising exact dates.
+
+#### Use cases
+
+- Sharing product or rollout plans with stakeholders.
+- Showing themes of work across the year.
+- Aligning teams on priorities.
+
+#### When not to use it
+
+- Day-level scheduling belongs on a Gantt chart.
+- A single list of to-dos belongs in a task list.
+
+#### Best practices
+
+- Use coarse periods so the plan does not promise too much.
+- Group work into lanes by theme or team.
+- Highlight the current period.
+- Keep item names short and in plain words.
+- Update it regularly so it stays trusted.
+
+### When to use
+
+- Product and rollout plans shared with stakeholders.
+
+### When not to use
+
+- Day-level scheduling: use a Gantt chart.
+
+### How to use
+
+- `<div class="orca-roadmap" style="--orca-cols: 4">`: a corner then `.orca-roadmap__head` per period (current one `is-now`), then per lane `.orca-roadmap__lane` and one `.orca-roadmap__cell` per period holding `.orca-roadmap__item` links (`--orca-event` for the theme colour).
+
+#### Example: 2026–27
+
+```django
+<div class="orca-table-wrap">
+  <div class="orca-roadmap" style="--orca-cols: 4">
+    <span></span>
+    <span class="orca-roadmap__head">Q3 2026</span>
+    <span class="orca-roadmap__head is-now">Q4 2026</span>
+    <span class="orca-roadmap__head">Q1 2027</span>
+    <span class="orca-roadmap__head">Q2 2027</span>
+    <span class="orca-roadmap__lane">Counting</span>
+    <div class="orca-roadmap__cell">
+      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Zone counts</a>
+    </div>
+    <div class="orca-roadmap__cell">
+      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Dwell time</a>
+    </div>
+    <div class="orca-roadmap__cell">
+      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Queue length</a>
+    </div>
+    <div class="orca-roadmap__cell"></div>
+    <span class="orca-roadmap__lane">Sites</span>
+    <div class="orca-roadmap__cell"></div>
+    <div class="orca-roadmap__cell">
+      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-3)">Warehouse live</a>
+      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-3)">Car park live</a>
+    </div>
+    <div class="orca-roadmap__cell">
+      <a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-3)">Second city</a>
+    </div>
+    <div class="orca-roadmap__cell"></div>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-roadmap`, `.orca-roadmap__head`, `.orca-roadmap__lane`, `.orca-roadmap__cell`, `.orca-roadmap__item`
+
+**Principles applied:** Practical UI L01: Group related information; Peak–end rule: people judge an experience by its peak and its end
+
+**ORCA guide items covered:** Roadmap
 
 ---

@@ -682,5 +682,41 @@
    "Mark the region as busy for screen readers.",
    "Swap in content without moving the layout."
   ]
+ },
+ "table": {
+  "what": "A table sets out records in rows and attributes in columns, so people can compare one attribute across records and read one record along its row.",
+  "uses": [
+   "Lists of records compared on several attributes.",
+   "The data behind a chart.",
+   "Schedules and timetables."
+  ],
+  "avoid": [
+   "Laying out a page: tables are for data.",
+   "Only one or two attributes: use a list."
+  ],
+  "practices": [
+   "Label every column.",
+   "Right-align numbers.",
+   "Keep row separators light.",
+   "Let wide tables scroll sideways."
+  ]
+ },
+ "popover": {
+  "what": "A popover is a raised surface that opens next to the control that opened it, holding a menu, a list of options or a short form.",
+  "uses": [
+   "Menus that open from a button.",
+   "Option lists of pickers and comboboxes.",
+   "Small forms that belong to one control."
+  ],
+  "avoid": [
+   "Long content: use a dialog or a drawer.",
+   "Information people must not miss: show it on the page."
+  ],
+  "practices": [
+   "Open it next to its control.",
+   "Close it with Escape and on outside clicks.",
+   "Return focus to the control.",
+   "Keep it short."
+  ]
  }
 }

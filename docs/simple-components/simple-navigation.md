@@ -2,155 +2,6 @@
 
 Links that move between pages and views: primary and utility navigation, breadcrumbs, pagination, back links and view switches.
 
-## Primary navigation
-
-`id: primary-navigation` · level: simple components · source: ORCA
-
-Top-bar links to the product's main sections.
-
-Built from: `text-link`
-
-### General description
-
-A row of links, usually across the top of a site or app, that leads to its main sections. It is always visible so people know where they are.
-
-#### Use cases
-
-- Switching between the main areas of a website or application.
-- Showing the current section on every page.
-- Giving first-time visitors a quick overview of what the product offers.
-
-#### When not to use it
-
-- Many top-level sections that do not fit in one row: use a sidebar or a grouped menu.
-- Steps of a single task: use a stepper or back and next buttons.
-
-#### Best practices
-
-- Keep to a handful of clear, short labels.
-- Mark the current section visibly, not by colour alone.
-- Use the same links in the same order on every page.
-- Collapse to a menu on small screens.
-
-### When to use
-
-- Products with 2 to about 6 top-level sections.
-
-### When not to use
-
-- More sections: use the sidebar.
-
-### How to use
-
-- `<nav aria-label="Main"><ul class="orca-topnav">` with links; the current link gets `aria-current="page"` (or `"true"` for a section).
-- Use nouns people know ('Videos', 'Reports'). Icons are optional, never alone.
-- Below 1036px, move the links into the sidebar drawer (pattern level).
-
-#### Example: Top-bar links
-
-```django
-<nav aria-label="Main">
-  <ul class="orca-topnav" style="min-height: var(--orca-nav-height)">
-    <li>
-      <a href="#" aria-current="page">Dashboard</a>
-    </li>
-    <li>
-      <a href="#">Videos</a>
-    </li>
-    <li>
-      <a href="#">Reports</a>
-    </li>
-    <li>
-      <a href="#">Alerts</a>
-    </li>
-  </ul>
-</nav>
-```
-
-**Classes:** `.orca-topnav`
-
-**Principles applied:** Jakob's law: work the way products people already know work; Practical UI C03: Communicate meaning beyond colour; Hick's law: fewer, clearer choices mean faster decisions
-
-**ORCA guide items covered:** Primary navigation
-
----
-
-## Utility navigation
-
-`id: utility-navigation` · level: simple components · source: ORCA
-
-Help, notifications and the user chip at the end of the top bar.
-
-Built from: `icon-button`, `count-badge`, `avatar`
-
-### General description
-
-A small group of links and buttons, usually at the far end of the header, for account, help, notifications and other tools that are not main sections.
-
-#### Use cases
-
-- Opening the user account menu or signing out.
-- Showing notifications and a help link.
-- Offering search, language or settings shortcuts in the header.
-
-#### When not to use it
-
-- Main sections of the product: put them in the primary navigation.
-- Long lists of options: use a menu or a settings page.
-
-#### Best practices
-
-- Keep it to a few well-known items.
-- Place it in the same corner on every page.
-- Give icon-only items a text label for screen readers.
-- Show a count only when something needs attention.
-
-### When to use
-
-- End of the top bar on every signed-in page.
-
-### How to use
-
-- `<ul class="orca-utility-nav">` with icon buttons (each with `aria-label`; the notifications one with a count) and the user chip.
-- Use dense icon buttons on desktop; they grow to 44px on touch.
-
-#### Example: Utility links
-
-```django
-<ul class="orca-utility-nav">
-  <li>
-    <a class="orca-icon-button" href="#" aria-label="Help">
-      {% icon "help" %}
-    </a>
-  </li>
-  <li>
-    <a class="orca-icon-button orca-has-count" href="#" aria-label="Notifications, 3 unread">
-      {% icon "notifications" %}
-      <span class="orca-count" aria-hidden="true">3</span>
-    </a>
-  </li>
-  <li>
-    <button class="orca-user-chip" type="button" aria-haspopup="menu" aria-expanded="false">
-      <span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span>
-      <span class="orca-user-chip__text">
-        <span class="orca-user-chip__name">Ada Lovelace</span>
-        <span class="orca-user-chip__role">Administrator</span>
-      </span>
-    </button>
-  </li>
-</ul>
-```
-
-**Classes:** `.orca-utility-nav`
-
-**Principles applied:** Jakob's law: work the way products people already know work; Miller's law: chunk information so working memory is not overloaded
-
-**Related:** `user-chip`
-
-**ORCA guide items covered:** Utility navigation
-
----
-
 ## Sidebar link
 
 `id: sidebar-link` · level: simple components · source: Tangerine
@@ -158,6 +9,24 @@ A small group of links and buttons, usually at the far end of the header, for ac
 One sidebar destination: icon, label and optional count.
 
 Built from: `icon`, `count-badge`
+
+Composition: One sidebar destination: icon, label and optional count. Sidebar link is a simple component composed of 2 primitives: Icon and Count badge. Icon and Count badge come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Sidebar link"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+```
 
 ### General description
 
@@ -239,7 +108,21 @@ One link in a vertical navigation list at the side of a page, usually with an ic
 
 The path from the top level down to the current page.
 
-Built from: `text-link`, `chevron-separator`
+Built from: `text-link`
+
+Composition: The path from the top level down to the current page. Breadcrumbs is a simple component composed of 1 primitive: Text link. Text link comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Breadcrumbs"] {
+    <<simple component>>
+  }
+  class n1["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+```
 
 ### General description
 
@@ -283,10 +166,10 @@ A trail of links showing where the current page sits in the site, from the top l
 <nav class="orca-breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li>
-      <a href="#">Sites</a>
+      <a class="orca-link" href="#">Sites</a>
     </li>
     <li>
-      <a href="#">North building</a>
+      <a class="orca-link" href="#">North building</a>
     </li>
     <li>
       <span aria-current="page">Entrance A</span>
@@ -310,6 +193,24 @@ A trail of links showing where the current page sits in the site, from the top l
 Previous, page numbers with gaps, next, and a summary of what is shown.
 
 Built from: `pagination-gap`, `icon`
+
+Composition: Previous, page numbers with gaps, next, and a summary of what is shown. Pagination is a simple component composed of 2 primitives: Pagination gap (ellipsis) and Icon. Pagination gap (ellipsis) and Icon come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Pagination"] {
+    <<simple component>>
+  }
+  class n1["Pagination gap (ellipsis)"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+```
 
 ### General description
 
@@ -427,6 +328,20 @@ class VideoList(ListView):
 
 Built from: `tabular-number`
 
+Composition: 'Showing 121–140 of 312 videos': which part of the list is on screen. Pagination summary is a simple component composed of 1 primitive: Tabular number. Tabular number comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Pagination summary"] {
+    <<simple component>>
+  }
+  class n1["Tabular number"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+```
+
 ### General description
 
 A line of text that tells people which part of a list they are viewing and how many items there are in total, such as 'Showing 21 to 40 of 312'.
@@ -461,7 +376,7 @@ A line of text that tells people which part of a list they are viewing and how m
 #### Example: Summary
 
 ```django
-<p class="orca-pagination-summary">Showing 121–140 of 312 videos</p>
+<p class="orca-pagination-summary">Showing <span class="orca-num">121–140</span> of <span class="orca-num">312</span> videos</p>
 ```
 
 **Classes:** `.orca-pagination-summary`
@@ -478,7 +393,37 @@ A line of text that tells people which part of a list they are viewing and how m
 
 A compact pager under a table: rows per page, range shown, previous and next.
 
-Built from: `select`, `icon-button`, `pagination-summary`
+Built from: `select`, `icon-button`, `pagination-summary`, `icon`
+
+Composition: A compact pager under a table: rows per page, range shown, previous and next. Table pager is a simple component composed of 4 parts: Select (native), Icon button, Pagination summary and Icon. Select (native) is optional (0..1); Icon button and Icon come one or more times (1..*); every other part is there exactly once (1). Pagination summary is itself composed of Tabular number. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Table pager"] {
+    <<simple component>>
+  }
+  class n1["Select (native)"] {
+    <<primitive>>
+  }
+  class n2["Icon button"] {
+    <<primitive>>
+  }
+  class n3["Pagination summary"] {
+    <<simple component>>
+  }
+  class n4["Tabular number"] {
+    <<primitive>>
+  }
+  class n5["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1" n3
+  n3 *-- "1..*" n4
+  n0 *-- "1..*" n5
+```
 
 ### General description
 
@@ -516,7 +461,23 @@ A compact set of controls beneath a data table that lets people choose how many 
 ```django
 <div class="orca-table-pager" style="border: var(--orca-border-width) solid var(--orca-border)">
   <label>Rows per page <select class="orca-select orca-select--dense"><option>20</option><option selected>50</option><option>100</option></select></label>
-  <span class="orca-num">51–100 of 312</span>
+  <span class="orca-pagination-summary"><span class="orca-num">51–100</span> of <span class="orca-num">312</span></span>
+  <span class="orca-table-pager__nav">
+    <a class="orca-icon-button orca-icon-button--dense" href="#" aria-label="Previous page">
+      {% icon "chevron-left" %}
+    </a>
+    <a class="orca-icon-button orca-icon-button--dense" href="#" aria-label="Next page">
+      {% icon "chevron-right" %}
+    </a>
+  </span>
+</div>
+```
+
+#### Example: Without page sizes
+
+```django
+<div class="orca-table-pager" style="border: var(--orca-border-width) solid var(--orca-border)">
+  <span class="orca-pagination-summary"><span class="orca-num">51–100</span> of <span class="orca-num">312</span></span>
   <span class="orca-table-pager__nav">
     <a class="orca-icon-button orca-icon-button--dense" href="#" aria-label="Previous page">
       {% icon "chevron-left" %}
@@ -543,6 +504,20 @@ A compact set of controls beneath a data table that lets people choose how many 
 Page tabs on a parent record, one per kind of child, each with a count.
 
 Built from: `count-badge`
+
+Composition: Page tabs on a parent record, one per kind of child, each with a count. Child tabs (with counts) is a simple component composed of 1 primitive: Count badge. Count badge is optional (0..1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Child tabs (with counts)"] {
+    <<simple component>>
+  }
+  class n1["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+```
 
 ### General description
 
@@ -603,6 +578,24 @@ Tabs on the page of a parent record, each leading to one kind of related item an
 3 to 5 main sections as icon-and-label buttons fixed to the bottom of phone screens.
 
 Built from: `icon`, `count-badge`
+
+Composition: 3 to 5 main sections as icon-and-label buttons fixed to the bottom of phone screens. Bottom navigation bar is a simple component composed of 2 primitives: Icon and Count badge. Icon comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Bottom navigation bar"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -678,7 +671,29 @@ A bar fixed to the bottom of a phone screen with three to five main destinations
 
 Collapsible groups of navigation links for large hierarchies.
 
-Built from: `chevron`, `count-badge`
+Built from: `chevron`, `count-badge`, `icon`
+
+Composition: Collapsible groups of navigation links for large hierarchies. Nav tree is a simple component composed of 3 primitives: Accordion chevron, Count badge and Icon. Accordion chevron, Count badge and Icon come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Nav tree"] {
+    <<simple component>>
+  }
+  class n1["Accordion chevron"] {
+    <<primitive>>
+  }
+  class n2["Count badge"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "1..*" n2
+  n0 *-- "1..*" n3
+```
 
 ### General description
 
@@ -779,7 +794,21 @@ A navigation list with collapsible groups, where each group opens to show its li
 
 A link to the previous level, above the page title.
 
-Built from: `text-link`, `icon`
+Built from: `icon`
+
+Composition: A link to the previous level, above the page title. Back link is a simple component composed of 1 primitive: Icon. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Back link"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 
@@ -835,7 +864,25 @@ A link that takes people to the previous level or page, usually placed above the
 
 A segmented control that switches a collection between cards and a table.
 
-Built from: `button`, `icon`
+Built from: `segmented-control`, `icon`
+
+Composition: A segmented control that switches a collection between cards and a table. View toggle (cards, table) is a simple component composed of 2 primitives: Segmented control and Icon. Icon comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["View toggle (cards, table)"] {
+    <<simple component>>
+  }
+  class n1["Segmented control"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1..*" n2
+```
 
 ### General description
 
@@ -898,7 +945,25 @@ A small control that lets people switch how the same collection is shown, for ex
 
 The page's create action: a primary button in the page head that floats on phones.
 
-Built from: `button`, `fab`
+Built from: `button`, `icon`
+
+Composition: The page's create action: a primary button in the page head that floats on phones. Create button (floating on phones) is a simple component composed of 2 primitives: Button and Icon. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Create button (floating on phones)"] {
+    <<simple component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+```
 
 ### General description
 
@@ -955,6 +1020,20 @@ The main button for adding a new item, such as a new record or document. It sits
 A skip link and the focusable main area it jumps to.
 
 Built from: `skip-link`
+
+Composition: A skip link and the focusable main area it jumps to. Skip navigation is a simple component composed of 1 primitive: Skip link. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Skip navigation"] {
+    <<simple component>>
+  }
+  class n1["Skip link"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 
@@ -1017,6 +1096,20 @@ A titled list of links, as in a footer or a site map.
 
 Built from: `text-link`
 
+Composition: A titled list of links, as in a footer or a site map. Link column is a simple component composed of 1 primitive: Text link. Text link comes one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Link column"] {
+    <<simple component>>
+  }
+  class n1["Text link"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+```
+
 ### General description
 
 A short heading with a list of related links beneath it. Several columns side by side organise many links by topic.
@@ -1058,10 +1151,10 @@ A short heading with a list of related links beneath it. Several columns side by
 <ul class="orca-footer__col">
   <li class="orca-footer__col-title">Help</li>
   <li>
-    <a href="#">Documentation</a>
+    <a class="orca-link" href="#">Documentation</a>
   </li>
   <li>
-    <a href="#">Contact support</a>
+    <a class="orca-link" href="#">Contact support</a>
   </li>
 </ul>
 ```

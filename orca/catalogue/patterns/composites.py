@@ -22,7 +22,7 @@ add(Pattern(
     a11y=["One `<main>` per page; dialogs outside it are opened with `showModal()` so the page behind is inert."],
     classes=[".orca-skip-link"],
     laws=["jakob", "tesler", "F01"],
-    uses=["skip-navigation", "dialog"],
+    uses=["skip-navigation"],
     examples=[("Landmarks (press Tab inside this example)", """<div style="position: relative; overflow: hidden; border: var(--orca-border-width) solid var(--orca-border)">
   <a class="orca-skip-link" href="#pl-main">Skip to main content</a>
   <div id="pl-main" tabindex="-1" style="padding: var(--orca-space-16)"><p class="orca-p">Main content.</p></div>
@@ -41,8 +41,8 @@ add(Pattern(
          "Never blame the person; never show a stack trace."],
     classes=[".orca-error-layout", ".orca-error-layout__body", ".orca-error-layout__code"],
     laws=["peak-end", "W15", "jakob"],
-    uses=["empty-state", "logo-link", "back-link"],
-    examples=[("Not found", """<div class="orca-error-layout" style="min-height: 0">{% orca_logo href="#" %}<div class="orca-error-layout__body">{% orca_illustration "search" %}<p class="orca-error-layout__code">404</p><h1 class="orca-empty-title">This page does not exist</h1><p class="orca-empty-text">The link may be old, or the page was moved.</p><a class="orca-button orca-button--primary" href="#">Go to the dashboard</a></div></div>""")],
+    uses=["logo-link", "back-link", "illustration", "empty-title", "empty-text", "button"],
+    examples=[("Not found", """<div class="orca-error-layout" style="min-height: 0">{% orca_logo href="#" %}<div class="orca-error-layout__body">{% orca_illustration "search" %}<p class="orca-error-layout__code">404</p><h1 class="orca-empty-title">This page does not exist</h1><p class="orca-empty-text">The link may be old, or the page was moved.</p><a class="orca-button orca-button--primary" href="#">Go to the dashboard</a><a class="orca-back-link" href="#">{% icon "chevron-left" size="xs" %}Back to the previous page</a></div></div>""")],
     related=["error-layouts"],
 ))
 
@@ -57,8 +57,8 @@ add(Pattern(
          "Keep every card's content in the same order so the grid reads as a table."],
     classes=[".orca-card-grid"],
     laws=["miller", "L11"],
-    uses=["linked-card", "person-block"],
-    examples=[("Cards", """<ul class="orca-card-grid"><li class="orca-card"><div class="orca-card__body"><h3 class="orca-card-title">Harbour at dusk</h3><p class="orca-card-meta">Video · 4 min</p></div></li><li class="orca-card"><div class="orca-card__body"><h3 class="orca-card-title">Summer 2026</h3><p class="orca-card-meta">Album · 36 images</p></div></li><li class="orca-card"><div class="orca-card__body"><div class="orca-person"><span class="orca-avatar" aria-hidden="true">AL</span><span class="orca-person__text"><span class="orca-person__name">Ada Lovelace</span><span class="orca-person__role">Editor</span></span></div></div></li></ul>""")],
+    uses=["card"],
+    examples=[("Cards", """<ul class="orca-card-grid"><li class="orca-card"><div class="orca-card__body"><h3 class="orca-card-title">Harbour at dusk</h3><p class="orca-card-meta">Video · 4 min</p></div></li><li class="orca-card"><div class="orca-card__body"><h3 class="orca-card-title">Summer 2026</h3><p class="orca-card-meta">Album · 36 images</p></div></li><li class="orca-card"><div class="orca-card__body"><h3 class="orca-card-title">Ada Lovelace</h3><p class="orca-card-meta">Editor · 14 videos</p></div></li></ul>""")],
     related=["card-grid-layout", "person-block-grid"],
 ))
 
@@ -88,6 +88,6 @@ add(Pattern(
     laws=["peak-end", "W15", "postel"],
     uses=["empty-state", "applied-filters"],
     examples=[("Filtered empty", """<div class="orca-empty">{% orca_illustration "search" %}<h2 class="orca-empty-title">No videos match these filters</h2><p class="orca-empty-text">Remove a filter, or clear them all to see every video.</p>
-<div class="orca-filter-bar__applied" style="justify-content: center"><span class="orca-tag"><span class="orca-tag__text">Album: Summer 2026</span><button class="orca-tag__remove" type="button" aria-label="Remove filter Album: Summer 2026">{% icon "close" %}</button></span><button class="orca-button orca-button--link" type="button">Clear all</button></div></div>""")],
+<div class="orca-filter-bar__applied" style="justify-content: center"><span class="orca-small orca-muted">Filtered by</span><span class="orca-tag"><span class="orca-tag__text">Album: Summer 2026</span><button class="orca-tag__remove" type="button" aria-label="Remove filter Album: Summer 2026">{% icon "close" %}</button></span><button class="orca-button orca-button--link" type="button">Clear all</button></div></div>""")],
     related=["generic-list", "simple-data-page", "feed-skeleton"],
 ))

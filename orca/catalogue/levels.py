@@ -24,27 +24,30 @@ COMPLEX = frozenset({
     # Forms, pickers and editors
     "multi-picker", "language-switcher", "filter-button", "dropdown-select", "combobox", "otp-input",
     "date-range-picker", "time-range-input", "timezone-selector", "mini-calendar", "recurrence-selector",
-    "reminder-selector", "period-selector", "property-row", "schedule-editor", "zone-editor", "properties-editor",
+    "reminder-selector", "property-row", "schedule-editor", "zone-editor", "properties-editor",
     "rich-text-editor",
     # Page frame, navigation, overlays and menus
-    "sidebar", "drawer", "settings-panel", "filter-drawer", "top-actions-header", "page-landmarks", "tab-bar",
-    "settings-toggle", "user-chip", "theme-toggle", "email-fallback", "collapse-toggle", "dialog", "confirm-dialog",
+    "sidebar", "drawer", "settings-panel", "filter-drawer", "top-actions-header", "tab-bar",
+    "settings-toggle", "user-chip", "top-bar", "utility-navigation", "theme-toggle", "email-fallback", "collapse-toggle",
+    "dialog", "confirm-dialog",
     "toast", "dropdown-menu", "copy-button", "record-actions", "row-actions",
     # Data and records
-    "zone-row", "data-table", "tabbed-panel-set", "card-list", "detail-panel", "child-list-tab",
-    "confirm-action-panel", "capture-run-progress",
+    "data-table", "tabbed-panel-set", "detail-panel",
     # Charts, calendars, scheduling and planning (drawn from Python data)
     "sparkline", "donut-chart", "bar-chart", "line-chart", "pie-chart", "doughnut-chart", "scatter-chart",
     "bubble-chart", "radar-chart", "polar-area-chart", "month-calendar", "week-view", "day-view", "agenda-view",
     "year-view", "multi-day-view", "mini-calendar-sidebar", "schedule-row", "add-row-button", "remove-row-button",
-    "exception-entry", "overlap-warning", "weekly-availability-editor", "working-hours-editor", "recurrence-editor",
-    "exception-editor", "time-off-editor", "resource-scheduler", "event-editor", "event-detail-panel",
-    "reminder-manager", "attendee-list", "kanban-board", "gantt-chart", "period-overview", "plan-filter-bar",
+    "weekly-availability-editor", "working-hours-editor", "recurrence-editor",
+    "time-off-editor", "resource-scheduler", "event-editor", "kanban-board", "gantt-chart",
     "date-range-filter-bar",
     # Media, documentation site and email
     "carousel", "recording-player", "image-gallery", "live-example", "code-block", "token-panel",
     "code-samples", "docs-sidebar", "email-frame",
 })
+
+# Complex components drawn whole by a script, with no ORCA element inside: the sparkline is one canvas. They are the
+# only components without parts, and their composition diagram is not drawn.
+ATOMIC = frozenset({"sparkline"})
 
 # The categories of the three upper levels, in reading order: (key, level, title, intro).
 CATEGORIES = (

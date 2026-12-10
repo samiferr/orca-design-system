@@ -8,7 +8,25 @@ Groups of buttons, menu items, panel headers, the logo link and the pin control.
 
 Related buttons joined into one control, or spaced as a set.
 
-Built from: `button`
+Built from: `button`, `icon`
+
+Composition: Related buttons joined into one control, or spaced as a set. Button group is a simple component composed of 2 primitives: Button and Icon. Button comes one or more times (1..*); Icon can appear any number of times, or not at all (0..*). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Button group"] {
+    <<simple component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1..*" n1
+  n0 *-- "0..*" n2
+```
 
 ### General description
 
@@ -81,6 +99,24 @@ A button group is a set of related buttons placed together. Joined buttons act o
 One action in a menu: icon, label, optional description or shortcut; danger and disabled variants.
 
 Built from: `icon`, `kbd`
+
+Composition: One action in a menu: icon, label, optional description or shortcut; danger and disabled variants. Dropdown item is a simple component composed of 2 primitives: Icon and Keyboard key. Keyboard key is optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Dropdown item"] {
+    <<simple component>>
+  }
+  class n1["Icon"] {
+    <<primitive>>
+  }
+  class n2["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..1" n2
+```
 
 ### General description
 
@@ -160,7 +196,29 @@ A dropdown item is one action in a menu, shown as a row with a label and often a
 
 A panel's top: title, short description and actions.
 
-Built from: `panel-title`, `button`
+Built from: `panel-title`, `button`, `icon`
+
+Composition: A panel's top: title, short description and actions. Panel header is a simple component composed of 3 primitives: Panel title, Button and Icon. Icon is optional (0..1); Button can appear any number of times, or not at all (0..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Panel header"] {
+    <<simple component>>
+  }
+  class n1["Panel title"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "0..*" n2
+  n0 *-- "0..1" n3
+```
 
 ### General description
 
@@ -211,6 +269,16 @@ The top row of a panel or card with its title, a short description and actions. 
 </div>
 ```
 
+#### Example: Title only
+
+```django
+<div class="orca-panel-header" style="max-width: 36rem">
+  <div class="orca-panel-header__text">
+    <h2 class="orca-panel-title">Notes</h2>
+  </div>
+</div>
+```
+
 **Classes:** `.orca-panel-header`, `.orca-panel-header__text`, `.orca-panel-header__desc`, `.orca-panel-header__actions`
 
 **Principles applied:** Practical UI L14: Reduce travel between related actions; Miller's law: chunk information so working memory is not overloaded
@@ -225,7 +293,29 @@ The top row of a panel or card with its title, a short description and actions. 
 
 A pin toggle that shows 'Pinned' in words and announces changes.
 
-Built from: `pin-button`
+Built from: `pin-button`, `icon`, `icon-button`
+
+Composition: A pin toggle that shows 'Pinned' in words and announces changes. Pin control is a simple component composed of 3 primitives: Pin button, Icon and Icon button. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Pin control"] {
+    <<simple component>>
+  }
+  class n1["Pin button"] {
+    <<primitive>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  class n3["Icon button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1" n3
+```
 
 ### General description
 
@@ -284,6 +374,20 @@ A toggle that pins an item so it stays easy to find, for instance at the top of 
 The product logo as a link to the home page.
 
 Built from: `logo`
+
+Composition: The product logo as a link to the home page. Logo link is a simple component composed of 1 primitive: Logo. It is simple because HTML and CSS are enough to do its job.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Logo link"] {
+    <<simple component>>
+  }
+  class n1["Logo"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 

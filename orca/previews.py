@@ -112,7 +112,7 @@ def context(element_id: str) -> dict:
                                       "alt": "Placeholder photo", "text": "Caption of the post, one or two lines."}]),
         "person-block-grid": dict(title="People", nav=nav("Users"),
                                   people=[{"name": f"Person name {i}", "role": "Role, team", "url": "#", "email": "person@example.com"} for i in range(1, 9)]),
-        "generic-list": _list(title="Records", filter_form=FilterForm()),
+        "generic-list": _list(title="Records", filter_form=FilterForm(), active_filters=1),
         "generic-detail": dict(object=rec, title="Record name 1", fields=FIELDS, update_url="#", delete_url="#",
                                breadcrumbs=[("Records", "#"), ("Record name 1", "")]),
         "profile-page": dict(nav=nav("Users"), breadcrumbs=[("Users", "#"), ("Person name", "")], update_url="#",
@@ -185,3 +185,28 @@ def context(element_id: str) -> dict:
                                          {"label": "Paused", "value": 6, "url": "#", "tone": "caution"}]),
     }[element_id]
     return {**base, **c}
+
+
+class _Message:
+    """A django.contrib.messages message, enough for the messages region."""
+
+    def __init__(self, text: str, level_tag: str):
+        self.text, self.level_tag = text, level_tag
+
+    def __str__(self) -> str:
+        return self.text
+
+
+# The states a page template shows only sometimes: each is rendered on top of the preview context, so the composition
+# diagram can tell a part every page has (1) from one that only some states show (0..1).
+VARIANTS = {
+    "app-shell": [dict(messages=[_Message("Changes saved.", "success")])],
+    "calendar-page": [dict(view="week")],
+    "generic-confirm-delete": [dict(blocked_by=["Record name 2", "Record name 3"])],
+    "parent-child-confirm": [dict(blocked_by=["Record name 2"])],
+}
+
+
+def variants(element_id: str) -> list[dict]:
+    """The preview context of a page template in each of its other states."""
+    return [{**context(element_id), **extra} for extra in VARIANTS.get(element_id, [])]

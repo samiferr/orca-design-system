@@ -25,7 +25,8 @@ add(Component(
     <li role="separator" class="orca-menu__separator"></li>
     <li role="none"><a class="orca-menu__item" role="menuitem" href="#">{% icon "log-out" %}Sign out</a></li>
   </ul>
-</div>""")],
+</div>"""),
+              ("Without a menu", """<span class="orca-user-chip"><span class="orca-avatar orca-avatar--s" aria-hidden="true">AL</span><span class="orca-user-chip__text"><span class="orca-user-chip__name">Ada Lovelace</span></span></span>""")],
     guide=["User chip"], source="Tangerine",
 ))
 
@@ -38,9 +39,10 @@ add(Component(
          "Actions wrap under the title on narrow panels."],
     classes=[".orca-panel-header", ".orca-panel-header__text", ".orca-panel-header__desc", ".orca-panel-header__actions"],
     laws=["L14", "miller"],
-    uses=["panel-title", "button"],
+    uses=["panel-title", "button", "icon"],
     examples=[("Panel header", """<div class="orca-panel-header" style="max-width: 36rem"><div class="orca-panel-header__text"><h2 class="orca-panel-title">People inside</h2><p class="orca-panel-header__desc">All entrances, updated every minute</p></div>
-  <div class="orca-panel-header__actions"><button class="orca-button orca-button--ghost orca-button--dense" type="button">{% icon "restart" %}Refresh</button><a class="orca-button orca-button--dense" href="#">Open report</a></div></div>""")],
+  <div class="orca-panel-header__actions"><button class="orca-button orca-button--ghost orca-button--dense" type="button">{% icon "restart" %}Refresh</button><a class="orca-button orca-button--dense" href="#">Open report</a></div></div>"""),
+              ("Title only", """<div class="orca-panel-header" style="max-width: 36rem"><div class="orca-panel-header__text"><h2 class="orca-panel-title">Notes</h2></div></div>""")],
     guide=["Panel header"], source="Tangerine",
 ))
 
@@ -53,7 +55,7 @@ add(Component(
          "Save on the server (htmx `hx-post`); revert and show an alert if it fails."],
     classes=[".orca-pin-control", ".orca-pin-control__state"],
     laws=["doherty", "C03"],
-    uses=["pin-button"],
+    uses=["pin-button", "icon", "icon-button"],
     examples=[("Pin control", """<span class="orca-pin-control"><button class="orca-icon-button orca-pin" id="pc-pin" type="button" aria-pressed="true" aria-label="Pin Entrance A to the dashboard" data-orca-toggle data-orca-state-on="Pinned" data-orca-state-off="Not pinned">{% icon "pin" %}</button><span class="orca-pin-control__state" data-orca-state-for="pc-pin">Pinned</span></span>""")],
     guide=["Pin control"], source="Tangerine",
 ))
@@ -68,7 +70,7 @@ add(Component(
          "A compact top-bar alternative is the theme toggle button (`data-orca-theme-toggle`, see Themes)."],
     classes=[".orca-segmented", ".orca-segmented__item"],
     laws=["R11", "tesler", "postel"],
-    uses=["radio"],
+    uses=["segmented-control", "icon", "label"],
     related=["themes"],
     examples=[("Theme choice", """<fieldset class="orca-segmented" data-orca-theme-choice><legend class="orca-label">Theme</legend>
   <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="auto" checked>Auto</label>
@@ -88,7 +90,7 @@ add(Component(
          "Prefill the subject with `?subject=` (URL-encoded); never put personal data in the URL."],
     classes=[".orca-copy"],
     laws=["postel", "peak-end"],
-    uses=["email-button", "copy-button"],
+    uses=["copy-button", "icon"],
     examples=[("Email support", """<div class="orca-stack" style="align-items: flex-start">
   <a class="orca-button" href="mailto:support@example.com?subject=Video%20offline">{% icon "mail" %}Email support</a>
   <div class="orca-copy"><code class="orca-copy__value" id="ef-addr">support@example.com</code><button class="orca-button orca-button--dense" type="button" data-orca-copy="ef-addr">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy address</span></button></div>

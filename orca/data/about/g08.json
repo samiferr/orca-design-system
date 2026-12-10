@@ -683,5 +683,23 @@
    "Update at a calm pace, not every frame.",
    "End with a clear summary and a way to retry failures."
   ]
+ },
+ "chip": {
+  "what": "A chip is a small outlined capsule that holds one short fact about an item, such as who owns it, when it is due or how far along it is.",
+  "uses": [
+   "Attributes of tasks and cards.",
+   "Owners, due dates and progress counts.",
+   "Rows of facts under a title."
+  ],
+  "avoid": [
+   "Status that needs attention: use a badge.",
+   "Choices people can remove: use a tag."
+  ],
+  "practices": [
+   "Keep the text to a few words.",
+   "Put the icon or avatar first.",
+   "Show several chips in one row.",
+   "Keep chips quieter than badges."
+  ]
  }
 }

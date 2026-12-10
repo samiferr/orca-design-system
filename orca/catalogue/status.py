@@ -128,3 +128,17 @@ add(Element(
     guide=["Tag", "Selected tag", "Removable tag"],
     related=["badge"],
 ))
+
+add(Element(
+    "chip", "Chip", C,
+    "A small outlined capsule holding a short fact about an item: an icon or avatar and a few words.",
+    why="Facts in the same capsule are read as one row of attributes and scanned quickly (Miller's law); the outline keeps them quieter than badges (Von Restorff).",
+    when=["Attributes of a task, card or row: who, when, how far, how important."],
+    avoid=["Status that needs attention: use a badge.", "Choices people remove: use a tag."],
+    how=["`<span class=\"orca-chip\">` with an icon or avatar first and `.orca-chip__text`; icons inside are extra small."],
+    classes=[".orca-chip", ".orca-chip__text"],
+    tokens=["border", "type-detail"],
+    laws=["miller", "restorff"],
+    examples=[("Chips", """<div class="orca-row"><span class="orca-chip">{% icon "calendar" %}<span class="orca-chip__text">12 Nov</span></span><span class="orca-chip"><span class="orca-chip__text">3 of 5</span></span></div>""")],
+    guide=[],
+))

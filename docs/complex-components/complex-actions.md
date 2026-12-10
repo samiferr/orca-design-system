@@ -8,7 +8,37 @@ Dropdown menus, record and row action menus, and copy buttons.
 
 A button that opens a list of actions.
 
-Built from: `button`, `dropdown-item`
+Built from: `popover`, `button`, `dropdown-item`
+
+Composition: A button that opens a list of actions. Dropdown menu is a complex component composed of 3 parts: Popover surface, Button and Dropdown item. Dropdown item comes one or more times (1..*); every other part is there exactly once (1). Dropdown item is itself composed of Icon and Keyboard key. It is complex rather than simple because it needs orca.js (data-orca-menu). Altogether it comes down to 4 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n1["Popover surface"] {
+    <<primitive>>
+  }
+  class n2["Button"] {
+    <<primitive>>
+  }
+  class n3["Dropdown item"] {
+    <<simple component>>
+  }
+  class n4["Icon"] {
+    <<primitive>>
+  }
+  class n5["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n0 *-- "1..*" n3
+  n3 *-- "1" n4
+  n3 *-- "0..1" n5
+```
 
 ### General description
 
@@ -103,7 +133,21 @@ A dropdown menu is a button that opens a list of actions. It hides less common a
 
 A value with a Copy button that confirms 'Copied' in place and for screen readers.
 
-Built from: `button`, `code-text`
+Built from: `button`
+
+Composition: A value with a Copy button that confirms 'Copied' in place and for screen readers. Copy button is a complex component composed of 1 primitive: Button. It is complex rather than simple because it needs orca.js (data-orca-copy and data-orca-copy-label).
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Copy button"] {
+    <<complex component>>
+  }
+  class n1["Button"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+```
 
 ### General description
 
@@ -164,6 +208,44 @@ A copy button copies a value to the clipboard in one click and confirms that it 
 On a record's page: one visible main action and a 'More actions' menu for the rest.
 
 Built from: `icon-button`, `dropdown-menu`
+
+Composition: On a record's page: one visible main action and a 'More actions' menu for the rest. Record actions is a complex component composed of 2 parts: Icon button and Dropdown menu. Dropdown menu is itself composed of Popover surface, Button and Dropdown item. It is complex rather than simple because it needs orca.js (data-orca-menu) and the complex component Dropdown menu. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Record actions"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n3["Popover surface"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Dropdown item"] {
+    <<simple component>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n0 *-- "1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1..*" n5
+  n5 *-- "1" n6
+  n5 *-- "0..1" n7
+```
 
 ### General description
 
@@ -247,6 +329,44 @@ Small actions at the end of a table row: one or two ghost buttons and an overflo
 
 Built from: `icon-button`, `dropdown-menu`
 
+Composition: Small actions at the end of a table row: one or two ghost buttons and an overflow menu. Row actions is a complex component composed of 2 parts: Icon button and Dropdown menu. Icon button and Dropdown menu are optional (0..1). Dropdown menu is itself composed of Popover surface, Button and Dropdown item. It is complex rather than simple because it needs orca.js (data-orca-menu) and the complex component Dropdown menu. Altogether it comes down to 5 distinct primitives.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Row actions"] {
+    <<complex component>>
+  }
+  class n1["Icon button"] {
+    <<primitive>>
+  }
+  class n2["Dropdown menu"] {
+    <<complex component>>
+  }
+  class n3["Popover surface"] {
+    <<primitive>>
+  }
+  class n4["Button"] {
+    <<primitive>>
+  }
+  class n5["Dropdown item"] {
+    <<simple component>>
+  }
+  class n6["Icon"] {
+    <<primitive>>
+  }
+  class n7["Keyboard key"] {
+    <<primitive>>
+  }
+  n0 *-- "0..1" n1
+  n0 *-- "0..1" n2
+  n2 *-- "1" n3
+  n2 *-- "1" n4
+  n2 *-- "1..*" n5
+  n5 *-- "1" n6
+  n5 *-- "0..1" n7
+```
+
 ### General description
 
 Row actions are small buttons at the end of a table row that act on that row, with extra actions in a menu.
@@ -289,11 +409,43 @@ Row actions are small buttons at the end of a table row that act on that row, wi
         <span class="orca-status"><span class="orca-dot orca-dot--positive"></span>Online</span>
       </td>
       <td>
-        <div class="orca-row-actions">
+        <div class="orca-row-actions orca-anchor">
           <a class="orca-button orca-button--ghost orca-button--sm" href="#">Edit</a>
-          <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="More actions for Entrance A">
+          <button class="orca-icon-button orca-icon-button--sm" type="button" aria-label="More actions for Entrance A" aria-haspopup="menu" aria-expanded="false" aria-controls="rwa-menu" data-orca-menu>
             {% icon "more" %}
           </button>
+          <ul class="orca-popover orca-popover--end" role="menu" id="rwa-menu" hidden>
+            <li role="none">
+              <button class="orca-menu__item" role="menuitem" type="button">
+                {% icon "pin" %}
+                Pin to dashboard
+              </button>
+            </li>
+            <li role="none">
+              <button class="orca-menu__item orca-menu__item--danger" role="menuitem" type="button">
+                {% icon "delete" %}
+                Delete video
+              </button>
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+```
+
+#### Example: Two visible actions, no menu
+
+```django
+<table class="orca-table" style="max-width: 32rem">
+  <tbody>
+    <tr>
+      <td>Gate 1</td>
+      <td>
+        <div class="orca-row-actions">
+          <a class="orca-button orca-button--ghost orca-button--sm" href="#">Edit</a>
+          <button class="orca-button orca-button--ghost orca-button--sm" type="button">Disable</button>
         </div>
       </td>
     </tr>

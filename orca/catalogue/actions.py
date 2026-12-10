@@ -192,3 +192,21 @@ add(Element(
     guide=["Floating action button (FAB)", "Extended FAB"],
     source="ORCA",
 ))
+
+add(Element(
+    "segmented-control", "Segmented control", C,
+    "Two to five joined options, one of them current: links, pressed buttons or radios that look alike.",
+    why="All the options are visible at once, so choosing is recognising rather than recalling (Hick's law), and the joined shape says that exactly one applies (Practical UI R11).",
+    when=["Switching between a few views, periods or settings that apply at once."],
+    avoid=["More than five options: use a select.", "Actions that do something: use buttons."],
+    how=["`<nav class=\"orca-segmented\">` of `<a class=\"orca-segmented__item\" aria-current=\"page\">`, a group of `<button aria-pressed>`, "
+         "or radios inside `<fieldset class=\"orca-segmented\">` labels.",
+         "`--dense` matches dense controls; `--icons` for icon-and-label items."],
+    classes=[".orca-segmented", ".orca-segmented__item", ".orca-segmented--dense", ".orca-segmented--icons"],
+    tokens=["border", "bg-hover", "control-md", "control-dense"],
+    laws=["hick", "R11"],
+    examples=[("Segmented control", """<nav class="orca-segmented" aria-label="Period">
+  <a class="orca-segmented__item" href="#" aria-current="page">Day</a><a class="orca-segmented__item" href="#">Week</a><a class="orca-segmented__item" href="#">Month</a>
+</nav>""")],
+    guide=[],
+))
