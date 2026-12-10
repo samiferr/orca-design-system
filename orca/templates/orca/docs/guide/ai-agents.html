@@ -19,7 +19,7 @@
 
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Add ORCA to your agent instructions</h2>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Markdown</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="ai-agents-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="ai-agents-code-1" data-orca-highlight="markdown"># UI rules (CLAUDE.md, AGENTS.md or your agent's equivalent)
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Markdown</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="ai-agents-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="ai-agents-code-1" data-orca-highlight="markdown"># UI rules (CLAUDE.md, AGENTS.md or your agent's equivalent)
 This project's interface uses the ORCA design system.
 - Start from a page template (`python -m orca list template`); compose components only when none fits.
 - Before writing any UI, run `python -m orca search <what you need>` and `python -m orca show <id>`.
@@ -68,7 +68,7 @@ This project's interface uses the ORCA design system.
 
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">What the lint catches</h2>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="ai-agents-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="ai-agents-code-2" data-orca-highlight="bash">$ python manage.py orca_lint templates/
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="ai-agents-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="ai-agents-code-2" data-orca-highlight="bash">$ python manage.py orca_lint templates/
 templates/images/list.html:12: hard-coded colour; use a --orca-* token.
 templates/images/list.html:18: icon-only button without aria-label.
 templates/images/list.html:22: unknown ORCA class 'orca-buton'. Run `python -m orca search` to find the right one.

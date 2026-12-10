@@ -4,7 +4,7 @@
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Translation</h2>
   <p class="orca-p">Primitives contain no fixed words. Labels, button text and messages are yours, so translate them with Django as usual. Set the page language with <code class="orca-code">{% templatetag openblock %} orca_html_attrs LANGUAGE_CODE {% templatetag closeblock %}</code>.</p>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Django template</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="localization-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="localization-code-1" data-orca-highlight="django">{% verbatim %}{% load i18n orca %}
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Django template</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="localization-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="localization-code-1" data-orca-highlight="django">{% verbatim %}{% load i18n orca %}
 {% get_current_language as LANGUAGE_CODE %}
 <html {% orca_html_attrs LANGUAGE_CODE %}>
 ...

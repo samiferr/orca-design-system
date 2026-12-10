@@ -12,7 +12,7 @@
     <li><strong>No build step.</strong> One plain file and no dependencies. Chart.js and highlight.js are bundled with ORCA and load only on pages with a chart or code.</li>
     <li><strong>Accessible by default.</strong> Opened lists and dialogs return focus to their trigger, keyboard support follows the WAI-ARIA patterns, and results are announced in a status region.</li>
   </ul>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>HTML</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="js-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="js-code-1" data-orca-highlight="xml">&lt;button class="orca-button" type="button" data-orca-dialog-open="delete-video"&gt;Delete video&lt;/button&gt;
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>HTML</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="js-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="js-code-1" data-orca-highlight="xml">&lt;button class="orca-button" type="button" data-orca-dialog-open="delete-video"&gt;Delete video&lt;/button&gt;
 
 &lt;dialog class="orca-dialog" id="delete-video" aria-labelledby="delete-video-title"&gt;
   &lt;form method="post" action="/videos/12/delete/"&gt;
@@ -45,7 +45,7 @@
     <tbody>{% for sig, does in api %}<tr><td><code class="orca-code">{{ sig }}</code></td><td class="orca-small">{{ does }}</td></tr>{% endfor %}</tbody>
   </table></div>
   <div class="orca-panel__body">
-    <div class="orca-code-block"><div class="orca-code-block__head"><span>JavaScript</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="js-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="js-code-2" data-orca-highlight="javascript">ORCA.toast("Video archived", {
+    <div class="orca-code-block"><div class="orca-code-block__head"><span>JavaScript</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="js-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="js-code-2" data-orca-highlight="javascript">ORCA.toast("Video archived", {
   tone: "positive",
   action: { label: "Undo", onClick: restoreVideo },  // your own function
 });</code></pre></div>
@@ -59,7 +59,7 @@
     <tbody>{% for name, on, detail in events %}<tr><td><code class="orca-code">{{ name }}</code></td><td class="orca-small">{{ on }}</td><td class="orca-small">{{ detail }}</td></tr>{% endfor %}</tbody>
   </table></div>
   <div class="orca-panel__body">
-    <div class="orca-code-block"><div class="orca-code-block__head"><span>JavaScript</span><button class="orca-button orca-button--sm" type="button" data-orca-copy="js-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="js-code-3" data-orca-highlight="javascript">document.addEventListener("orca:moved", (event) =&gt; {
+    <div class="orca-code-block"><div class="orca-code-block__head"><span>JavaScript</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="js-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="js-code-3" data-orca-highlight="javascript">document.addEventListener("orca:moved", (event) =&gt; {
   const { id, to } = event.detail;
   saveTaskColumn(id, to);  // your own function: send the move to the server
 });</code></pre></div>
