@@ -78,8 +78,8 @@
     var bar = toward(mix(brand, "#000000", 0.30), "#000000", "#ffffff", 4.5);
 
     var accent = values.accent, accentOk = accent;
-    DATA.grounds.light.concat(DATA.grounds.paper).forEach(function (g) { accentOk = toward(accentOk, "#000000", g, 4.5); });
-    if (accentOk !== accent) notes.push("The accent " + accent + " was darkened to " + accentOk + " to read at 4.5:1 on the light and paper grounds.");
+    DATA.grounds.light.forEach(function (g) { accentOk = toward(accentOk, "#000000", g, 4.5); });
+    if (accentOk !== accent) notes.push("The accent " + accent + " was darkened to " + accentOk + " to read at 4.5:1 on the light grounds.");
 
     var accentDark;
     if (has(raw, "accent_dark")) accentDark = values.accent_dark;
@@ -113,7 +113,7 @@
     function block(sel, decls) { return sel + " { " + Object.keys(decls).map(function (k) { return k + ": " + decls[k] + ";"; }).join(" ") + " }"; }
     return [
       block(":root", css.light),
-      "@media (prefers-color-scheme: dark) { " + block(':root:not([data-theme="light"]):not([data-theme="paper"])', css.dark) + " }",
+      "@media (prefers-color-scheme: dark) { " + block(':root:not([data-theme="light"])', css.dark) + " }",
       block(':root[data-theme="dark"]', css.dark)
     ].join("\n");
   }
@@ -208,7 +208,7 @@
       .map(function (k) { return { text: '"' + k + '": ' + py(raw[k]) + ",", comment: comments[k] }; });
     var theme = radio("bg-theme") || "auto", density = radio("bg-density") || "comfortable";
     var outer = [
-      { text: '"THEME": ' + py(theme) + ",", comment: "auto, light, dark or paper" },
+      { text: '"THEME": ' + py(theme) + ",", comment: "auto, light or dark" },
       { text: '"DENSITY": ' + py(density) + ",", comment: density === "dense" ? 'or "comfortable"' : 'or "dense"' },
       { text: '"DOCS_ENABLED": ' + (els.docs.checked ? "True" : "False") + ",", comment: "serve this documentation in your project" }
     ];
@@ -220,13 +220,13 @@
 
   function rows(b, raw) {
     var v = b.values;
-    var minAccent = Math.min.apply(null, DATA.grounds.light.concat(DATA.grounds.paper).map(function (g) { return contrast(v.accent, g); }));
+    var minAccent = Math.min.apply(null, DATA.grounds.light.map(function (g) { return contrast(v.accent, g); }));
     var minDark = Math.min.apply(null, DATA.grounds.dark.map(function (g) { return contrast(v.accentDark, g); }));
     return [
       { name: "Brand colour", hex: v.color, note: "Used as given on decorative marks and bars.", ratio: "", adjusted: false },
       { name: "Brand fill", hex: v.strong, note: "Buttons and badges, with " + v.on + " text.", ratio: ratio(v.on, v.strong), adjusted: v.strong !== v.color },
       { name: "Top bar", hex: v.bar, note: "The brand mixed with 30% black, white text.", ratio: ratio("#ffffff", v.bar), adjusted: false },
-      { name: "Accent, light and paper", hex: v.accent, note: "Links, checked controls, progress.", ratio: minAccent.toFixed(1) + ":1", adjusted: raw.accent ? v.accent !== raw.accent : v.accent !== D.accent },
+      { name: "Accent, light", hex: v.accent, note: "Links, checked controls, progress.", ratio: minAccent.toFixed(1) + ":1", adjusted: raw.accent ? v.accent !== raw.accent : v.accent !== D.accent },
       { name: "Accent, dark", hex: v.accentDark, note: "The same, on the dark grounds.", ratio: minDark.toFixed(1) + ":1", adjusted: raw.accent_dark ? v.accentDark !== raw.accent_dark : false }
     ];
   }

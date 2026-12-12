@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 from . import color
 
-THEMES = ("light", "dark", "paper")
+THEMES = ("light", "dark")
 APPEARANCE = "orca"  # ORCA has one appearance, named ORCA.
 
 
@@ -23,15 +23,12 @@ class Token:
     name: str
     light: str
     dark: str | None = None  # None: same as light
-    paper: str | None = None  # None: same as light
     usage: str = ""
     group: str = ""
 
     def value(self, theme: str) -> str:
         if theme == "dark" and self.dark is not None:
             return self.dark
-        if theme == "paper" and self.paper is not None:
-            return self.paper
         return self.light
 
 
@@ -83,7 +80,7 @@ BRAND_TOKENS = [
     ),
     BrandToken(
         "accent", ["--orca-accent"], "#0066cc",
-        "The interactive colour of the light and paper themes: links, checked ticks and radios, switches that are on, "
+        "The interactive colour of the light theme: links, checked ticks and radios, switches that are on, "
         "progress fills, selected days. ORCA darkens it if it falls below 4.5:1 on the page grounds.",
     ),
     BrandToken(
@@ -157,20 +154,20 @@ SEMANTIC = [
     T("icon", "#000000", "#ffffff", group="Text", usage="Icons that are not status marks."),
     T("link-visited", "#7d42b8", "#a679d2", group="Text", usage="Visited links in running text only."),
     # Grounds
-    T("bg", "#ffffff", "#262626", "#f3f3f3", group="Grounds",
+    T("bg", "#ffffff", "#262626", group="Grounds",
       usage="The default fill of controls and surfaces that have no ground of their own: buttons, tags, tooltips, swatch wells."),
-    T("bg-page", "#f7f7f7", "#202020", "#f3f3f3", group="Grounds",
+    T("bg-page", "#f7f7f7", "#202020", group="Grounds",
       usage="ORCA: the page ground behind the panels, as in wise_people_analyzer (surface-page). The <body> uses it."),
-    T("bg-panel", "#ffffff", "#262626", "#ffffff", group="Grounds",
+    T("bg-panel", "#ffffff", "#262626", group="Grounds",
       usage="ORCA: panels, cards, side navigation and drawers' content set on the page ground (wise_people_analyzer surface-panel). "
-            "White in light and paper, the raised grey in dark."),
+            "White in light, the raised grey in dark."),
     T("bg-stat", "#fff8d6", "#3a3318", group="Grounds",
       usage="ORCA: the pale yellow of stat cards (wise_people_analyzer surface-stat); a muted amber tint in dark. Pair with --orca-border-stat."),
-    T("bg-alt", "#f7f7f7", "#202020", "#ebebeb", group="Grounds", usage="A region set apart from the page: a side panel, a card preview, an image well."),
-    T("bg-input", "#f5f5f5", "#2f2f2f", "#eaeaea", group="Grounds", usage="Fill of text fields, selects and dropdown buttons."),
-    T("bg-hover", "#f2f2f2", "#313131", "#e7e7e7", group="Grounds", usage="Hover fill of anything interactive that has no fill of its own."),
-    T("bg-active", "#ebebeb", "#373737", "#e0e0e0", group="Grounds", usage="Pressed, selected and current states."),
-    T("bg-elevated", "#ffffff", "#2c2c2c", "#ffffff", group="Grounds",
+    T("bg-alt", "#f7f7f7", "#202020", group="Grounds", usage="A region set apart from the page: a side panel, a card preview, an image well."),
+    T("bg-input", "#f5f5f5", "#2f2f2f", group="Grounds", usage="Fill of text fields, selects and dropdown buttons."),
+    T("bg-hover", "#f2f2f2", "#313131", group="Grounds", usage="Hover fill of anything interactive that has no fill of its own."),
+    T("bg-active", "#ebebeb", "#373737", group="Grounds", usage="Pressed, selected and current states."),
+    T("bg-elevated", "#ffffff", "#2c2c2c", group="Grounds",
       usage="ORCA: floating surfaces (menus, dialogs, drawers, toasts). Dark lifts one step so elevation shows without a shadow (Practical UI C12)."),
     T("bg-code", "rgba(0,0,0,0.03)", "rgba(255,255,255,0.15)", group="Grounds", usage="Inline code and keyboard keys."),
     T("bg-snippet", "#fdfdea", "#2f2d1e", group="Grounds",
@@ -194,7 +191,7 @@ SEMANTIC = [
     T("border-stat", "#ecd97a", "#6b5d22", group="Lines", usage="ORCA: the outline of a stat card on --orca-bg-stat."),
     # Interaction
     T("focus", "#0f6dcc", "#99ccff", group="Interaction",
-      usage="ORCA: the 3px keyboard focus outline. Light and paper use #0f6dcc instead of Vanilla's #2e96ff so the ring holds 3:1 on every ground."),
+      usage="ORCA: the 3px keyboard focus outline. Light uses #0f6dcc instead of Vanilla's #2e96ff so the ring holds 3:1 on every ground."),
     T("focus-on-fill", "#003008", "#ffffff", group="Interaction",
       usage="Focus outline drawn on a filled primary button, where --orca-focus would not show."),
     # Status: information
@@ -209,7 +206,7 @@ SEMANTIC = [
     T("positive-fill", "#0e8420", group="Status", usage="Solid success badge fill."),
     # Status: caution
     T("caution", "#cc7900", "#c48831", group="Status",
-      usage="Warning marks. As text in light and paper it is 3.0:1 (Vanilla's value, kept): never set caution text on its own, always with an icon and at 16px or more."),
+      usage="Warning marks. As text in light it is 3.0:1 (Vanilla's value, kept): never set caution text on its own, always with an icon and at 16px or more."),
     T("caution-bg", "rgba(199,90,0,0.1)", "rgba(255,115,0,0.2)", group="Status", usage="Tint behind warnings."),
     T("caution-bg-hover", "rgba(199,90,0,0.15)", "rgba(255,143,51,0.3)", group="Status", usage="Hover on a warning tint."),
     T("caution-fill", "#cc7900", group="Status", usage="Solid warning badge fill. Text on it is black: --orca-on-caution."),

@@ -74,8 +74,8 @@ GROUPS: tuple[Group, ...] = (
         Hook("data-orca-remove-row", "A Remove button inside a data-orca-row", "Removes the row, or ticks its Django formset DELETE box and hides it, then announces the removal."),
     )),
     Group("layout", "Navigation, theme and layout", "Behaviours of the page frame.", (
-        Hook("data-orca-theme-toggle", "An icon button in the top bar", "Cycles light, dark and paper and remembers the choice in localStorage."),
-        Hook("data-orca-theme-choice", "A radio group with the values auto, light, dark and paper", "Applies and remembers the chosen theme, and ticks the saved one on load."),
+        Hook("data-orca-theme-toggle", "An icon button in the top bar", "Cycles light and dark and remembers the choice in localStorage."),
+        Hook("data-orca-theme-choice", "A radio group with the values auto, light and dark", "Applies and remembers the chosen theme, and ticks the saved one on load."),
         Hook("data-orca-sidebar-toggle", "A button with aria-controls pointing at the sidebar", "Collapses the sidebar to a rail or expands it, and remembers the state per sidebar."),
         Hook("data-orca-sidebar-open", "The menu button on phones", "Shows or hides the sidebar over the page and focuses the current page's link. Escape closes it."),
         Hook("data-orca-tree-toggle", "A button with aria-controls pointing at a nav tree", "Collapses every section of the tree, or expands them all when every one is closed."),

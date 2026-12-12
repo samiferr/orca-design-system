@@ -33,7 +33,7 @@ class BrandGeneratorPageTests(SimpleTestCase):
     def test_server_data_matches_the_python_settings(self):
         data = json.loads(re.search(r'<script id="brand-generator-data" type="application/json">(.*?)</script>', self.html, re.S).group(1))
         self.assertEqual(data["defaults"], {t.key: t.default for t in tokens.BRAND_TOKENS})
-        self.assertEqual(data["grounds"], {"light": list(conf.LIGHT_GROUNDS), "paper": list(conf.PAPER_GROUNDS), "dark": list(conf.DARK_GROUNDS)})
+        self.assertEqual(data["grounds"], {"light": list(conf.LIGHT_GROUNDS), "dark": list(conf.DARK_GROUNDS)})
 
     def test_every_class_exists_and_every_field_is_labelled(self):
         for cls in set(re.findall(r'class="([^"]+)"', self.html)):
@@ -78,7 +78,7 @@ class BrandGeneratorParityTests(SimpleTestCase):
                 raw["on_color"] = rng.choice(["#ffffff", "#000000"])
             cases.append(raw)
         data = {"defaults": {t.key: t.default for t in tokens.BRAND_TOKENS},
-                "grounds": {"light": list(conf.LIGHT_GROUNDS), "paper": list(conf.PAPER_GROUNDS), "dark": list(conf.DARK_GROUNDS)}}
+                "grounds": {"light": list(conf.LIGHT_GROUNDS), "dark": list(conf.DARK_GROUNDS)}}
         runner = (
             "const lib = require(process.argv[2]); const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
             "lib.setData(input.data);"

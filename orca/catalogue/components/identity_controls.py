@@ -62,10 +62,10 @@ add(Component(
 
 add(Component(
     "theme-toggle", "Theme toggle", C,
-    "A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser.",
+    "A segmented choice of Auto, Light and Dark themes, remembered per browser.",
     why="People choose a theme for their eyes and surroundings; showing all options at once is clearer than a cycling button (Practical UI R11), and Auto respects the system setting by default (Tesler's law).",
     when=["Settings panels and account settings."],
-    how=["`<fieldset class=\"orca-segmented\" data-orca-theme-choice>` with a legend and four radio labels `.orca-segmented__item` (values auto, light, dark, paper).",
+    how=["`<fieldset class=\"orca-segmented\" data-orca-theme-choice>` with a legend and three radio labels `.orca-segmented__item` (values auto, light, dark).",
          "orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.",
          "A compact top-bar alternative is the theme toggle button (`data-orca-theme-toggle`, see Themes)."],
     classes=[".orca-segmented", ".orca-segmented__item"],
@@ -76,7 +76,6 @@ add(Component(
   <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="auto" checked>Auto</label>
   <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="light">{% icon "sun" %}Light</label>
   <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="dark">{% icon "moon" %}Dark</label>
-  <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="paper">Paper</label>
 </fieldset>""")],
     guide=["Theme toggle"], source="Tangerine",
 ))

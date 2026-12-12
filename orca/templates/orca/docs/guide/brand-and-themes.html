@@ -17,7 +17,7 @@
   <h2 class="orca-section-title">How ORCA treats your values</h2>
   <ul>
     <li><strong>Accepted liberally.</strong> <code class="orca-code">"0F95A1"</code>, <code class="orca-code">"#06c"</code> and <code class="orca-code">"rgb(15, 149, 161)"</code> all work and are normalised to lowercase hex.</li>
-    <li><strong>Adjusted for readability.</strong> Brand fills that carry text are darkened or lightened until <code class="orca-code">--orca-brand-on</code> reaches 4.5:1. The accent is darkened to 4.5:1 on light and paper, and a lighter version is derived for dark.</li>
+    <li><strong>Adjusted for readability.</strong> Brand fills that carry text are darkened or lightened until <code class="orca-code">--orca-brand-on</code> reaches 4.5:1. The accent is darkened to 4.5:1 on light, and a lighter version is derived for dark.</li>
     <li><strong>Reported.</strong> Every adjustment appears as the system-check warning <code class="orca-code">orca.W001</code> with the value used, so you can set that value yourself and silence the warning.</li>
     <li><strong>Strict about the rest.</strong> Unknown keys and unreadable values are errors (<code class="orca-code">orca.E002</code>), and <code class="orca-code">orca_lint</code> flags any stylesheet that redefines a non-brand <code class="orca-code">--orca-*</code> token.</li>
   </ul>
@@ -46,21 +46,19 @@ ORCA = {"BRAND": {"font_sans": '"Inter", system-ui, sans-serif'}}</code></pre></
 
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Themes</h2>
-  <p class="orca-p">Light, dark and paper share every token name, so each component is written once. ORCA has a single appearance: square corners, 1.5px borders, filled fields with a bottom border, and a 3px focus ring inside controls.</p>
+  <p class="orca-p">Light and dark share every token name, so each component is written once. ORCA has a single appearance: square corners, 1.5px borders, filled fields with a bottom border, and a 3px focus ring inside controls.</p>
   <fieldset class="orca-segmented" data-orca-theme-choice><legend class="orca-label">Try a theme on this page</legend>
     <label class="orca-segmented__item"><input type="radio" name="guide-theme" value="auto" checked>Auto</label>
     <label class="orca-segmented__item"><input type="radio" name="guide-theme" value="light">{% icon "sun" %}Light</label>
     <label class="orca-segmented__item"><input type="radio" name="guide-theme" value="dark">{% icon "moon" %}Dark</label>
-    <label class="orca-segmented__item"><input type="radio" name="guide-theme" value="paper">Paper</label>
   </fieldset>
   <dl class="orca-kv">
     <div><dt>Light</dt><dd>White panels on a light grey page. The default.</dd></div>
     <div><dt>Dark</dt><dd>#262626 page; floating surfaces lift a step.</dd></div>
-    <div><dt>Paper</dt><dd>#f3f3f3 page with deeper fills.</dd></div>
   </dl>
   <ul>
     <li><code class="orca-code">ORCA["THEME"] = "auto"</code> (default): follows the operating system, and a <code class="orca-code">data-orca-theme-toggle</code> button lets each reader choose; the choice is remembered in their browser.</li>
-    <li><code class="orca-code">"light"</code>, <code class="orca-code">"dark"</code> or <code class="orca-code">"paper"</code>: one theme for everyone, written on <code class="orca-code">&lt;html&gt;</code> by <code class="orca-code">orca_html_attrs</code>.</li>
+    <li><code class="orca-code">"light"</code> or <code class="orca-code">"dark"</code>: one theme for everyone, written on <code class="orca-code">&lt;html&gt;</code> by <code class="orca-code">orca_html_attrs</code>.</li>
     <li>Set the theme on <code class="orca-code">&lt;html&gt;</code> only. The choice above uses the <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'theme-toggle' %}">theme toggle</a>, which does exactly that.</li>
   </ul>
 </section>

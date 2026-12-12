@@ -257,7 +257,7 @@ The accent color is the single color that signals something is interactive or se
 ### How to use
 
 - Use `var(--orca-accent)`; hover is `var(--orca-accent-hover)`.
-- Set `ORCA['BRAND']['accent']` (light and paper) and optionally `accent_dark`; ORCA adjusts it to 4.5:1.
+- Set `ORCA['BRAND']['accent']` (light) and optionally `accent_dark`; ORCA adjusts it to 4.5:1.
 - Text on an accent fill is `var(--orca-bg)`.
 
 ### Accessibility
@@ -285,7 +285,7 @@ The accent color is the single color that signals something is interactive or se
 
 `id: themes` · level: primitives · source: Tangerine
 
-Light, dark and paper share every token name. ORCA has one appearance, named ORCA.
+Light and dark share every token name. ORCA has one appearance, named ORCA.
 
 ### General description
 
@@ -312,7 +312,7 @@ A theme is a complete set of colors for the same interface, such as light or dar
 ### When to use
 
 - Always: every page gets all three themes for free.
-- Set `ORCA['THEME']` to `light`, `dark` or `paper` to force one. `auto` (default) follows the OS and the user's saved choice.
+- Set `ORCA['THEME']` to `light` or `dark` to force one. `auto` (default) follows the OS and the user's saved choice.
 
 ### When not to use
 
@@ -322,7 +322,7 @@ A theme is a complete set of colors for the same interface, such as light or dar
 ### How to use
 
 - Put `{% orca_html_attrs %}` on `<html>` and `{% orca_head %}` in `<head>`.
-- A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark → paper and remembers the choice.
+- A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark and remembers the choice.
 - Appearance: ORCA only (square corners, 1.5px borders, filled fields with a bottom border, inside focus ring).
 
 ### Accessibility
@@ -343,7 +343,7 @@ A theme is a complete set of colors for the same interface, such as light or dar
 
 **Related:** `toggle-button`
 
-**ORCA guide items covered:** Themes (light, dark, paper); Appearances (Lumen, Tangerine)
+**ORCA guide items covered:** Themes (light, dark); Appearances (Lumen, Tangerine)
 
 ---
 

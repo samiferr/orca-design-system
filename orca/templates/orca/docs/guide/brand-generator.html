@@ -8,7 +8,7 @@
 
 <section class="orca-vstack orca-vstack--tight" aria-labelledby="bg-h-colour">
   <h2 class="orca-section-title" id="bg-h-colour">1. Colours</h2>
-  <p class="orca-p">Start from a colour, or type your own. The top bar, buttons, badges and links of this page change as you go; change the theme in section 2 to see them in light, dark and paper.</p>
+  <p class="orca-p">Start from a colour, or type your own. The top bar, buttons, badges and links of this page change as you go; change the theme in section 2 to see them in light and dark.</p>
   <div class="orca-row" role="group" aria-label="Starting colours">{% for name, hex in presets %}<button class="orca-button orca-button--sm" type="button" data-brand-preset="{{ hex }}" aria-pressed="false"><span class="orca-swatch" aria-hidden="true"></span>{{ name }}</button>{% endfor %}</div>
   <div class="orca-token-panel">
     <div class="orca-token-panel__controls">
@@ -52,7 +52,6 @@
     <label class="orca-segmented__item"><input type="radio" name="bg-theme" value="auto" checked>Auto</label>
     <label class="orca-segmented__item"><input type="radio" name="bg-theme" value="light">{% icon "sun" %}Light</label>
     <label class="orca-segmented__item"><input type="radio" name="bg-theme" value="dark">{% icon "moon" %}Dark</label>
-    <label class="orca-segmented__item"><input type="radio" name="bg-theme" value="paper">Paper</label>
   </fieldset>
   <fieldset class="orca-segmented"><legend class="orca-label">Density</legend>
     <label class="orca-segmented__item"><input type="radio" name="bg-density" value="comfortable" checked>Comfortable</label>
@@ -84,7 +83,7 @@
         "name": "Acme",
         "color": "#0f95a1",
     },
-    "THEME": "auto",                    # auto, light, dark or paper
+    "THEME": "auto",                    # auto, light or dark
     "DENSITY": "comfortable",           # or "dense"
     "DOCS_ENABLED": True,               # serve this documentation in your project
 }</code></pre></div>

@@ -279,7 +279,7 @@ def as_json() -> dict:
     return {
         "system": "ORCA",
         "appearance": "orca",
-        "themes": ["light", "dark", "paper"],
+        "themes": ["light", "dark"],
         "levels": [asdict(level) for level in LEVEL_DEFS],
         "released_levels": list(RELEASED_LEVELS),
         "brand_tokens": [{"key": t.key, "css": t.css, "default": t.default, "usage": t.usage} for t in BRAND_TOKENS],

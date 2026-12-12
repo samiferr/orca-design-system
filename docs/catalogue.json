@@ -3,8 +3,7 @@
  "appearance": "orca",
  "themes": [
   "light",
-  "dark",
-  "paper"
+  "dark"
  ],
  "levels": [
   {
@@ -83,7 +82,7 @@
     "--orca-accent"
    ],
    "default": "#0066cc",
-   "usage": "The interactive colour of the light and paper themes: links, checked ticks and radios, switches that are on, progress fills, selected days. ORCA darkens it if it falls below 4.5:1 on the page grounds."
+   "usage": "The interactive colour of the light theme: links, checked ticks and radios, switches that are on, progress fills, selected days. ORCA darkens it if it falls below 4.5:1 on the page grounds."
   },
   {
    "key": "accent_dark",
@@ -658,7 +657,7 @@
    ],
    "how": [
     "Use `var(--orca-accent)`; hover is `var(--orca-accent-hover)`.",
-    "Set `ORCA['BRAND']['accent']` (light and paper) and optionally `accent_dark`; ORCA adjusts it to 4.5:1.",
+    "Set `ORCA['BRAND']['accent']` (light) and optionally `accent_dark`; ORCA adjusts it to 4.5:1.",
     "Text on an accent fill is `var(--orca-bg)`."
    ],
    "avoid": [
@@ -725,14 +724,14 @@
    "id": "themes",
    "name": "Themes",
    "category": "foundations",
-   "summary": "Light, dark and paper share every token name. ORCA has one appearance, named ORCA.",
+   "summary": "Light and dark share every token name. ORCA has one appearance, named ORCA.",
    "when": [
     "Always: every page gets all three themes for free.",
-    "Set `ORCA['THEME']` to `light`, `dark` or `paper` to force one. `auto` (default) follows the OS and the user's saved choice."
+    "Set `ORCA['THEME']` to `light` or `dark` to force one. `auto` (default) follows the OS and the user's saved choice."
    ],
    "how": [
     "Put `{% orca_html_attrs %}` on `<html>` and `{% orca_head %}` in `<head>`.",
-    "A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark → paper and remembers the choice.",
+    "A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark and remembers the choice.",
     "Appearance: ORCA only (square corners, 1.5px borders, filled fields with a bottom border, inside focus ring)."
    ],
    "avoid": [
@@ -759,7 +758,7 @@
     }
    ],
    "guide": [
-    "Themes (light, dark, paper)",
+    "Themes (light, dark)",
     "Appearances (Lumen, Tangerine)"
    ],
    "related": [
@@ -17333,12 +17332,12 @@
    "id": "theme-toggle",
    "name": "Theme toggle",
    "category": "complex-frame",
-   "summary": "A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser.",
+   "summary": "A segmented choice of Auto, Light and Dark themes, remembered per browser.",
    "when": [
     "Settings panels and account settings."
    ],
    "how": [
-    "`<fieldset class=\"orca-segmented\" data-orca-theme-choice>` with a legend and four radio labels `.orca-segmented__item` (values auto, light, dark, paper).",
+    "`<fieldset class=\"orca-segmented\" data-orca-theme-choice>` with a legend and three radio labels `.orca-segmented__item` (values auto, light, dark).",
     "orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.",
     "A compact top-bar alternative is the theme toggle button (`data-orca-theme-toggle`, see Themes)."
    ],
@@ -17357,7 +17356,7 @@
    "examples": [
     {
      "title": "Theme choice",
-     "html": "<fieldset class=\"orca-segmented\" data-orca-theme-choice>\n  <legend class=\"orca-label\">Theme</legend>\n  <label class=\"orca-segmented__item\"><input type=\"radio\" name=\"tt-theme\" value=\"auto\" checked>Auto</label>\n  <label class=\"orca-segmented__item\">\n    <input type=\"radio\" name=\"tt-theme\" value=\"light\">\n    {% icon \"sun\" %}\n    Light\n  </label>\n  <label class=\"orca-segmented__item\">\n    <input type=\"radio\" name=\"tt-theme\" value=\"dark\">\n    {% icon \"moon\" %}\n    Dark\n  </label>\n  <label class=\"orca-segmented__item\"><input type=\"radio\" name=\"tt-theme\" value=\"paper\">Paper</label>\n</fieldset>"
+     "html": "<fieldset class=\"orca-segmented\" data-orca-theme-choice>\n  <legend class=\"orca-label\">Theme</legend>\n  <label class=\"orca-segmented__item\"><input type=\"radio\" name=\"tt-theme\" value=\"auto\" checked>Auto</label>\n  <label class=\"orca-segmented__item\">\n    <input type=\"radio\" name=\"tt-theme\" value=\"light\">\n    {% icon \"sun\" %}\n    Light\n  </label>\n  <label class=\"orca-segmented__item\">\n    <input type=\"radio\" name=\"tt-theme\" value=\"dark\">\n    {% icon \"moon\" %}\n    Dark\n  </label>\n</fieldset>"
     }
    ],
    "guide": [
@@ -23313,7 +23312,7 @@
     "A drawer or popover opened by the settings toggle; an account preferences page."
    ],
    "how": [
-    "`<div class=\"orca-settings-panel\">` of `<fieldset class=\"orca-settings-panel__group\">`: the theme toggle (Auto, Light, Dark, Paper), and switches for personal preferences such as reduced motion or compact tables.",
+    "`<div class=\"orca-settings-panel\">` of `<fieldset class=\"orca-settings-panel__group\">`: the theme toggle (Auto, Light, Dark), and switches for personal preferences such as reduced motion or compact tables.",
     "Apply at once and remember per person. Brand colour, accent and rounding are project settings (brand tokens), not personal: ORCA keeps one shape language."
    ],
    "avoid": [],
@@ -23331,7 +23330,7 @@
    "examples": [
     {
      "title": "Panel",
-     "html": "<div class=\"orca-settings-panel\" style=\"max-width: 24rem\">\n  <fieldset class=\"orca-segmented orca-settings-panel__group\" data-orca-theme-choice style=\"flex-direction: row\">\n    <legend class=\"orca-label\">Theme</legend>\n    <label class=\"orca-segmented__item\"><input type=\"radio\" name=\"sp-theme\" value=\"auto\" checked>Auto</label>\n    <label class=\"orca-segmented__item\">\n      <input type=\"radio\" name=\"sp-theme\" value=\"light\">\n      {% icon \"sun\" %}\n      Light\n    </label>\n    <label class=\"orca-segmented__item\">\n      <input type=\"radio\" name=\"sp-theme\" value=\"dark\">\n      {% icon \"moon\" %}\n      Dark\n    </label>\n    <label class=\"orca-segmented__item\"><input type=\"radio\" name=\"sp-theme\" value=\"paper\">Paper</label>\n  </fieldset>\n  <fieldset class=\"orca-settings-panel__group\">\n    <legend>Tables</legend>\n    <label class=\"orca-switch\">\n      <input type=\"checkbox\" role=\"switch\">\n      <span class=\"orca-switch__track\"></span>\n      <span>Compact rows</span>\n    </label>\n  </fieldset>\n</div>"
+     "html": "<div class=\"orca-settings-panel\" style=\"max-width: 24rem\">\n  <fieldset class=\"orca-segmented orca-settings-panel__group\" data-orca-theme-choice style=\"flex-direction: row\">\n    <legend class=\"orca-label\">Theme</legend>\n    <label class=\"orca-segmented__item\"><input type=\"radio\" name=\"sp-theme\" value=\"auto\" checked>Auto</label>\n    <label class=\"orca-segmented__item\">\n      <input type=\"radio\" name=\"sp-theme\" value=\"light\">\n      {% icon \"sun\" %}\n      Light\n    </label>\n    <label class=\"orca-segmented__item\">\n      <input type=\"radio\" name=\"sp-theme\" value=\"dark\">\n      {% icon \"moon\" %}\n      Dark\n    </label>\n  </fieldset>\n  <fieldset class=\"orca-settings-panel__group\">\n    <legend>Tables</legend>\n    <label class=\"orca-switch\">\n      <input type=\"checkbox\" role=\"switch\">\n      <span class=\"orca-switch__track\"></span>\n      <span>Compact rows</span>\n    </label>\n  </fieldset>\n</div>"
     }
    ],
    "guide": [

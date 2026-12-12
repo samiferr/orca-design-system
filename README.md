@@ -10,7 +10,7 @@ the tokens and classes it uses, the UX principles it applies, and a copy-ready t
   → **Page templates** (ready-to-use Django templates: user profile, list view, dashboard).
 - **Rules:** *Practical UI* (Dannaway, 2024) and *Laws of UX* (Yablonski, 2024). Each element names the rules it applies.
 - **Base:** the Tangerine system from `wise_people_analyzer` (Vanilla framework 4.59 values): square corners,
-  1.5px borders, filled fields, an 8px grid, light / dark / paper themes. ORCA has one appearance, named ORCA.
+  1.5px borders, filled fields, an 8px grid, light / dark themes. ORCA has one appearance, named ORCA.
 - **Grounds:** the same backgrounds as `wise_people_analyzer`: a grey page (`--orca-bg-page`), white panels and
   sidebar (`--orca-bg-panel`), pale yellow stat cards (`--orca-bg-stat`) and a dark brand top bar (`--orca-brand-bar`).
 - **Page filters** always open in a right drawer from a Filters button in the page actions (the `filter-drawer` component).
@@ -46,7 +46,7 @@ ORCA = {
         "logo": "brand/logo.svg",
         "favicon": "brand/favicon.svg",
     },
-    "THEME": "auto",          # auto | light | dark | paper
+    "THEME": "auto",          # auto | light | dark
     "DENSITY": "comfortable", # comfortable | dense (tighter type, controls and spacing)
 }
 ```

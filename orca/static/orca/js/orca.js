@@ -6,7 +6,7 @@
      data-orca-step="-1|1"      number stepper buttons
      data-orca-otp              OTP digit boxes: advance, backspace, paste a whole code
      data-orca-toggle           aria-pressed toggle buttons (pin, toggle, tag); data-orca-label-on / -off
-     data-orca-theme-toggle     cycles light / dark / paper and remembers the choice
+     data-orca-theme-toggle     cycles light / dark and remembers the choice
      data-orca-countdown        live countdown to the ISO time in its datetime attribute
      data-orca-copy="id"        copies the text of the element with that id; says "Copied" and shows its check icon
      data-orca-highlight="lang" code coloured by the vendored highlight.js (loaded on demand); empty: detect the language
@@ -31,7 +31,7 @@
      data-orca-carousel         carousel: prev/next, dots, count
      data-orca-file-list="id"   file input listing chosen files in a list
      data-orca-autosubmit       select or input that submits its form on change
-     data-orca-theme-choice     radio group choosing auto / light / dark / paper
+     data-orca-theme-choice     radio group choosing auto / light / dark
    Patterns
      data-orca-sidebar-toggle   collapses/expands the sidebar it controls and remembers it
      data-orca-sidebar-open     on phones, shows/hides the sidebar it controls over the page (Escape closes)
@@ -235,7 +235,7 @@
       return;
     }
     if ((el = closest(t, "[data-orca-theme-toggle]"))) {
-      var order = ["light", "dark", "paper"];
+      var order = ["light", "dark"];
       var current = doc.documentElement.getAttribute("data-theme") ||
         (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       setTheme(order[(order.indexOf(current) + 1) % order.length]);

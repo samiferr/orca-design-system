@@ -34,7 +34,7 @@ register = template.Library()
 
 _THEME_RESTORE = (
     "(function(){try{var t=localStorage.getItem('orca-theme');"
-    "if(t==='light'||t==='dark'||t==='paper')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();"
+    "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();"
 )
 
 
