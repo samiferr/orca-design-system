@@ -9,7 +9,7 @@ Configure ORCA in ``settings.py``::
             "accent": "#0b5cad",
             "logo": "brand/logo.svg",
         },
-        "THEME": "auto",        # "auto" (follows the OS), "light", "dark" or "paper"
+        "THEME": "auto",        # "auto" (follows the OS), "light" or "dark"
         "DENSITY": "comfortable",  # or "dense": tighter type, controls and spacing for data-heavy screens
         "DOCS_ENABLED": True,   # serve the element catalogue at the URL you include
     }
@@ -26,12 +26,11 @@ from dataclasses import dataclass, field
 from . import color
 from .tokens import BRAND_KEYS, BRAND_TOKENS, DENSITIES
 
-THEMES = ("auto", "light", "dark", "paper")
+THEMES = ("auto", "light", "dark")
 _FONT_STACK = re.compile(r'^[\w\s",\-.]+$')
 
 # Grounds the accent must read on (text 4.5:1).
 LIGHT_GROUNDS = ("#ffffff", "#f7f7f7")
-PAPER_GROUNDS = ("#f3f3f3", "#ebebeb")
 DARK_GROUNDS = ("#262626", "#202020", "#2c2c2c")
 
 
@@ -126,10 +125,10 @@ def compute_brand(raw: dict | None = None) -> Brand:
 
     accent = values["accent"]
     accent_ok = accent
-    for ground in LIGHT_GROUNDS + PAPER_GROUNDS:
+    for ground in LIGHT_GROUNDS:
         accent_ok = color.toward(accent_ok, "#000000", ground, 4.5)
     if accent_ok != accent:
-        notes.append(f"The accent {accent} was darkened to {accent_ok} to read at 4.5:1 on the light and paper grounds.")
+        notes.append(f"The accent {accent} was darkened to {accent_ok} to read at 4.5:1 on the light grounds.")
 
     if raw.get("accent_dark"):
         accent_dark = values["accent_dark"]
@@ -172,7 +171,7 @@ def brand_style(brand: Brand) -> str:
         return f"{selector} {{ {body} }}"
 
     light_sel = ":root"
-    dark_auto = ':root:not([data-theme="light"]):not([data-theme="paper"])'
+    dark_auto = ':root:not([data-theme="light"])'
     return "\n".join(
         [
             block(light_sel, brand.css["light"]),

@@ -200,14 +200,14 @@ add(Pattern(
     "Grouped display preferences, theme and density, applied live. ORCA has one appearance; the project sets brand colours.",
     why="People adapt the interface to their eyes and work (Tesler's law); grouping preferences and applying them at once confirms each choice (Doherty threshold).",
     when=["A drawer or popover opened by the settings toggle; an account preferences page."],
-    how=["`<div class=\"orca-settings-panel\">` of `<fieldset class=\"orca-settings-panel__group\">`: the theme toggle (Auto, Light, Dark, Paper), and switches for personal preferences such as reduced motion or compact tables.",
+    how=["`<div class=\"orca-settings-panel\">` of `<fieldset class=\"orca-settings-panel__group\">`: the theme toggle (Auto, Light, Dark), and switches for personal preferences such as reduced motion or compact tables.",
          "Apply at once and remember per person. Brand colour, accent and rounding are project settings (brand tokens), not personal: ORCA keeps one shape language."],
     classes=[".orca-settings-panel", ".orca-settings-panel__group"],
     laws=["tesler", "doherty", "R14"],
     uses=["theme-toggle", "switch"],
     examples=[("Panel", """<div class="orca-settings-panel" style="max-width: 24rem">
   <fieldset class="orca-segmented orca-settings-panel__group" data-orca-theme-choice style="flex-direction: row"><legend class="orca-label">Theme</legend>
-    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="auto" checked>Auto</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="light">{% icon "sun" %}Light</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="dark">{% icon "moon" %}Dark</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="paper">Paper</label></fieldset>
+    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="auto" checked>Auto</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="light">{% icon "sun" %}Light</label><label class="orca-segmented__item"><input type="radio" name="sp-theme" value="dark">{% icon "moon" %}Dark</label></fieldset>
   <fieldset class="orca-settings-panel__group"><legend>Tables</legend><label class="orca-switch"><input type="checkbox" role="switch"><span class="orca-switch__track"></span><span>Compact rows</span></label></fieldset>
 </div>""")],
     guide=["Settings panel (appearance, theme, accent, rounding, card shadow)"], source="Tangerine",

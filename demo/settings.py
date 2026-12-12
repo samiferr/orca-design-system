@@ -24,7 +24,7 @@ ORCA = {
         "name": "ORCA",
         "color": "#1a7f4b",
     },
-    "THEME": "auto",       # auto, light, dark or paper
+    "THEME": "auto",       # auto, light or dark
     "DENSITY": "dense",    # or "comfortable"
     "DOCS_ENABLED": True,  # serve this documentation in your project
 }

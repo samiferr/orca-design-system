@@ -99,7 +99,7 @@ add(Element(
     avoid=["Static headings or decorative icons: action colour on non-interactive things misleads (C07).",
            "Large fills behind long text."],
     how=["Use `var(--orca-accent)`; hover is `var(--orca-accent-hover)`.",
-         "Set `ORCA['BRAND']['accent']` (light and paper) and optionally `accent_dark`; ORCA adjusts it to 4.5:1.",
+         "Set `ORCA['BRAND']['accent']` (light) and optionally `accent_dark`; ORCA adjusts it to 4.5:1.",
          "Text on an accent fill is `var(--orca-bg)`."],
     a11y=["Holds 4.5:1 on `bg` and `bg-alt` in every theme, so it works for link text."],
     tokens=["accent", "accent-hover"],
@@ -112,21 +112,21 @@ add(Element(
 
 add(Element(
     "themes", "Themes", C,
-    "Light, dark and paper share every token name. ORCA has one appearance, named ORCA.",
+    "Light and dark share every token name. ORCA has one appearance, named ORCA.",
     why="Writing components once against shared names means a theme can never break a component (Postel's law: "
         "reliable output in every context). Users with light sensitivity or bright surroundings choose what suits them.",
     when=["Always: every page gets all three themes for free.",
-          "Set `ORCA['THEME']` to `light`, `dark` or `paper` to force one. `auto` (default) follows the OS and the user's saved choice."],
+          "Set `ORCA['THEME']` to `light` or `dark` to force one. `auto` (default) follows the OS and the user's saved choice."],
     avoid=["Theme-specific CSS: if you need it, a token is missing, so report it.",
            "Pure black backgrounds: dark uses #262626 and #202020."],
     how=["Put `{% orca_html_attrs %}` on `<html>` and `{% orca_head %}` in `<head>`.",
-         "A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark → paper and remembers the choice.",
+         "A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark and remembers the choice.",
          "Appearance: ORCA only (square corners, 1.5px borders, filled fields with a bottom border, inside focus ring)."],
     a11y=["Contrast holds in every theme; dark lifts floating surfaces one step so elevation shows without shadows."],
     tokens=["bg", "text"],
     laws=["postel", "C11", "C12"],
     examples=[("Theme toggle", """<button class="orca-icon-button orca-icon-button--outlined" type="button" data-orca-theme-toggle aria-label="Change theme">{% icon "sun" %}</button>""")],
-    guide=["Themes (light, dark, paper)", "Appearances (Lumen, Tangerine)"],
+    guide=["Themes (light, dark)", "Appearances (Lumen, Tangerine)"],
     related=["toggle-button"],
 ))
 

@@ -184,7 +184,7 @@ class BrandTests(SimpleTestCase):
 
     def test_pale_accent_is_darkened_and_dark_variant_derived(self):
         b = compute_brand({"accent": "#7fb2ff"})
-        self.assertGreaterEqual(color.contrast(b.css["light"]["--orca-accent"], "#ebebeb"), 4.5)
+        self.assertGreaterEqual(color.contrast(b.css["light"]["--orca-accent"], "#f7f7f7"), 4.5)
         self.assertGreaterEqual(color.contrast(b.css["dark"]["--orca-accent"], "#2c2c2c"), 4.5)
         self.assertTrue(b.notes)
 

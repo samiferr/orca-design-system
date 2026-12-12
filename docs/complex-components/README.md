@@ -14,7 +14,7 @@ A sidebar that collapses and opens on phones, drawers, tab bars, the account men
 - `tab-bar` **Tab bar**: Tabs that switch between views of one object, in place or by page.
 - `settings-toggle` **Settings toggle**: An icon button that opens the display settings panel (theme, density).
 - `user-chip` **User chip**: Avatar, name and role of the signed-in person; opens the account menu.
-- `theme-toggle` **Theme toggle**: A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser.
+- `theme-toggle` **Theme toggle**: A segmented choice of Auto, Light and Dark themes, remembered per browser.
 - `email-fallback` **Email button (with fallback link)**: An email button with the address shown and a Copy button, for when no mail app opens.
 - `collapse-toggle` **Collapse toggle**: An icon button that collapses or expands a region and remembers the choice. Its label says what a press will do.
 - `top-bar` **Top bar**: The application's top bar: menu button, logo, main sections, search and user tools.

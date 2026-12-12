@@ -7,7 +7,7 @@ of the catalogue (see ``Element.guide``). Text copied verbatim from the guide's 
 PRIMITIVES = {
     "Base styles": [
         "Colour palette", "Brand colour and surfaces", "Fonts", "Type scale", "Spacing scale (8 px)", "Borders", "Animation",
-        "Themes (light, dark, paper)", "Appearances (Lumen, Tangerine)", "Neutral scale (gray)", "Hue scales (eleven hues, numbered steps)",
+        "Themes (light, dark)", "Appearances (Lumen, Tangerine)", "Neutral scale (gray)", "Hue scales (eleven hues, numbered steps)",
         "Semantic colour tokens", "Accent colour", "Type styles (heading, title, body, detail)", "Monospace font",
         "Corner radii (rounding)", "Layers", "Shadows (card, elevated, dragged)", "Control heights (sm, md, lg, xl)", "Motion",
         "Aspect-ratio utilities", "Elevation utilities", "Scrollbar style",

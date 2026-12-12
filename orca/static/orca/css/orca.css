@@ -485,7 +485,7 @@ button.orca-tag:hover { background: var(--orca-neutral-bg-hover); }
 .orca-heat--0 { background: var(--orca-heat-0); } .orca-heat--1 { background: var(--orca-heat-1); } .orca-heat--2 { background: var(--orca-heat-2); }
 .orca-heat--3 { background: var(--orca-heat-3); color: #ffffff; } .orca-heat--4 { background: var(--orca-heat-4); color: #ffffff; } .orca-heat--5 { background: var(--orca-heat-5); color: #ffffff; }
 :root[data-theme="dark"] .orca-heat--3, :root[data-theme="dark"] .orca-heat--4, :root[data-theme="dark"] .orca-heat--5 { color: #000000; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="paper"]) :is(.orca-heat--3, .orca-heat--4, .orca-heat--5) { color: #000000; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.orca-heat--3, .orca-heat--4, .orca-heat--5) { color: #000000; } }
 .orca-heat--empty { background: var(--orca-bg); outline: var(--orca-hairline) dashed var(--orca-border); outline-offset: -1px; color: var(--orca-text-muted); }
 
 /* ===================================================================== Planning inputs */

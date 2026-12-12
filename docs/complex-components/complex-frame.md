@@ -465,11 +465,11 @@ A small element in the top corner showing the signed-in person's avatar, name an
 
 `id: theme-toggle` · level: complex components · source: Tangerine
 
-A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser.
+A segmented choice of Auto, Light and Dark themes, remembered per browser.
 
 Built from: `segmented-control`, `icon`, `label`
 
-Composition: A segmented choice of Auto, Light, Dark and Paper themes, remembered per browser. Theme toggle is a complex component composed of 3 primitives: Segmented control, Icon and Label. Icon comes one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-theme-choice).
+Composition: A segmented choice of Auto, Light and Dark themes, remembered per browser. Theme toggle is a complex component composed of 3 primitives: Segmented control, Icon and Label. Icon comes one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-theme-choice).
 
 ```mermaid
 classDiagram
@@ -519,7 +519,7 @@ A control to switch the look of an interface between themes such as light and da
 
 ### How to use
 
-- `<fieldset class="orca-segmented" data-orca-theme-choice>` with a legend and four radio labels `.orca-segmented__item` (values auto, light, dark, paper).
+- `<fieldset class="orca-segmented" data-orca-theme-choice>` with a legend and three radio labels `.orca-segmented__item` (values auto, light, dark).
 - orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.
 - A compact top-bar alternative is the theme toggle button (`data-orca-theme-toggle`, see Themes).
 
@@ -539,7 +539,6 @@ A control to switch the look of an interface between themes such as light and da
     {% icon "moon" %}
     Dark
   </label>
-  <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="paper">Paper</label>
 </fieldset>
 ```
 
@@ -1456,7 +1455,7 @@ A panel where people adjust how the interface looks and behaves, such as theme, 
 
 ### How to use
 
-- `<div class="orca-settings-panel">` of `<fieldset class="orca-settings-panel__group">`: the theme toggle (Auto, Light, Dark, Paper), and switches for personal preferences such as reduced motion or compact tables.
+- `<div class="orca-settings-panel">` of `<fieldset class="orca-settings-panel__group">`: the theme toggle (Auto, Light, Dark), and switches for personal preferences such as reduced motion or compact tables.
 - Apply at once and remember per person. Brand colour, accent and rounding are project settings (brand tokens), not personal: ORCA keeps one shape language.
 
 #### Example: Panel
@@ -1476,7 +1475,6 @@ A panel where people adjust how the interface looks and behaves, such as theme, 
       {% icon "moon" %}
       Dark
     </label>
-    <label class="orca-segmented__item"><input type="radio" name="sp-theme" value="paper">Paper</label>
   </fieldset>
   <fieldset class="orca-settings-panel__group">
     <legend>Tables</legend>

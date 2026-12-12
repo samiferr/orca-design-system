@@ -20,7 +20,7 @@ from .catalogue.format import format_example
 from . import composition
 from .catalogue import levels
 from .catalogue.guide import LEVELS
-from .conf import DARK_GROUNDS, LIGHT_GROUNDS, PAPER_GROUNDS, compute_brand, docs_enabled
+from .conf import DARK_GROUNDS, LIGHT_GROUNDS, compute_brand, docs_enabled
 from .samples import SAMPLE
 
 # Starting points for the brand generator: (name, colour). Each is a plain brand colour; ORCA adjusts it for contrast.
@@ -33,7 +33,7 @@ PRELUDE = "{% load orca static %}"
 GUIDE = [
     ("installation", "Installation", "Install the package, add the app and load ORCA in your base template."),
     ("usage", "Usage", "The four levels of ORCA, from primitives to ready-made page templates, and how to build a screen with them."),
-    ("brand-and-themes", "Brand and themes", "The brand tokens a project may change, and the light, dark and paper themes."),
+    ("brand-and-themes", "Brand and themes", "The brand tokens a project may change, and the light and dark themes."),
     ("brand-generator", "Brand generator", "Try a brand colour, theme and density on this page, then copy the ORCA settings into your project."),
     ("ai-agents", "For AI agents", "How coding agents look elements up, the hard rules they follow and how their output is checked."),
     ("principles", "Principles", "The Practical UI and Laws of UX rules ORCA applies, and the elements that apply each one."),
@@ -203,7 +203,7 @@ def guide(request, slug):
         extra.update(brand_tokens=tokens.BRAND_TOKENS, brand=compute_brand())
     if slug == "brand-generator":
         extra.update(brand_data={"defaults": {t.key: t.default for t in tokens.BRAND_TOKENS},
-                                 "grounds": {"light": list(LIGHT_GROUNDS), "paper": list(PAPER_GROUNDS), "dark": list(DARK_GROUNDS)}},
+                                 "grounds": {"light": list(LIGHT_GROUNDS), "dark": list(DARK_GROUNDS)}},
                      brand_defaults={t.key: t.default for t in tokens.BRAND_TOKENS}, presets=BRAND_PRESETS)
     if slug == "principles":
         extra.update(principles=_principles())
