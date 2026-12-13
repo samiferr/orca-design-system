@@ -72,7 +72,6 @@
     var on = values.on_color || bestOn(brand);
     var strong = toward(brand, on === "#ffffff" ? "#000000" : "#ffffff", on, 4.5);
     var notes = [];
-    if (strong !== brand) notes.push("Brand fills use " + strong + " (derived from " + brand + ") so " + on + " text on them reads at 4.5:1.");
     var step = on === "#ffffff" ? "#000000" : "#ffffff";
     var hover = mix(strong, step, 0.12), active = mix(strong, step, 0.2);
     var bar = toward(mix(brand, "#000000", 0.30), "#000000", "#ffffff", 4.5);
@@ -103,6 +102,7 @@
       };
     }
     var primaryLight = primaryFor("light"), primaryDark = primaryFor("dark");
+    if (strong !== brand) notes.push("Brand fills use " + strong + " (derived from " + brand + ") so " + on + " text on them reads at 4.5:1.");
 
     var accent = values.accent, accentOk = accent;
     DATA.grounds.light.forEach(function (g) { accentOk = toward(accentOk, "#000000", g, 4.5); });

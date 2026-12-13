@@ -48,13 +48,7 @@
   </form>
 </dialog>
 
-{% if level == "primitive" %}<section class="orca-table-card" aria-labelledby="brand-h" data-docs-unfiltered>
-  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="brand-h">What a project may change</h2><p class="orca-panel-header__desc">Only brand tokens, through <code class="orca-code">settings.ORCA["BRAND"]</code>. Everything else is fixed so that contrast, spacing and behaviour stay tested.</p></div></div>
-  <div class="orca-table-wrap"><table class="orca-table">
-    <thead><tr><th scope="col">Key</th><th scope="col">CSS</th><th scope="col">Use</th></tr></thead>
-    <tbody>{% for t in brand_tokens %}<tr><th scope="row" class="orca-table__name"><code>{{ t.key }}</code></th><td>{% for c in t.css %}<code class="orca-code">{{ c }}</code> {% empty %}<span class="orca-muted">template only</span>{% endfor %}</td><td class="orca-small">{{ t.usage }}</td></tr>{% endfor %}</tbody>
-  </table></div>
-</section>{% endif %}
+{% if level == "primitive" %}<p class="orca-p" data-docs-unfiltered>For details on how to customize your brand, see the <a href="{% url 'orca:guide' 'brand-and-themes' %}">Brand and themes guide</a>.</p>{% endif %}
 
 {% for cat, els in level_nav %}
 <section class="orca-vstack orca-vstack--tight" aria-labelledby="cat-{{ cat.key }}" data-docs-group>

@@ -338,6 +338,249 @@ class DocsSiteTests(SimpleTestCase):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(f"orca:{name}")).status_code, 200)
 
+    def test_color_palette_page_has_only_the_requested_sections(self):
+        html = self.client.get(reverse("orca:element", args=["color-palette"])).content.decode()
+        article = html[html.index('class="orca-blog__article"'):]
+        section_ids = re.findall(r'<h2[^>]*id="([^"]+)"', article)
+
+        self.assertEqual(section_ids[:4], ["ex-1-t", "definition-h", "practices-h", "references-h"])
+        self.assertEqual(len(section_ids), 4)
+        self.assertIn('id="ex-1-pp"', article)
+        self.assertIn('id="ex-1-pc"', article)
+        self.assertIn("--orca-gray-0", article)
+        self.assertIn("--orca-red-100", article)
+        self.assertIn("--orca-chart-1", article)
+        self.assertIn("--orca-heat-0", article)
+        self.assertIn('<th scope="col">Usage</th>', article)
+        self.assertIn('<th scope="col">Description</th>', article)
+        self.assertIn('<th scope="row">', article)
+        self.assertIn(reverse("orca:tokens"), article)
+        self.assertIn(reverse("orca:element", args=["semantic-colors"]), article)
+
+    def test_color_palette_references_cover_every_raw_and_data_token(self):
+        html = self.client.get(reverse("orca:element", args=["color-palette"])).content.decode()
+        table = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</table>', html, re.S).group()
+        referenced_names = re.findall(r'<th scope="row">.*?<code class="orca-code">([^<]+)</code>.*?</th>', table, re.S)
+        expected_names = [f"--orca-gray-{step}" for step, _ in tokens.NEUTRAL]
+        expected_names += [f"--orca-{name}" for name, _ in tokens.hue_scale()]
+        expected_names += [f"--orca-{token.name}" for token in tokens.chart_tokens()]
+
+        self.assertEqual(referenced_names, expected_names)
+        self.assertEqual(len(re.findall(r"<tr>", table)), len(expected_names) + 3)
+        for name, value in [*tokens.NEUTRAL, *tokens.hue_scale()]:
+            with self.subTest(palette_token=name):
+                self.assertIn(f"({value})", table)
+        for token in tokens.chart_tokens():
+            with self.subTest(token=token.name):
+                self.assertIn(f"Light theme source: <code class=\"orca-code\">{token.light}</code>", table)
+                self.assertIn(f"dark theme source: <code class=\"orca-code\">{token.dark or token.light}</code>", table)
+
+    def test_color_palette_references_are_collapsible(self):
+        html = self.client.get(reverse("orca:element", args=["color-palette"])).content.decode()
+        references = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</section>', html, re.S).group()
+
+        self.assertIn('<h2 class="orca-panel-title" id="references-h">References</h2>', references)
+        self.assertRegex(references, r'<details>\s*<summary>View all colour references</summary>')
+        self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
+        self.assertIn('<table class="orca-table">', references)
+
+    def test_color_palette_pager_follows_primitive_sidebar_order(self):
+        from orca.views import _primitive_neighbors
+
+        primitives = [el for category in registry.categories("primitive") for el in registry.by_category(category.key)]
+        index = next(i for i, el in enumerate(primitives) if el.id == "color-palette")
+        expected_previous = (
+            (reverse("orca:element", args=[primitives[index - 1].id]), primitives[index - 1].name)
+            if index else (reverse("orca:index"), "Primitives")
+        )
+        expected_next = (
+            (reverse("orca:element", args=[primitives[index + 1].id]), primitives[index + 1].name)
+            if index + 1 < len(primitives) else None
+        )
+        html = self.client.get(reverse("orca:element", args=["color-palette"])).content.decode()
+        pager = re.search(r'<nav aria-label="Primitive pages">(.*?)</nav>', html, re.S).group(1)
+        links = {
+            relation: (href, html_lib.unescape(label))
+            for href, relation, label in re.findall(r'<a[^>]*href="([^"]+)" rel="(prev|next)">([^<]+)</a>', pager)
+        }
+
+        self.assertEqual(links.get("prev"), expected_previous)
+        if expected_next is None:
+            self.assertNotIn("next", links)
+        else:
+            self.assertEqual(links.get("next"), expected_next)
+        for href, _ in links.values():
+            self.assertEqual(self.client.get(href).status_code, 200)
+        self.assertIsNone(_primitive_neighbors(primitives[-1].id)[1])
+
+    def test_semantic_colors_page_has_example_first_and_only_requested_sections(self):
+        html = self.client.get(reverse("orca:element", args=["semantic-colors"])).content.decode()
+        article = html[html.index('class="orca-blog__article"'):]
+        section_ids = re.findall(r'<h2[^>]*id="([^"]+)"', article)
+
+        self.assertEqual(section_ids[:4], ["ex-1-t", "definition-h", "practices-h", "references-h"])
+        self.assertEqual(len(section_ids), 4)
+        self.assertIn('id="ex-1-pp"', article)
+        self.assertIn('id="ex-1-pc"', article)
+        self.assertIn("--orca-text-muted", article)
+        self.assertIn('href="' + reverse("orca:tokens") + '"', article)
+        self.assertIn('href="' + reverse("orca:element", args=["color-palette"]) + '"', article)
+        self.assertIn('settings.ORCA["BRAND"]', article)
+
+    def test_semantic_colors_references_cover_every_semantic_and_data_token(self):
+        html = self.client.get(reverse("orca:element", args=["semantic-colors"])).content.decode()
+        table = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</table>', html, re.S).group()
+        referenced_names = re.findall(r'<th scope="row">.*?<code class="orca-code">([^<]+)</code>.*?</th>', table, re.S)
+        expected_tokens = tokens.semantic_tokens()
+
+        self.assertEqual(referenced_names, [f"--orca-{token.name}" for token in expected_tokens])
+        self.assertEqual(len(re.findall(r"<tr>", table)), len(expected_tokens) + 1)
+        self.assertIn('<th scope="col">Usage</th>', table)
+        self.assertIn('<th scope="col">Light default</th>', table)
+        self.assertIn('<th scope="col">Dark default</th>', table)
+        rows = re.findall(r"<tr>(.*?)</tr>", table, re.S)
+        for token in expected_tokens:
+            with self.subTest(token=token.name):
+                row = html_lib.unescape(next(row for row in rows if f"--orca-{token.name}</code>" in row))
+                self.assertIn(token.group, row)
+                self.assertIn(token.usage, row)
+                self.assertIn(token.light, row)
+                self.assertIn(token.dark or token.light, row)
+
+    def test_semantic_colors_references_are_collapsible(self):
+        html = self.client.get(reverse("orca:element", args=["semantic-colors"])).content.decode()
+        references = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</section>', html, re.S).group()
+
+        self.assertIn('<h2 class="orca-panel-title" id="references-h">References</h2>', references)
+        self.assertRegex(references, r'<details>\s*<summary>View all semantic colour tokens</summary>')
+        self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
+        self.assertIn('<table class="orca-table">', references)
+
+    def test_semantic_colors_pager_follows_primitive_sidebar_order(self):
+        primitives = [el for category in registry.categories("primitive") for el in registry.by_category(category.key)]
+        index = next(i for i, el in enumerate(primitives) if el.id == "semantic-colors")
+        expected = {
+            "prev": (reverse("orca:element", args=[primitives[index - 1].id]), primitives[index - 1].name),
+            "next": (reverse("orca:element", args=[primitives[index + 1].id]), primitives[index + 1].name),
+        }
+        html = self.client.get(reverse("orca:element", args=["semantic-colors"])).content.decode()
+        pager = re.search(r'<nav aria-label="Primitive pages">(.*?)</nav>', html, re.S).group(1)
+        links = {
+            relation: (href, html_lib.unescape(label))
+            for href, relation, label in re.findall(r'<a[^>]*href="([^"]+)" rel="(prev|next)">([^<]+)</a>', pager)
+        }
+
+        self.assertEqual(links, expected)
+        for href, _ in links.values():
+            self.assertEqual(self.client.get(href).status_code, 200)
+
+    def test_brand_color_page_has_example_first_and_only_requested_sections(self):
+        html = self.client.get(reverse("orca:element", args=["brand-color"])).content.decode()
+        article = html[html.index('class="orca-blog__article"'):]
+        section_ids = re.findall(r'<h2[^>]*id="([^"]+)"', article)
+
+        self.assertEqual(section_ids[:4], ["ex-1-t", "definition-h", "practices-h", "references-h"])
+        self.assertEqual(len(section_ids), 4)
+        self.assertIn('id="ex-1-pp"', article)
+        self.assertIn('id="ex-1-pc"', article)
+        self.assertIn("--orca-brand-strong", article)
+        self.assertIn('settings.ORCA["BRAND"]', article)
+        self.assertIn('href="' + reverse("orca:tokens") + '"', article)
+        self.assertIn('href="' + reverse("orca:element", args=["semantic-colors"]) + '"', article)
+        self.assertIn('href="' + reverse("orca:guide", args=["brand-and-themes"]) + '"', article)
+
+    def test_brand_color_references_cover_computed_brand_and_all_surface_tokens(self):
+        raw_brand = {"color": "#356b9a", "on_color": "#ffffff", "accent": "#a84b35", "primary": "#6e3aa8"}
+        with self.settings(ORCA={"BRAND": raw_brand}):
+            html = self.client.get(reverse("orca:element", args=["brand-color"])).content.decode()
+        table = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</table>', html, re.S).group()
+        expected_brand = compute_brand(raw_brand)
+        expected_brand_names = [
+            name for name in expected_brand.css["light"]
+            if name.startswith(("--orca-brand", "--orca-accent", "--orca-primary"))
+        ]
+        expected_surfaces = [token for token in tokens.semantic_tokens() if token.group == "Grounds"]
+        referenced_names = re.findall(r'<th scope="row">.*?<code class="orca-code">([^<]+)</code>.*?</th>', table, re.S)
+
+        self.assertEqual(referenced_names, [*expected_brand_names, *(f"--orca-{token.name}" for token in expected_surfaces)])
+        self.assertEqual(len(re.findall(r"<tr>", table)), len(referenced_names) + 1)
+        self.assertIn('<th scope="col">Setting or source</th>', table)
+        self.assertIn('<th scope="col">Usage</th>', table)
+        self.assertIn('<th scope="col">Light</th>', table)
+        self.assertIn('<th scope="col">Dark</th>', table)
+        rows = [html_lib.unescape(row) for row in re.findall(r"<tr>(.*?)</tr>", table, re.S)]
+        brand_tokens = {token.key: token for token in tokens.BRAND_TOKENS}
+        for name in expected_brand_names:
+            with self.subTest(token=name):
+                row = next(row for row in rows if f"{name}</code>" in row)
+                self.assertIn(expected_brand.css["light"][name], row)
+                self.assertIn(expected_brand.css["dark"][name], row)
+                setting_keys = () if name == "--orca-brand-bar-on" else ("on_color",) if name == "--orca-brand-on" else (
+                    ("primary_on",) if name == "--orca-primary-on" else
+                    (("accent", "accent_dark") if name.startswith("--orca-accent") else
+                     (("primary",) if name.startswith("--orca-primary") else ("color",)))
+                )
+                if not setting_keys:
+                    self.assertIn("Fixed ORCA colour", row)
+                for key in setting_keys:
+                    self.assertIn(f'settings.ORCA["BRAND"]["{key}"]', row)
+                    self.assertIn(brand_tokens[key].usage, row)
+        for token in expected_surfaces:
+            with self.subTest(surface=token.name):
+                row = next(row for row in rows if f"--orca-{token.name}</code>" in row)
+                self.assertIn("Fixed ORCA token", row)
+                self.assertIn(token.usage, row)
+                self.assertIn(token.light, row)
+                self.assertIn(token.dark or token.light, row)
+
+    def test_brand_color_references_are_collapsible(self):
+        html = self.client.get(reverse("orca:element", args=["brand-color"])).content.decode()
+        references = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</section>', html, re.S).group()
+
+        self.assertIn('<h2 class="orca-panel-title" id="references-h">References</h2>', references)
+        self.assertRegex(references, r'<details>\s*<summary>View all brand and surface references</summary>')
+        self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
+        self.assertIn('<table class="orca-table">', references)
+
+    def test_brand_color_pager_follows_primitive_sidebar_order(self):
+        primitives = [el for category in registry.categories("primitive") for el in registry.by_category(category.key)]
+        index = next(i for i, el in enumerate(primitives) if el.id == "brand-color")
+        expected = {
+            "prev": (reverse("orca:element", args=[primitives[index - 1].id]), primitives[index - 1].name),
+            "next": (reverse("orca:element", args=[primitives[index + 1].id]), primitives[index + 1].name),
+        }
+        html = self.client.get(reverse("orca:element", args=["brand-color"])).content.decode()
+        pager = re.search(r'<nav aria-label="Primitive pages">(.*?)</nav>', html, re.S).group(1)
+        links = {
+            relation: (href, html_lib.unescape(label))
+            for href, relation, label in re.findall(r'<a[^>]*href="([^"]+)" rel="(prev|next)">([^<]+)</a>', pager)
+        }
+
+        self.assertEqual(links, expected)
+        for href, _ in links.values():
+            self.assertEqual(self.client.get(href).status_code, 200)
+
+    def test_other_element_pages_keep_the_standard_layout(self):
+        html = self.client.get(reverse("orca:element", args=["button"])).content.decode()
+
+        self.assertIn("General guidance", html)
+        self.assertIn("How to use", html)
+        self.assertIn("Principles applied", html)
+
+    def test_primitive_brand_note_links_to_customization_guide(self):
+        html = self.client.get(reverse("orca:index")).content.decode()
+        guide_url = reverse("orca:guide", args=["brand-and-themes"])
+        note = re.search(r'<p class="orca-p" data-docs-unfiltered>(.*?)</p>', html, re.S)
+
+        self.assertIsNotNone(note)
+        self.assertIn("how to customize your brand", note.group(1))
+        self.assertIn(f'href="{guide_url}"', note.group(1))
+        self.assertNotIn("What a project may change", html)
+        for name in ("simple", "complex", "templates"):
+            with self.subTest(name=name):
+                level_html = self.client.get(reverse(f"orca:{name}")).content.decode()
+                self.assertNotIn("data-docs-unfiltered", level_html)
+
     def test_ai_agents_instructions_are_a_single_copyable_markdown_file(self):
         html = self.client.get(reverse("orca:guide", args=["ai-agents"])).content.decode()
         self.assertIn("For the project owner", html)
@@ -435,7 +678,12 @@ class DocsSiteTests(SimpleTestCase):
                 res = self.client.get(reverse("orca:element", args=[el.id]))
                 self.assertEqual(res.status_code, 200)
                 self.assertNotContains(res, "Example failed to render")
-                self.assertContains(res, "How to use")
+                if el.id in {"color-palette", "semantic-colors", "brand-color"}:
+                    for heading in ("Definition", "Best practices", "References"):
+                        self.assertContains(res, heading)
+                    self.assertNotContains(res, "How to use")
+                else:
+                    self.assertContains(res, "How to use")
                 self.assertNotContains(res, 'id="why-h"')
 
     def test_every_guide_page(self):

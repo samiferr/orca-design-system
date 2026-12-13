@@ -169,7 +169,7 @@ def level_index(request, level="primitive"):
     _guard()
     return render(request, "orca/docs/index.html", _ctx(
         registry.LEVEL_TITLES[level].lower(), level=level, level_title=registry.LEVEL_TITLES[level], title=registry.LEVEL_TITLES[level],
-        kicker="Catalogue", level_intro=LEVEL_INTROS[level], elements=registry.all_elements(level), brand_tokens=tokens.BRAND_TOKENS,
+        kicker="Catalogue", level_intro=LEVEL_INTROS[level], elements=registry.all_elements(level),
         level_nav=[(c, registry.by_category(c.key)) for c in registry.categories(level)],
     ))
 
@@ -251,6 +251,125 @@ def guide(request, slug):
     return render(request, f"orca/docs/guide/{slug}.html", _ctx(f"guide-{slug}", **extra))
 
 
+def _color_palette_references() -> list[dict]:
+    rows = [
+        {
+            "name": f"--orca-gray-{step}",
+            "usage": "Neutral palette",
+            "description": f"Raw neutral step {step} ({value}); use it to define semantic colours or as a data palette, not directly for interface roles.",
+            "swatch": value,
+        }
+        for step, value in tokens.NEUTRAL
+    ]
+    rows.extend(
+        {
+            "name": f"--orca-{name}",
+            "usage": "Charts, zones and calendars",
+            "description": f"Raw {name.rsplit('-', 1)[0]} hue, step {name.rsplit('-', 1)[1]} ({value}); steps run from light to dark at comparable perceived lightness.",
+            "swatch": value,
+        }
+        for name, value in tokens.hue_scale()
+    )
+    rows.extend(
+        {
+            "name": f"--orca-{token.name}",
+            "usage": token.usage,
+            "light": token.light,
+            "dark": token.dark or token.light,
+            "swatch": f"var(--orca-{token.name})",
+        }
+        for token in tokens.chart_tokens()
+    )
+    return rows
+
+
+def _semantic_color_references() -> list[dict]:
+    return [
+        {
+            "name": f"--orca-{token.name}",
+            "group": token.group,
+            "usage": token.usage,
+            "light": token.light,
+            "dark": token.dark or token.light,
+        }
+        for token in tokens.semantic_tokens()
+    ]
+
+
+def _brand_color_references(brand) -> list[dict]:
+    settings = {token.key: token for token in tokens.BRAND_TOKENS}
+    usage = {
+        "--orca-brand": "Brand colour for decorative marks and thin brand rules.",
+        "--orca-brand-strong": "Text-bearing brand fill, kept at 4.5:1 contrast with its text colour.",
+        "--orca-brand-strong-hover": "Hover fill for text-bearing brand surfaces.",
+        "--orca-brand-strong-active": "Pressed fill for text-bearing brand surfaces.",
+        "--orca-brand-on": "Text and icons on text-bearing brand fills.",
+        "--orca-brand-bar": "Top-bar fill derived from the brand colour for white text.",
+        "--orca-brand-bar-hover": "Hover fill for the top bar.",
+        "--orca-brand-bar-active": "Pressed fill for the top bar.",
+        "--orca-brand-bar-on": "Fixed white text and icons on the top bar.",
+        "--orca-accent": "Interactive colour for links, checked controls and selection.",
+        "--orca-accent-hover": "Hover colour for interactive accents.",
+        "--orca-primary": "Fill of the main action.",
+        "--orca-primary-hover": "Hover fill of the main action.",
+        "--orca-primary-active": "Pressed fill of the main action.",
+        "--orca-primary-on": "Text and icons on the main action.",
+    }
+    rows = []
+    for name, light in brand.css["light"].items():
+        if not name.startswith(("--orca-brand", "--orca-accent", "--orca-primary")):
+            continue
+        if name == "--orca-brand-on":
+            setting_keys = ("on_color",)
+        elif name == "--orca-brand-bar-on":
+            setting_keys = ()
+        elif name.startswith("--orca-brand-strong"):
+            setting_keys = ("color", "on_color")
+        elif name.startswith("--orca-primary-on"):
+            setting_keys = ("primary_on",)
+        elif name.startswith("--orca-primary"):
+            setting_keys = ("primary",)
+        elif name.startswith("--orca-accent"):
+            setting_keys = ("accent", "accent_dark")
+        else:
+            setting_keys = ("color",)
+        rows.append({
+            "name": name,
+            "settings": [
+                {"key": key, "usage": settings[key].usage,
+                 "theme": "Light" if key == "accent" else "Dark" if key == "accent_dark" else ""}
+                for key in setting_keys
+            ],
+            "fixed": "Fixed ORCA colour" if not setting_keys else "",
+            "usage": usage[name],
+            "light": light,
+            "dark": brand.css["dark"][name],
+            "swatch": f"var({name})",
+        })
+
+    rows.extend(
+        {
+            "name": f"--orca-{token.name}",
+            "settings": [],
+            "fixed": "Fixed ORCA token",
+            "usage": token.usage,
+            "light": token.light,
+            "dark": token.dark or token.light,
+            "swatch": f"var(--orca-{token.name})",
+        }
+        for token in tokens.semantic_tokens() if token.group == "Grounds"
+    )
+    return rows
+
+
+def _primitive_neighbors(element_id: str) -> tuple[tuple[str, str], tuple[str, str] | None]:
+    primitives = [el for category in registry.categories("primitive") for el in registry.by_category(category.key)]
+    index = next(i for i, el in enumerate(primitives) if el.id == element_id)
+    previous = (reverse("orca:element", args=[primitives[index - 1].id]), primitives[index - 1].name) if index else (reverse("orca:index"), "Primitives")
+    following = (reverse("orca:element", args=[primitives[index + 1].id]), primitives[index + 1].name) if index + 1 < len(primitives) else None
+    return previous, following
+
+
 def element(request, element_id):
     _guard()
     el = registry.get(element_id)
@@ -268,10 +387,22 @@ def element(request, element_id):
     used_by = [e for e in registry.all_elements() if el.id in e.uses]
     category = next(c for c in registry.categories() if c.key == el.category)
     level_url = reverse(LEVEL_URLS.get(el.level, "orca:index"))
-    return render(request, "orca/docs/element.html", _ctx(
+    template = {
+        "color-palette": "orca/docs/color-palette.html",
+        "semantic-colors": "orca/docs/semantic-colors.html",
+        "brand-color": "orca/docs/brand-color.html",
+    }.get(el.id, "orca/docs/element.html")
+    palette_references = _color_palette_references() if el.id == "color-palette" else []
+    semantic_references = _semantic_color_references() if el.id == "semantic-colors" else []
+    brand_references = _brand_color_references(compute_brand()) if el.id == "brand-color" else []
+    palette_prev, palette_next = _primitive_neighbors(el.id) if el.id in {"color-palette", "semantic-colors", "brand-color"} else (None, None)
+    return render(request, template, _ctx(
         el.id, el=el, examples=examples, related=related, uses=uses, used_by=used_by, title=el.name, needs=levels.needs(el),
         composition=composition.svg(el.id), composition_text=composition.explain(el.id), composition_primitives=composition.primitives(el.id) if el.level != "primitive" else [],
         level_title=registry.LEVEL_TITLES[el.level], level_url=level_url,
+        palette_references=palette_references, semantic_references=semantic_references,
+        brand_references=brand_references,
+        prev=palette_prev, next=palette_next,
         kicker=f"{registry.LEVEL_TITLES[el.level]} · {category.title}",
         breadcrumbs=[(registry.LEVEL_TITLES[el.level], level_url), (category.title, f"{level_url}#cat-{category.key}")],
     ))

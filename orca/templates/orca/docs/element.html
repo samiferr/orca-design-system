@@ -17,29 +17,7 @@
   </div>
 </section>{% endif %}
 {% for ex in examples %}
-<section class="orca-vstack orca-vstack--tight" aria-labelledby="ex-{{ forloop.counter }}-t">
-  <div class="orca-panel-header">
-    <div class="orca-panel-header__text"><h2 class="orca-panel-title" id="ex-{{ forloop.counter }}-t">{{ ex.title }}</h2></div>
-    {% if ex.preview_url %}<div class="orca-panel-header__actions">
-      <fieldset class="orca-segmented orca-segmented--dense"><legend class="orca-sr-only">Preview width</legend>
-        <label class="orca-segmented__item"><input type="radio" name="ex-{{ forloop.counter }}-width" value="none" data-orca-token="max-width" aria-controls="{{ ex.frame_id }}" checked>Desktop</label>
-        <label class="orca-segmented__item"><input type="radio" name="ex-{{ forloop.counter }}-width" value="48rem" data-orca-token="max-width" aria-controls="{{ ex.frame_id }}">Tablet</label>
-        <label class="orca-segmented__item"><input type="radio" name="ex-{{ forloop.counter }}-width" value="24.375rem" data-orca-token="max-width" aria-controls="{{ ex.frame_id }}">Phone</label>
-      </fieldset>
-      <a class="orca-link orca-small" href="{{ ex.preview_url }}" target="_blank" rel="noopener">Open the page on its own{% icon "external-link" size="xs" %}</a>
-    </div>{% endif %}
-  </div>
-  <div class="orca-live-example">
-    <div class="orca-tabs__list" role="tablist" aria-label="{{ ex.title }}" data-orca-tabs>
-      <button class="orca-tab" role="tab" type="button" id="ex-{{ forloop.counter }}-tp" aria-controls="ex-{{ forloop.counter }}-pp" aria-selected="true">Preview</button>
-      <button class="orca-tab" role="tab" type="button" id="ex-{{ forloop.counter }}-tc" aria-controls="ex-{{ forloop.counter }}-pc" aria-selected="false" tabindex="-1">{% if ex.preview_url %}Child template{% else %}Code{% endif %}</button>
-    </div>
-    <div class="orca-tabs__panel" role="tabpanel" id="ex-{{ forloop.counter }}-pp" aria-labelledby="ex-{{ forloop.counter }}-tp" tabindex="0">{{ ex.rendered }}</div>
-    <div class="orca-tabs__panel orca-tabs__panel--code" role="tabpanel" id="ex-{{ forloop.counter }}-pc" aria-labelledby="ex-{{ forloop.counter }}-tc" tabindex="0" hidden>
-      <div class="orca-code-block"><div class="orca-code-block__head"><span>Django template</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="ex-{{ forloop.counter }}-code">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre class="orca-scroll"><code id="ex-{{ forloop.counter }}-code" data-orca-highlight="django">{{ ex.html }}</code></pre></div>
-    </div>
-  </div>
-</section>
+{% include "orca/docs/_element_example.html" with ex=ex key=forloop.counter %}
 {% endfor %}
 
 {% if el.server %}<section class="orca-vstack orca-vstack--tight" aria-labelledby="server-h">

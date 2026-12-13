@@ -4214,10 +4214,20 @@
    ],
    "a11y": [],
    "tokens": [
-    "border",
+    "border-width",
+    "border-weak",
+    "bg",
     "bg-hover",
+    "text",
+    "accent",
     "control-md",
-    "control-dense"
+    "control-dense",
+    "type-body",
+    "space-8",
+    "space-12",
+    "space-16",
+    "focus",
+    "focus-width"
    ],
    "classes": [
     ".orca-segmented",

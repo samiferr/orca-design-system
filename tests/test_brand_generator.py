@@ -75,6 +75,8 @@ class BrandGeneratorParityTests(SimpleTestCase):
             self.skipTest("node is not installed")
         rng = random.Random(7)
         cases = [{"color": "#0f95a1"}, {"color": "#ffffff"}, {"color": "#000000"}, {"color": "#7fb2ff", "accent": "#7fb2ff"},
+                 {"color": "#a5cd68", "on_color": "#ffffff", "primary_on": "#6deceb"},
+                 {"color": "#66e6db", "accent": "#0288e0", "accent_dark": "#2df428", "on_color": "#ffffff", "primary_on": "#7732d0"},
                  {"primary": "#ffd400"}, {"primary_on": "#ffffff"}, {"primary": "#ffcc00", "primary_on": "#808080"}]
         for _ in range(250):
             raw = {"color": "#%06x" % rng.randrange(1 << 24)}

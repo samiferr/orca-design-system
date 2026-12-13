@@ -630,7 +630,7 @@ A segmented control joins two to five options into one row, with exactly one cur
 
 **Classes:** `.orca-segmented`, `.orca-segmented__item`, `.orca-segmented--dense`, `.orca-segmented--icons`
 
-**Tokens:** `--orca-border`, `--orca-bg-hover`, `--orca-control-md`, `--orca-control-dense`
+**Tokens:** `--orca-border-width`, `--orca-border-weak`, `--orca-bg`, `--orca-bg-hover`, `--orca-text`, `--orca-accent`, `--orca-control-md`, `--orca-control-dense`, `--orca-type-body`, `--orca-space-8`, `--orca-space-12`, `--orca-space-16`, `--orca-focus`, `--orca-focus-width`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI R11: Visible choices for small sets
 
