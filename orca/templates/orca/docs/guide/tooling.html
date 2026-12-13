@@ -1,48 +1,62 @@
 {% extends "orca/docs/guide/_base.html" %}{% load orca %}
-{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">Commands for finding elements, checking projects, maintaining ORCA and publishing this documentation.</p>{% endblock %}
+{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">Find the right ORCA element, check your Django templates, and export or maintain the documentation with these command-line workflows.</p>{% endblock %}
 {% block article %}
 <section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Command line (no project needed)</h2>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-1" data-orca-highlight="bash">python -m orca list                 # {{ stats.elements }} elements by category
+  <h2 class="orca-section-title">Find and use an element</h2>
+  <p class="orca-p">Run these commands from the ORCA repository root or an environment where the package is installed. They read the catalogue directly and do not require a Django project.</p>
+  <ol>
+    <li>Search by what the interface needs. Results include matching element IDs, names and short summaries.
+      <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-search">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-search" data-orca-highlight="bash">python -m orca search date</code></pre></div>
+    </li>
+    <li>Choose an ID from the results and inspect its guidance before adding it. The output explains when to use or avoid the element, how to build it, and includes its example, classes, tokens and accessibility notes; elements that need Django or JavaScript include those requirements too.
+      <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-show">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-show" data-orca-highlight="bash">python -m orca show date-label</code></pre></div>
+      <p class="orca-p">Start from a page template when the result describes a whole page; otherwise use the element's example and adapt its content. Do not copy a component into a page if a suitable page template already exists.</p>
+    </li>
+  </ol>
+  <p class="orca-p">For broader browsing, <code class="orca-code">list</code> accepts a level or category. The remaining commands are useful when you need an icon name, token reference or machine-readable catalogue.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-catalogue">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-catalogue" data-orca-highlight="bash">python -m orca list                 # {{ stats.elements }} elements grouped by level and category
 python -m orca list complex         # one level: primitive, simple, complex or template
 python -m orca list inputs          # one category
-python -m orca show button          # general description, when, how, example
-python -m orca search date          # by name, guide item or class
-python -m orca icons                # {{ stats.icons }} icon names and the aliases
-python -m orca tokens               # brand keys, semantic colours, scales
-python -m orca json                 # the whole catalogue</code></pre></div>
-  <p class="orca-p">Installed as a package, the same commands are also available as <code class="orca-code">orca show button</code>.</p>
+python -m orca icons                # {{ stats.icons }} icon names and aliases
+python -m orca tokens               # brand keys, semantic colours and scales
+python -m orca json                 # the full catalogue as JSON</code></pre></div>
+  <p class="orca-p">If ORCA is installed as a package, you can use the <code class="orca-code">orca</code> entry point instead, for example <code class="orca-code">orca show date-label</code>.</p>
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">In a Django project</h2>
+  <h2 class="orca-section-title">Check a Django project</h2>
+  <p class="orca-p">Run management commands from the directory containing your project's <code class="orca-code">manage.py</code>. Start with Django's system check, then lint the templates and styles you changed.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-check">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-check" data-orca-highlight="bash">python manage.py check
+python manage.py orca_lint templates static</code></pre></div>
+  <p class="orca-p">The <code class="orca-code">check</code> command runs Django's project checks, including validation of <code class="orca-code">settings.ORCA</code>. In the lint command, replace <code class="orca-code">templates</code> and <code class="orca-code">static</code> with paths that exist in your project; paths passed explicitly are checked instead of the configured defaults.</p>
   <div class="orca-table-wrap"><table class="orca-table">
     <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
     <tbody>
-      <tr><td><code class="orca-code">manage.py check</code></td><td>Validates <code class="orca-code">settings.ORCA</code>: unknown keys, bad values, colour adjustments.</td></tr>
-      <tr><td><code class="orca-code">manage.py orca_lint [paths]</code></td><td>Checks templates and CSS against ORCA's rules. Defaults to your template and static folders. Exit status 1 on problems.</td></tr>
-      <tr><td><code class="orca-code">manage.py orca_element [id]</code></td><td>Prints an element, or lists every id.</td></tr>
-      <tr><td><code class="orca-code">manage.py orca_site &lt;folder&gt;</code></td><td>Exports this documentation as static HTML, with your brand.</td></tr>
+      <tr><td><code class="orca-code">manage.py check</code></td><td>Runs Django's system checks, including ORCA settings checks for unknown keys and invalid values.</td></tr>
+      <tr><td><code class="orca-code">manage.py orca_lint [paths]</code></td><td>Checks HTML, CSS and text files for common ORCA violations, including unknown ORCA classes, token overrides, hard-coded inline colours, focus-outline removal, missing button types and image alt text. With no paths, it uses configured template directories and static-file directories; pass app template folders explicitly if they are not included there. Exit status is 1 when findings are reported.</td></tr>
+      <tr><td><code class="orca-code">manage.py orca_element [id]</code></td><td>Shows the same guidance as <code class="orca-code">python -m orca show</code>; omit the ID to list all element IDs.</td></tr>
+      <tr><td><code class="orca-code">manage.py orca_site &lt;folder&gt;</code></td><td>Exports the documentation as static HTML using the active project's brand; the output folder is replaced.</td></tr>
     </tbody>
   </table></div>
+  <p class="orca-p">Lint is a focused rules check, not a full accessibility or visual review. It silently skips paths that do not exist, so check the spelling of explicit paths and manually review rendered pages and keyboard behavior too.</p>
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Publishing this documentation</h2>
-  <p class="orca-p">The export writes one HTML file per page with relative links, plus ORCA's static files, so the folder works on any static host or straight from disk.</p>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-code-2">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-2" data-orca-highlight="bash">python demo/manage.py orca_site site/
+  <h2 class="orca-section-title">Export and preview the documentation</h2>
+  <p class="orca-p">The export renders one HTML file per documentation page, rewrites links to relative paths and copies the required static files. The result can be served by a static host or previewed locally.</p>
+  <p class="orca-p"><strong>Choose an output folder you can replace:</strong> the command deletes the entire destination folder before writing the export. Do not point it at a folder containing files you need to keep.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell, from the ORCA repository root</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-export">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-export" data-orca-highlight="bash">python demo/manage.py orca_site site
 python -m http.server --directory site 8000</code></pre></div>
-  <p class="orca-p">On every push to the main branch, the GitHub Actions workflow (<code class="orca-code">.github/workflows/docs.yml</code>) runs the tests and deploys the site to GitHub Pages. Turn it on once under Settings, Pages, Source: GitHub Actions.</p>
+  <p class="orca-p">Open <code class="orca-code">http://localhost:8000/</code> to preview the export. In your own Django project, use <code class="orca-code">python manage.py orca_site site</code> instead of the demo command. You can pass another folder; the default is <code class="orca-code">site</code>.</p>
+  <p class="orca-p">In this repository, <code class="orca-code">.github/workflows/docs.yml</code> runs tests and exports the site on pull requests and pushes to <code class="orca-code">main</code>; the deploy job runs only for non-pull-request events. Enable GitHub Pages with GitHub Actions as its source in the repository settings to publish it.</p>
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Maintaining ORCA</h2>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-code-3">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-code-3" data-orca-highlight="bash">python -m orca build                                   # tokens.css, docs/&lt;level&gt;/, catalogue.json
-python -m django test tests --settings=tests.settings  # the suite
-python demo/manage.py runserver                        # this site at /orca/</code></pre></div>
-  <ul>
-    <li>Tokens live in <code class="orca-code">orca/tokens.py</code>; elements in <code class="orca-code">orca/catalogue/</code>, one module per category.</li>
-    <li>The tests fail on a stale generated file, a guide item without an element, an element without a when or how, an example using a class or token that does not exist, low contrast in any theme, or a broken page.</li>
-  </ul>
+  <h2 class="orca-section-title">Maintain the ORCA package</h2>
+  <p class="orca-p">These commands are for contributors working from the repository root. After changing catalogue definitions or tokens, regenerate the checked-in reference files, inspect the changes, and run the test suite.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Shell</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="tooling-maintain">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="tooling-maintain" data-orca-highlight="bash">python -m orca build                                   # regenerate tokens.css and docs
+python -m django test tests --settings=tests.settings  # run the suite
+python demo/manage.py runserver                        # serve the demo at /orca/</code></pre></div>
+  <p class="orca-p">Token definitions are in <code class="orca-code">orca/tokens.py</code>; element definitions are in <code class="orca-code">orca/catalogue/</code>, organized by category. The test suite checks generated files, catalogue guidance and examples, contrast and rendered pages. Run the demo server when you need to inspect the documentation in a browser.</p>
 </section>
 {% endblock %}

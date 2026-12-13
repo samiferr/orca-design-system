@@ -705,7 +705,7 @@ button.orca-event-card { width: 100%; border-top: 0; border-right: 0; border-bot
 .orca-live-example > .orca-tabs__list { padding-inline: var(--orca-space-8); }
 .orca-live-example .orca-tabs__panel { padding: var(--orca-space-24) var(--orca-space-16); overflow-x: auto; }
 .orca-live-example .orca-tabs__panel--code { padding: 0; }
-.orca-code-block { position: relative; margin: 0; background: var(--orca-bg-snippet); min-width: 0; }
+.orca-code-block { position: relative; margin: var(--orca-space-16) 0; background: var(--orca-bg-snippet); min-width: 0; }
 .orca-code-block__head { display: flex; align-items: center; justify-content: space-between; gap: var(--orca-space-8); padding: var(--orca-space-4) var(--orca-space-4) var(--orca-space-4) var(--orca-space-16); border-bottom: var(--orca-hairline) solid var(--orca-border-weak); font: var(--orca-type-label); text-transform: uppercase; letter-spacing: 0.04em; color: var(--orca-text-muted); }
 /* Syntax colours: orca.js colours code blocks with the vendored highlight.js (class prefix orca-hl-). */
 .orca-hl-keyword, .orca-hl-literal, .orca-hl-built_in, .orca-hl-type, .orca-hl-selector-tag, .orca-hl-doctag { color: var(--orca-code-keyword); }

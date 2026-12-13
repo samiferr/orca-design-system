@@ -448,6 +448,42 @@ class DocsSiteTests(SimpleTestCase):
                 self.assertContains(res, f'<h1 class="orca-page-title">{title}</h1>', html=False)
         self.assertEqual(self.client.get("/orca/guide/nope/").status_code, 404)
 
+    def test_guide_pager_follows_sidebar_sections(self):
+        from orca.views import GUIDE
+
+        get_started = ["installation", "usage", "brand-and-themes", "brand-generator", "ai-agents", "localization", "tooling"]
+        reference = ["javascript", "principles", "accessibility", "roadmap", "catalogue-json"]
+        expected = {}
+        for pages in (get_started, reference):
+            for index, slug in enumerate(pages):
+                previous = pages[index - 1] if index else None
+                following = pages[index + 1] if index + 1 < len(pages) else None
+                expected[slug] = (previous, following)
+
+        guide_titles = {slug: title for slug, title, _ in GUIDE}
+        guide_titles.update({"javascript": "JavaScript", "catalogue-json": "Catalogue JSON"})
+        guide_urls = {slug: reverse("orca:guide", args=[slug]) for slug in guide_titles if slug not in {"javascript", "catalogue-json"}}
+        guide_urls.update({"javascript": reverse("orca:javascript"), "catalogue-json": reverse("orca:catalogue-json")})
+        primitives_url = reverse("orca:index")
+
+        for slug, _, _ in GUIDE:
+            with self.subTest(slug=slug):
+                html = self.client.get(reverse("orca:guide", args=[slug])).content.decode()
+                pager = re.search(r'<nav aria-label="Guide pages">(.*?)</nav>', html, re.S).group(1)
+                links = {
+                    relation: (href, html_lib.unescape(label))
+                    for href, relation, label in re.findall(r'<a[^>]*href="([^"]+)" rel="(prev|next)">([^<]+)</a>', pager)
+                }
+                previous, following = expected[slug]
+                if previous is None:
+                    self.assertNotIn("prev", links)
+                else:
+                    self.assertEqual(links["prev"], (guide_urls[previous], guide_titles[previous]))
+                if following is None:
+                    self.assertEqual(links["next"], (primitives_url, "Primitives"))
+                else:
+                    self.assertEqual(links["next"], (guide_urls[following], guide_titles[following]))
+
     def test_principles_page_describes_each_rule_and_places_link_in_reference(self):
         from orca.catalogue.principles import PRINCIPLE_DESCRIPTIONS
         from orca.views import GUIDE, _principles
@@ -496,6 +532,27 @@ class DocsSiteTests(SimpleTestCase):
         other_reference = re.search(r"<summary>.*?Reference.*?</summary>(.*?)</details>", other_tree, re.S).group(1)
         self.assertEqual(other_tree.count(f'href="{accessibility_url}"'), 1)
         self.assertIn(f'href="{accessibility_url}">Accessibility</a>', other_reference)
+
+    def test_roadmap_guide_link_is_in_reference_and_keeps_element_link(self):
+        roadmap_url = reverse("orca:guide", args=["roadmap"])
+        element_url = reverse("orca:element", args=["roadmap"])
+
+        roadmap_html = self.client.get(roadmap_url).content.decode()
+        tree_start = roadmap_html.index('id="orca-docs-tree"')
+        roadmap_tree = roadmap_html[tree_start:roadmap_html.index("</nav>", tree_start)]
+        get_started = re.search(r"<summary>.*?Get started.*?</summary>(.*?)</details>", roadmap_tree, re.S).group(1)
+        reference = re.search(r"<summary>.*?Reference.*?</summary>(.*?)</details>", roadmap_tree, re.S).group(1)
+        self.assertNotIn(f'href="{roadmap_url}"', get_started)
+        self.assertEqual(roadmap_tree.count(f'href="{roadmap_url}"'), 1)
+        self.assertIn(f'href="{roadmap_url}" aria-current="page">Levels and roadmap</a>', reference)
+        self.assertIn(f'href="{element_url}">Roadmap</a>', roadmap_tree)
+
+        other_html = self.client.get(reverse("orca:guide", args=["installation"])).content.decode()
+        tree_start = other_html.index('id="orca-docs-tree"')
+        other_tree = other_html[tree_start:other_html.index("</nav>", tree_start)]
+        other_reference = re.search(r"<summary>.*?Reference.*?</summary>(.*?)</details>", other_tree, re.S).group(1)
+        self.assertEqual(other_tree.count(f'href="{roadmap_url}"'), 1)
+        self.assertIn(f'href="{roadmap_url}">Levels and roadmap</a>', other_reference)
 
     def test_static_export_has_no_broken_links(self):
         from orca.site import _PRE, export

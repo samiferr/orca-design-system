@@ -44,6 +44,7 @@ GUIDE = [
     ("roadmap", "Levels and roadmap", "The four ORCA levels, what puts an element in each, and what each release delivered."),
 ]
 GUIDE_TITLES = {slug: title for slug, title, _ in GUIDE}
+REFERENCE_GUIDES = {"principles", "accessibility", "roadmap"}
 # Icons of the documentation sidebar (shown alone when it is collapsed to a rail).
 GUIDE_ICONS = {"installation": "repository", "usage": "code", "brand-and-themes": "sun", "brand-generator": "settings", "ai-agents": "generative-ai",
                "principles": "book", "accessibility": "show", "localization": "website", "tooling": "devtools", "roadmap": "map"}
@@ -108,9 +109,30 @@ def _levels() -> list[dict]:
 def _ctx(page: str, **extra) -> dict:
     return {
         "levels": _levels(), "nav": [(c, registry.by_category(c.key)) for c in registry.categories()],
-        "guide": GUIDE, "guide_nav": [(s, t, GUIDE_ICONS.get(s, "book")) for s, t, _ in GUIDE if s not in {"principles", "accessibility"}],
+        "guide": GUIDE, "guide_nav": [(s, t, GUIDE_ICONS.get(s, "book")) for s, t, _ in GUIDE if s not in REFERENCE_GUIDES],
         "page": page, "version": __version__, "updated": __released__, **extra,
     }
+
+
+def _guide_neighbors(slug: str) -> tuple[tuple[str, str] | None, tuple[str, str] | None]:
+    if slug in REFERENCE_GUIDES:
+        pages = [("javascript", reverse("orca:javascript"), "JavaScript")]
+        pages.extend((guide_slug, reverse("orca:guide", args=[guide_slug]), title)
+                     for guide_slug, title, _ in GUIDE if guide_slug in REFERENCE_GUIDES)
+        pages.append(("catalogue-json", reverse("orca:catalogue-json"), "Catalogue JSON"))
+    else:
+        pages = [(guide_slug, reverse("orca:guide", args=[guide_slug]), title)
+                 for guide_slug, title, _ in GUIDE if guide_slug not in REFERENCE_GUIDES]
+
+    index = next(i for i, (page_slug, _, _) in enumerate(pages) if page_slug == slug)
+    previous = (pages[index - 1][1], pages[index - 1][2]) if index else None
+    if index + 1 < len(pages):
+        following = (pages[index + 1][1], pages[index + 1][2])
+    elif slug == "tooling":
+        following = (reverse("orca:index"), "Primitives")
+    else:
+        following = None
+    return previous, following
 
 
 def _stats() -> dict:
@@ -225,9 +247,7 @@ def guide(request, slug):
     if slug == "usage":
         extra.update(stats=_stats(), examples={k: {"title": t, "html": format_example(h), "rendered": mark_safe(render_snippet(h))}
                                                for k, t, h in USAGE_EXAMPLES})
-    index = [s for s, _, _ in GUIDE].index(slug)
-    extra["prev"] = GUIDE[index - 1] if index > 0 else None
-    extra["next"] = GUIDE[index + 1] if index + 1 < len(GUIDE) else None
+    extra["prev"], extra["next"] = _guide_neighbors(slug)
     return render(request, f"orca/docs/guide/{slug}.html", _ctx(f"guide-{slug}", **extra))
 
 
