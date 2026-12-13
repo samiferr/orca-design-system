@@ -126,7 +126,7 @@
 .orca-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--orca-space-16); }
 
 .orca-data-table { display: flex; flex-direction: column; gap: var(--orca-space-8); min-width: 0; }
-.orca-data-table .orca-table-wrap { border: var(--orca-border-width) solid var(--orca-border); max-height: var(--orca-table-max, none); }
+.orca-data-table .orca-table-wrap { max-height: var(--orca-table-max, none); }
 .orca-data-table .orca-table thead th { position: sticky; top: 0; z-index: var(--orca-layer-raised); background: var(--orca-bg-panel); }
 .orca-table__select { width: 2.5rem; padding-inline-end: 0 !important; }
 .orca-table__select .orca-check { min-height: 0; padding: 0; }

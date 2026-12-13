@@ -83,7 +83,7 @@ page("event-editor-page", "Event editor page", "orca/layouts/event_editor.html",
      ["Event editor page"], ["form_fields", "event_aside"], ["`form`, `object`, `conflicts`, `delete_url`, `cancel_url`, `submit_label`."])
 
 page("simple-data-page", "Simple data page", "orca/layouts/simple_data.html",
-     "A data page with title bar, summary tiles that filter, search, a filter drawer and the table.",
+     "A data page with title bar, summary tiles that filter, and a panel with search, a filter drawer and the table.",
      "Summary tiles answer 'how many of each' and double as the most used filters (Hick's law); the rest of the filters wait in a drawer so the table keeps the space (Practical UI S04).",
      ["Operational lists where counts by status matter: videos, alerts, tickets."],
      ["Use OrcaPageMixin with a ListView; pass `tiles` (label, value, url, tone, current), a GET `filter_form` and `active_filters` (count)."],

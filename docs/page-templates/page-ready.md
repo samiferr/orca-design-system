@@ -6,11 +6,11 @@ Complete pages for Django's class-based views: list, detail, form, confirm, pare
 
 `id: generic-list` · level: page templates · source: ORCA
 
-A ListView page: title and Add button, optional filter panel, list header with count and search, a table that becomes cards on phones, pagination and empty states.
+A ListView page: title and Add button, optional filter panel, and a records panel with a count and search header, a table that becomes cards on phones, pagination footer and empty states.
 
 Built from: `app-shell`, `list-header`, `data-table`, `filter-drawer`, `no-results`, `form-field`, `pagination`, `vertical-stack`
 
-Composition: A ListView page: title and Add button, optional filter panel, list header with count and search, a table that becomes cards on phones, pagination and empty states. Generic list template is a page template composed of 8 components: App shell, List header, Data table, Filter drawer, No results, Form field, Pagination and Vertical stack. Select a component to open its own composition.
+Composition: A ListView page: title and Add button, optional filter panel, and a records panel with a count and search header, a table that becomes cards on phones, pagination footer and empty states. Generic list template is a page template composed of 8 components: App shell, List header, Data table, Filter drawer, No results, Form field, Pagination and Vertical stack. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -88,7 +88,7 @@ A list page shows many records of one kind, with a title, search or filters, sor
 
 Extend: `{% extends "orca/generic/list.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `list_actions`, `filter_panel`, `list_header`, `list`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `list_actions`, `filter_panel`, `list_header`, `list`
 
 ### Context it reads
 
@@ -100,7 +100,7 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 - `messages`: Django messages appear under the page head automatically.
 - `object_list`, `page_obj`, `paginator` (from ListView).
 - `columns`: `[{"label", "name", "numeric"}]`.
-- `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk), `cancel_url`.
+- `list_url` (the records list, used by detail pages and as a form fallback), `cancel_url` (a form's preferred return URL), `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk).
 - `filter_form`, `empty_title`, `empty_text`.
 
 #### Example: Child template
@@ -266,11 +266,11 @@ class VideoList(OrcaPageMixin, ListView):
 
 `id: generic-detail` · level: page templates · source: ORCA
 
-A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list.
+A DetailView page in a panel: title, a back arrow, Edit and Delete actions, and the record's fields as a key–value list.
 
-Built from: `app-shell`, `detail-panel`, `vertical-stack`, `paragraph`
+Built from: `app-shell`, `key-value-list`, `vertical-stack`, `paragraph`, `tabular-number`
 
-Composition: A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list. Generic detail template is a page template composed of 4 components: App shell, Detail panel, Vertical stack and Paragraph. Select a component to open its own composition.
+Composition: A DetailView page in a panel: title, a back arrow, Edit and Delete actions, and the record's fields as a key–value list. Generic detail template is a page template composed of 5 components: App shell, Key/value list, Vertical stack, Paragraph and Tabular number. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -281,8 +281,8 @@ classDiagram
   class n1["App shell"] {
     <<page template>>
   }
-  class n2["Detail panel"] {
-    <<complex component>>
+  class n2["Key/value list"] {
+    <<simple component>>
   }
   class n3["Vertical stack"] {
     <<simple component>>
@@ -290,10 +290,14 @@ classDiagram
   class n4["Paragraph"] {
     <<primitive>>
   }
+  class n5["Tabular number"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
   n0 *-- "1" n3
   n0 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description
@@ -330,7 +334,7 @@ A detail page shows everything about one record as label and value pairs, with t
 
 Extend: `{% extends "orca/generic/detail.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `detail_actions`, `detail`, `detail_extra`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `detail_actions`, `detail`, `detail_extra`
 
 ### Context it reads
 
@@ -341,6 +345,7 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 - `user`: the top bar shows the user chip when signed in.
 - `messages`: Django messages appear under the page head automatically.
 - `object`, `fields`, `update_url`, `delete_url`.
+- `list_url` (the records list, used by detail pages and as a form fallback), `cancel_url` (a form's preferred return URL), `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk).
 
 #### Example: Child template
 
@@ -532,7 +537,7 @@ A profile page shows one person: their name, role and photo, how to reach them, 
 
 Extend: `{% extends "orca/generic/profile.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `profile_actions`, `profile_summary`, `profile_tabs`, `profile_details`, `profile_activity`, `extra_tabs`, `extra_panels`, `profile_extra`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `profile_actions`, `profile_summary`, `profile_tabs`, `profile_details`, `profile_activity`, `extra_tabs`, `extra_panels`, `profile_extra`
 
 ### Context it reads
 
@@ -627,11 +632,11 @@ urlpatterns = [
 
 `id: generic-form` · level: page templates · source: ORCA
 
-A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel.
+A CreateView or UpdateView page in a panel: one column of ORCA fields with an error summary, Save, Cancel and a back arrow.
 
-Built from: `app-shell`, `narrow-form`, `checkbox`, `form-actions`
+Built from: `app-shell`, `panel`, `narrow-form`, `checkbox`, `form-actions`
 
-Composition: A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel. Generic form template is a page template composed of 4 components: App shell, Narrow form, Checkbox and Form actions. Select a component to open its own composition.
+Composition: A CreateView or UpdateView page in a panel: one column of ORCA fields with an error summary, Save, Cancel and a back arrow. Generic form template is a page template composed of 5 components: App shell, Panel, Narrow form, Checkbox and Form actions. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -642,19 +647,23 @@ classDiagram
   class n1["App shell"] {
     <<page template>>
   }
-  class n2["Narrow form"] {
+  class n2["Panel"] {
     <<simple component>>
   }
-  class n3["Checkbox"] {
+  class n3["Narrow form"] {
+    <<simple component>>
+  }
+  class n4["Checkbox"] {
     <<primitive>>
   }
-  class n4["Form actions"] {
+  class n5["Form actions"] {
     <<simple component>>
   }
   n0 *-- "1" n1
   n0 *-- "1" n2
   n0 *-- "1" n3
   n0 *-- "1" n4
+  n0 *-- "1" n5
 ```
 
 ### General description
@@ -691,7 +700,7 @@ A form page is a page whose main job is one form to create or edit a record, wit
 
 Extend: `{% extends "orca/generic/form.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `form_fields`, `form_actions`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `form_fields`, `form_actions`
 
 ### Context it reads
 
@@ -701,7 +710,8 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 - `nav`: sidebar sections, each `{"label": …, "items": [{"label", "url", "icon", "count", "current"}]}`.
 - `user`: the top bar shows the user chip when signed in.
 - `messages`: Django messages appear under the page head automatically.
-- `form`, `object` (when editing), `submit_label`, `cancel_url`.
+- `form`, `object` (when editing), `submit_label`.
+- `list_url` (the records list, used by detail pages and as a form fallback), `cancel_url` (a form's preferred return URL), `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk).
 
 #### Example: Child template
 
@@ -873,7 +883,7 @@ A delete confirmation page asks people to confirm before a record is removed. It
 
 Extend: `{% extends "orca/generic/confirm_delete.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `consequences`, `blocked_actions`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `consequences`, `blocked_actions`
 
 ### Context it reads
 
@@ -1051,7 +1061,7 @@ A confirm-action page asks for a second look before a consequential action that 
 
 Extend: `{% extends "orca/generic/confirm_action.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `consequences`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `consequences`
 
 ### Context it reads
 
@@ -1174,7 +1184,7 @@ A parent page is the shared frame for a record that owns other records. It keeps
 
 Extend: `{% extends "orca/generic/parent_base.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`
 
 ### Context it reads
 
@@ -1187,6 +1197,7 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 - `parent`: the parent object (its title heads every tab).
 - `parent_tabs`: `[{"label", "url", "count", "current"}]`, Overview first.
 - `parent_stats`: optional `[{"label", "value"}]` shown above the tabs; `parent_update_url`.
+- `list_url`: the list to return to from a detail or form page.
 
 #### Example: Child template
 
@@ -1265,11 +1276,11 @@ class AlbumVideos(AlbumTabs, ListView):
 
 `id: parent-detail` · level: page templates · source: ORCA
 
-The parent's Overview tab: its fields as a key–value list, with room for more overview panels.
+The parent's Overview tab in a panel: a back arrow, parent heading, tabs, and its fields as a key–value list.
 
-Built from: `parent-base`, `detail-panel`, `vertical-stack`
+Built from: `parent-base`, `key-value-list`, `vertical-stack`, `tabular-number`
 
-Composition: The parent's Overview tab: its fields as a key–value list, with room for more overview panels. Parent detail template is a page template composed of 3 components: Parent base template, Detail panel and Vertical stack. Select a component to open its own composition.
+Composition: The parent's Overview tab in a panel: a back arrow, parent heading, tabs, and its fields as a key–value list. Parent detail template is a page template composed of 4 components: Parent base template, Key/value list, Vertical stack and Tabular number. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1280,15 +1291,19 @@ classDiagram
   class n1["Parent base template"] {
     <<page template>>
   }
-  class n2["Detail panel"] {
-    <<complex component>>
+  class n2["Key/value list"] {
+    <<simple component>>
   }
   class n3["Vertical stack"] {
     <<simple component>>
   }
+  class n4["Tabular number"] {
+    <<primitive>>
+  }
   n0 *-- "1" n1
   n0 *-- "1" n2
   n0 *-- "1" n3
+  n0 *-- "1" n4
 ```
 
 ### General description
@@ -1324,7 +1339,7 @@ A parent overview tab shows the main facts about a record that owns other record
 
 Extend: `{% extends "orca/generic/parent_detail.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `overview`, `overview_extra`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `overview`, `overview_extra`
 
 ### Context it reads
 
@@ -1337,6 +1352,7 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 - `parent`: the parent object (its title heads every tab).
 - `parent_tabs`: `[{"label", "url", "count", "current"}]`, Overview first.
 - `parent_stats`: optional `[{"label", "value"}]` shown above the tabs; `parent_update_url`.
+- `list_url`: the list to return to from a detail or form page.
 - `fields`.
 
 #### Example: Child template
@@ -1409,11 +1425,11 @@ class AlbumVideos(AlbumTabs, ListView):
 
 `id: parent-child-list` · level: page templates · source: ORCA
 
-A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent.
+A child list inside a parent tab: a panel with a header containing the count and 'Add … to parent', the table, pagination footer and an empty state naming the parent.
 
 Built from: `parent-base`, `child-list-tab`, `pagination`, `vertical-stack`, `data-table`
 
-Composition: A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent. Parent-child list template is a page template composed of 5 components: Parent base template, Child list tab, Pagination, Vertical stack and Data table. Select a component to open its own composition.
+Composition: A child list inside a parent tab: a panel with a header containing the count and 'Add … to parent', the table, pagination footer and an empty state naming the parent. Parent-child list template is a page template composed of 5 components: Parent base template, Child list tab, Pagination, Vertical stack and Data table. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1477,7 +1493,7 @@ A child list tab shows the records that belong to a parent, such as the tasks of
 
 Extend: `{% extends "orca/generic/child_list.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `list_actions`, `list`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `list_header`, `list_actions`, `list`
 
 ### Context it reads
 
@@ -1490,8 +1506,9 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 - `parent`: the parent object (its title heads every tab).
 - `parent_tabs`: `[{"label", "url", "count", "current"}]`, Overview first.
 - `parent_stats`: optional `[{"label", "value"}]` shown above the tabs; `parent_update_url`.
+- `list_url`: the list to return to from a detail or form page.
 - `object_list`, `page_obj`, `columns`.
-- `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk), `cancel_url`.
+- `list_url` (the records list, used by detail pages and as a form fallback), `cancel_url` (a form's preferred return URL), `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk).
 
 #### Example: Child template
 
@@ -1563,11 +1580,11 @@ class AlbumVideos(AlbumTabs, ListView):
 
 `id: parent-child-detail` · level: page templates · source: ORCA
 
-One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields.
+One child record inside its parent's tab: a panel with a back arrow, the record title, Edit and Delete, and its fields.
 
-Built from: `parent-base`, `top-actions-header`, `detail-panel`, `vertical-stack`
+Built from: `parent-base`, `panel`, `key-value-list`, `tabular-number`
 
-Composition: One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields. Parent-child detail template is a page template composed of 4 components: Parent base template, Top actions header, Detail panel and Vertical stack. Select a component to open its own composition.
+Composition: One child record inside its parent's tab: a panel with a back arrow, the record title, Edit and Delete, and its fields. Parent-child detail template is a page template composed of 4 components: Parent base template, Panel, Key/value list and Tabular number. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1578,14 +1595,14 @@ classDiagram
   class n1["Parent base template"] {
     <<page template>>
   }
-  class n2["Top actions header"] {
-    <<complex component>>
-  }
-  class n3["Detail panel"] {
-    <<complex component>>
-  }
-  class n4["Vertical stack"] {
+  class n2["Panel"] {
     <<simple component>>
+  }
+  class n3["Key/value list"] {
+    <<simple component>>
+  }
+  class n4["Tabular number"] {
+    <<primitive>>
   }
   n0 *-- "1" n1
   n0 *-- "1" n2
@@ -1627,7 +1644,7 @@ A child detail page shows one record that belongs to a parent, while keeping the
 
 Extend: `{% extends "orca/generic/child_detail.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `detail_actions`, `detail`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `detail_actions`, `detail`
 
 ### Context it reads
 
@@ -1640,7 +1657,8 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 - `parent`: the parent object (its title heads every tab).
 - `parent_tabs`: `[{"label", "url", "count", "current"}]`, Overview first.
 - `parent_stats`: optional `[{"label", "value"}]` shown above the tabs; `parent_update_url`.
-- `object`, `fields`, `list_url`, `update_url`, `delete_url`.
+- `list_url`: the list to return to from a detail or form page.
+- `object`, `fields`, `update_url`, `delete_url`.
 
 #### Example: Child template
 
@@ -1712,11 +1730,11 @@ class AlbumVideos(AlbumTabs, ListView):
 
 `id: parent-child-form` · level: page templates · source: ORCA
 
-Create or edit a child inside its parent's tab, with a heading that names the parent.
+Create or edit a child inside its parent's tab, in a panel with a back arrow and a heading that names the parent.
 
-Built from: `parent-base`, `checkbox`, `section-title`, `narrow-form`, `form-actions`
+Built from: `parent-base`, `panel`, `checkbox`, `narrow-form`, `form-actions`
 
-Composition: Create or edit a child inside its parent's tab, with a heading that names the parent. Parent-child form template is a page template composed of 5 components: Parent base template, Checkbox, Section title, Narrow form and Form actions. Select a component to open its own composition.
+Composition: Create or edit a child inside its parent's tab, in a panel with a back arrow and a heading that names the parent. Parent-child form template is a page template composed of 5 components: Parent base template, Panel, Checkbox, Narrow form and Form actions. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1727,10 +1745,10 @@ classDiagram
   class n1["Parent base template"] {
     <<page template>>
   }
-  class n2["Checkbox"] {
-    <<primitive>>
+  class n2["Panel"] {
+    <<simple component>>
   }
-  class n3["Section title"] {
+  class n3["Checkbox"] {
     <<primitive>>
   }
   class n4["Narrow form"] {
@@ -1780,7 +1798,7 @@ A child form page creates or edits a record that belongs to a parent, with a hea
 
 Extend: `{% extends "orca/generic/child_form.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `form_fields`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `form_fields`
 
 ### Context it reads
 
@@ -1793,6 +1811,7 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 - `parent`: the parent object (its title heads every tab).
 - `parent_tabs`: `[{"label", "url", "count", "current"}]`, Overview first.
 - `parent_stats`: optional `[{"label", "value"}]` shown above the tabs; `parent_update_url`.
+- `list_url`: the list to return to from a detail or form page.
 - `form`, `object`, `model_name`, `cancel_url`.
 
 #### Example: Child template
@@ -1929,7 +1948,7 @@ A child confirm page asks people to confirm removing a record from its parent, o
 
 Extend: `{% extends "orca/generic/child_confirm.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `consequences`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `parent_summary`, `parent_tabs`, `detail_actions`, `child_content`, `consequences`
 
 ### Context it reads
 
@@ -1942,6 +1961,7 @@ Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_
 - `parent`: the parent object (its title heads every tab).
 - `parent_tabs`: `[{"label", "url", "count", "current"}]`, Overview first.
 - `parent_stats`: optional `[{"label", "value"}]` shown above the tabs; `parent_update_url`.
+- `list_url`: the list to return to from a detail or form page.
 - `object`, `deleted`, `blocked_by`, `submit_label`, `cancel_url`.
 
 #### Example: Child template

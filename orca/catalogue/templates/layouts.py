@@ -13,7 +13,7 @@ C = category(
 BASE_BLOCKS = ["title", "title_suffix", "head", "theme_bootstrap", "extra_head", "body_class", "skip_link", "body",
                "modal", "scripts", "extra_scripts"]
 APP_BLOCKS = BASE_BLOCKS + ["top_bar", "brand", "top_nav", "top_bar_end", "sidebar", "sidebar_nav", "sidebar_extra",
-                            "page_head", "breadcrumbs", "page_title", "page_subtitle", "page_actions", "messages", "content", "footer"]
+                            "page_content", "page_head", "breadcrumbs", "page_title", "page_subtitle", "page_actions", "messages", "content", "footer"]
 APP_CONTEXT = [
     "`title`: the page title (also the browser tab, followed by the brand name).",
     "`subtitle`: one sentence under the title.",
@@ -61,6 +61,7 @@ layout("app-shell", "App shell", "orca/layouts/app.html",
        "messages makes every page scannable in the same order (Practical UI L03), and the collapsible sidebar gives dense screens their space back.",
        ["Every signed-in page of an application: lists, details, forms, dashboards, calendars."],
        ["Fill `content`; set `title` and `nav` in the context (or override `sidebar_nav`).",
+        "Use `page_content` only to wrap the whole page area; its default keeps the page head, messages, content and footer blocks available.",
         "Put the page's main button in `page_actions` (one primary, Practical UI B03).",
         "On phones the menu button (`data-orca-sidebar-open`) opens the sidebar over the page; Escape closes it."],
        ["jakob", "L03", "B03", "tesler"], ["base-layout", "top-bar", "sidebar", "page-head", "messages-region"],

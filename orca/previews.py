@@ -83,7 +83,7 @@ class _Record(dict):
 
 def _parent(current: str, **extra) -> dict:
     tabs = [("Overview", None), ("Records", 24), ("People", 3), ("Activity", None)]
-    return dict(parent=_Parent(PARENT), parent_update_url="#", subtitle="Short description of the parent record",
+    return dict(parent=_Parent(PARENT), parent_update_url="#", list_url="#", subtitle="Short description of the parent record",
                 parent_stats=[{"label": "Records", "value": "24", "icon": "list"}, {"label": "Last change", "value": "2 days ago", "icon": "history"}],
                 parent_tabs=[{"label": l, "url": "#", "count": c, "current": l == current} for l, c in tabs],
                 breadcrumbs=[("Parents", "#"), ("Parent record", "")], fields=FIELDS, **extra)
@@ -113,7 +113,7 @@ def context(element_id: str) -> dict:
         "person-block-grid": dict(title="People", nav=nav("Users"),
                                   people=[{"name": f"Person name {i}", "role": "Role, team", "url": "#", "email": "person@example.com"} for i in range(1, 9)]),
         "generic-list": _list(title="Records", filter_form=FilterForm(), active_filters=1),
-        "generic-detail": dict(object=rec, title="Record name 1", fields=FIELDS, update_url="#", delete_url="#",
+        "generic-detail": dict(object=rec, title="Record name 1", fields=FIELDS, list_url="#", update_url="#", delete_url="#",
                                breadcrumbs=[("Records", "#"), ("Record name 1", "")]),
         "profile-page": dict(nav=nav("Users"), breadcrumbs=[("Users", "#"), ("Person name", "")], update_url="#",
                              profile={"name": "Person name", "role": "Role, team", "email": "person@example.com"},
@@ -125,7 +125,7 @@ def context(element_id: str) -> dict:
                              activity=[{"text": "Updated Record name 1", "when": "2 hours ago", "detail": "Changed the status to Active."},
                                        {"text": "Added Record name 4", "when": "Yesterday"},
                                        {"text": "Signed in from a new device", "when": "3 days ago", "detail": "Browser on a laptop, City name."}]),
-        "generic-form": dict(form=RecordForm(), object=rec, title="Edit Record name 1", cancel_url="#", breadcrumbs=[("Records", "#"), ("Record name 1", "#"), ("Edit", "")]),
+        "generic-form": dict(form=RecordForm(), object=rec, title="Edit Record name 1", cancel_url="#", list_url="#", breadcrumbs=[("Records", "#"), ("Record name 1", "#"), ("Edit", "")]),
         "generic-confirm-delete": dict(object=rec, deleted=["The record and its 3 notes"], kept="the record's lines in past reports.",
                                        cancel_url="#", submit_label="Delete record", breadcrumbs=[("Records", "#"), ("Record name 1", "#"), ("Delete", "")]),
         "generic-confirm-action": dict(title="Archive Record name 1?", text="Archived records leave every list but stay in reports.",

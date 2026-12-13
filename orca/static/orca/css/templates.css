@@ -39,6 +39,13 @@
 
 /* Narrow form: one column at a comfortable reading and filling width. */
 .orca-narrow-form { width: 100%; max-width: 36rem; }
+.orca-panel-header:has(> .orca-icon-button) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; justify-content: stretch; }
+.orca-panel-header:has(> .orca-icon-button) > .orca-panel-header__text { min-width: 0; }
+.orca-panel-header__text > .orca-page-head { margin-bottom: 0; }
+.orca-panel-header > .orca-list-header { flex: 1 1 100%; min-width: 0; margin-bottom: 0; }
+.orca-panel__foot:has(> .orca-pagination-summary) { align-items: center; justify-content: space-between; }
+.orca-panel__foot:has(> .orca-pagination) > .orca-pagination { order: 2; }
+.orca-panel__foot:has(> .orca-pagination) > .orca-pagination-summary { order: 1; margin-inline-end: auto; }
 
 /* ===================================================================== Shell */
 .orca-shell__menu { display: none; }

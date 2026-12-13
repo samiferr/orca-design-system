@@ -30256,6 +30256,7 @@
    "how": [
     "Extend it: `{% extends \"orca/layouts/app.html\" %}`, then fill only the blocks you need.",
     "Fill `content`; set `title` and `nav` in the context (or override `sidebar_nav`).",
+    "Use `page_content` only to wrap the whole page area; its default keeps the page head, messages, content and footer blocks available.",
     "Put the page's main button in `page_actions` (one primary, Practical UI B03).",
     "On phones the menu button (`data-orca-sidebar-open`) opens the sidebar over the page; Escape closes it."
    ],
@@ -30319,6 +30320,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -30698,6 +30700,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -30813,6 +30816,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -30925,6 +30929,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -31315,7 +31320,7 @@
    "id": "generic-list",
    "name": "Generic list template",
    "category": "page-ready",
-   "summary": "A ListView page: title and Add button, optional filter panel, list header with count and search, a table that becomes cards on phones, pagination and empty states.",
+   "summary": "A ListView page: title and Add button, optional filter panel, and a records panel with a count and search header, a table that becomes cards on phones, pagination footer and empty states.",
    "when": [
     "Any ListView: records people find, compare and open."
    ],
@@ -31395,6 +31400,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -31417,7 +31423,7 @@
     "`messages`: Django messages appear under the page head automatically.",
     "`object_list`, `page_obj`, `paginator` (from ListView).",
     "`columns`: `[{\"label\", \"name\", \"numeric\"}]`.",
-    "`create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk), `cancel_url`.",
+    "`list_url` (the records list, used by detail pages and as a form fallback), `cancel_url` (a form's preferred return URL), `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk).",
     "`filter_form`, `empty_title`, `empty_text`."
    ],
    "about": {
@@ -31450,7 +31456,7 @@
    "id": "generic-detail",
    "name": "Generic detail template",
    "category": "page-ready",
-   "summary": "A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list.",
+   "summary": "A DetailView page in a panel: title, a back arrow, Edit and Delete actions, and the record's fields as a key–value list.",
    "when": [
     "Any DetailView: one record with its properties."
    ],
@@ -31493,9 +31499,10 @@
    "level": "template",
    "uses": [
     "app-shell",
-    "detail-panel",
+    "key-value-list",
     "vertical-stack",
-    "paragraph"
+    "paragraph",
+    "tabular-number"
    ],
    "template": "orca/generic/detail.html",
    "preview": "generic-detail",
@@ -31518,6 +31525,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -31537,7 +31545,8 @@
     "`nav`: sidebar sections, each `{\"label\": …, \"items\": [{\"label\", \"url\", \"icon\", \"count\", \"current\"}]}`.",
     "`user`: the top bar shows the user chip when signed in.",
     "`messages`: Django messages appear under the page head automatically.",
-    "`object`, `fields`, `update_url`, `delete_url`."
+    "`object`, `fields`, `update_url`, `delete_url`.",
+    "`list_url` (the records list, used by detail pages and as a form fallback), `cancel_url` (a form's preferred return URL), `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk)."
    ],
    "about": {
     "what": "A detail page shows everything about one record as label and value pairs, with the actions that apply to it, such as edit or delete.",
@@ -31638,6 +31647,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -31697,7 +31707,7 @@
    "id": "generic-form",
    "name": "Generic form template",
    "category": "page-ready",
-   "summary": "A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel.",
+   "summary": "A CreateView or UpdateView page in a panel: one column of ORCA fields with an error summary, Save, Cancel and a back arrow.",
    "when": [
     "Any CreateView or UpdateView; any page whose main job is one form."
    ],
@@ -31740,6 +31750,7 @@
    "level": "template",
    "uses": [
     "app-shell",
+    "panel",
     "narrow-form",
     "checkbox",
     "form-actions"
@@ -31765,6 +31776,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -31783,7 +31795,8 @@
     "`nav`: sidebar sections, each `{\"label\": …, \"items\": [{\"label\", \"url\", \"icon\", \"count\", \"current\"}]}`.",
     "`user`: the top bar shows the user chip when signed in.",
     "`messages`: Django messages appear under the page head automatically.",
-    "`form`, `object` (when editing), `submit_label`, `cancel_url`."
+    "`form`, `object` (when editing), `submit_label`.",
+    "`list_url` (the records list, used by detail pages and as a form fallback), `cancel_url` (a form's preferred return URL), `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk)."
    ],
    "about": {
     "what": "A form page is a page whose main job is one form to create or edit a record, with save and cancel actions.",
@@ -31881,6 +31894,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -31991,6 +32005,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -32101,6 +32116,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -32123,7 +32139,8 @@
     "`messages`: Django messages appear under the page head automatically.",
     "`parent`: the parent object (its title heads every tab).",
     "`parent_tabs`: `[{\"label\", \"url\", \"count\", \"current\"}]`, Overview first.",
-    "`parent_stats`: optional `[{\"label\", \"value\"}]` shown above the tabs; `parent_update_url`."
+    "`parent_stats`: optional `[{\"label\", \"value\"}]` shown above the tabs; `parent_update_url`.",
+    "`list_url`: the list to return to from a detail or form page."
    ],
    "about": {
     "what": "A parent page is the shared frame for a record that owns other records. It keeps the record's title and tabs in place while the content changes.",
@@ -32153,7 +32170,7 @@
    "id": "parent-detail",
    "name": "Parent detail template",
    "category": "page-ready",
-   "summary": "The parent's Overview tab: its fields as a key–value list, with room for more overview panels.",
+   "summary": "The parent's Overview tab in a panel: a back arrow, parent heading, tabs, and its fields as a key–value list.",
    "when": [
     "The first tab of a parent record."
    ],
@@ -32190,8 +32207,9 @@
    "level": "template",
    "uses": [
     "parent-base",
-    "detail-panel",
-    "vertical-stack"
+    "key-value-list",
+    "vertical-stack",
+    "tabular-number"
    ],
    "template": "orca/generic/parent_detail.html",
    "preview": "parent-detail",
@@ -32214,6 +32232,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -32239,6 +32258,7 @@
     "`parent`: the parent object (its title heads every tab).",
     "`parent_tabs`: `[{\"label\", \"url\", \"count\", \"current\"}]`, Overview first.",
     "`parent_stats`: optional `[{\"label\", \"value\"}]` shown above the tabs; `parent_update_url`.",
+    "`list_url`: the list to return to from a detail or form page.",
     "`fields`."
    ],
    "about": {
@@ -32268,7 +32288,7 @@
    "id": "parent-child-list",
    "name": "Parent-child list template",
    "category": "page-ready",
-   "summary": "A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent.",
+   "summary": "A child list inside a parent tab: a panel with a header containing the count and 'Add … to parent', the table, pagination footer and an empty state naming the parent.",
    "when": [
     "Each child tab of a parent record. The four parent-child templates (list, detail, form, confirm) make up its pages."
    ],
@@ -32333,6 +32353,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -32345,6 +32366,7 @@
     "parent_tabs",
     "detail_actions",
     "child_content",
+    "list_header",
     "list_actions",
     "list"
    ],
@@ -32358,8 +32380,9 @@
     "`parent`: the parent object (its title heads every tab).",
     "`parent_tabs`: `[{\"label\", \"url\", \"count\", \"current\"}]`, Overview first.",
     "`parent_stats`: optional `[{\"label\", \"value\"}]` shown above the tabs; `parent_update_url`.",
+    "`list_url`: the list to return to from a detail or form page.",
     "`object_list`, `page_obj`, `columns`.",
-    "`create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk), `cancel_url`."
+    "`list_url` (the records list, used by detail pages and as a form fallback), `cancel_url` (a form's preferred return URL), `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk)."
    ],
    "about": {
     "what": "A child list tab shows the records that belong to a parent, such as the tasks of a project, with a count and an add action.",
@@ -32389,7 +32412,7 @@
    "id": "parent-child-detail",
    "name": "Parent-child detail template",
    "category": "page-ready",
-   "summary": "One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields.",
+   "summary": "One child record inside its parent's tab: a panel with a back arrow, the record title, Edit and Delete, and its fields.",
    "when": [
     "Opening a child record without leaving its parent."
    ],
@@ -32426,9 +32449,9 @@
    "level": "template",
    "uses": [
     "parent-base",
-    "top-actions-header",
-    "detail-panel",
-    "vertical-stack"
+    "panel",
+    "key-value-list",
+    "tabular-number"
    ],
    "template": "orca/generic/child_detail.html",
    "preview": "parent-child-detail",
@@ -32451,6 +32474,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -32476,7 +32500,8 @@
     "`parent`: the parent object (its title heads every tab).",
     "`parent_tabs`: `[{\"label\", \"url\", \"count\", \"current\"}]`, Overview first.",
     "`parent_stats`: optional `[{\"label\", \"value\"}]` shown above the tabs; `parent_update_url`.",
-    "`object`, `fields`, `list_url`, `update_url`, `delete_url`."
+    "`list_url`: the list to return to from a detail or form page.",
+    "`object`, `fields`, `update_url`, `delete_url`."
    ],
    "about": {
     "what": "A child detail page shows one record that belongs to a parent, while keeping the parent's header and a way back to the list.",
@@ -32505,7 +32530,7 @@
    "id": "parent-child-form",
    "name": "Parent-child form template",
    "category": "page-ready",
-   "summary": "Create or edit a child inside its parent's tab, with a heading that names the parent.",
+   "summary": "Create or edit a child inside its parent's tab, in a panel with a back arrow and a heading that names the parent.",
    "when": [
     "Adding and editing child records."
    ],
@@ -32543,8 +32568,8 @@
    "level": "template",
    "uses": [
     "parent-base",
+    "panel",
     "checkbox",
-    "section-title",
     "narrow-form",
     "form-actions"
    ],
@@ -32569,6 +32594,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -32593,6 +32619,7 @@
     "`parent`: the parent object (its title heads every tab).",
     "`parent_tabs`: `[{\"label\", \"url\", \"count\", \"current\"}]`, Overview first.",
     "`parent_stats`: optional `[{\"label\", \"value\"}]` shown above the tabs; `parent_update_url`.",
+    "`list_url`: the list to return to from a detail or form page.",
     "`form`, `object`, `model_name`, `cancel_url`."
    ],
    "about": {
@@ -32685,6 +32712,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -32709,6 +32737,7 @@
     "`parent`: the parent object (its title heads every tab).",
     "`parent_tabs`: `[{\"label\", \"url\", \"count\", \"current\"}]`, Overview first.",
     "`parent_stats`: optional `[{\"label\", \"value\"}]` shown above the tabs; `parent_update_url`.",
+    "`list_url`: the list to return to from a detail or form page.",
     "`object`, `deleted`, `blocked_by`, `submit_label`, `cancel_url`."
    ],
    "about": {
@@ -32804,6 +32833,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -32923,6 +32953,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -33037,6 +33068,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -33150,6 +33182,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -33260,6 +33293,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -33373,6 +33407,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -33486,6 +33521,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",
@@ -33534,7 +33570,7 @@
    "id": "simple-data-page",
    "name": "Simple data page",
    "category": "page-types",
-   "summary": "A data page with title bar, summary tiles that filter, search, a filter drawer and the table.",
+   "summary": "A data page with title bar, summary tiles that filter, and a panel with search, a filter drawer and the table.",
    "when": [
     "Operational lists where counts by status matter: videos, alerts, tickets."
    ],
@@ -33605,6 +33641,7 @@
     "sidebar",
     "sidebar_nav",
     "sidebar_extra",
+    "page_content",
     "page_head",
     "breadcrumbs",
     "page_title",

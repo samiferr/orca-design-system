@@ -6,11 +6,12 @@ from .layouts import APP_BLOCKS, APP_CONTEXT, C, extend
 
 MIXIN = ("Add `orca.mixins.OrcaPageMixin` to the view: it fills `title`, `model_name`, `model_name_plural`, `columns` "
          "(from `list_columns`), `fields` (from `detail_fields`), the URLs (from `*_url_name`), `cancel_url` and `breadcrumbs`.")
-URLS = "`create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk), `cancel_url`."
+URLS = "`list_url` (the records list, used by detail pages and as a form fallback), `cancel_url` (a form's preferred return URL), `create_url`, `detail_url_name`, `update_url_name`, `delete_url_name` (URL names taking the object's pk)."
 PARENT_CONTEXT = APP_CONTEXT + [
     "`parent`: the parent object (its title heads every tab).",
     "`parent_tabs`: `[{\"label\", \"url\", \"count\", \"current\"}]`, Overview first.",
     "`parent_stats`: optional `[{\"label\", \"value\"}]` shown above the tabs; `parent_update_url`.",
+    "`list_url`: the list to return to from a detail or form page.",
 ]
 PARENT_BLOCKS = APP_BLOCKS + ["parent_summary", "parent_tabs", "detail_actions", "child_content"]
 
@@ -22,8 +23,8 @@ def generic(eid, name, template, summary, why, when, how, laws, uses, guide, blo
 
 
 generic("generic-list", "Generic list template", "orca/generic/list.html",
-        "A ListView page: title and Add button, optional filter panel, list header with count and search, "
-        "a table that becomes cards on phones, pagination and empty states.",
+        "A ListView page: title and Add button, optional filter panel, and a records panel with a count and search header, "
+        "a table that becomes cards on phones, pagination footer and empty states.",
         "Most screens of a business application are lists; one template that is always right (sortable header, row actions, empty and no-match states, "
         "phone cards) removes repeated decisions and keeps every list familiar (Jakob's law, Tesler's law).",
         ["Any ListView: records people find, compare and open."],
@@ -36,13 +37,13 @@ generic("generic-list", "Generic list template", "orca/generic/list.html",
         classes=[".orca-list-layout"])
 
 generic("generic-detail", "Generic detail template", "orca/generic/detail.html",
-        "A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list.",
+        "A DetailView page in a panel: title, a back arrow, Edit and Delete actions, and the record's fields as a key–value list.",
         "Details read top to bottom as label and value pairs (Practical UI L01); Edit and Delete in the same place on every record make them findable without searching (Jakob's law).",
         ["Any DetailView: one record with its properties."],
         [MIXIN, "Set `detail_fields`; add related lists or history in `detail_extra`, change the buttons in `detail_actions`."],
-        ["L01", "jakob", "B08"], ["app-shell", "detail-panel", "vertical-stack", "paragraph"],
+        ["L01", "jakob", "B08"], ["app-shell", "key-value-list", "vertical-stack", "paragraph", "tabular-number"],
         ["Generic detail template", "Detail page"], APP_BLOCKS + ["detail_actions", "detail", "detail_extra"],
-        APP_CONTEXT + ["`object`, `fields`, `update_url`, `delete_url`."])
+        APP_CONTEXT + ["`object`, `fields`, `update_url`, `delete_url`.", URLS])
 
 generic("profile-page", "User profile template", "orca/generic/profile.html",
         "A person's profile page: name and role as the title, avatar and contact details at the side, "
@@ -62,14 +63,14 @@ generic("profile-page", "User profile template", "orca/generic/profile.html",
         avoid=["Settings with many options: use the settings panel and a form page instead of growing the profile."])
 
 generic("generic-form", "Generic form template", "orca/generic/form.html",
-        "A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel.",
+        "A CreateView or UpdateView page in a panel: one column of ORCA fields with an error summary, Save, Cancel and a back arrow.",
         "One column is the fastest form to fill (Practical UI R01); the error summary and inline errors from `orca_form_errors` and `orca_field` "
         "make every form recover the same way (W15).",
         ["Any CreateView or UpdateView; any page whose main job is one form."],
         [MIXIN, "Help text on the model or form field shows under the label. Use `form_fields` to group fields in sections."],
-        ["R01", "W15", "R09"], ["app-shell", "narrow-form", "checkbox", "form-actions"],
+        ["R01", "W15", "R09"], ["app-shell", "panel", "narrow-form", "checkbox", "form-actions"],
         ["Generic form template", "Form page"], APP_BLOCKS + ["form_fields", "form_actions"],
-        APP_CONTEXT + ["`form`, `object` (when editing), `submit_label`, `cancel_url`."])
+        APP_CONTEXT + ["`form`, `object` (when editing), `submit_label`.", URLS])
 
 generic("generic-confirm-delete", "Generic confirm (delete) template", "orca/generic/confirm_delete.html",
         "A DeleteView confirmation: what will be deleted, what is kept, a danger button and Cancel; "
@@ -103,37 +104,37 @@ generic("parent-base", "Parent base template", "orca/generic/parent_base.html",
         ["Parent base template"], PARENT_BLOCKS, PARENT_CONTEXT, classes=[".orca-parent__panel"])
 
 generic("parent-detail", "Parent detail template", "orca/generic/parent_detail.html",
-        "The parent's Overview tab: its fields as a key–value list, with room for more overview panels.",
+        "The parent's Overview tab in a panel: a back arrow, parent heading, tabs, and its fields as a key–value list.",
         "The overview answers 'what is this record' before any child list (Practical UI W04), so the first tab is always the parent itself.",
         ["The first tab of a parent record."],
         ["Pass `fields` (or use OrcaPageMixin's `detail_fields`); add panels in `overview_extra`."],
-        ["W04", "L01"], ["parent-base", "detail-panel", "vertical-stack"],
+        ["W04", "L01"], ["parent-base", "key-value-list", "vertical-stack", "tabular-number"],
         ["Parent detail template (tabbed)", "Parent detail page (overview + child tabs)"], PARENT_BLOCKS + ["overview", "overview_extra"],
         PARENT_CONTEXT + ["`fields`."])
 
 generic("parent-child-list", "Parent-child list template", "orca/generic/child_list.html",
-        "A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent.",
+        "A child list inside a parent tab: a panel with a header containing the count and 'Add … to parent', the table, pagination footer and an empty state naming the parent.",
         "Naming the parent in the add button and the empty state ('No videos for North building') removes any doubt about where a new record goes (Practical UI W04, B10).",
         ["Each child tab of a parent record. The four parent-child templates (list, detail, form, confirm) make up its pages."],
         [MIXIN, "Filter the queryset by the parent from the URL; pass `parent` and `parent_tabs` with this tab current."],
         ["W04", "B10", "jakob"], ["parent-base", "child-list-tab", "pagination", "vertical-stack", "data-table"],
-        ["Parent-child list template", "Parent-child pages (list, detail, form, confirm)"], PARENT_BLOCKS + ["list_actions", "list"],
+        ["Parent-child list template", "Parent-child pages (list, detail, form, confirm)"], PARENT_BLOCKS + ["list_header", "list_actions", "list"],
         PARENT_CONTEXT + ["`object_list`, `page_obj`, `columns`.", URLS])
 
 generic("parent-child-detail", "Parent-child detail template", "orca/generic/child_detail.html",
-        "One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields.",
+        "One child record inside its parent's tab: a panel with a back arrow, the record title, Edit and Delete, and its fields.",
         "The back link and the parent's header keep the path home visible (Jakob's law); the child's own actions sit next to its title (Practical UI L14).",
         ["Opening a child record without leaving its parent."],
         [MIXIN, "Pass `list_url` for the back link; `detail` overrides the field list."],
-        ["jakob", "L14"], ["parent-base", "top-actions-header", "detail-panel", "vertical-stack"],
-        ["Parent-child detail template"], PARENT_BLOCKS + ["detail_actions", "detail"], PARENT_CONTEXT + ["`object`, `fields`, `list_url`, `update_url`, `delete_url`."])
+        ["jakob", "L14"], ["parent-base", "panel", "key-value-list", "tabular-number"],
+        ["Parent-child detail template"], PARENT_BLOCKS + ["detail_actions", "detail"], PARENT_CONTEXT + ["`object`, `fields`, `update_url`, `delete_url`."])
 
 generic("parent-child-form", "Parent-child form template", "orca/generic/child_form.html",
-        "Create or edit a child inside its parent's tab, with a heading that names the parent.",
+        "Create or edit a child inside its parent's tab, in a panel with a back arrow and a heading that names the parent.",
         "A form that says 'Add video to North building' cannot be misread (Practical UI W04), and the parent's tabs stay one click away.",
         ["Adding and editing child records."],
         [MIXIN, "Set the parent on the new object in `form_valid` (do not show the parent as a field)."],
-        ["W04", "R01", "R02"], ["parent-base", "checkbox", "section-title", "narrow-form", "form-actions"],
+        ["W04", "R01", "R02"], ["parent-base", "panel", "checkbox", "narrow-form", "form-actions"],
         ["Parent-child form template"], PARENT_BLOCKS + ["form_fields"], PARENT_CONTEXT + ["`form`, `object`, `model_name`, `cancel_url`."])
 
 generic("parent-child-confirm", "Parent-child confirm template", "orca/generic/child_confirm.html",

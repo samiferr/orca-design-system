@@ -18,10 +18,11 @@
     <div class="orca-sidebar__foot"><button class="orca-icon-button orca-sidebar__toggle" type="button" aria-controls="orca-sidebar" aria-expanded="true" aria-label="Collapse navigation" data-orca-sidebar-toggle>{% icon "chevron-left" %}</button></div>
   </nav>{% endblock %}
   <main id="main" class="orca-app__main" tabindex="-1">
+    {% block page_content %}
     {% block page_head %}<header class="orca-page-head">
       <div class="orca-page-head__text">
         {% block breadcrumbs %}{% if breadcrumbs %}<nav class="orca-breadcrumbs" aria-label="Breadcrumb"><ol>{% for label, url in breadcrumbs %}<li>{% if url %}<a class="orca-link" href="{{ url }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>{% endfor %}</ol></nav>{% endif %}{% endblock %}
-        <h1 class="orca-page-title">{% block page_title %}{{ title }}{% endblock %}</h1>
+        <h1 class="orca-page-title" id="page-title">{% block page_title %}{{ title }}{% endblock %}</h1>
         {% block page_subtitle %}{% if subtitle %}<p class="orca-page-subtitle">{{ subtitle }}</p>{% endif %}{% endblock %}
       </div>
       <div class="orca-page-head__actions">{% block page_actions %}{% endblock %}</div>
@@ -29,6 +30,7 @@
     {% block messages %}<div class="orca-messages-region" aria-live="polite">{% orca_messages %}</div>{% endblock %}
     {% block content %}{% endblock %}
     {% block footer %}{% endblock %}
+    {% endblock %}
   </main>
 </div>
 {% endblock %}
