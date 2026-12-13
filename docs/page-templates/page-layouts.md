@@ -184,6 +184,7 @@ The standard frame of a web application: a top bar, a side navigation and a main
 
 - Extend it: `{% extends "orca/layouts/app.html" %}`, then fill only the blocks you need.
 - Fill `content`; set `title` and `nav` in the context (or override `sidebar_nav`).
+- Use `page_content` only to wrap the whole page area; its default keeps the page head, messages, content and footer blocks available.
 - Put the page's main button in `page_actions` (one primary, Practical UI B03).
 - On phones the menu button (`data-orca-sidebar-open`) opens the sidebar over the page; Escape closes it.
 
@@ -193,7 +194,7 @@ The standard frame of a web application: a top bar, a side navigation and a main
 
 Extend: `{% extends "orca/layouts/app.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`
 
 ### Context it reads
 
@@ -638,7 +639,7 @@ The first page people see after signing in to an app, summarising key numbers, r
 
 Extend: `{% extends "orca/layouts/home.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `home_stats`, `home_main`, `home_aside`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `home_stats`, `home_main`, `home_aside`
 
 ### Context it reads
 
@@ -773,7 +774,7 @@ A scrolling column of posts or updates that shows grey placeholder shapes while 
 
 Extend: `{% extends "orca/layouts/feed.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `feed_compose`, `feed`, `feed_loading`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `feed_compose`, `feed`, `feed_loading`
 
 ### Context it reads
 
@@ -888,7 +889,7 @@ A grid of cards, one per person, showing a photo or initials, a name, a role and
 
 Extend: `{% extends "orca/layouts/people.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `people`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `people`
 
 ### Context it reads
 

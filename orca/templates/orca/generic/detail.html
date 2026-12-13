@@ -2,7 +2,16 @@
 {% block title %}{{ title|default:object }}{% endblock %}
 {% block page_title %}{{ title|default:object }}{% endblock %}
 {% block page_actions %}{% block detail_actions %}{% if update_url %}<a class="orca-button" href="{{ update_url }}">{% icon "edit" %}Edit</a>{% endif %}{% if delete_url %}<a class="orca-button orca-button--outline-danger" href="{{ delete_url }}">{% icon "delete" %}Delete</a>{% endif %}{% endblock %}{% endblock %}
-{% block content %}<div class="orca-vstack">
-  {% block detail %}<section class="orca-detail-panel" aria-label="Details"><dl class="orca-kv">{% for f in fields %}<div><dt>{{ f.label }}</dt><dd{% if f.numeric %} class="orca-num"{% endif %}>{{ object|orca_value:f.name }}</dd></div>{% endfor %}</dl></section>{% endblock %}
+{% block page_content %}<div class="orca-vstack">
+  <section class="orca-panel" aria-label="Record details">
+    <div class="orca-panel-header">{% if list_url %}<a class="orca-icon-button" href="{{ list_url }}" aria-label="Back">{% icon "arrow-left" %}</a>{% endif %}
+      <div class="orca-panel-header__text">{% block page_head %}{{ block.super }}{% endblock %}</div>
+    </div>
+    <div class="orca-panel__body">
+      {% block messages %}<div class="orca-messages-region" aria-live="polite">{% orca_messages %}</div>{% endblock %}
+      {% block content %}{% block detail %}<dl class="orca-kv">{% for f in fields %}<div><dt>{{ f.label }}</dt><dd{% if f.numeric %} class="orca-num"{% endif %}>{{ object|orca_value:f.name }}</dd></div>{% endfor %}</dl>{% endblock %}{% endblock %}
+    </div>
+    {% block footer %}{% endblock %}
+  </section>
   {% block detail_extra %}{% endblock %}
 </div>{% endblock %}

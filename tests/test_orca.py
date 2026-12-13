@@ -667,6 +667,217 @@ class LevelTests(SimpleTestCase):
         self.assertContains(res, "Built from primitives with HTML and CSS")
 
 
+class GenericRecordPageTests(SimpleTestCase):
+    def test_generic_detail_and_form_pages_keep_their_heading_and_content_in_a_panel(self):
+        from django.template.loader import render_to_string
+        from orca.previews import context as preview_context
+
+        detail = preview_context("generic-detail")
+        detail.update(list_url="/records/", update_url="/records/1/edit/", delete_url="/records/1/delete/")
+        detail_html = render_to_string("orca/generic/detail.html", detail)
+        detail_panel = detail_html.index('class="orca-panel"')
+        self.assertLess(detail_panel, detail_html.index("<h1"))
+        self.assertLess(detail_html.index("<h1"), detail_html.index("<dl"))
+        self.assertIn('href="/records/" aria-label="Back"', detail_html)
+        self.assertIn("Record name 1", detail_html)
+        self.assertIn("Edit", detail_html)
+        self.assertIn("Delete", detail_html)
+
+        form = preview_context("generic-form")
+        form.update(cancel_url="/records/1/", list_url="/records/")
+        form_html = render_to_string("orca/generic/form.html", form)
+        form_panel = form_html.index('class="orca-panel"')
+        self.assertLess(form_panel, form_html.index("<h1"))
+        self.assertLess(form_html.index("<h1"), form_html.index("<form"))
+        self.assertIn('href="/records/1/" aria-label="Back"', form_html)
+        self.assertIn('for="id_name"', form_html)
+
+        form.pop("cancel_url")
+        form_html = render_to_string("orca/generic/form.html", form)
+        self.assertIn('href="/records/" aria-label="Back"', form_html)
+
+    def test_parent_overview_and_child_record_pages_use_panels_and_real_back_urls(self):
+        from django.template.loader import render_to_string
+        from orca.previews import context as preview_context
+
+        parent = preview_context("parent-detail")
+        parent["list_url"] = "/parents/"
+        parent_html = render_to_string("orca/generic/parent_detail.html", parent)
+        parent_panel = parent_html.index('class="orca-panel"')
+        self.assertLess(parent_panel, parent_html.index("<h1"))
+        self.assertLess(parent_html.index("<h1"), parent_html.index("<dl"))
+        self.assertIn('href="/parents/" aria-label="Back"', parent_html)
+
+        child_form = preview_context("parent-child-form")
+        child_form.update(cancel_url="/parents/1/records/", list_url="/parents/1/records/")
+        child_form_html = render_to_string("orca/generic/child_form.html", child_form)
+        self.assertIn('class="orca-panel"', child_form_html)
+        self.assertIn('href="/parents/1/records/" aria-label="Back"', child_form_html)
+        self.assertIn("Add record to", child_form_html)
+        self.assertIn('for="id_name"', child_form_html)
+
+        child_detail = preview_context("parent-child-detail")
+        child_detail["list_url"] = "/parents/1/records/"
+        child_detail_html = render_to_string("orca/generic/child_detail.html", child_detail)
+        self.assertIn('class="orca-panel"', child_detail_html)
+        self.assertIn('href="/parents/1/records/" aria-label="Back"', child_detail_html)
+        self.assertIn("Record name 1", child_detail_html)
+        self.assertIn("Edit", child_detail_html)
+
+    def test_generic_record_pages_omit_back_links_without_a_destination(self):
+        from django.template.loader import render_to_string
+        from orca.previews import context as preview_context
+
+        detail = preview_context("generic-detail")
+        detail.pop("list_url", None)
+        form = preview_context("generic-form")
+        form.pop("cancel_url", None)
+        form.pop("list_url", None)
+        for name, ctx in (("orca/generic/detail.html", detail), ("orca/generic/form.html", form)):
+            with self.subTest(template=name):
+                html = render_to_string(name, ctx)
+                self.assertNotRegex(html, r'<a class="orca-icon-button"[^>]*aria-label="Back"')
+
+    def test_record_template_extension_blocks_still_render_inside_and_after_the_panel(self):
+        from orca.previews import context as preview_context
+
+        detail = preview_context("generic-detail")
+        template = Template(
+            '{% extends "orca/generic/detail.html" %}'
+            "{% block detail %}<p>Custom record fields</p>{% endblock %}"
+            "{% block detail_extra %}<p>Related records</p>{% endblock %}"
+        )
+        html = template.render(Context(detail))
+        self.assertIn("Custom record fields", html)
+        self.assertIn("Related records", html)
+        self.assertLess(html.index('class="orca-panel"'), html.index("Custom record fields"))
+
+        form = preview_context("generic-form")
+        template = Template(
+            '{% extends "orca/generic/form.html" %}'
+            "{% block form_fields %}<p>Custom form fields</p>{% endblock %}"
+        )
+        html = template.render(Context(form))
+        self.assertIn("Custom form fields", html)
+        self.assertLess(html.index('class="orca-panel"'), html.index("Custom form fields"))
+
+
+class DataTablePanelTests(SimpleTestCase):
+    templates = (
+        ("orca/generic/list.html", "generic-list"),
+        ("orca/generic/child_list.html", "parent-child-list"),
+        ("orca/layouts/simple_data.html", "simple-data-page"),
+    )
+
+    def list_context(self, request, object_list, page_obj=None):
+        context = {
+            "model_name": "record",
+            "model_name_plural": "records",
+            "object_list": object_list,
+            "columns": [],
+            "detail_url_name": "",
+            "update_url_name": "",
+            "delete_url_name": "",
+            "request": request,
+            "parent": "Project name",
+            "parent_tabs": [],
+            "parent_stats": [],
+        }
+        if page_obj is not None:
+            context.update(page_obj=page_obj, paginator=page_obj.paginator)
+        return context
+
+    @staticmethod
+    def records(count):
+        return [{"name": f"Record {n}", "get_absolute_url": "#"} for n in range(1, count + 1)]
+
+    def test_lists_render_header_table_and_pagination_inside_a_panel(self):
+        from django.core.paginator import Paginator
+        from django.template.loader import render_to_string
+        from django.test import RequestFactory
+
+        request = RequestFactory().get("/records/?q=door&status=active")
+        page = Paginator(self.records(8), 3).page(2)
+        for template, preview in self.templates:
+            with self.subTest(template=template):
+                context = self.list_context(request, page.object_list, page)
+                if preview == "generic-list":
+                    context.update(title="Records", create_url="/records/new/")
+                html = render_to_string(template, context)
+                panel_start = html.index('<section class="orca-panel"')
+                panel_end = html.index("</section>", panel_start)
+                header = html.index('class="orca-panel-header"', panel_start, panel_end)
+                list_header = html.index('class="orca-list-header"', header, panel_end)
+                table = html.index('class="orca-table orca-table--cards"', list_header, panel_end)
+                footer = html.index('class="orca-panel__foot"', table, panel_end)
+                pagination = html.index('class="orca-pagination"', footer, panel_end)
+                summary = html.index('class="orca-pagination-summary"', footer, panel_end)
+
+                self.assertLess(panel_start, header)
+                self.assertLess(header, list_header)
+                self.assertLess(list_header, table)
+                self.assertLess(table, footer)
+                self.assertLess(footer, pagination)
+                self.assertLess(pagination, summary)
+                self.assertIn("Showing 4–6 of 8 records", html[footer:panel_end])
+                self.assertIn("?q=door&amp;status=active&amp;page=1", html[footer:panel_end])
+
+    def test_single_and_empty_paginated_lists_keep_the_summary_in_the_panel_footer(self):
+        from django.core.paginator import Paginator
+        from django.template.loader import render_to_string
+        from django.test import RequestFactory
+
+        request = RequestFactory().get("/records/")
+        cases = (
+            (self.records(1), "Showing 1–1 of 1 records"),
+            ([], "No records"),
+        )
+        for template, preview in self.templates:
+            for records, expected_summary in cases:
+                with self.subTest(template=template, records=records):
+                    page = Paginator(records, 3).page(1)
+                    context = self.list_context(request, page.object_list, page)
+                    if preview == "generic-list":
+                        context["title"] = "Records"
+                    html = render_to_string(template, context)
+                    panel_start = html.index('<section class="orca-panel"')
+                    panel_end = html.index("</section>", panel_start)
+                    footer = html.index('class="orca-panel__foot"', panel_start, panel_end)
+                    self.assertIn('class="orca-pagination-summary"', html[footer:panel_end])
+                    self.assertIn(expected_summary, html[footer:panel_end])
+                    self.assertNotIn('class="orca-pagination"', html[footer:panel_end])
+
+    def test_unpaginated_lists_have_no_panel_footer(self):
+        from django.template.loader import render_to_string
+        from django.test import RequestFactory
+
+        context = self.list_context(RequestFactory().get("/records/"), self.records(1))
+        for template, _ in self.templates:
+            with self.subTest(template=template):
+                html = render_to_string(template, context)
+                self.assertNotIn('class="orca-panel__foot"', html)
+
+    def test_custom_list_block_stays_in_the_panel_body_and_keeps_the_footer(self):
+        from django.core.paginator import Paginator
+        from django.test import RequestFactory
+
+        page = Paginator(self.records(2), 1).page(1)
+        context = self.list_context(RequestFactory().get("/records/"), page.object_list, page)
+        template = Template(
+            '{% extends "orca/generic/list.html" %}'
+            '{% block list %}<p>Custom records</p>{% endblock %}'
+        )
+        html = template.render(Context(context))
+        panel_start = html.index('<section class="orca-panel"')
+        panel_end = html.index("</section>", panel_start)
+        body = html.index('class="orca-panel__body orca-panel__body--flush"', panel_start, panel_end)
+        custom = html.index("Custom records", body, panel_end)
+        footer = html.index('class="orca-panel__foot"', custom, panel_end)
+        self.assertLess(body, custom)
+        self.assertLess(custom, footer)
+        self.assertIn('class="orca-pagination-summary"', html[footer:panel_end])
+
+
 class PageFilterTests(SimpleTestCase):
     def test_level_pages_have_filters_in_a_right_drawer_opened_from_the_page_actions(self):
         html = self.client.get(reverse("orca:index")).content.decode()

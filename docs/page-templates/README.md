@@ -10,17 +10,17 @@ Load the tags with `{% load orca %}` and put `{% orca_head %}` in `<head>`.
 
 Complete pages for Django's class-based views: list, detail, form, confirm, parent and child records, and the user profile. Point your view at the template, pass your data, and the page renders.
 
-- `generic-list` **Generic list template**: A ListView page: title and Add button, optional filter panel, list header with count and search, a table that becomes cards on phones, pagination and empty states.
-- `generic-detail` **Generic detail template**: A DetailView page: title, Edit and Delete actions, and the record's fields as a key–value list.
+- `generic-list` **Generic list template**: A ListView page: title and Add button, optional filter panel, and a records panel with a count and search header, a table that becomes cards on phones, pagination footer and empty states.
+- `generic-detail` **Generic detail template**: A DetailView page in a panel: title, a back arrow, Edit and Delete actions, and the record's fields as a key–value list.
 - `profile-page` **User profile template**: A person's profile page: name and role as the title, avatar and contact details at the side, and tabs for their details and recent activity. Edit profile sits in the page actions.
-- `generic-form` **Generic form template**: A CreateView or UpdateView page: one column of ORCA fields with an error summary, Save and Cancel.
+- `generic-form` **Generic form template**: A CreateView or UpdateView page in a panel: one column of ORCA fields with an error summary, Save, Cancel and a back arrow.
 - `generic-confirm-delete` **Generic confirm (delete) template**: A DeleteView confirmation: what will be deleted, what is kept, a danger button and Cancel; or, if other records still use it, why it cannot be deleted yet.
 - `generic-confirm-action` **Generic confirm-action template**: A confirmation page for a consequential action other than delete: archive, send, disable, run.
 - `parent-base` **Parent base template**: The frame shared by a parent record's pages: title and actions, optional summary stats, and tabs for the overview and each child list.
-- `parent-detail` **Parent detail template**: The parent's Overview tab: its fields as a key–value list, with room for more overview panels.
-- `parent-child-list` **Parent-child list template**: A child list inside a parent tab: header with count and 'Add … to parent', the table, pagination and an empty state naming the parent.
-- `parent-child-detail` **Parent-child detail template**: One child record inside its parent's tab: a back link to the list, Edit and Delete, and the record's fields.
-- `parent-child-form` **Parent-child form template**: Create or edit a child inside its parent's tab, with a heading that names the parent.
+- `parent-detail` **Parent detail template**: The parent's Overview tab in a panel: a back arrow, parent heading, tabs, and its fields as a key–value list.
+- `parent-child-list` **Parent-child list template**: A child list inside a parent tab: a panel with a header containing the count and 'Add … to parent', the table, pagination footer and an empty state naming the parent.
+- `parent-child-detail` **Parent-child detail template**: One child record inside its parent's tab: a panel with a back arrow, the record title, Edit and Delete, and its fields.
+- `parent-child-form` **Parent-child form template**: Create or edit a child inside its parent's tab, in a panel with a back arrow and a heading that names the parent.
 - `parent-child-confirm` **Parent-child confirm template**: Confirm removing a child from its parent, or explain what blocks it.
 
 ## [Pages by type](page-types.md) (8)
@@ -34,7 +34,7 @@ Pages built around one complex component: dashboard, calendar, scheduler, planni
 - `timeline-page` **Timeline page**: A Gantt timeline: period toolbar, task bars on a day scale with progress, milestones and a today line.
 - `booking-flow` **Booking flow**: A step-by-step booking page: steps on top, the current step's choices, and a booking summary beside them.
 - `event-editor-page` **Event editor page**: A full page to create or edit an event: form on the left, conflicts and attendees on the right, Delete apart from Save.
-- `simple-data-page` **Simple data page**: A data page with title bar, summary tiles that filter, search, a filter drawer and the table.
+- `simple-data-page` **Simple data page**: A data page with title bar, summary tiles that filter, and a panel with search, a filter drawer and the table.
 
 ## [Page layouts](page-layouts.md) (11)
 

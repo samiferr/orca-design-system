@@ -82,7 +82,7 @@ An overview page that gathers key numbers, charts and lists in one view so peopl
 
 Extend: `{% extends "orca/layouts/dashboard.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `dashboard_period`, `dashboard_stats`, `dashboard_main`, `dashboard_extra`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `dashboard_period`, `dashboard_stats`, `dashboard_main`, `dashboard_extra`
 
 ### Context it reads
 
@@ -220,7 +220,7 @@ A full page for viewing events by month, week, day or agenda, with controls to m
 
 Extend: `{% extends "orca/layouts/calendar.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `calendar_toolbar`, `calendar_side`, `calendar_view`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `calendar_toolbar`, `calendar_side`, `calendar_view`
 
 ### Context it reads
 
@@ -372,7 +372,7 @@ A page that shows one day or week by resource, such as people, rooms or vehicles
 
 Extend: `{% extends "orca/layouts/scheduler.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `scheduler_toolbar`, `scheduler`, `scheduler_legend`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `scheduler_toolbar`, `scheduler`, `scheduler_legend`
 
 ### Context it reads
 
@@ -507,7 +507,7 @@ A page that shows work as columns of cards, one column per stage, which people d
 
 Extend: `{% extends "orca/layouts/board.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `filter_panel`, `board`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `filter_panel`, `board`
 
 ### Context it reads
 
@@ -657,7 +657,7 @@ A page that shows tasks as bars along a time scale, with progress, milestones an
 
 Extend: `{% extends "orca/layouts/timeline.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `timeline_toolbar`, `timeline`, `timeline_extra`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `timeline_toolbar`, `timeline`, `timeline_extra`
 
 ### Context it reads
 
@@ -791,7 +791,7 @@ A page that guides someone through booking a service or time slot in a short ser
 
 Extend: `{% extends "orca/layouts/booking.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `booking_steps`, `booking_step`, `booking_summary`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `booking_steps`, `booking_step`, `booking_summary`
 
 ### Context it reads
 
@@ -951,7 +951,7 @@ A full page for creating or changing an event, with the form beside helpful cont
 
 Extend: `{% extends "orca/layouts/event_editor.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `form_fields`, `event_aside`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `form_fields`, `event_aside`
 
 ### Context it reads
 
@@ -1013,11 +1013,11 @@ class EventEdit(OrcaPageMixin, UpdateView):
 
 `id: simple-data-page` · level: page templates · source: ORCA
 
-A data page with title bar, summary tiles that filter, search, a filter drawer and the table.
+A data page with title bar, summary tiles that filter, and a panel with search, a filter drawer and the table.
 
 Built from: `app-shell`, `summary-tiles`, `list-header`, `filter-drawer`, `data-table`, `no-results`, `form-field`, `pagination`, `vertical-stack`
 
-Composition: A data page with title bar, summary tiles that filter, search, a filter drawer and the table. Simple data page is a page template composed of 9 components: App shell, Summary tiles, List header, Filter drawer, Data table, No results, Form field, Pagination and Vertical stack. Select a component to open its own composition.
+Composition: A data page with title bar, summary tiles that filter, and a panel with search, a filter drawer and the table. Simple data page is a page template composed of 9 components: App shell, Summary tiles, List header, Filter drawer, Data table, No results, Form field, Pagination and Vertical stack. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -1096,7 +1096,7 @@ A page that lists records in a table, with summary counts, search and filters ab
 
 Extend: `{% extends "orca/layouts/simple_data.html" %}`
 
-Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `list_actions`, `summary`, `list_header`, `list`, `filter_panel`
+Blocks: `title`, `title_suffix`, `head`, `theme_bootstrap`, `extra_head`, `body_class`, `skip_link`, `body`, `modal`, `scripts`, `extra_scripts`, `top_bar`, `brand`, `top_nav`, `top_bar_end`, `sidebar`, `sidebar_nav`, `sidebar_extra`, `page_content`, `page_head`, `breadcrumbs`, `page_title`, `page_subtitle`, `page_actions`, `messages`, `content`, `footer`, `list_actions`, `summary`, `list_header`, `list`, `filter_panel`
 
 ### Context it reads
 

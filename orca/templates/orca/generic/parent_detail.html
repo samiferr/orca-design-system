@@ -1,5 +1,15 @@
 {% extends "orca/generic/parent_base.html" %}{% load orca %}
-{% block child_content %}<div class="orca-vstack">
-  {% block overview %}<section class="orca-detail-panel" aria-label="Overview"><dl class="orca-kv">{% for f in fields %}<div><dt>{{ f.label }}</dt><dd{% if f.numeric %} class="orca-num"{% endif %}>{{ parent|orca_value:f.name }}</dd></div>{% endfor %}</dl></section>{% endblock %}
+{% block page_content %}<div class="orca-vstack">
+  <section class="orca-panel" aria-label="Parent details">
+    <div class="orca-panel-header">{% if list_url %}<a class="orca-icon-button" href="{{ list_url }}" aria-label="Back">{% icon "arrow-left" %}</a>{% endif %}
+      <div class="orca-panel-header__text">{% block page_head %}{{ block.super }}{% endblock %}</div>
+    </div>
+    <div class="orca-panel__body">
+      {% block messages %}<div class="orca-messages-region" aria-live="polite">{% orca_messages %}</div>{% endblock %}
+      {% block content %}{{ block.super }}{% endblock %}
+    </div>
+  </section>
   {% block overview_extra %}{% endblock %}
+  {% block footer %}{% endblock %}
 </div>{% endblock %}
+{% block child_content %}{% block overview %}<dl class="orca-kv">{% for f in fields %}<div><dt>{{ f.label }}</dt><dd{% if f.numeric %} class="orca-num"{% endif %}>{{ parent|orca_value:f.name }}</dd></div>{% endfor %}</dl>{% endblock %}{% endblock %}
