@@ -34,6 +34,13 @@ class BrandGeneratorPageTests(SimpleTestCase):
         data = json.loads(re.search(r'<script id="brand-generator-data" type="application/json">(.*?)</script>', self.html, re.S).group(1))
         self.assertEqual(data["defaults"], {t.key: t.default for t in tokens.BRAND_TOKENS})
         self.assertEqual(data["grounds"], {"light": list(conf.LIGHT_GROUNDS), "dark": list(conf.DARK_GROUNDS)})
+        self.assertEqual(data["primaryDefaults"], tokens.primary_defaults())
+
+    def test_primary_colour_fields_are_labeled_and_explained(self):
+        self.assertIn('for="bg-primary"', self.html)
+        self.assertIn('for="bg-primary-on"', self.html)
+        self.assertIn("Leave blank to keep ORCA's light and dark primary colours.", self.html)
+        self.assertIn("Leave blank to choose readable text automatically.", self.html)
 
     def test_every_class_exists_and_every_field_is_labelled(self):
         for cls in set(re.findall(r'class="([^"]+)"', self.html)):
@@ -67,7 +74,8 @@ class BrandGeneratorParityTests(SimpleTestCase):
         if not NODE:
             self.skipTest("node is not installed")
         rng = random.Random(7)
-        cases = [{"color": "#0f95a1"}, {"color": "#ffffff"}, {"color": "#000000"}, {"color": "#7fb2ff", "accent": "#7fb2ff"}]
+        cases = [{"color": "#0f95a1"}, {"color": "#ffffff"}, {"color": "#000000"}, {"color": "#7fb2ff", "accent": "#7fb2ff"},
+                 {"primary": "#ffd400"}, {"primary_on": "#ffffff"}, {"primary": "#ffcc00", "primary_on": "#808080"}]
         for _ in range(250):
             raw = {"color": "#%06x" % rng.randrange(1 << 24)}
             if rng.random() < 0.5:
@@ -76,9 +84,14 @@ class BrandGeneratorParityTests(SimpleTestCase):
                 raw["accent_dark"] = "#%06x" % rng.randrange(1 << 24)
             if rng.random() < 0.3:
                 raw["on_color"] = rng.choice(["#ffffff", "#000000"])
+            if rng.random() < 0.3:
+                raw["primary"] = "#%06x" % rng.randrange(1 << 24)
+            if rng.random() < 0.3:
+                raw["primary_on"] = "#%06x" % rng.randrange(1 << 24)
             cases.append(raw)
         data = {"defaults": {t.key: t.default for t in tokens.BRAND_TOKENS},
-                "grounds": {"light": list(conf.LIGHT_GROUNDS), "dark": list(conf.DARK_GROUNDS)}}
+                "grounds": {"light": list(conf.LIGHT_GROUNDS), "dark": list(conf.DARK_GROUNDS)},
+                "primaryDefaults": tokens.primary_defaults()}
         runner = (
             "const lib = require(process.argv[2]); const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
             "lib.setData(input.data);"

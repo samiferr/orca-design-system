@@ -215,11 +215,11 @@
 /* ===================================================================== Segmented control (view toggle, period, granularity, theme) */
 .orca-segmented { display: inline-flex; flex-wrap: wrap; margin: 0; padding: 0; border: 0; }
 .orca-segmented > legend { padding: 0; }
-.orca-segmented__item { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--orca-space-8); min-height: var(--orca-control-md); margin: 0; padding: 0 var(--orca-space-16); border: var(--orca-border-width) solid var(--orca-border-strong); background: var(--orca-bg); color: var(--orca-text); font: var(--orca-type-body); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.orca-segmented__item { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--orca-space-8); min-height: var(--orca-control-md); margin: 0; padding: 0 var(--orca-space-16); border: var(--orca-border-width) solid var(--orca-border-weak); background: transparent; color: var(--orca-text); font: var(--orca-type-body); text-align: center; text-decoration: none; cursor: pointer; vertical-align: middle; white-space: nowrap; }
 .orca-segmented__item + .orca-segmented__item { margin-inline-start: calc(-1 * var(--orca-border-width)); }
 .orca-segmented__item:hover { background: var(--orca-bg-hover); }
 .orca-segmented__item > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.orca-segmented__item:has(> input:checked), .orca-segmented__item[aria-current="page"], .orca-segmented__item[aria-pressed="true"] { z-index: 1; background: var(--orca-bg-active); border-color: var(--orca-text); box-shadow: inset 0 calc(-1 * var(--orca-bar)) 0 var(--orca-text); font-weight: 550; }
+.orca-segmented__item:has(> input:checked), .orca-segmented__item[aria-current="page"], .orca-segmented__item[aria-pressed="true"] { z-index: 1; background: var(--orca-accent); border-color: var(--orca-accent); color: var(--orca-bg); font-weight: 550; }
 .orca-segmented__item:has(> input:focus-visible) { z-index: 2; outline: var(--orca-focus-width) solid var(--orca-focus); outline-offset: calc(-1 * var(--orca-focus-width)); }
 .orca-segmented--dense .orca-segmented__item { min-height: var(--orca-control-dense); padding: 0 var(--orca-space-12); }
 .orca-segmented--icons .orca-segmented__item { padding: 0 var(--orca-space-12); }

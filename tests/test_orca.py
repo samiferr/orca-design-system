@@ -162,6 +162,67 @@ class BrandTests(SimpleTestCase):
         self.assertGreaterEqual(color.contrast(css["--orca-brand-on"], css["--orca-brand-strong"]), 4.5)
         self.assertGreaterEqual(color.contrast(b.css["dark"]["--orca-accent"], "#262626"), 4.5)
 
+    def test_primary_defaults_match_the_semantic_tokens_in_each_theme(self):
+        brand = compute_brand({})
+        semantic = {token.name: token for token in tokens.semantic_tokens()}
+        for theme in tokens.THEMES:
+            for name in ("primary", "primary-hover", "primary-active", "primary-on"):
+                with self.subTest(theme=theme, token=name):
+                    self.assertEqual(brand.css[theme][f"--orca-{name}"], semantic[name].value(theme))
+
+    def test_primary_fill_is_customizable_with_readable_automatic_text(self):
+        brand = compute_brand({"primary": "FFD400"})
+        self.assertEqual(brand.errors, [])
+        self.assertEqual(brand.values["primary"], "#ffd400")
+        for theme in tokens.THEMES:
+            css = brand.css[theme]
+            self.assertEqual(css["--orca-primary-on"], color.best_on(css["--orca-primary"]))
+            for name in ("--orca-primary", "--orca-primary-hover", "--orca-primary-active"):
+                self.assertGreaterEqual(color.contrast(css["--orca-primary-on"], css[name]), 4.5)
+        self.assertEqual(brand.css["light"]["--orca-primary"], brand.css["dark"]["--orca-primary"])
+
+    def test_primary_on_custom_colour_is_normalized_and_readable(self):
+        brand = compute_brand({"primary": "#ffcc00", "primary_on": "808080"})
+        self.assertEqual(brand.errors, [])
+        self.assertEqual(brand.values["primary_on"], "#808080")
+        self.assertTrue(brand.notes)
+        for theme in tokens.THEMES:
+            css = brand.css[theme]
+            self.assertEqual(css["--orca-primary-on"], "#808080")
+            for name in ("--orca-primary", "--orca-primary-hover", "--orca-primary-active"):
+                self.assertGreaterEqual(color.contrast(css["--orca-primary-on"], css[name]), 4.5)
+
+    def test_primary_on_only_keeps_the_default_fills_when_they_pass(self):
+        brand = compute_brand({"primary_on": "#ffffff"})
+        semantic = {token.name: token for token in tokens.semantic_tokens()}
+        self.assertEqual(brand.errors, [])
+        for theme in tokens.THEMES:
+            for name in ("primary", "primary-hover", "primary-active", "primary-on"):
+                self.assertEqual(brand.css[theme][f"--orca-{name}"], semantic[name].value(theme))
+
+    def test_primary_on_only_preserves_the_fill_except_for_contrast_adjustments(self):
+        brand = compute_brand({"primary_on": "#ff0000"})
+        self.assertEqual(brand.errors, [])
+        self.assertTrue(brand.notes)
+        for theme in tokens.THEMES:
+            css = brand.css[theme]
+            self.assertEqual(css["--orca-primary-on"], "#ff0000")
+            for name in ("--orca-primary", "--orca-primary-hover", "--orca-primary-active"):
+                self.assertGreaterEqual(color.contrast(css["--orca-primary-on"], css[name]), 4.5)
+
+    def test_invalid_primary_colours_fall_back_to_semantic_defaults(self):
+        brand = compute_brand({"primary": "not-a-colour", "primary_on": "rgba(0, 0, 0, 0.5)"})
+        semantic = {token.name: token for token in tokens.semantic_tokens()}
+        self.assertEqual(len(brand.errors), 2)
+        for theme in tokens.THEMES:
+            for name in ("primary", "primary-hover", "primary-active", "primary-on"):
+                self.assertEqual(brand.css[theme][f"--orca-{name}"], semantic[name].value(theme))
+
+    def test_primary_css_names_are_brand_tokens_and_focus_uses_primary_text(self):
+        self.assertTrue({"--orca-primary", "--orca-primary-hover", "--orca-primary-active", "--orca-primary-on"} <= tokens.BRAND_CSS_NAMES)
+        self.assertIn(".orca-button--primary:focus-visible { outline-color: var(--orca-primary-on);", CSS)
+        self.assertIn(".orca-fab:focus-visible { outline-color: var(--orca-primary-on);", CSS)
+
     def test_brand_bar_matches_wise_people_analyzer_and_reads(self):
         css = compute_brand({}).css["light"]
         self.assertEqual(css["--orca-brand-bar"], color.mix("#0f95a1", "#000000", 0.30))
@@ -199,6 +260,11 @@ class BrandTests(SimpleTestCase):
         self.assertIn("orca.E001", ids)
         self.assertIn("orca.W001", ids)
 
+    @override_settings(ORCA={"BRAND": {"primary": "#ffcc00", "primary_on": "#808080"}})
+    def test_primary_contrast_adjustment_is_a_system_check_warning(self):
+        warnings = [message for message in checks.run_checks(tags=["orca"]) if message.id == "orca.W001"]
+        self.assertTrue(any("primary action fill" in message.msg for message in warnings))
+
 
 class TemplateTagTests(SimpleTestCase):
     def render(self, src, **ctx):
@@ -223,6 +289,14 @@ class TemplateTagTests(SimpleTestCase):
         out = self.render("{% orca_head %}")
         self.assertIn("orca/css/tokens.css", out)
         self.assertIn("--orca-brand-strong", out)
+
+    def test_head_emits_custom_primary_tokens(self):
+        with self.settings(ORCA={"BRAND": {"primary": "#ffd400", "primary_on": "#000000"}}):
+            out = self.render("{% orca_head %}")
+        brand = compute_brand({"primary": "#ffd400", "primary_on": "#000000"})
+        for name, value in brand.css["light"].items():
+            if name.startswith("--orca-primary"):
+                self.assertIn(f"{name}: {value};", out)
 
     @override_settings(ORCA={"THEME": "dark"})
     def test_fixed_theme(self):

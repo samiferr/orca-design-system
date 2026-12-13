@@ -24,7 +24,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import color
-from .tokens import BRAND_KEYS, BRAND_TOKENS, DENSITIES
+from .tokens import BRAND_KEYS, BRAND_TOKENS, DENSITIES, primary_defaults
 
 THEMES = ("auto", "light", "dark")
 _FONT_STACK = re.compile(r'^[\w\s",\-.]+$')
@@ -96,7 +96,7 @@ def compute_brand(raw: dict | None = None) -> Brand:
         if key in BRAND_KEYS and value not in (None, ""):
             values[key] = str(value).strip()
 
-    for key in ("color", "accent", "accent_dark", "on_color"):
+    for key in ("color", "accent", "accent_dark", "on_color", "primary", "primary_on"):
         if values.get(key):
             try:
                 values[key] = color.normalize(values[key])
@@ -111,6 +111,33 @@ def compute_brand(raw: dict | None = None) -> Brand:
                 "(letters, digits, spaces, quotes, commas and hyphens only)."
             )
             values[key] = next(t.default for t in BRAND_TOKENS if t.key == key)
+
+    primary_css = {}
+    for theme, defaults in primary_defaults().items():
+        fill = values["primary"] or defaults["--orca-primary"]
+        if values["primary_on"]:
+            primary_on = values["primary_on"]
+        elif values["primary"]:
+            primary_on = color.best_on(fill)
+        else:
+            primary_on = defaults["--orca-primary-on"]
+        target = "#000000" if color.contrast("#000000", primary_on) >= color.contrast("#ffffff", primary_on) else "#ffffff"
+        adjusted = color.toward(fill, target, primary_on, 4.5)
+        if adjusted != fill:
+            note = f"The {theme} primary action fill {fill} was adjusted to {adjusted} so {primary_on} text reads at 4.5:1."
+            if note not in notes:
+                notes.append(note)
+        if adjusted == defaults["--orca-primary"] and primary_on == defaults["--orca-primary-on"]:
+            hover = defaults["--orca-primary-hover"]
+            active = defaults["--orca-primary-active"]
+        else:
+            hover, active = color.mix(adjusted, target, 0.12), color.mix(adjusted, target, 0.2)
+        primary_css[theme] = {
+            "--orca-primary": adjusted,
+            "--orca-primary-hover": hover,
+            "--orca-primary-active": active,
+            "--orca-primary-on": primary_on,
+        }
 
     brand = values["color"]
     on = values["on_color"] or color.best_on(brand)
@@ -157,8 +184,8 @@ def compute_brand(raw: dict | None = None) -> Brand:
         "--orca-font-sans": values["font_sans"],
         "--orca-font-mono": values["font_mono"],
     }
-    light = dict(common, **{"--orca-accent": accent_ok, "--orca-accent-hover": color.mix(accent_ok, "#000000", 0.15)})
-    dark = dict(common, **{"--orca-accent": dark_ok, "--orca-accent-hover": color.mix(dark_ok, "#ffffff", 0.15)})
+    light = dict(common, **{"--orca-accent": accent_ok, "--orca-accent-hover": color.mix(accent_ok, "#000000", 0.15)}, **primary_css["light"])
+    dark = dict(common, **{"--orca-accent": dark_ok, "--orca-accent-hover": color.mix(dark_ok, "#ffffff", 0.15)}, **primary_css["dark"])
     values.update(on_color=on, accent=accent_ok, accent_dark=dark_ok)
     return Brand(values=values, css={"light": light, "dark": dark}, notes=notes, errors=errors)
 

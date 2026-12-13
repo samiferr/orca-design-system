@@ -203,7 +203,8 @@ add(Element(
          "or radios inside `<fieldset class=\"orca-segmented\">` labels.",
          "`--dense` matches dense controls; `--icons` for icon-and-label items."],
     classes=[".orca-segmented", ".orca-segmented__item", ".orca-segmented--dense", ".orca-segmented--icons"],
-    tokens=["border", "bg-hover", "control-md", "control-dense"],
+    tokens=["border-width", "border-weak", "bg", "bg-hover", "text", "accent", "control-md", "control-dense",
+            "type-body", "space-8", "space-12", "space-16", "focus", "focus-width"],
     laws=["hick", "R11"],
     examples=[("Segmented control", """<nav class="orca-segmented" aria-label="Period">
   <a class="orca-segmented__item" href="#" aria-current="page">Day</a><a class="orca-segmented__item" href="#">Week</a><a class="orca-segmented__item" href="#">Month</a>

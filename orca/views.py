@@ -202,9 +202,13 @@ def guide(request, slug):
     if slug == "brand-and-themes":
         extra.update(brand_tokens=tokens.BRAND_TOKENS, brand=compute_brand())
     if slug == "brand-generator":
+        primary_colors = tokens.primary_defaults()
         extra.update(brand_data={"defaults": {t.key: t.default for t in tokens.BRAND_TOKENS},
-                                 "grounds": {"light": list(LIGHT_GROUNDS), "dark": list(DARK_GROUNDS)}},
-                     brand_defaults={t.key: t.default for t in tokens.BRAND_TOKENS}, presets=BRAND_PRESETS)
+                                 "grounds": {"light": list(LIGHT_GROUNDS), "dark": list(DARK_GROUNDS)},
+                                 "primaryDefaults": primary_colors},
+                     brand_defaults={t.key: t.default for t in tokens.BRAND_TOKENS},
+                     primary_default_fill=primary_colors["light"]["--orca-primary"],
+                     primary_default_on=primary_colors["light"]["--orca-primary-on"], presets=BRAND_PRESETS)
     if slug == "principles":
         extra.update(principles=_principles())
     if slug == "roadmap":

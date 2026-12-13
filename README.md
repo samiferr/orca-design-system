@@ -154,6 +154,8 @@ A project changes **brand tokens only**, through `settings.ORCA["BRAND"]`:
 | `logo`, `favicon` | – | Static paths of the logo and favicon |
 | `color` | `--orca-brand`, `--orca-brand-strong*`, `--orca-brand-bar*` | Brand colour; fills that carry text are derived to reach 4.5:1; the top bar is the colour mixed with 30% black |
 | `on_color` | `--orca-brand-on` | Text on brand fills (auto black/white when empty) |
+| `primary` | `--orca-primary`, `--orca-primary-hover`, `--orca-primary-active` | Main action fill; empty keeps ORCA's light and dark defaults, otherwise adjusted for text contrast |
+| `primary_on` | `--orca-primary-on` | Main action text; empty picks readable text automatically for a custom fill |
 | `accent`, `accent_dark` | `--orca-accent` | Interactive colour per theme; adjusted to reach 4.5:1 |
 | `font_sans`, `font_mono` | `--orca-font-sans`, `--orca-font-mono` | Font stacks |
 

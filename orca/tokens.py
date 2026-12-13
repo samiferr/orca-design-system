@@ -69,14 +69,22 @@ BRAND_TOKENS = [
     ),
     BrandToken(
         "color", ["--orca-brand"], "#0f95a1",
-        "The brand colour. Decorative brand marks and the 3px brand bars use it as given. "
-        "ORCA derives --orca-brand-strong (fills that carry text, darkened until --orca-brand-on reads at 4.5:1), "
-        "--orca-brand-strong-hover and --orca-brand-strong-active from it, and the top bar ground --orca-brand-bar "
-        "(the colour mixed with 30% black, as in wise_people_analyzer) with --orca-brand-bar-on, -hover and -active.",
+        "The brand colour. Decorative brand marks and 3px bars use it unchanged. For fills with text, ORCA derives "
+        "--orca-brand-strong, adjusting it darker or lighter as needed so --orca-brand-on has at least 4.5:1 contrast; "
+        "hover and pressed fills are derived from that. The top bar uses --orca-brand-bar, based on the brand colour "
+        "mixed with 30% black and darkened further if needed for white text; ORCA also derives its hover and pressed colours.",
     ),
     BrandToken(
         "on_color", ["--orca-brand-on"], "",
         "Text and icons on brand fills. Empty: ORCA picks black or white, whichever reads better.",
+    ),
+    BrandToken(
+        "primary", ["--orca-primary", "--orca-primary-hover", "--orca-primary-active"], "",
+        "Fill of the main action. Empty: ORCA keeps its separate light and dark defaults; a custom fill is adjusted if needed for 4.5:1 text contrast.",
+    ),
+    BrandToken(
+        "primary_on", ["--orca-primary-on"], "",
+        "Text on the main action. Empty: ORCA picks the more readable black or white. Custom fills are adjusted as needed so this text reads at 4.5:1.",
     ),
     BrandToken(
         "accent", ["--orca-accent"], "#0066cc",
@@ -91,13 +99,17 @@ BRAND_TOKENS = [
         "font_sans", ["--orca-font-sans"],
         '"Ubuntu Sans", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
         "Font stack for all interface text. ORCA self-hosts Ubuntu Sans (variable, 100–800). "
-        "A replacement face must have regular (400) and semibold (550 or 600) weights and you must load it yourself.",
+        "To use a custom font, first place its files in Django's static directory and define it with @font-face in a "
+        "stylesheet loaded by each page, then reference the family here. It must provide regular (400) and semibold "
+        "(550 or 600) weights; see the example below.",
     ),
     BrandToken(
         "font_mono", ["--orca-font-mono"],
         '"JetBrains Mono", ui-monospace, Consolas, Menlo, monospace',
         "Font stack for code, keyboard keys and tabular identifiers. ORCA self-hosts JetBrains Mono (variable, 100–800, Latin "
-        "and Latin Extended); \"Ubuntu Sans Mono\" is also bundled if you prefer it.",
+        "and Latin Extended); \"Ubuntu Sans Mono\" is also bundled if you prefer it. To use a custom font, first place "
+        "its files in Django's static directory and define it with @font-face in a stylesheet loaded by each page, then "
+        "reference the family here; see the example below.",
     ),
 ]
 
@@ -105,7 +117,8 @@ BRAND_KEYS = {t.key for t in BRAND_TOKENS}
 BRAND_CSS_NAMES = {
     "--orca-brand", "--orca-brand-strong", "--orca-brand-strong-hover", "--orca-brand-strong-active",
     "--orca-brand-bar", "--orca-brand-bar-hover", "--orca-brand-bar-active", "--orca-brand-bar-on",
-    "--orca-brand-on", "--orca-accent", "--orca-accent-hover", "--orca-font-sans", "--orca-font-mono",
+    "--orca-brand-on", "--orca-primary", "--orca-primary-hover", "--orca-primary-active", "--orca-primary-on",
+    "--orca-accent", "--orca-accent-hover", "--orca-font-sans", "--orca-font-mono",
 }
 
 
@@ -410,3 +423,13 @@ BREAKPOINTS = [("x-small", 460), ("small", 620), ("large", 1036), ("x-large", 16
 
 def semantic_tokens() -> list[Token]:
     return SEMANTIC + chart_tokens()
+
+
+def primary_defaults() -> dict[str, dict[str, str]]:
+    """The primary action's semantic defaults, keyed by theme and CSS token."""
+    names = ("primary", "primary-hover", "primary-active", "primary-on")
+    semantic = {token.name: token for token in SEMANTIC}
+    return {
+        theme: {f"--orca-{name}": semantic[name].value(theme) for name in names}
+        for theme in THEMES
+    }

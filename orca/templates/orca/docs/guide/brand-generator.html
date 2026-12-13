@@ -18,6 +18,14 @@
         <div class="orca-color"><input type="color" id="bg-color-pick" value="{{ brand_defaults.color }}" aria-label="Pick the brand colour"><input class="orca-input" id="bg-color" value="{{ brand_defaults.color }}" spellcheck="false" autocomplete="off" data-help="bg-color-help"></div></div>
       <div class="orca-field"><label class="orca-label" for="bg-on">Text on brand fills</label>
         <select class="orca-select" id="bg-on"><option value="" selected>Automatic (black or white)</option><option value="#ffffff">White</option><option value="#000000">Black</option></select></div>
+      <div class="orca-field"><label class="orca-label" for="bg-primary">Primary action fill</label>
+        <p class="orca-help" id="bg-primary-help">Leave blank to keep ORCA's light and dark primary colours. A custom fill is used in both themes and adjusted if needed for readable text.</p>
+        <p class="orca-error" id="bg-primary-error" hidden>{% icon "error" %}<span></span></p>
+        <div class="orca-color"><input type="color" id="bg-primary-pick" value="{{ primary_default_fill }}" aria-label="Pick the primary action fill"><input class="orca-input" id="bg-primary" value="" spellcheck="false" autocomplete="off" data-help="bg-primary-help"></div></div>
+      <div class="orca-field"><label class="orca-label" for="bg-primary-on">Text on primary action</label>
+        <p class="orca-help" id="bg-primary-on-help">Leave blank to choose readable text automatically. A custom fill uses black or white.</p>
+        <p class="orca-error" id="bg-primary-on-error" hidden>{% icon "error" %}<span></span></p>
+        <div class="orca-color"><input type="color" id="bg-primary-on-pick" value="{{ primary_default_on }}" aria-label="Pick the primary action text colour"><input class="orca-input" id="bg-primary-on" value="" spellcheck="false" autocomplete="off" data-help="bg-primary-on-help"></div></div>
       <div class="orca-field"><label class="orca-label" for="bg-accent">Accent</label>
         <p class="orca-help" id="bg-accent-help">The colour of links, checked controls and progress.</p>
         <p class="orca-error" id="bg-accent-error" hidden>{% icon "error" %}<span></span></p>
@@ -67,6 +75,7 @@
     <div class="orca-field"><label class="orca-label" for="bg-logo">Logo path</label><input class="orca-input orca-input--w20" id="bg-logo" placeholder="brand/logo.svg" autocomplete="off" spellcheck="false"></div>
     <div class="orca-field"><label class="orca-label" for="bg-favicon">Favicon path</label><input class="orca-input orca-input--w20" id="bg-favicon" placeholder="brand/favicon.svg" autocomplete="off" spellcheck="false"></div>
   </div>
+  <p class="orca-p">For recommended formats, sizes, light and dark variants, and a prompt for preparing files from your source logo, see <a class="orca-link orca-link--plain" href="{% url 'orca:guide' 'brand-and-themes' %}#brand-images-heading">Add logo and favicon images</a>.</p>
   <div class="orca-field"><label class="orca-label" for="bg-font-sans">Interface font</label>
     <p class="orca-error" id="bg-font-sans-error" hidden>{% icon "error" %}<span></span></p>
     <input class="orca-input" id="bg-font-sans" value="{{ brand_defaults.font_sans }}" autocomplete="off" spellcheck="false"></div>

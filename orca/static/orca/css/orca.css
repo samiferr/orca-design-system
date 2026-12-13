@@ -120,7 +120,7 @@ label.orca-label { cursor: pointer; }
 .orca-button--primary { background: var(--orca-primary); border-color: var(--orca-primary); color: var(--orca-primary-on); }
 .orca-button--primary:hover { background: var(--orca-primary-hover); border-color: var(--orca-primary-hover); }
 .orca-button--primary:active { background: var(--orca-primary-active); border-color: var(--orca-primary-active); }
-.orca-button--primary:focus-visible { outline-color: var(--orca-focus-on-fill); }
+.orca-button--primary:focus-visible { outline-color: var(--orca-primary-on); }
 .orca-button--brand { background: var(--orca-brand-strong); border-color: var(--orca-brand-strong); color: var(--orca-brand-on); }
 .orca-button--brand:hover { background: var(--orca-brand-strong-hover); border-color: var(--orca-brand-strong-hover); }
 .orca-button--brand:active { background: var(--orca-brand-strong-active); border-color: var(--orca-brand-strong-active); }
@@ -138,6 +138,9 @@ label.orca-label { cursor: pointer; }
 .orca-button--outline-danger { color: var(--orca-negative); border-color: var(--orca-negative); }
 .orca-button--link { min-height: 0; padding: 0; border: 0; background: none; color: var(--orca-accent); text-decoration: underline; text-underline-offset: 0.15em; }
 .orca-button--link:hover, .orca-button--link:active { background: none; color: var(--orca-accent-hover); text-decoration-thickness: 2px; }
+.orca-button:not(.orca-button--primary):not(.orca-button--brand):not(.orca-button--danger):not(.orca-button--neutral):not(.orca-button--ghost):not(.orca-button--elevated):not(.orca-button--outline-accent):not(.orca-button--outline-danger):not(.orca-button--link) { background: var(--orca-neutral-bg); border-color: var(--orca-neutral-bg); }
+.orca-button:not(.orca-button--primary):not(.orca-button--brand):not(.orca-button--danger):not(.orca-button--neutral):not(.orca-button--ghost):not(.orca-button--elevated):not(.orca-button--outline-accent):not(.orca-button--outline-danger):not(.orca-button--link):hover { background: var(--orca-neutral-bg-hover); border-color: var(--orca-neutral-bg-hover); }
+.orca-button:not(.orca-button--primary):not(.orca-button--brand):not(.orca-button--danger):not(.orca-button--neutral):not(.orca-button--ghost):not(.orca-button--elevated):not(.orca-button--outline-accent):not(.orca-button--outline-danger):not(.orca-button--link):is(:active, [aria-pressed="true"], [aria-expanded="true"]) { background: var(--orca-neutral-bg-active); border-color: var(--orca-neutral-bg-active); transition-duration: 0s; }
 /* Sizes */
 .orca-button--sm { --_h: var(--orca-control-sm); padding-inline: var(--orca-space-8); font: var(--orca-type-detail); padding-block: calc((var(--_h) - 1.25rem) / 2 - var(--orca-border-width)); }
 .orca-button--dense { --_h: var(--orca-control-dense); }
@@ -183,7 +186,7 @@ label.orca-label { cursor: pointer; }
 }
 .orca-fab:hover { background: var(--orca-primary-hover); }
 .orca-fab:active { background: var(--orca-primary-active); }
-.orca-fab:focus-visible { outline-color: var(--orca-focus-on-fill); }
+.orca-fab:focus-visible { outline-color: var(--orca-primary-on); }
 .orca-fab .orca-icon { width: var(--orca-icon-l); height: var(--orca-icon-l); }
 .orca-fab--extended { width: auto; padding-inline: var(--orca-space-16) var(--orca-space-24); }
 .orca-fab--static { position: static; }

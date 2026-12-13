@@ -66,7 +66,7 @@
     var values = {}, k;
     for (k in D) values[k] = D[k];
     for (k in raw) if (has(raw, k)) values[k] = String(raw[k]).trim();
-    ["color", "accent", "accent_dark", "on_color"].forEach(function (key) { if (values[key]) values[key] = normalize(values[key]); });
+    ["color", "accent", "accent_dark", "on_color", "primary", "primary_on"].forEach(function (key) { if (values[key]) values[key] = normalize(values[key]); });
 
     var brand = values.color;
     var on = values.on_color || bestOn(brand);
@@ -76,6 +76,33 @@
     var step = on === "#ffffff" ? "#000000" : "#ffffff";
     var hover = mix(strong, step, 0.12), active = mix(strong, step, 0.2);
     var bar = toward(mix(brand, "#000000", 0.30), "#000000", "#ffffff", 4.5);
+
+    function primaryFor(theme) {
+      var defaults = DATA.primaryDefaults[theme];
+      var fill = values.primary || defaults["--orca-primary"];
+      var primaryOn = values.primary_on || (values.primary ? bestOn(fill) : defaults["--orca-primary-on"]);
+      var target = contrast("#000000", primaryOn) >= contrast("#ffffff", primaryOn) ? "#000000" : "#ffffff";
+      var adjusted = toward(fill, target, primaryOn, 4.5);
+      if (adjusted !== fill) {
+        var note = "The " + theme + " primary action fill " + fill + " was adjusted to " + adjusted + " so " + primaryOn + " text reads at 4.5:1.";
+        if (notes.indexOf(note) === -1) notes.push(note);
+      }
+      var primaryHover, primaryActive;
+      if (adjusted === defaults["--orca-primary"] && primaryOn === defaults["--orca-primary-on"]) {
+        primaryHover = defaults["--orca-primary-hover"];
+        primaryActive = defaults["--orca-primary-active"];
+      } else {
+        primaryHover = mix(adjusted, target, 0.12);
+        primaryActive = mix(adjusted, target, 0.2);
+      }
+      return {
+        "--orca-primary": adjusted,
+        "--orca-primary-hover": primaryHover,
+        "--orca-primary-active": primaryActive,
+        "--orca-primary-on": primaryOn
+      };
+    }
+    var primaryLight = primaryFor("light"), primaryDark = primaryFor("dark");
 
     var accent = values.accent, accentOk = accent;
     DATA.grounds.light.forEach(function (g) { accentOk = toward(accentOk, "#000000", g, 4.5); });
@@ -98,13 +125,15 @@
       "--orca-brand-bar-active": toward(mix(bar, "#ffffff", 0.22), "#000000", "#ffffff", 4.5),
       "--orca-brand-bar-on": "#ffffff", "--orca-font-sans": values.font_sans, "--orca-font-mono": values.font_mono
     };
-    function extend(extra) { var o = {}, key; for (key in common) o[key] = common[key]; for (key in extra) o[key] = extra[key]; return o; }
+    function extend(extra, primary) { var o = {}, key; for (key in common) o[key] = common[key]; for (key in extra) o[key] = extra[key]; for (key in primary) o[key] = primary[key]; return o; }
     return {
-      values: { color: brand, strong: strong, on: on, bar: bar, accent: accentOk, accentDark: darkOk },
+      values: { color: brand, strong: strong, on: on, bar: bar, accent: accentOk, accentDark: darkOk,
+        primaryLight: primaryLight["--orca-primary"], primaryDark: primaryDark["--orca-primary"],
+        primaryOnLight: primaryLight["--orca-primary-on"], primaryOnDark: primaryDark["--orca-primary-on"] },
       notes: notes,
       css: {
-        light: extend({ "--orca-accent": accentOk, "--orca-accent-hover": mix(accentOk, "#000000", 0.15) }),
-        dark: extend({ "--orca-accent": darkOk, "--orca-accent-hover": mix(darkOk, "#ffffff", 0.15) })
+        light: extend({ "--orca-accent": accentOk, "--orca-accent-hover": mix(accentOk, "#000000", 0.15) }, primaryLight),
+        dark: extend({ "--orca-accent": darkOk, "--orca-accent-hover": mix(darkOk, "#ffffff", 0.15) }, primaryDark)
       }
     };
   }
@@ -130,9 +159,9 @@
   function $$(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
   var FONT = /^[\p{L}\p{N}_\s",\-.]+$/u;
 
-  var colorFields = ["color", "accent", "accent_dark"].map(function (key) {
+  var colorFields = ["color", "accent", "accent_dark", "primary", "primary_on"].map(function (key) {
     var id = "bg-" + key.replace("_", "-");
-    return { key: key, text: $("#" + id), pick: $("#" + id + "-pick"), error: $("#" + id + "-error") };
+    return { key: key, text: $("#" + id), pick: $("#" + id + "-pick"), error: $("#" + id + "-error"), optional: key === "primary" || key === "primary_on" };
   });
   var fontFields = [
     { key: "font_sans", input: $("#bg-font-sans"), error: $("#bg-font-sans-error") },
@@ -166,7 +195,7 @@
     var name = els.name.value.trim();
     if (name) raw.name = name;
     colorFields.forEach(function (f) {
-      var skip = f.key === "accent_dark" && !els.darkCustom.checked;
+      var skip = (f.optional && !f.text.value.trim()) || (f.key === "accent_dark" && !els.darkCustom.checked);
       var message = "";
       if (!skip) {
         try {
@@ -202,7 +231,7 @@
   }
 
   function settingsText(raw) {
-    var order = ["name", "color", "logo", "favicon", "on_color", "accent", "accent_dark", "font_sans", "font_mono"];
+    var order = ["name", "color", "logo", "favicon", "on_color", "primary", "primary_on", "accent", "accent_dark", "font_sans", "font_mono"];
     var comments = { logo: "in your STATICFILES" };
     var brand = order.filter(function (k) { return has(raw, k); })
       .map(function (k) { return { text: '"' + k + '": ' + py(raw[k]) + ",", comment: comments[k] }; });
@@ -222,10 +251,14 @@
     var v = b.values;
     var minAccent = Math.min.apply(null, DATA.grounds.light.map(function (g) { return contrast(v.accent, g); }));
     var minDark = Math.min.apply(null, DATA.grounds.dark.map(function (g) { return contrast(v.accentDark, g); }));
+    var primaryLight = b.css.light["--orca-primary"], primaryDark = b.css.dark["--orca-primary"];
+    var primaryOnLight = b.css.light["--orca-primary-on"], primaryOnDark = b.css.dark["--orca-primary-on"];
     return [
       { name: "Brand colour", hex: v.color, note: "Used as given on decorative marks and bars.", ratio: "", adjusted: false },
       { name: "Brand fill", hex: v.strong, note: "Buttons and badges, with " + v.on + " text.", ratio: ratio(v.on, v.strong), adjusted: v.strong !== v.color },
       { name: "Top bar", hex: v.bar, note: "The brand mixed with 30% black, white text.", ratio: ratio("#ffffff", v.bar), adjusted: false },
+      { name: "Primary action, light", hex: primaryLight, note: "Main action with " + primaryOnLight + " text; hover and pressed states stay readable.", ratio: ratio(primaryOnLight, primaryLight), adjusted: raw.primary ? primaryLight !== raw.primary : primaryLight !== DATA.primaryDefaults.light["--orca-primary"] },
+      { name: "Primary action, dark", hex: primaryDark, note: "Main action with " + primaryOnDark + " text; hover and pressed states stay readable.", ratio: ratio(primaryOnDark, primaryDark), adjusted: raw.primary ? primaryDark !== raw.primary : primaryDark !== DATA.primaryDefaults.dark["--orca-primary"] },
       { name: "Accent, light", hex: v.accent, note: "Links, checked controls, progress.", ratio: minAccent.toFixed(1) + ":1", adjusted: raw.accent ? v.accent !== raw.accent : v.accent !== D.accent },
       { name: "Accent, dark", hex: v.accentDark, note: "The same, on the dark grounds.", ratio: minDark.toFixed(1) + ":1", adjusted: raw.accent_dark ? v.accentDark !== raw.accent_dark : false }
     ];

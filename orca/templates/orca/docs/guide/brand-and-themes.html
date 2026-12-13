@@ -14,13 +14,17 @@
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">How ORCA treats your values</h2>
-  <ul>
-    <li><strong>Accepted liberally.</strong> <code class="orca-code">"0F95A1"</code>, <code class="orca-code">"#06c"</code> and <code class="orca-code">"rgb(15, 149, 161)"</code> all work and are normalised to lowercase hex.</li>
-    <li><strong>Adjusted for readability.</strong> Brand fills that carry text are darkened or lightened until <code class="orca-code">--orca-brand-on</code> reaches 4.5:1. The accent is darkened to 4.5:1 on light, and a lighter version is derived for dark.</li>
-    <li><strong>Reported.</strong> Every adjustment appears as the system-check warning <code class="orca-code">orca.W001</code> with the value used, so you can set that value yourself and silence the warning.</li>
-    <li><strong>Strict about the rest.</strong> Unknown keys and unreadable values are errors (<code class="orca-code">orca.E002</code>), and <code class="orca-code">orca_lint</code> flags any stylesheet that redefines a non-brand <code class="orca-code">--orca-*</code> token.</li>
-  </ul>
+  <h2 class="orca-section-title" id="brand-values-heading">How ORCA treats your values</h2>
+  <div class="orca-table-wrap"><table class="orca-table" aria-labelledby="brand-values-heading">
+    <thead><tr><th scope="col">Rule</th><th scope="col">What it means</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" class="orca-table__name">Accepted liberally</th><td><code class="orca-code">"0F95A1"</code>, <code class="orca-code">"#06c"</code> and <code class="orca-code">"rgb(15, 149, 161)"</code> all work and are normalised to lowercase hex.</td></tr>
+      <tr><th scope="row" class="orca-table__name">Adjusted for readability</th><td>Brand fills that carry text are darkened or lightened until <code class="orca-code">--orca-brand-on</code> reaches 4.5:1. The accent is darkened to 4.5:1 on light, and a lighter version is derived for dark.</td></tr>
+      <tr><th scope="row" class="orca-table__name">Optional primary action colours</th><td>Set <code class="orca-code">primary</code> and optionally <code class="orca-code">primary_on</code> in <code class="orca-code">ORCA["BRAND"]</code>. Leave them empty to keep the tested light and dark defaults; a custom fill gets automatic black or white text and is adjusted when needed to keep 4.5:1 contrast.</td></tr>
+      <tr><th scope="row" class="orca-table__name">Reported</th><td>Every adjustment appears as the system-check warning <code class="orca-code">orca.W001</code> with the value used, so you can set that value yourself and silence the warning.</td></tr>
+      <tr><th scope="row" class="orca-table__name">Strict about the rest</th><td>Unknown keys and unreadable values are errors (<code class="orca-code">orca.E002</code>), and <code class="orca-code">orca_lint</code> flags any stylesheet that redefines a non-brand <code class="orca-code">--orca-*</code> token.</td></tr>
+    </tbody>
+  </table></div>
   <p class="orca-p">Want to see a colour before you commit to it? Use the <a class="orca-link" href="{% url 'orca:guide' 'brand-generator' %}">Brand generator</a>: it previews your brand on this site and writes the settings for you.</p>
   <p class="orca-p">Current values on this site:</p>
   <div class="orca-row orca-row--16">
@@ -32,6 +36,42 @@
   </div>
 </section>
 
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="brand-images-heading">
+  <h2 class="orca-section-title" id="brand-images-heading">Add logo and favicon images</h2>
+  <p class="orca-p">Place the files in a Django static-files location, such as <code class="orca-code">static/brand/</code>, then set their paths relative to the static root in <code class="orca-code">ORCA["BRAND"]</code>. ORCA uses one configured logo and one favicon: it does not switch between light and dark logo variants. The logo image gets the product name as its alt text; if no logo is configured, ORCA shows the product name as a wordmark.</p>
+  <div class="orca-table-wrap"><table class="orca-table" aria-labelledby="brand-images-heading">
+    <caption class="orca-sr-only">Recommended brand image formats and sizes</caption>
+    <thead><tr><th scope="col">Asset</th><th scope="col">Recommended files</th><th scope="col">Good practice</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" class="orca-table__name">Main logo</th><td><code class="orca-code">logo.svg</code>, preferably; otherwise a transparent PNG about 1200px wide, kept at its original proportions.</td><td>Use the horizontal logo lockup for headers. Keep a clean vector viewBox or transparent canvas, preserve the original artwork and leave clear space around it.</td></tr>
+      <tr><th scope="row" class="orca-table__name">Logo variants</th><td>Keep separate horizontal, stacked or icon-only files only when those shapes are part of the brand. Light and dark colour variants are optional.</td><td>Use the icon-only mark for small square placements. ORCA does not choose variants by theme or placement; configure the single variant that suits your app, and use other files only where your own templates need them.</td></tr>
+      <tr><th scope="row" class="orca-table__name">Favicon</th><td><code class="orca-code">favicon.svg</code> with a square 32px design area, or a transparent <code class="orca-code">favicon.png</code> at exactly 32 × 32px.</td><td>Use a simple icon without small lettering; check that it remains distinct at 16 × 16px and on light and dark browser tabs. ORCA emits a configured <code class="orca-code">.svg</code> as SVG and other configured formats as PNG, so use SVG or PNG rather than ICO.</td></tr>
+      <tr><th scope="row" class="orca-table__name">Home-screen icons</th><td>Optional PNGs at 180 × 180px (Apple touch icon), 192 × 192px and 512 × 512px, plus a web app manifest.</td><td>These are separate from ORCA's favicon setting. Add their link tags and manifest in your base template if you ship an installable app.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="orca-p">Do not stretch, recolour or redraw the logo to make a size fit. Keep the master artwork and export each needed shape from it, then check the actual files against both themes and at their real display sizes. A raster image enlarged by AI cannot recover detail that is not in the source.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Python, in settings.py</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="brand-images-settings">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="brand-images-settings" data-orca-highlight="python">ORCA = {
+    "BRAND": {
+        "name": "Acme",
+        "logo": "brand/logo.svg",
+        "favicon": "brand/favicon.svg",  # or "brand/favicon.png"
+    },
+}</code></pre></div>
+  <p class="orca-p"><code class="orca-code">{% templatetag openblock %} orca_head {% templatetag closeblock %}</code> adds the configured favicon link. See the <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'logo' %}">logo</a> and <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'favicon' %}">favicon</a> references for component details.</p>
+
+  <h3 class="orca-section-title">Prompt for an image-capable AI</h3>
+  <p class="orca-p">Attach the best-quality original logo file you have, preferably its source SVG or a large transparent PNG. Ask the model to return the actual separate image files, not a preview sheet; review them at their final sizes before using them.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Prompt</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="brand-images-ai-prompt">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="brand-images-ai-prompt">Use the attached logo as the sole source of truth for this brand. Prepare separate, production-ready brand image files while preserving the original symbol, lettering, proportions and colours. Do not invent, rewrite, recolour, stretch, add effects to, or otherwise redesign the artwork. Do not place the logo on a mockup or include a background in the deliverable files.
+
+Create these files:
+1. logo.svg: a faithful, clean vector version with a transparent background and a correct viewBox, if you can reproduce the supplied artwork accurately. If you cannot, do not approximate it as an SVG; instead provide logo.png as a transparent RGBA PNG, 1200px wide at the original aspect ratio, without cropping or stretching.
+2. favicon.svg: a square, icon-only version using an existing symbol from the supplied logo, with a 32 × 32 viewBox and transparent background. Do not invent a new symbol or include wordmark lettering. If the logo has no distinct symbol that will remain clear at 16 × 16px, tell me and skip the favicon files rather than making one up.
+3. favicon.png: the same approved icon, centered on a transparent 32 × 32px RGBA canvas, for systems that need PNG. Only create this if the icon is faithful to the source.
+4. Optional installable-app icons, all from that same approved icon: apple-touch-icon.png at 180 × 180px, icon-192.png at 192 × 192px, and icon-512.png at 512 × 512px. Keep the mark centered with consistent clear space; if transparency is unsuitable, ask me for the intended background colour instead of choosing one.
+
+Return each deliverable as its own file, not as a contact sheet. Preserve transparency and the original aspect ratio. Do not upscale a small raster source and describe the result as restored or high-resolution. If you cannot create a faithful vector, exact dimensions, or a real downloadable file, state that clearly and identify which outputs need manual export. Include each file's format and pixel dimensions in your summary.</code></pre></div>
+</section>
+
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Examples</h2>
   <div class="orca-code-block"><div class="orca-code-block__head"><span>Python</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="brand-and-themes-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="brand-and-themes-code-1" data-orca-highlight="python"># A purple brand with white text: ORCA darkens the fill if needed
@@ -40,13 +80,46 @@ ORCA = {"BRAND": {"color": "#7a1fa2", "on_color": "#ffffff"}}
 # A pale accent: ORCA darkens it for light themes and derives the dark one
 ORCA = {"BRAND": {"accent": "#7fb2ff"}}
 
-# Your own typeface (load it yourself, e.g. in your base template)
-ORCA = {"BRAND": {"font_sans": '"Inter", system-ui, sans-serif'}}</code></pre></div>
+# A primary action fill and its text colour; ORCA adjusts the fill if needed
+ORCA = {"BRAND": {"primary": "#7a1fa2", "primary_on": "#ffffff"}}
+</code></pre></div>
+</section>
+
+<section class="orca-vstack orca-vstack--tight">
+  <h2 class="orca-section-title">Install custom fonts</h2>
+  <p class="orca-p">Put the variable WOFF2 files and stylesheet in <code class="orca-code">static/fonts/</code>. Match each filename and weight range to the font file; the font URLs below are relative to the stylesheet. Load that stylesheet from a template used by every page that uses the fonts, then set the same family names in <code class="orca-code">ORCA["BRAND"]</code>. A custom interface font needs regular (400) and semibold (550 or 600) weights. ORCA's bundled monospace fonts need no installation.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>CSS, Django template and Python</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="brand-and-themes-fonts-code">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="brand-and-themes-fonts-code">/* static/fonts/brand-fonts.css */
+@font-face {
+  font-family: "Acme Sans";
+  src: url("AcmeSans-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Acme Mono";
+  src: url("AcmeMono-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+{% templatetag openblock %} extends "orca/layouts/app.html" {% templatetag closeblock %}
+{% templatetag openblock %} load static {% templatetag closeblock %}
+{% templatetag openblock %} block extra_head {% templatetag closeblock %}{% templatetag openvariable %} block.super {% templatetag closevariable %}
+&lt;link rel="stylesheet" href="{% templatetag openblock %} static 'fonts/brand-fonts.css' {% templatetag closeblock %}"&gt;
+{% templatetag openblock %} endblock {% templatetag closeblock %}
+
+# settings.py
+ORCA = {"BRAND": {
+    "font_sans": '"Acme Sans", system-ui, sans-serif',
+    "font_mono": '"Acme Mono", ui-monospace, monospace',
+}}</code></pre></div>
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Themes</h2>
-  <p class="orca-p">Light and dark share every token name, so each component is written once. ORCA has a single appearance: square corners, 1.5px borders, filled fields with a bottom border, and a 3px focus ring inside controls.</p>
+  <p class="orca-p">Light and dark share every token name, so components can adapt to either theme without being rewritten. Most components have square corners. Standard buttons have a 1.5px border, while text fields are filled and borderless. Text fields show a 3px focus outline inside the control; checkboxes and radio buttons show it outside.</p>
   <fieldset class="orca-segmented" data-orca-theme-choice><legend class="orca-label">Try a theme on this page</legend>
     <label class="orca-segmented__item"><input type="radio" name="guide-theme" value="auto" checked>Auto</label>
     <label class="orca-segmented__item"><input type="radio" name="guide-theme" value="light">{% icon "sun" %}Light</label>
@@ -64,8 +137,19 @@ ORCA = {"BRAND": {"font_sans": '"Inter", system-ui, sans-serif'}}</code></pre></
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Density</h2>
-  <p class="orca-p">Any theme can be comfortable or dense. Dense mode tightens the type scale (body 14px, detail 13px), control heights (32px instead of 37px), the top bar and the larger spacing steps. It suits data-heavy screens such as dashboards and admin tools, and this documentation uses it.</p>
+  <h2 class="orca-section-title" id="density-heading">Density</h2>
+  <p class="orca-p">Comfortable is the default. Dense mode reduces type sizes, standard control heights and larger spacing steps so data-heavy screens can show more at once. Both densities work with either theme; choose comfortable when reading comfort is more important than fitting content on screen. Values below show the tokens and their approximate pixel sizes at a 16px root font size.</p>
+  <div class="orca-table-wrap"><table class="orca-table" aria-labelledby="density-heading">
+    <thead><tr><th scope="col">Measure</th><th scope="col">Comfortable</th><th scope="col">Dense</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" class="orca-table__name">Body text</th><td><code class="orca-code">1rem / 1.5rem</code> (16 / 24px)</td><td><code class="orca-code">0.875rem / 1.25rem</code> (14 / 20px)</td></tr>
+      <tr><th scope="row" class="orca-table__name">Detail text</th><td><code class="orca-code">0.875rem / 1.25rem</code> (14 / 20px)</td><td><code class="orca-code">0.8125rem / 1.125rem</code> (13 / 18px)</td></tr>
+      <tr><th scope="row" class="orca-table__name">Standard controls</th><td><code class="orca-code">2.32rem</code> (about 37px)</td><td><code class="orca-code">2rem</code> (32px)</td></tr>
+      <tr><th scope="row" class="orca-table__name">Top bar</th><td><code class="orca-code">3.5rem</code> (56px)</td><td><code class="orca-code">3rem</code> (48px)</td></tr>
+      <tr><th scope="row" class="orca-table__name">Tabs</th><td><code class="orca-code">3rem</code> (48px)</td><td><code class="orca-code">2.5rem</code> (40px)</td></tr>
+      <tr><th scope="row" class="orca-table__name">Larger spacing steps</th><td><code class="orca-code">1 / 1.5 / 2rem</code> (16 / 24 / 32px)</td><td><code class="orca-code">0.75 / 1 / 1.5rem</code> (12 / 16 / 24px)</td></tr>
+    </tbody>
+  </table></div>
   <div class="orca-vstack orca-vstack--tight">
     <section class="orca-panel" data-density="comfortable" aria-labelledby="dn-c"><div class="orca-panel-header"><div class="orca-panel-header__text"><h3 class="orca-panel-title" id="dn-c">Comfortable</h3><p class="orca-panel-header__desc">The default.</p></div></div>
       <div class="orca-panel__body"><div class="orca-row"><button class="orca-button orca-button--primary" type="button">Save</button><input class="orca-input orca-input--w8" aria-label="Name" value="Gate 1"></div></div></section>
@@ -74,8 +158,8 @@ ORCA = {"BRAND": {"font_sans": '"Inter", system-ui, sans-serif'}}</code></pre></
   </div>
   <ul>
     <li><code class="orca-code">ORCA["DENSITY"] = "dense"</code> writes <code class="orca-code">data-density="dense"</code> on <code class="orca-code">&lt;html&gt;</code> through <code class="orca-code">orca_html_attrs</code>. One template can choose its own: <code class="orca-code">{% templatetag openblock %} orca_html_attrs density="dense" {% templatetag closeblock %}</code>.</li>
-    <li><code class="orca-code">data-density="dense"</code> also works on a single region (a table panel, a sidebar) while the rest of the page stays comfortable.</li>
-    <li>Density never costs accessibility: body text stays at 14px or more, contrast is unchanged, and every control still grows to the 44px touch minimum on touch screens. For long reading, keep the comfortable density.</li>
+    <li>Set <code class="orca-code">data-density="dense"</code> on a region to compact it within a comfortable page, or set <code class="orca-code">data-density="comfortable"</code> on a region to restore comfortable sizing within a dense page.</li>
+    <li>On coarse-pointer devices or viewports up to 619px wide, selected common controls grow to 44px, and text inputs, selects and textareas use at least 16px text. This does not apply to every interactive element; review custom controls separately. Contrast does not change with density, but dense text and controls are smaller, so prefer comfortable for long reading.</li>
   </ul>
 </section>
 {% endblock %}
