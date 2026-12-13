@@ -121,7 +121,7 @@ add(Element(
            "Pure black backgrounds: dark uses #262626 and #202020."],
     how=["Put `{% orca_html_attrs %}` on `<html>` and `{% orca_head %}` in `<head>`.",
          "A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark and remembers the choice.",
-         "Appearance: ORCA only (square corners, 1.5px borders, filled fields with a bottom border, inside focus ring)."],
+         "Appearance: ORCA only (square corners, 1.5px borders, filled borderless fields, inside focus ring)."],
     a11y=["Contrast holds in every theme; dark lifts floating surfaces one step so elevation shows without shadows."],
     tokens=["bg", "text"],
     laws=["postel", "C11", "C12"],
@@ -188,7 +188,7 @@ add(Element(
     "Three line weights: 1px hairline, 1.5px outline, 3px emphasis bar.",
     why="Consistent line weights make structure readable without decoration (Practical UI S02); the 3px bar is "
         "reserved for emphasis so it keeps its meaning.",
-    when=["Hairline: rules, table header line, row separators.", "1.5px: outlines of buttons, cards, alerts, tick boxes; the field bottom border.",
+    when=["Hairline: rules, table header line, row separators.", "1.5px: outlines of buttons, cards, alerts and tick boxes.",
           "3px: the selected tab, an alert's side bar, the focus ring, a highlight rule."],
     avoid=["Borders that box every group (Practical UI L01): use space first."],
     how=["Width tokens: `--orca-hairline`, `--orca-border-width`, `--orca-bar`.",
@@ -265,7 +265,7 @@ add(Element(
 
 add(Element(
     "control-heights", "Control heights", C,
-    "Five heights shared by buttons, fields, selects and toggles: sm, dense, md, lg, xl.",
+    "Five heights shared by buttons, single-line fields, selects and toggles: sm, dense, md, lg, xl.",
     why="Controls that share a height line up in rows and toolbars (alignment), and the 44px touch minimum is applied "
         "in one place for every control (Fitts's law, Practical UI B11).",
     when=["md (37px) by default; dense (29px) in top bars and filter bars; sm (22.5px) inside table rows; "

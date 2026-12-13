@@ -739,6 +739,20 @@ class ComponentTagTests(SimpleTestCase):
         self.assertIn('role="switch"', self.render("{% orca_field f.on switch=True %}", f=f))
         self.assertIn('type="date"', self.render("{% orca_field f.day %}", f=f))
 
+    def test_textarea_defaults_to_three_rows_without_mutating_widget(self):
+        from django import forms
+
+        class F(forms.Form):
+            note = forms.CharField(widget=forms.Textarea)
+            custom_note = forms.CharField(widget=forms.Textarea(attrs={"rows": 5}))
+
+        f = F()
+        default_attrs = dict(f.fields["note"].widget.attrs)
+        self.assertIn('rows="3"', self.render("{% orca_field f.note %}", f=f))
+        self.assertEqual(f.fields["note"].widget.attrs, default_attrs)
+        self.assertIn('rows="5"', self.render("{% orca_field f.custom_note %}", f=f))
+        self.assertEqual(f.fields["custom_note"].widget.attrs["rows"], 5)
+
     def test_form_errors_summary(self):
         f = self.form({"kind": "z"})
         out = self.render("{% orca_form_errors f %}", f=f)

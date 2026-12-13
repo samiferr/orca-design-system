@@ -21,7 +21,7 @@ The tokens all other elements are built from: colour, type, space, shape, elevat
 - `radii` **Corner radii**: ORCA is square; only round marks and bar ends are rounded.
 - `shadows` **Shadows and elevation**: Three shadows (card, elevated, dragged) and elevation utilities. Only floating things cast a shadow.
 - `layers` **Layers (z-index)**: A fixed stacking order from page content to the skip link.
-- `control-heights` **Control heights**: Five heights shared by buttons, fields, selects and toggles: sm, dense, md, lg, xl.
+- `control-heights` **Control heights**: Five heights shared by buttons, single-line fields, selects and toggles: sm, dense, md, lg, xl.
 - `motion` **Motion**: Four durations and two easings, all under the 400 ms Doherty threshold.
 - `aspect-ratio` **Aspect-ratio utilities**: Reserve the space of images and video before they load.
 - `scrollbar` **Scrollbar style**: A thin, token-coloured scrollbar for inner scrolling regions.
@@ -82,7 +82,7 @@ Things people press. One primary action per screen; everything else is quieter.
 
 Native form controls, styled. They work with keyboards, screen readers, autofill and phones for free.
 
-- `text-input` **Text input**: A single-line field: filled, square, with a 1.5px bottom border.
+- `text-input` **Text input**: A single-line field: filled, square and borderless, with a consistent control height.
 - `textarea` **Textarea**: A multi-line field that grows vertically.
 - `select` **Select (native)**: The browser's dropdown, styled with an ORCA chevron.
 - `listbox` **Multiple select (listbox)**: A native `<select multiple>` showing several options at once.

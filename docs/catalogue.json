@@ -732,7 +732,7 @@
    "how": [
     "Put `{% orca_html_attrs %}` on `<html>` and `{% orca_head %}` in `<head>`.",
     "A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark and remembers the choice.",
-    "Appearance: ORCA only (square corners, 1.5px borders, filled fields with a bottom border, inside focus ring)."
+    "Appearance: ORCA only (square corners, 1.5px borders, filled borderless fields, inside focus ring)."
    ],
    "avoid": [
     "Theme-specific CSS: if you need it, a token is missing, so report it.",
@@ -978,7 +978,7 @@
    "summary": "Three line weights: 1px hairline, 1.5px outline, 3px emphasis bar.",
    "when": [
     "Hairline: rules, table header line, row separators.",
-    "1.5px: outlines of buttons, cards, alerts, tick boxes; the field bottom border.",
+    "1.5px: outlines of buttons, cards, alerts and tick boxes.",
     "3px: the selected tab, an alert's side bar, the focus ring, a highlight rule."
    ],
    "how": [
@@ -1262,7 +1262,7 @@
    "id": "control-heights",
    "name": "Control heights",
    "category": "foundations",
-   "summary": "Five heights shared by buttons, fields, selects and toggles: sm, dense, md, lg, xl.",
+   "summary": "Five heights shared by buttons, single-line fields, selects and toggles: sm, dense, md, lg, xl.",
    "when": [
     "md (37px) by default; dense (29px) in top bars and filter bars; sm (22.5px) inside table rows; lg (44px) for touch-first screens; xl (48px) for phone primary actions."
    ],
@@ -4253,7 +4253,7 @@
    "id": "text-input",
    "name": "Text input",
    "category": "inputs",
-   "summary": "A single-line field: filled, square, with a 1.5px bottom border.",
+   "summary": "A single-line field: filled, square and borderless, with a consistent control height.",
    "when": [
     "Short free text: names, addresses, numbers with units, codes."
    ],
@@ -4263,7 +4263,7 @@
     "Space fields 24px apart and put each label 8px above its field, so it never looks like the previous field's caption (R10).",
     "Match width to the answer with `--w4`, `--w8`, `--w12`, `--w20`, `--w30` (R06); default is full width.",
     "Sizes: `--sm`, `--dense`, `--lg`; all reach 44px on touch.",
-    "States: hover fill, inside focus ring, `aria-invalid=\"true\"` (red tint + bottom border), `disabled`, `readonly` (dashed, no fill).",
+    "States: hover fill, inside focus ring, `aria-invalid=\"true\"` (red tint), `disabled`, `readonly` (muted fill).",
     "Accept loose input and clean it on the server: trim spaces, ignore case, strip separators (Postel's law)."
    ],
    "avoid": [
@@ -4276,7 +4276,6 @@
    ],
    "tokens": [
     "bg-input",
-    "border-strong",
     "focus",
     "negative-bg",
     "control-md"
@@ -4363,14 +4362,15 @@
     "Notes, descriptions, messages: anything longer than one line."
    ],
    "how": [
-    "`<textarea class=\"orca-textarea\" rows=\"4\">`. Resizes vertically by default; `.orca-textarea--fixed` stops that where layout depends on it.",
+    "`<textarea class=\"orca-textarea\">` starts three lines tall by default; set `rows` to choose another height. It resizes vertically; `.orca-textarea--fixed` stops that where layout depends on it.",
+    "With Django's `{% orca_field %}`, the framework's default 10 rows and explicit `rows=\"10\"` are indistinguishable; use another row count to override the three-row default.",
     "For a limit, say so in the help text and show a count (`maxlength` plus a live count, phase 2)."
    ],
    "avoid": [],
    "a11y": [],
    "tokens": [
     "bg-input",
-    "border-strong"
+    "control-md"
    ],
    "classes": [
     ".orca-textarea",
@@ -4391,7 +4391,12 @@
     "Fixed-size textarea"
    ],
    "related": [],
-   "server": [],
+   "server": [
+    {
+     "title": "Django form",
+     "python": "# videos/forms.py\nfrom django import forms\n\n\nclass NoteForm(forms.Form):\n    # {% orca_field form.note %} renders a default textarea with three rows.\n    note = forms.CharField(widget=forms.Textarea)\n"
+    }
+   ],
    "source": "Tangerine",
    "level": "primitive",
    "uses": [],
@@ -4431,7 +4436,7 @@
     "One choice from 7–15 options when space is short, or options people know by name (country, timezone)."
    ],
    "how": [
-    "`<select class=\"orca-select\" id=… name=…>`. Sizes `--sm`, `--dense`, `--lg`.",
+    "`<select class=\"orca-select\" id=… name=…>`. It is borderless and shares the input control height. Sizes `--sm`, `--dense`, `--lg`.",
     "Group long lists with `<optgroup>`.",
     "Sort options in a meaningful order (frequency, alphabet, time)."
    ],
@@ -4443,7 +4448,7 @@
    "a11y": [],
    "tokens": [
     "bg-input",
-    "border-strong"
+    "control-md"
    ],
    "classes": [
     ".orca-select",

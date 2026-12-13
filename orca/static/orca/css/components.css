@@ -31,16 +31,17 @@
 
 /* Picker button: looks like a select, opens a popover */
 .orca-picker-btn {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--orca-space-8); width: 100%; min-height: var(--orca-control-md); margin: 0;
-  padding: calc((var(--orca-control-md) - 1.5rem) / 2 - var(--orca-border-width)) var(--orca-space-8) calc((var(--orca-control-md) - 1.5rem) / 2 - var(--orca-border-width)) var(--orca-space-16);
-  background: var(--orca-bg-input); color: var(--orca-text); border: 0; border-top: var(--orca-border-width) solid transparent; border-bottom: var(--orca-border-width) solid var(--orca-border-strong);
+  --_h: var(--orca-control-md);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--orca-space-8); width: 100%; height: var(--_h); min-height: var(--_h); margin: 0;
+  padding: 0 var(--orca-space-8) 0 var(--orca-space-16);
+  background: var(--orca-bg-input); color: var(--orca-text); border: 0;
   border-radius: var(--orca-radius-none); font: var(--orca-type-body); text-align: start; cursor: pointer; list-style: none;
   transition: background-color var(--orca-duration-fast) var(--orca-ease-out);
 }
 .orca-picker-btn::-webkit-details-marker { display: none; }
 .orca-picker-btn:hover { background: var(--orca-bg-hover); }
 .orca-picker-btn[aria-expanded="true"], details[open] > .orca-picker-btn { background: var(--orca-bg-active); }
-.orca-picker-btn[aria-invalid="true"] { background: var(--orca-negative-bg); border-bottom-color: var(--orca-negative); }
+.orca-picker-btn[aria-invalid="true"] { background: var(--orca-negative-bg); }
 .orca-picker-btn__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .orca-picker-btn__value--placeholder { color: var(--orca-text-muted); }
 .orca-picker-btn > .orca-icon:last-child { transition: transform var(--orca-duration-fast) var(--orca-ease-out); }
@@ -634,7 +635,7 @@ button.orca-event-card { width: 100%; border-top: 0; border-right: 0; border-bot
 .orca-schedule-row .orca-select { width: 100%; }
 .orca-schedule-row .orca-input[type="time"] { width: 8.5rem; }
 .orca-schedule-row__sep { color: var(--orca-text-muted); }
-.orca-schedule-row--invalid .orca-input, .orca-schedule-row--invalid .orca-select { background: var(--orca-negative-bg); border-bottom-color: var(--orca-negative); }
+.orca-schedule-row--invalid .orca-input, .orca-schedule-row--invalid .orca-select { background: var(--orca-negative-bg); }
 .orca-schedule-row__msg { grid-column: 1 / -1; margin: 0; }
 @media (max-width: 619px) { .orca-schedule-row { grid-template-columns: minmax(0, 1fr) auto; } .orca-schedule-row > .orca-select { grid-column: 1 / -1; } .orca-schedule-row__sep { display: none; } .orca-schedule-row .orca-input[type="time"] { width: 100%; } }
 .orca-exception, .orca-time-off { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--orca-space-8) var(--orca-space-16); padding: var(--orca-space-8) 0; border-top: var(--orca-hairline) solid var(--orca-border-weak); }
@@ -726,6 +727,7 @@ button.orca-event-card { width: 100%; border-top: 0; border-right: 0; border-bot
 
 /* ===================================================================== Touch: 44px targets */
 @media (pointer: coarse), (max-width: 619px) {
+  .orca-picker-btn { --_h: var(--orca-control-lg); }
   .orca-picker-btn, .orca-option, .orca-menu__item, .orca-page-link, .orca-segmented__item, .orca-side-link, .orca-tab { min-height: var(--orca-control-lg); }
   .orca-page-link { min-width: var(--orca-control-lg); }
   .orca-event-chip, .orca-more-link { min-height: 1.5rem; }

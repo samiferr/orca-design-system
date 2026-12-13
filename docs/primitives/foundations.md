@@ -323,7 +323,7 @@ A theme is a complete set of colors for the same interface, such as light or dar
 
 - Put `{% orca_html_attrs %}` on `<html>` and `{% orca_head %}` in `<head>`.
 - A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark and remembers the choice.
-- Appearance: ORCA only (square corners, 1.5px borders, filled fields with a bottom border, inside focus ring).
+- Appearance: ORCA only (square corners, 1.5px borders, filled borderless fields, inside focus ring).
 
 ### Accessibility
 
@@ -523,7 +523,7 @@ Borders are lines drawn around or between elements to outline them and separate 
 ### When to use
 
 - Hairline: rules, table header line, row separators.
-- 1.5px: outlines of buttons, cards, alerts, tick boxes; the field bottom border.
+- 1.5px: outlines of buttons, cards, alerts and tick boxes.
 - 3px: the selected tab, an alert's side bar, the focus ring, a highlight rule.
 
 ### When not to use
@@ -740,7 +740,7 @@ Layers define the stacking order of elements that overlap, such as sticky header
 
 `id: control-heights` · level: primitives · source: Tangerine
 
-Five heights shared by buttons, fields, selects and toggles: sm, dense, md, lg, xl.
+Five heights shared by buttons, single-line fields, selects and toggles: sm, dense, md, lg, xl.
 
 ### General description
 

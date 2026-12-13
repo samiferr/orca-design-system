@@ -77,6 +77,8 @@ def field_context(bf, switch: bool = False, width: str = "", label: str | None =
         if width and kind == "input":
             css += f" orca-input--{width}"
         attrs["class"] = (widget.attrs.get("class", "") + " " + css).strip()
+        if kind == "textarea" and str(widget.attrs.get("rows", "10")) == "10":
+            attrs["rows"] = 3
         control = bf.as_widget(widget=native, attrs=attrs)
     elif kind == "checkbox":
         if switch:

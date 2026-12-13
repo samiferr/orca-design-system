@@ -6,7 +6,7 @@ Native form controls, styled. They work with keyboards, screen readers, autofill
 
 `id: text-input` · level: primitives · source: Tangerine
 
-A single-line field: filled, square, with a 1.5px bottom border.
+A single-line field: filled, square and borderless, with a consistent control height.
 
 ### General description
 
@@ -47,7 +47,7 @@ A single-line box where people type short text such as a name, email address or 
 - Space fields 24px apart and put each label 8px above its field, so it never looks like the previous field's caption (R10).
 - Match width to the answer with `--w4`, `--w8`, `--w12`, `--w20`, `--w30` (R06); default is full width.
 - Sizes: `--sm`, `--dense`, `--lg`; all reach 44px on touch.
-- States: hover fill, inside focus ring, `aria-invalid="true"` (red tint + bottom border), `disabled`, `readonly` (dashed, no fill).
+- States: hover fill, inside focus ring, `aria-invalid="true"` (red tint), `disabled`, `readonly` (muted fill).
 - Accept loose input and clean it on the server: trim spaces, ignore case, strip separators (Postel's law).
 
 ### Accessibility
@@ -86,7 +86,7 @@ A single-line box where people type short text such as a name, email address or 
 
 **Classes:** `.orca-input`, `.orca-input--sm`, `.orca-input--dense`, `.orca-input--lg`, `.orca-input--w8`, `.orca-input--w30`
 
-**Tokens:** `--orca-bg-input`, `--orca-border-strong`, `--orca-focus`, `--orca-negative-bg`, `--orca-control-md`
+**Tokens:** `--orca-bg-input`, `--orca-focus`, `--orca-negative-bg`, `--orca-control-md`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI; Tesler's law: move unavoidable complexity from the user to the system; Practical UI R06: Match input width to the expected answer; Practical UI R07: Keep recognisable control features; Practical UI R18: Keep control boundaries visible
 
@@ -130,7 +130,8 @@ A multi-line box for longer free text such as notes, messages or descriptions. I
 
 ### How to use
 
-- `<textarea class="orca-textarea" rows="4">`. Resizes vertically by default; `.orca-textarea--fixed` stops that where layout depends on it.
+- `<textarea class="orca-textarea">` starts three lines tall by default; set `rows` to choose another height. It resizes vertically; `.orca-textarea--fixed` stops that where layout depends on it.
+- With Django's `{% orca_field %}`, the framework's default 10 rows and explicit `rows="10"` are indistinguishable; use another row count to override the three-row default.
 - For a limit, say so in the help text and show a count (`maxlength` plus a live count, phase 2).
 
 #### Example: Textarea
@@ -142,9 +143,25 @@ A multi-line box for longer free text such as notes, messages or descriptions. I
 <textarea class="orca-textarea orca-textarea--fixed" id="ta-2" rows="2"></textarea>
 ```
 
+### Server code
+
+What your views, forms, URLs or settings provide for this element.
+
+#### Django form
+
+```python
+# videos/forms.py
+from django import forms
+
+
+class NoteForm(forms.Form):
+    # {% orca_field form.note %} renders a default textarea with three rows.
+    note = forms.CharField(widget=forms.Textarea)
+```
+
 **Classes:** `.orca-textarea`, `.orca-textarea--fixed`
 
-**Tokens:** `--orca-bg-input`, `--orca-border-strong`
+**Tokens:** `--orca-bg-input`, `--orca-control-md`
 
 **Principles applied:** Practical UI R06: Match input width to the expected answer; Practical UI R08: Put essential help before the input
 
@@ -192,7 +209,7 @@ A dropdown menu that lets people pick one option from a list. It saves space whe
 
 ### How to use
 
-- `<select class="orca-select" id=… name=…>`. Sizes `--sm`, `--dense`, `--lg`.
+- `<select class="orca-select" id=… name=…>`. It is borderless and shares the input control height. Sizes `--sm`, `--dense`, `--lg`.
 - Group long lists with `<optgroup>`.
 - Sort options in a meaningful order (frequency, alphabet, time).
 
@@ -209,7 +226,7 @@ A dropdown menu that lets people pick one option from a list. It saves space whe
 
 **Classes:** `.orca-select`, `.orca-select--dense`
 
-**Tokens:** `--orca-bg-input`, `--orca-border-strong`
+**Tokens:** `--orca-bg-input`, `--orca-control-md`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI; Practical UI R11: Visible choices for small sets; Practical UI R12: Autocomplete for long lists
 

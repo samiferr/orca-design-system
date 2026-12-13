@@ -7,7 +7,7 @@ C = category(
 
 add(Element(
     "text-input", "Text input", C,
-    "A single-line field: filled, square, with a 1.5px bottom border.",
+    "A single-line field: filled, square and borderless, with a consistent control height.",
     why="Native inputs with a visible boundary and a persistent label are instantly recognisable (Jakob's law, "
         "Practical UI R07, R18). The right `type`, `inputmode` and `autocomplete` let phones and browsers do the typing (Tesler's law).",
     when=["Short free text: names, addresses, numbers with units, codes."],
@@ -17,11 +17,11 @@ add(Element(
          "Space fields 24px apart and put each label 8px above its field, so it never looks like the previous field's caption (R10).",
          "Match width to the answer with `--w4`, `--w8`, `--w12`, `--w20`, `--w30` (R06); default is full width.",
          "Sizes: `--sm`, `--dense`, `--lg`; all reach 44px on touch.",
-         "States: hover fill, inside focus ring, `aria-invalid=\"true\"` (red tint + bottom border), `disabled`, `readonly` (dashed, no fill).",
+         "States: hover fill, inside focus ring, `aria-invalid=\"true\"` (red tint), `disabled`, `readonly` (muted fill).",
          "Accept loose input and clean it on the server: trim spaces, ignore case, strip separators (Postel's law)."],
     a11y=["Field text is 16px on touch so iOS does not zoom.", "Never put essential instructions in `placeholder`."],
     classes=[".orca-input", ".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w8", ".orca-input--w30"],
-    tokens=["bg-input", "border-strong", "focus", "negative-bg", "control-md"],
+    tokens=["bg-input", "focus", "negative-bg", "control-md"],
     laws=["jakob", "postel", "tesler", "R06", "R07", "R18"],
     examples=[
         ("States: default, read-only, disabled", """<div class="orca-stack" style="max-width: 24rem; gap: var(--orca-space-24)">
@@ -47,9 +47,10 @@ add(Element(
     "A multi-line field that grows vertically.",
     why="A taller box tells people a longer answer is expected (Practical UI R06).",
     when=["Notes, descriptions, messages: anything longer than one line."],
-    how=["`<textarea class=\"orca-textarea\" rows=\"4\">`. Resizes vertically by default; `.orca-textarea--fixed` stops that where layout depends on it.",
+    how=["`<textarea class=\"orca-textarea\">` starts three lines tall by default; set `rows` to choose another height. It resizes vertically; `.orca-textarea--fixed` stops that where layout depends on it.",
+         "With Django's `{% orca_field %}`, the framework's default 10 rows and explicit `rows=\"10\"` are indistinguishable; use another row count to override the three-row default.",
          "For a limit, say so in the help text and show a count (`maxlength` plus a live count, phase 2)."],
-    classes=[".orca-textarea", ".orca-textarea--fixed"], tokens=["bg-input", "border-strong"],
+    classes=[".orca-textarea", ".orca-textarea--fixed"], tokens=["bg-input", "control-md"],
     laws=["R06", "R08"],
     examples=[("Textarea", """<label class="orca-label" for="ta-1">Note <span class="orca-optional">(optional)</span></label>
 <textarea class="orca-textarea" id="ta-1" rows="3">Mounted 3 m above the door, facing inward.</textarea>
@@ -66,9 +67,9 @@ add(Element(
     avoid=["Fewer than about 7 options: radios show them without a click (R11).",
            "Long lists people type rather than scroll: autocomplete (R12, phase 2).",
            "A pre-selected value that looks like an answer: start with an empty 'Choose…' option unless a default is right."],
-    how=["`<select class=\"orca-select\" id=… name=…>`. Sizes `--sm`, `--dense`, `--lg`.",
+    how=["`<select class=\"orca-select\" id=… name=…>`. It is borderless and shares the input control height. Sizes `--sm`, `--dense`, `--lg`.",
          "Group long lists with `<optgroup>`.", "Sort options in a meaningful order (frequency, alphabet, time)."],
-    classes=[".orca-select", ".orca-select--dense"], tokens=["bg-input", "border-strong"],
+    classes=[".orca-select", ".orca-select--dense"], tokens=["bg-input", "control-md"],
     laws=["jakob", "postel", "R11", "R12"],
     examples=[("Select", """<label class="orca-label" for="sel-1">Album</label>
 <select class="orca-select" id="sel-1" style="max-width: 20rem">

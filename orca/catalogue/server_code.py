@@ -472,6 +472,14 @@ def period(request):
 SERVER: dict[str, list[tuple[str, str]]] = {
     # ------------------------------------------------------------------ components: forms
     "form-field": [("Form and view", MODEL_FORM_VIEW)],
+    "textarea": [("Django form", '''# videos/forms.py
+from django import forms
+
+
+class NoteForm(forms.Form):
+    # {% orca_field form.note %} renders a default textarea with three rows.
+    note = forms.CharField(widget=forms.Textarea)
+''')],
     "toggle-field": [("Form", '''# videos/forms.py
 from django import forms
 
