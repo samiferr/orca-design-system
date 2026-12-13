@@ -36,6 +36,8 @@
       <li><a href="{% url 'orca:tokens' %}"{% if page == "tokens" %} aria-current="page"{% endif %}>Tokens</a></li>
       <li><a href="{% url 'orca:icons' %}"{% if page == "icons" %} aria-current="page"{% endif %}>Icons</a></li>
       <li><a href="{% url 'orca:javascript' %}"{% if page == "javascript" %} aria-current="page"{% endif %}>JavaScript</a></li>
+      <li><a href="{% url 'orca:guide' 'principles' %}"{% if page == "guide-principles" %} aria-current="page"{% endif %}>Principles</a></li>
+      <li><a href="{% url 'orca:guide' 'accessibility' %}"{% if page == "guide-accessibility" %} aria-current="page"{% endif %}>Accessibility</a></li>
       <li><a href="{% url 'orca:catalogue-json' %}">Catalogue JSON</a></li>
     </ul></details></li>
   </ul>

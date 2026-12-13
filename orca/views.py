@@ -17,6 +17,7 @@ from django.utils.safestring import mark_safe
 from . import __released__, __version__, icons, javascript as js_reference, tokens
 from .catalogue import registry
 from .catalogue.format import format_example
+from .catalogue.principles import PRINCIPLE_DESCRIPTIONS
 from . import composition
 from .catalogue import levels
 from .catalogue.guide import LEVELS
@@ -36,7 +37,7 @@ GUIDE = [
     ("brand-and-themes", "Brand and themes", "The brand tokens a project may change, and the light and dark themes."),
     ("brand-generator", "Brand generator", "Try a brand colour, theme and density on this page, then copy the ORCA settings into your project."),
     ("ai-agents", "For AI agents", "How coding agents look elements up, the hard rules they follow and how their output is checked."),
-    ("principles", "Principles", "The Practical UI and Laws of UX rules ORCA applies, and the elements that apply each one."),
+    ("principles", "Principles", "What the Practical UI and Laws of UX principles mean, and how they guide clear, consistent and accessible interfaces."),
     ("accessibility", "Accessibility", "Contrast, focus, touch targets, motion and markup commitments, and how they are tested."),
     ("localization", "Localization", "Translation, right-to-left layouts, text expansion, dates, times and numbers."),
     ("tooling", "Tooling", "Command line, lint, system checks, the build and the static documentation export."),
@@ -107,7 +108,8 @@ def _levels() -> list[dict]:
 def _ctx(page: str, **extra) -> dict:
     return {
         "levels": _levels(), "nav": [(c, registry.by_category(c.key)) for c in registry.categories()],
-        "guide": GUIDE, "guide_nav": [(s, t, GUIDE_ICONS.get(s, "book")) for s, t, _ in GUIDE], "page": page, "version": __version__, "updated": __released__, **extra,
+        "guide": GUIDE, "guide_nav": [(s, t, GUIDE_ICONS.get(s, "book")) for s, t, _ in GUIDE if s not in {"principles", "accessibility"}],
+        "page": page, "version": __version__, "updated": __released__, **extra,
     }
 
 
@@ -188,8 +190,8 @@ def _principles() -> list[dict]:
     for el in registry.all_elements():
         for key in el.laws:
             used.setdefault(key, []).append(el)
-    laws = [{"key": k, "name": registry.LAWS[k], "elements": used.get(k, []), "kind": "Laws of UX"} for k in registry.LAWS]
-    pui = [{"key": k, "name": registry.PRACTICAL_UI[k], "elements": used[k], "kind": "Practical UI"}
+    laws = [{"key": k, "name": registry.LAWS[k], "description": PRINCIPLE_DESCRIPTIONS[k], "kind": "Laws of UX"} for k in registry.LAWS]
+    pui = [{"key": k, "name": registry.PRACTICAL_UI[k], "description": PRINCIPLE_DESCRIPTIONS[k], "kind": "Practical UI"}
            for k in sorted(registry.PRACTICAL_UI) if k in used]
     return laws + pui
 

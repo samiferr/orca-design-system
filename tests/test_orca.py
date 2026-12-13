@@ -338,6 +338,21 @@ class DocsSiteTests(SimpleTestCase):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(f"orca:{name}")).status_code, 200)
 
+    def test_ai_agents_instructions_are_a_single_copyable_markdown_file(self):
+        html = self.client.get(reverse("orca:guide", args=["ai-agents"])).content.decode()
+        self.assertIn("For the project owner", html)
+        self.assertIn("pip install orca-design-system", html)
+        self.assertIn("For the coding agent", html)
+        self.assertIn("python -m orca search", html)
+        self.assertIn("python manage.py orca_lint", html)
+        self.assertNotIn('<h2 class="orca-section-title">The hard rules</h2>', html)
+        self.assertNotIn('<h2 class="orca-section-title">Choosing between similar elements</h2>', html)
+        self.assertIn('data-orca-copy="ai-agents-code-1"', html)
+        self.assertIn('id="ai-agents-code-1"', html)
+        instructions = re.search(r'<code id="ai-agents-code-1"[^>]*>(.*?)</code>', html, re.S)
+        self.assertIsNotNone(instructions)
+        self.assertEqual(html_lib.unescape(instructions.group(1)), (ROOT / "AGENTS.md").read_text())
+
     def test_javascript_reference_documents_every_hook(self):
         """Every data-orca-* attribute orca.js reads is on the JavaScript page, and the page names nothing the script lacks."""
         from orca.javascript import attributes
@@ -433,10 +448,54 @@ class DocsSiteTests(SimpleTestCase):
                 self.assertContains(res, f'<h1 class="orca-page-title">{title}</h1>', html=False)
         self.assertEqual(self.client.get("/orca/guide/nope/").status_code, 404)
 
-    def test_principles_index_lists_every_element_once_per_rule(self):
-        res = self.client.get(reverse("orca:guide", args=["principles"]))
+    def test_principles_page_describes_each_rule_and_places_link_in_reference(self):
+        from orca.catalogue.principles import PRINCIPLE_DESCRIPTIONS
+        from orca.views import GUIDE, _principles
+
+        all_keys = set(registry.LAWS) | set(registry.PRACTICAL_UI)
+        self.assertEqual(set(PRINCIPLE_DESCRIPTIONS), all_keys)
+        for key, description in PRINCIPLE_DESCRIPTIONS.items():
+            with self.subTest(key=key):
+                self.assertGreaterEqual(len(description.split()), 24)
+                self.assertLessEqual(len(description.split()), 45)
+        principles = _principles()
+        html = self.client.get(reverse("orca:guide", args=["principles"])).content.decode()
+        for principle in principles:
+            with self.subTest(key=principle["key"]):
+                self.assertIn(f'id="p-{principle["key"]}"', html)
+                self.assertIn(html_lib.escape(principle["description"]), html)
+        cards = "".join(re.findall(r'<li class="orca-card" id="p-[^"]+">.*?</li>', html, re.S))
         for el in registry.all_elements():
-            self.assertContains(res, reverse("orca:element", args=[el.id]))
+            self.assertNotIn(f'href="{reverse("orca:element", args=[el.id])}"', cards)
+
+        tree_start = html.index('id="orca-docs-tree"')
+        tree = html[tree_start:html.index("</nav>", tree_start)]
+        get_started = re.search(r"<summary>.*?Get started.*?</summary>(.*?)</details>", tree, re.S).group(1)
+        reference = re.search(r"<summary>.*?Reference.*?</summary>(.*?)</details>", tree, re.S).group(1)
+        principles_url = reverse("orca:guide", args=["principles"])
+        self.assertNotIn(f'href="{principles_url}"', get_started)
+        self.assertIn(f'href="{principles_url}" aria-current="page"', reference)
+        summary = next(summary for slug, _, summary in GUIDE if slug == "principles")
+        self.assertNotIn("elements that apply", summary)
+
+    def test_accessibility_page_link_is_in_reference_and_tracks_current_page(self):
+        accessibility_url = reverse("orca:guide", args=["accessibility"])
+
+        accessibility_html = self.client.get(accessibility_url).content.decode()
+        tree_start = accessibility_html.index('id="orca-docs-tree"')
+        accessibility_tree = accessibility_html[tree_start:accessibility_html.index("</nav>", tree_start)]
+        get_started = re.search(r"<summary>.*?Get started.*?</summary>(.*?)</details>", accessibility_tree, re.S).group(1)
+        reference = re.search(r"<summary>.*?Reference.*?</summary>(.*?)</details>", accessibility_tree, re.S).group(1)
+        self.assertNotIn(f'href="{accessibility_url}"', get_started)
+        self.assertEqual(accessibility_tree.count(f'href="{accessibility_url}"'), 1)
+        self.assertIn(f'href="{accessibility_url}" aria-current="page">Accessibility</a>', reference)
+
+        other_html = self.client.get(reverse("orca:guide", args=["installation"])).content.decode()
+        tree_start = other_html.index('id="orca-docs-tree"')
+        other_tree = other_html[tree_start:other_html.index("</nav>", tree_start)]
+        other_reference = re.search(r"<summary>.*?Reference.*?</summary>(.*?)</details>", other_tree, re.S).group(1)
+        self.assertEqual(other_tree.count(f'href="{accessibility_url}"'), 1)
+        self.assertIn(f'href="{accessibility_url}">Accessibility</a>', other_reference)
 
     def test_static_export_has_no_broken_links(self):
         from orca.site import _PRE, export
@@ -448,6 +507,8 @@ class DocsSiteTests(SimpleTestCase):
             self.assertNotIn("<!doctype", index.lower())
             self.assertIn("<title>", index)
             self.assertIn('href="guide-installation.html"', index, "the root page leads to the first guide page")
+            principles_page = (root / "guide-principles.html").read_text()
+            self.assertIn('href="guide-principles.html" aria-current="page">Principles</a>', principles_page)
             broken = []
             for page in root.glob("*.html"):
                 html = _PRE.sub("", page.read_text())  # code samples are text, as in the export: their links are not followed

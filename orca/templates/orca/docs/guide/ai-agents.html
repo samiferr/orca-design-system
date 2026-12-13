@@ -1,69 +1,126 @@
 {% extends "orca/docs/guide/_base.html" %}{% load orca %}
-{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">ORCA is written so a coding agent can choose the right element, write it correctly and have its output checked, without guessing.</p>{% endblock %}
+{% block lead %}<p class="orca-p orca-p--lead orca-blog__intro">Give your coding agent the project-specific ORCA guidance below. Install ORCA in the app's Python environment, then let the agent discover elements and validate its changes instead of guessing.</p>{% endblock %}
 {% block article %}
 <section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Where agents read ORCA</h2>
-  <div class="orca-table-wrap"><table class="orca-table">
-    <thead><tr><th scope="col">Source</th><th scope="col">Best for</th></tr></thead>
-    <tbody>
-      <tr><td><code class="orca-code">AGENTS.md</code></td><td>The hard rules and the decision table. Point your agent's instructions file at it.</td></tr>
-      <tr><td><code class="orca-code">python -m orca search &lt;words&gt;</code></td><td>Finding the element for a job by name, guide item or class.</td></tr>
-      <tr><td><code class="orca-code">python -m orca show &lt;id&gt;</code></td><td>A general description, then when, when not, how, accessibility, tokens, classes and a working example of one element.</td></tr>
-      <tr><td><code class="orca-code">docs/&lt;level&gt;/*.md</code></td><td>Reading a whole category at once. One folder per level: <code class="orca-code">primitives</code>, <code class="orca-code">simple-components</code>, <code class="orca-code">complex-components</code>, <code class="orca-code">page-templates</code>.</td></tr>
-      <tr><td><code class="orca-code">docs/catalogue.json</code> or <a class="orca-link orca-link--plain" href="{% url 'orca:catalogue-json' %}">catalogue.json</a></td><td>Tools and retrieval: every element as structured data.</td></tr>
-      <tr><td><code class="orca-code">python manage.py orca_lint</code></td><td>Checking the result before it is committed.</td></tr>
-    </tbody>
-  </table></div>
-  <p class="orca-p">The command line needs no Django project. It reads the catalogue from the installed package.</p>
+  <h2 class="orca-section-title">Set up ORCA for your project</h2>
+  <p class="orca-p"><strong>For the project owner:</strong> Install <code class="orca-code">orca-design-system</code> in the same Python environment as your Django app with <code class="orca-code">pip install orca-design-system</code>. Add the Markdown below to your existing <code class="orca-code">AGENTS.md</code>, <code class="orca-code">CLAUDE.md</code> or equivalent instructions file; append it rather than replacing your project's existing guidance.</p>
+  <p class="orca-p"><strong>For the coding agent:</strong> Treat ORCA as the source of truth for UI decisions. Before building a screen, use <code class="orca-code">python -m orca search &lt;words&gt;</code> and <code class="orca-code">python -m orca show &lt;id&gt;</code>, then adapt the relevant example and include any required server code. The CLI reads the catalogue bundled with the installed package; in a source checkout, category references are in <code class="orca-code">docs/&lt;level&gt;/*.md</code>. Validate templates with <code class="orca-code">python manage.py orca_lint &lt;templates dir&gt;</code> from the configured Django project and fix every finding.</p>
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
   <h2 class="orca-section-title">Add ORCA to your agent instructions</h2>
-  <div class="orca-code-block"><div class="orca-code-block__head"><span>Markdown</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="ai-agents-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="ai-agents-code-1" data-orca-highlight="markdown"># UI rules (CLAUDE.md, AGENTS.md or your agent's equivalent)
-This project's interface uses the ORCA design system.
-- Start from a page template (`python -m orca list template`); compose components only when none fits.
-- Before writing any UI, run `python -m orca search <what you need>` and `python -m orca show <id>`.
-- Copy the element's example and keep its classes and attributes; change only the content.
-- Use --orca-* tokens for every colour, size, radius, shadow, layer and duration.
-- Change brand values only in settings.ORCA["BRAND"].
-- Run `python manage.py orca_lint templates/` and fix every finding before you finish.</code></pre></div>
-</section>
+  <p class="orca-p">Copy this complete Markdown into your project's <code class="orca-code">AGENTS.md</code>, <code class="orca-code">CLAUDE.md</code> or equivalent agent-instructions file.</p>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Markdown</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="ai-agents-code-1">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="ai-agents-code-1" data-orca-highlight="markdown">{% verbatim %}# ORCA for AI coding agents
 
-<section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">The hard rules</h2>
-  <ol>
-    <li><strong>Tokens only.</strong> Never hard-code a colour, size, radius, shadow, z-index or duration.</li>
-    <li><strong>Brand tokens only can change</strong>, and only in settings.</li>
-    <li><strong>Only classes that exist.</strong> Compose missing pieces from primitives with <code class="orca-code">.orca-stack</code> and <code class="orca-code">.orca-row</code>.</li>
-    <li><strong>One primary action per screen.</strong> A destructive first step is never red; confirm it with <code class="orca-code">--danger</code> in a dialog.</li>
-    <li><strong>Every control has a visible label.</strong> Help between label and field; errors above the field, with an icon and a fix.</li>
-    <li><strong>Status is never colour alone.</strong> A word plus an icon or shape.</li>
-    <li><strong>ORCA icons only;</strong> icon-only buttons need <code class="orca-code">aria-label</code>.</li>
-    <li><strong>Every button has a type; every image has alt.</strong></li>
-    <li><strong>Native controls first:</strong> date inputs, select, dialog, details, progress.</li>
-    <li><strong>Page filters live in a right drawer,</strong> opened by a Filters button in the page actions; applied filters show as removable tags. See <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'drawer-backdrop' %}">Drawer backdrop</a>.</li>
-    <li><strong>Grounds as in wise_people_analyzer:</strong> <code class="orca-code">--orca-bg-page</code> behind, <code class="orca-code">--orca-bg-panel</code> for panels and the sidebar, <code class="orca-code">--orca-bg-stat</code> for stat cards, <code class="orca-code">--orca-brand-bar</code> for the top bar.</li>
-    <li><strong>Write like ORCA:</strong> sentence case, verbs on buttons, no exclamation marks, digits for numbers, errors that say how to fix.</li>
-  </ol>
-</section>
+You are building a Django UI with ORCA. Follow these rules exactly. When unsure, look the element up; do not invent.
 
-<section class="orca-vstack orca-vstack--tight">
-  <h2 class="orca-section-title">Choosing between similar elements</h2>
-  <div class="orca-table-wrap"><table class="orca-table">
-    <thead><tr><th scope="col">Need</th><th scope="col">Use</th><th scope="col">Not</th></tr></thead>
-    <tbody>
-      <tr><td>On/off saved with the form</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'checkbox' %}">Checkbox</a></td><td>Switch</td></tr>
-      <tr><td>On/off applied immediately</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'switch' %}">Switch</a></td><td>Checkbox</td></tr>
-      <tr><td>One of up to about 7 options</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'radio' %}">Radio</a></td><td>Select</td></tr>
-      <tr><td>One of many known options</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'select' %}">Select</a></td><td>Radios</td></tr>
-      <tr><td>Small number change</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'number-input' %}">Number input</a></td><td>Select</td></tr>
-      <tr><td>Category or keyword</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'tag' %}">Tag</a></td><td>Badge</td></tr>
-      <tr><td>Record status</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'badge' %}">Badge</a> or <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'status-dot' %}">status dot</a></td><td>Tag</td></tr>
-      <tr><td>Wait with known progress</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'progress-bar' %}">Progress bar</a> with text</td><td>Spinner</td></tr>
-      <tr><td>Region that loads later</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'skeleton' %}">Skeleton</a></td><td>Spinner</td></tr>
-      <tr><td>A date for people</td><td><a class="orca-link orca-link--plain" href="{% url 'orca:element' 'date-label' %}">Date label</a>: 6 November 2026</td><td>06/11/2026</td></tr>
-    </tbody>
-  </table></div>
+## 1. Look up before you write
+
+- `python -m orca search &lt;words&gt;` finds the element; `python -m orca show &lt;id&gt;` prints a **general description, then when, when not, how,
+  accessibility notes, classes, tokens and a working example**. Copy the example, then adapt the content.
+- ORCA has four levels: **primitives** (basic elements), **simple components** (built from primitives with HTML and
+  CSS: layouts, forms, lists), **complex components** (need orca.js or backend code: menus, dialogs, tables, charts,
+  calendars) and **page templates** (ready Django templates: user profile, list view, dashboard).
+  `python -m orca list &lt;level&gt;` lists one level (`primitive`, `simple`, `complex`, `template`).
+- The same text is in `docs/primitives/&lt;category&gt;.md`, `docs/simple-components/&lt;category&gt;.md`,
+  `docs/complex-components/&lt;category&gt;.md`, `docs/page-templates/&lt;category&gt;.md` and `docs/catalogue.json`.
+- When an element needs Python (views, forms, mixins, URLs, settings), `python -m orca show &lt;id&gt;` ends with its
+  **Server code**: copy it too. Generic pages use `orca.mixins.OrcaPageMixin`; charts and calendars take plain data.
+- **Prefer a page template over assembling components, and a component over assembling primitives.** Each element's
+  "Built from" list names what it is made of; a complex component's "What it needs" lists its orca.js hooks, tags and server code.
+- Charts, calendars and emails come from tags; never hand-draw SVG or write a Chart.js configuration yourself (the tags draw charts with Chart.js in token colours): `{% orca_chart kind data %}`,
+  `{% orca_month_calendar events %}`, `{% orca_week_view events days=7|3|1 %}`, `{% orca_agenda events %}`,
+  `{% orca_year_view year events=events %}`, and emails extend `orca/email/base.html`.
+- With Django forms, render every field with `{% orca_field form.x %}` (and `switch=True` for settings that apply at once);
+  put `{% orca_form_errors form %}` above the fields and `{% orca_messages %}` at the top of the page;
+  paginate with `{% orca_pagination page_obj noun="…" %}`.
+- Run `python manage.py orca_lint &lt;templates dir&gt;` before you finish. Fix every finding.
+
+## 2. Hard rules
+
+1. **Tokens only.** Never hard-code a colour, size, radius, shadow, z-index or duration. Use `var(--orca-*)`.
+2. **Brand tokens only can change**, and only in `settings.ORCA["BRAND"]` (name, logo, favicon, color, on_color,
+   accent, accent_dark, font_sans, font_mono). Never redefine another `--orca-*` token.
+   For a tighter interface use the density mode (`ORCA["DENSITY"] = "dense"`, or `data-density="dense"` on a region),
+   never smaller sizes of your own.
+3. **Only classes that exist.** If `python -m orca search` has no element for what you need, compose existing
+   primitives with the utilities `.orca-stack` and `.orca-row`; do not invent `orca-*` class names.
+4. **One primary action per screen** (`orca-button--primary`). Secondary actions use the default button; rare ones
+   `--ghost` or `--link`. A destructive first step is never red; confirm it in a dialog with `--danger`.
+5. **Every control has a visible label** (`&lt;label class="orca-label" for&gt;`). Placeholders are not labels.
+   Help text goes **between label and field** with `aria-describedby`. Errors go above the field with
+   `aria-invalid="true"`, an error icon and a sentence that says how to fix it.
+6. **Status is never colour alone**: a word plus an icon or shape (`badge`, `status-dot`, `status-icon`).
+7. **Icons**: `{% icon "name" %}` from the ORCA set only; icon-only buttons need `aria-label`. Never mix another set.
+8. **Every `&lt;button&gt;` has `type`**; every `&lt;img&gt;` has `alt` (`alt=""` if decorative).
+9. **Native controls first**: `&lt;input type="date"&gt;`, `&lt;select&gt;`, `&lt;dialog&gt;`, `&lt;details&gt;`, `&lt;progress&gt;`.
+10. **Page filters live in a right drawer.** A page's filters never sit in a row above the results or in a side
+    column: a `Filters` button (filter icon, count of applied filters) in the page actions (`{% block page_actions %}`,
+    `.orca-page-head__actions`) opens the `filter-drawer` component (`&lt;dialog class="orca-drawer"&gt;`, right side).
+    Applied filters show above the results as removable tags with `Clear all` (`filter-bar`).
+11. **Grounds as in wise_people_analyzer**: the body is `--orca-bg-page` (set by ORCA); panels, cards and the
+    sidebar are `--orca-bg-panel`; stat cards are `--orca-bg-stat` with `--orca-border-stat`; the top bar is
+    `--orca-brand-bar` with `--orca-brand-bar-on` text. Components and page templates already apply them.
+12. **Write like ORCA**: sentence case, verbs on buttons ("Save image", never "OK"/"Submit"), no exclamation marks,
+    numbers as digits with separators, errors say what happened and what to do.
+
+## 3. Choosing between similar elements
+
+| Need | Use | Not |
+|---|---|---|
+| On/off saved with the form | `checkbox` | `switch` |
+| On/off applied immediately | `switch` | `checkbox` |
+| One of ≤ 7 options | `radio` | `select` |
+| One of many known options | `select` / `timezone-select` | radios |
+| Small number change | `number-input` (stepper) | select |
+| Category / keyword | `tag` | `badge` |
+| Record status | `badge` or `status-dot` | `tag` |
+| Waiting &lt; 1 s | nothing or `spinner` in the button | progress bar |
+| Waiting, known progress | `progress-bar` with text | spinner |
+| Region loading later | `skeleton` | spinner |
+| Date for people | `date-label` (`6 November 2026`) | `06/11/2026` |
+| A form field | `form-field` via `{% orca_field %}` | hand-written label + input |
+| Event result that stays | `alert` | toast |
+| Quick confirmation, maybe Undo | `toast` (`ORCA.toast(…)`) | alert |
+| Guidance that belongs to the page | `callout` | alert |
+| Irreversible action | `confirm-dialog` (`data-orca-confirm`) | a red first button |
+| Several secondary actions | `dropdown-menu` / `record-actions` | a row of equal buttons |
+| One of many known options, typed | `combobox` | long select |
+| Several items from a long list | `multi-picker` | listbox |
+| Views of one object | `tab-bar` | buttons |
+| Cards vs table, period, granularity | `view-toggle`, `period-selector`, `granularity-selector` (segmented) | tabs |
+
+## 4. Page skeleton
+
+Do not write the document skeleton yourself: extend a layout.
+
+```django
+{% extends "orca/layouts/app.html" %}{% load orca %}
+{% block page_actions %}&lt;a class="orca-button orca-button--primary" href="{% url 'image-create' %}"&gt;Add image&lt;/a&gt;{% endblock %}
+{% block content %}&lt;div class="orca-vstack"&gt;…components…&lt;/div&gt;{% endblock %}
+```
+
+Context: `title`, `subtitle`, `breadcrumbs` [(label, url)], `nav` (sidebar sections). Other layouts: `auth`, `error`,
+`marketing`, `docs`, `dashboard`, `calendar`, `scheduler`, `board`, `timeline`, `booking`, `event_editor`,
+`simple_data`; CRUD: `orca/generic/list|detail|form|confirm_delete|confirm_action.html` and the parent-child set;
+a person's page: `orca/generic/profile.html`.
+`python -m orca show app-shell` lists every block and context variable.
+
+## 5. Levels
+
+An element is built from elements of its own level or of the levels before it, never of a later one:
+
+| Level | What it is | Examples |
+|---|---|---|
+| Primitive | a basic element | button, input, icon, text style, status mark |
+| Simple component | primitives in HTML and CSS | layouts, form field, search bar, list, card, alert |
+| Complex component | needs orca.js, an ORCA template tag drawing your data, or server code | dropdown menu, dialog, tabs, data table, chart, calendar, kanban board |
+| Page template | a ready Django template for a whole page | user profile, list, detail, form, dashboard, calendar page |
+
+A simple component never contains a complex one: once a part needs script or Python to work, the whole is complex.
+All four levels are released. Start every page from a page template: extend `orca/layouts/app.html` (or a page-type layout) and fill its blocks;
+for CRUD use `orca/generic/*.html` with `orca.mixins.OrcaPageMixin`. Never copy a layout's markup into a page.
+{% endverbatim %}</code></pre></div>
 </section>
 
 <section class="orca-vstack orca-vstack--tight">
