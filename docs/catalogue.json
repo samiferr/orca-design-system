@@ -14632,6 +14632,7 @@
     "bg-hover",
     "text",
     "bar",
+    "accent",
     "control-lg",
     "brand"
    ],
@@ -14722,6 +14723,7 @@
     "bg-hover",
     "text",
     "bar",
+    "accent",
     "control-lg"
    ],
    "classes": [
@@ -14898,6 +14900,7 @@
     "type-detail",
     "bg-active",
     "bar",
+    "accent",
     "type-body",
     "control-lg"
    ],
@@ -24166,6 +24169,7 @@
     "type-detail",
     "bg-active",
     "bar",
+    "accent",
     "type-body",
     "control-lg",
     "space-12",

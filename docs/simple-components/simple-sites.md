@@ -141,7 +141,7 @@ A side menu for documentation that groups pages into sections and often has a se
 
 **Classes:** `.orca-nav-tree`, `.orca-search`, `.orca-docs-sidebar__tools`
 
-**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-type-body-strong`, `--orca-bg-hover`, `--orca-text-muted`, `--orca-text`, `--orca-space-40`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-bg-active`, `--orca-bar`, `--orca-type-body`, `--orca-control-lg`, `--orca-space-12`, `--orca-icon-s`, `--orca-control-md`
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-type-body-strong`, `--orca-bg-hover`, `--orca-text-muted`, `--orca-text`, `--orca-space-40`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-bg-active`, `--orca-bar`, `--orca-accent`, `--orca-type-body`, `--orca-control-lg`, `--orca-space-12`, `--orca-icon-s`, `--orca-control-md`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 

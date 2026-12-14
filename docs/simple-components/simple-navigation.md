@@ -579,7 +579,7 @@ Tabs on the page of a parent record, each leading to one kind of related item an
 
 **Classes:** `.orca-tabs__list`, `.orca-tab`
 
-**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-8`, `--orca-tab-height`, `--orca-space-16`, `--orca-text-inactive`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-text`, `--orca-bar`, `--orca-control-lg`
+**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-8`, `--orca-tab-height`, `--orca-space-16`, `--orca-text-inactive`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-text`, `--orca-bar`, `--orca-accent`, `--orca-control-lg`
 
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Miller's law: chunk information so working memory is not overloaded
 
@@ -804,7 +804,7 @@ A navigation list with collapsible groups, where each group opens to show its li
 
 **Classes:** `.orca-nav-tree`
 
-**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-type-body-strong`, `--orca-bg-hover`, `--orca-text-muted`, `--orca-text`, `--orca-space-40`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-bg-active`, `--orca-bar`, `--orca-type-body`, `--orca-control-lg`
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-type-body-strong`, `--orca-bg-hover`, `--orca-text-muted`, `--orca-text`, `--orca-space-40`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-bg-active`, `--orca-bar`, `--orca-accent`, `--orca-type-body`, `--orca-control-lg`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
