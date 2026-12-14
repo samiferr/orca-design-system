@@ -6,7 +6,7 @@ Every element below has a general description, **when**, **when not**, **how**, 
 classes it uses, the UX principles it applies, and a copy-ready Django template example.
 Load the tags with `{% load orca %}` and put `{% orca_head %}` in `<head>`.
 
-## [Base styles](foundations.md) (15)
+## [Base styles](foundations.md) (14)
 
 The tokens all other elements are built from: colour, type, space, shape, elevation, layers, size and motion. Use the names, never raw values. Projects may change only brand tokens.
 
@@ -14,7 +14,6 @@ The tokens all other elements are built from: colour, type, space, shape, elevat
 - `semantic-colors` **Semantic colour tokens**: Colours named by their job: text, backgrounds, lines, interaction, status, actions, planning and data.
 - `brand-color` **Brand colour and surfaces**: The one brand colour, the fills derived from it, and the page surfaces it sits on.
 - `accent-color` **Accent colour**: The single interactive colour: links, checked ticks, radios, switches, progress, selected days.
-- `themes` **Themes**: Light and dark share every token name. ORCA has one appearance, named ORCA.
 - `typography` **Fonts and type styles**: Ubuntu Sans (variable) for everything, JetBrains Mono for code, on a fixed type scale.
 - `spacing` **Spacing scale**: Eleven spacing steps on the 8px unit, named by their pixel value.
 - `borders` **Borders**: Three line weights: 1px hairline, 1.5px outline, 3px emphasis bar.
@@ -22,9 +21,9 @@ The tokens all other elements are built from: colour, type, space, shape, elevat
 - `shadows` **Shadows and elevation**: Three shadows (card, elevated, dragged) and elevation utilities. Only floating things cast a shadow.
 - `layers` **Layers (z-index)**: A fixed stacking order from page content to the skip link.
 - `control-heights` **Control heights**: Five heights shared by buttons, single-line fields, selects and toggles: sm, dense, md, lg, xl.
-- `motion` **Motion**: Four durations and two easings, all under the 400 ms Doherty threshold.
+- `motion` **Motion**: Short, purposeful transitions explain interface changes; ORCA keeps feedback quick and respects reduced-motion preferences.
 - `aspect-ratio` **Aspect-ratio utilities**: Reserve the space of images and video before they load.
-- `scrollbar` **Scrollbar style**: A thin, token-coloured scrollbar for inner scrolling regions.
+- `scrollbar` **Scrollbar style**: A thin, token-coloured scrollbar for inner regions that scroll independently from the page.
 
 ## [Text](text.md) (22)
 

@@ -55,9 +55,9 @@ A small coloured circle next to a word showing the current state of something, s
 </div>
 ```
 
-**Classes:** `.orca-status`, `.orca-dot`, `.orca-dot--positive`, `.orca-dot--negative`, `.orca-dot--caution`, `.orca-dot--info`, `.orca-dot--pulse`
+**Classes:** `.orca-status`, `.orca-dot`, `.orca-dot--positive`, `.orca-dot--negative`, `.orca-dot--caution`, `.orca-dot--info`, `.orca-dot--purple`, `.orca-dot--brand`, `.orca-dot--sm`, `.orca-dot--pulse`
 
-**Tokens:** `--orca-positive`, `--orca-caution`, `--orca-negative`, `--orca-info`, `--orca-neutral`
+**Tokens:** `--orca-positive`, `--orca-caution`, `--orca-negative`, `--orca-info`, `--orca-neutral`, `--orca-space-8`, `--orca-type-body`, `--orca-text`, `--orca-icon-xs`, `--orca-radius-round`, `--orca-purple`, `--orca-brand`, `--orca-ease-out`, `--orca-negative-bg-hover`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Miller's law: chunk information so working memory is not overloaded
 
@@ -159,7 +159,7 @@ A small label with a short word that shows a status or category, such as Approve
 
 **Classes:** `.orca-badge`, `.orca-badge--info`, `.orca-badge--positive`, `.orca-badge--caution`, `.orca-badge--negative`, `.orca-badge--grey`, `.orca-badge--purple`, `.orca-badge--accent`, `.orca-badge--brand`, `.orca-badge--subtle`
 
-**Tokens:** `--orca-info-fill`, `--orca-positive-fill`, `--orca-caution-fill`, `--orca-negative-fill`, `--orca-neutral-fill`, `--orca-on-fill`, `--orca-on-caution`
+**Tokens:** `--orca-info-fill`, `--orca-positive-fill`, `--orca-caution-fill`, `--orca-negative-fill`, `--orca-neutral-fill`, `--orca-on-fill`, `--orca-on-caution`, `--orca-space-4`, `--orca-space-2`, `--orca-space-8`, `--orca-radius-none`, `--orca-type-label`, `--orca-icon-xs`, `--orca-neutral-bg`, `--orca-text`, `--orca-purple`, `--orca-accent`, `--orca-bg`, `--orca-brand-strong`, `--orca-brand-on`, `--orca-info-bg`, `--orca-positive-bg`, `--orca-caution-bg`, `--orca-negative-bg`, `--orca-info`, `--orca-positive`, `--orca-caution`, `--orca-negative`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI C03: Communicate meaning beyond colour; Practical UI C04: Reserve status colours for their meanings
 
@@ -223,6 +223,8 @@ The symbol at the start of a message that shows its type, such as an error, warn
 **Classes:** `.orca-alert-icon`
 
 **Tokens:** `--orca-negative`, `--orca-caution`, `--orca-positive`, `--orca-info`
+
+**APIs:** `{% status_icon %}` — Renders the glyph and color for the alert's status tone.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI C03: Communicate meaning beyond colour
 
@@ -289,7 +291,7 @@ A small circle or pill with a number showing how many items need attention, such
 
 **Classes:** `.orca-count`, `.orca-count--neutral`, `.orca-count--accent`, `.orca-has-count`
 
-**Tokens:** `--orca-negative-fill`, `--orca-radius-pill`
+**Tokens:** `--orca-negative-fill`, `--orca-radius-pill`, `--orca-space-4`, `--orca-on-fill`, `--orca-font-sans`, `--orca-neutral-bg`, `--orca-text`, `--orca-accent`, `--orca-bg`
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
@@ -363,7 +365,7 @@ A small label for a keyword or category. Tags can be plain, clickable to filter,
 
 **Classes:** `.orca-tag`, `.orca-tag--selected`, `.orca-tag__remove`, `.orca-tag__text`
 
-**Tokens:** `--orca-neutral-bg`, `--orca-accent`
+**Tokens:** `--orca-neutral-bg`, `--orca-accent`, `--orca-space-4`, `--orca-control-sm`, `--orca-space-8`, `--orca-border-width`, `--orca-radius-none`, `--orca-text`, `--orca-type-detail`, `--orca-neutral-bg-hover`, `--orca-bg`, `--orca-space-2`, `--orca-icon`, `--orca-neutral-bg-active`, `--orca-icon-xs`, `--orca-control-lg`
 
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Postel's law: accept varied input, output reliable and accessible UI; Practical UI C03: Communicate meaning beyond colour
 
@@ -430,7 +432,7 @@ A chip is a small outlined capsule that holds one short fact about an item, such
 
 **Classes:** `.orca-chip`, `.orca-chip__text`
 
-**Tokens:** `--orca-border`, `--orca-type-detail`
+**Tokens:** `--orca-border`, `--orca-type-detail`, `--orca-space-4`, `--orca-space-8`, `--orca-hairline`, `--orca-bg`, `--orca-text`, `--orca-icon-xs`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 

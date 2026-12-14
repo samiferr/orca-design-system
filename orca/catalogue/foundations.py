@@ -58,7 +58,7 @@ add(Element(
   <span class="orca-badge orca-badge--subtle orca-badge--positive">{% icon "success" %} Approved</span>
 </div>""")],
     guide=["Semantic colour tokens"],
-    related=["color-palette", "themes"],
+    related=["color-palette"],
 ))
 
 add(Element(
@@ -104,30 +104,20 @@ add(Element(
     a11y=["Holds 4.5:1 on `bg` and `bg-alt` in every theme, so it works for link text."],
     tokens=["accent", "accent-hover"],
     laws=["C07", "jakob"],
-    examples=[("Accent in use", """<p class="orca-p">Read the <a class="orca-link" href="#">retention policy</a>.</p>
-<label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Email me a daily report</label>""")],
+    examples=[
+        ("Accent links", """<p class="orca-p">Read the <a class="orca-link" href="#">retention policy</a>.</p>"""),
+        ("Selected controls", """<div class="orca-stack">
+  <label class="orca-check"><input type="checkbox" name="daily-report" checked><span class="orca-check__box"></span>Email me a daily report</label>
+  <label class="orca-switch"><input type="checkbox" name="autoplay" role="switch" checked><span class="orca-switch__track"></span><span>Autoplay videos</span></label>
+</div>"""),
+        ("Progress", """<div class="orca-stack">
+  <span id="accent-progress-label">Video export</span>
+  <progress class="orca-progress" value="64" max="100" aria-labelledby="accent-progress-label">64%</progress>
+  <span class="orca-small orca-muted">64% complete</span>
+</div>"""),
+    ],
     guide=["Accent colour"],
     related=["text-link", "checkbox"], source="ORCA",
-))
-
-add(Element(
-    "themes", "Themes", C,
-    "Light and dark share every token name. ORCA has one appearance, named ORCA.",
-    why="Writing components once against shared names means a theme can never break a component (Postel's law: "
-        "reliable output in every context). Users with light sensitivity or bright surroundings choose what suits them.",
-    when=["Always: every page gets all three themes for free.",
-          "Set `ORCA['THEME']` to `light` or `dark` to force one. `auto` (default) follows the OS and the user's saved choice."],
-    avoid=["Theme-specific CSS: if you need it, a token is missing, so report it.",
-           "Pure black backgrounds: dark uses #262626 and #202020."],
-    how=["Put `{% orca_html_attrs %}` on `<html>` and `{% orca_head %}` in `<head>`.",
-         "A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark and remembers the choice.",
-         "Appearance: ORCA only (square corners, 1.5px borders, filled borderless fields, inside focus ring)."],
-    a11y=["Contrast holds in every theme; dark lifts floating surfaces one step so elevation shows without shadows."],
-    tokens=["bg", "text"],
-    laws=["postel", "C11", "C12"],
-    examples=[("Theme toggle", """<button class="orca-icon-button orca-icon-button--outlined" type="button" data-orca-theme-toggle aria-label="Change theme">{% icon "sun" %}</button>""")],
-    guide=["Themes (light, dark)", "Appearances (Lumen, Tangerine)"],
-    related=["toggle-button"],
 ))
 
 add(Element(
@@ -157,6 +147,14 @@ add(Element(
   <p class="orca-small orca-muted">Detail · 14/20 400</p>
   <p class="orca-card-kicker">Label · 12/16 550</p>
   <code class="orca-code">Code · JetBrains Mono</code>
+</div>"""),
+        ("Font families", """<div class="orca-stack">
+  <p class="orca-p">Interface text · Ubuntu Sans</p>
+  <code class="orca-code">const index = 0; // 0/O and 1/l/I</code>
+</div>"""),
+        ("Measure and numbers", """<div class="orca-stack">
+  <p class="orca-p" style="max-width: var(--orca-measure)">Keep running text to a comfortable line length so readers can track each line without losing their place.</p>
+  <p class="orca-p">Monthly total: <span class="orca-num">1,234.50</span></p>
 </div>""")],
     guide=["Fonts", "Type scale", "Type styles (heading, title, body, detail)", "Monospace font"],
     related=["heading", "paragraph"],
@@ -172,13 +170,25 @@ add(Element(
     how=["`--orca-space-4` menu rows · `-8` icon to label, related controls, label to field · `-12` field to help text · "
          "`-16` button and input side padding, card padding, between fields · `-24` between sections · `-32` between page regions · `-48` alert text inset.",
          "Work from the inside out: the innermost gap is smallest.",
+         "For a tighter interface, use `ORCA['DENSITY'] = 'dense'` or `data-density=\"dense\"` on a region instead of inventing smaller spacing values.",
          "Utilities: `.orca-stack` (column, 8px), `.orca-row` (wrapping row, 8px; `.orca-row--16`)."],
-    tokens=["space-4", "space-8", "space-12", "space-16", "space-24", "space-32"],
+    tokens=["space-2", "space-4", "space-8", "space-12", "space-16", "space-24", "space-32", "space-40", "space-48", "space-64", "space-96"],
     laws=["miller", "L08", "L09", "L01"],
-    examples=[("Nested spacing", """<div style="padding: var(--orca-space-16); border: var(--orca-border-width) solid var(--orca-border); display: grid; gap: var(--orca-space-24)">
-  <div style="display: grid; gap: var(--orca-space-4)"><p class="orca-panel-title">Section one</p><p class="orca-small orca-muted">8px and under inside a group</p></div>
-  <div style="display: grid; gap: var(--orca-space-4)"><p class="orca-panel-title">Section two</p><p class="orca-small orca-muted">24px between groups</p></div>
-</div>""")],
+    examples=[
+        ("Nested groups", """<div style="padding: var(--orca-space-16); border: var(--orca-border-width) solid var(--orca-border); display: grid; gap: var(--orca-space-24)">
+  <div style="display: grid; gap: var(--orca-space-4)"><p class="orca-panel-title">Profile</p><p class="orca-small orca-muted">Name and role stay together.</p></div>
+  <div style="display: grid; gap: var(--orca-space-4)"><p class="orca-panel-title">Activity</p><p class="orca-small orca-muted">A larger gap separates this group.</p></div>
+</div>"""),
+        ("Scale steps", """<div class="orca-stack">
+  <p class="orca-p" style="padding-inline-start: var(--orca-space-8); border-inline-start: var(--orca-bar) solid var(--orca-accent)">Related content · 8</p>
+  <p class="orca-p" style="padding-inline-start: var(--orca-space-24); border-inline-start: var(--orca-bar) solid var(--orca-accent)">Separate section · 24</p>
+  <p class="orca-p" style="padding-inline-start: var(--orca-space-48); border-inline-start: var(--orca-bar) solid var(--orca-accent)">Large inset · 48</p>
+</div>"""),
+        ("Layout utilities", """<div class="orca-stack">
+  <div class="orca-row"><span class="orca-badge orca-badge--grey">Draft</span><span class="orca-badge orca-badge--grey">Review</span><span class="orca-badge orca-badge--grey">Published</span></div>
+  <div class="orca-row orca-row--16"><button class="orca-button" type="button">Back</button><button class="orca-button" type="button">Continue</button></div>
+</div>"""),
+    ],
     guide=["Spacing scale (8 px)"],
     related=["divider"],
 ))
@@ -193,13 +203,23 @@ add(Element(
     avoid=["Borders that box every group (Practical UI L01): use space first."],
     how=["Width tokens: `--orca-hairline`, `--orca-border-width`, `--orca-bar`.",
          "Colour tokens: `--orca-border` (decorative), `--orca-border-strong` (controls, 3:1), `--orca-border-weak` (rows)."],
-    tokens=["hairline", "border-width", "bar", "border", "border-strong", "border-weak"],
+    tokens=["hairline", "border-width", "bar", "focus-width", "border", "border-strong", "border-weak"],
     laws=["R18", "S02"],
-    examples=[("Three weights", """<div class="orca-stack">
+    examples=[
+        ("Decorative separators", """<div class="orca-stack">
+  <p class="orca-p">A paragraph ends here.</p>
   <hr class="orca-divider orca-divider--flush">
-  <div style="height: 2rem; border: var(--orca-border-width) solid var(--orca-border-strong)"></div>
+  <p class="orca-p">A hairline separates related content.</p>
+</div>"""),
+        ("Control boundaries", """<div class="orca-stack">
+  <button class="orca-button" type="button">Outlined action</button>
+  <div class="orca-field"><label class="orca-label" for="border-project">Project name</label><input class="orca-input" id="border-project" type="text" value="Quarterly review"></div>
+</div>"""),
+        ("Emphasis and focus", """<div class="orca-stack">
   <hr class="orca-divider orca-divider--highlight orca-divider--flush">
-</div>""")],
+  <a class="orca-link" href="#">Focus a link to see its outline</a>
+</div>"""),
+    ],
     guide=["Borders"],
     related=["divider"],
 ))
@@ -216,12 +236,23 @@ add(Element(
     how=["Use the tokens even for 0, so a later rounding change only edits a token."],
     tokens=["radius-none", "radius-round", "radius-pill", "radius-bar"],
     laws=["aesthetic", "R07"],
-    examples=[("Shapes", """<div class="orca-row orca-row--16">
-  <button class="orca-button" type="button">Square button</button>
+    examples=[
+        ("Square surfaces", """<div class="orca-row orca-row--16">
+  <button class="orca-button" type="button">Button</button>
+  <span class="orca-badge orca-badge--grey">Badge</span>
+  <span class="orca-tag">Keyword</span>
+</div>"""),
+        ("Round identity and status marks", """<div class="orca-row orca-row--16">
   <span class="orca-avatar orca-avatar--s">AL</span>
-  <span class="orca-dot orca-dot--positive"></span>
-  <span class="orca-count">3</span>
-</div>""")],
+  <span class="orca-dot orca-dot--positive" aria-hidden="true"></span><span class="orca-small">Available</span>
+  <span class="orca-radio"><input type="radio" name="radius-demo" checked><span class="orca-radio__dot"></span><span>One choice</span></span>
+</div>"""),
+        ("Bar ends", """<div class="orca-stack">
+  <span id="radius-progress-label">Upload progress</span>
+  <progress class="orca-progress" value="64" max="100" aria-labelledby="radius-progress-label">64%</progress>
+  <span class="orca-small orca-muted">The track uses the bar radius, not a rounded card.</span>
+</div>"""),
+    ],
     guide=["Corner radii (rounding)"],
 ))
 
@@ -238,11 +269,22 @@ add(Element(
     tokens=["shadow-card", "shadow-elevated", "shadow-dragged", "bg-elevated"],
     classes=[".orca-elevation-0", ".orca-elevation-1", ".orca-elevation-2", ".orca-elevation-3"],
     laws=["C12", "L05"],
-    examples=[("Elevation levels", """<div class="orca-row orca-row--16">
-  <div class="orca-elevation-1" style="padding: var(--orca-space-16)">Card</div>
-  <div class="orca-elevation-2" style="padding: var(--orca-space-16)">Elevated</div>
-  <div class="orca-elevation-3" style="padding: var(--orca-space-16)">Dragged</div>
-</div>""")],
+    examples=[
+        ("Resting and interactive cards", """<div class="orca-row orca-row--16">
+  <article class="orca-card"><div class="orca-card__body"><h3 class="orca-card-title">At rest</h3><p class="orca-p">A border defines this panel.</p></div></article>
+  <article class="orca-card orca-card--link"><div class="orca-card__body"><h3 class="orca-card-title"><a class="orca-card__link" href="#">Interactive</a></h3><p class="orca-p">Hover to see its restrained lift.</p></div></article>
+</div>"""),
+        ("Floating surfaces", """<div class="orca-row orca-row--16">
+  <div class="orca-elevation-2" style="padding: var(--orca-space-16)">Menu or popover</div>
+  <div class="orca-elevation-3" style="padding: var(--orca-space-16)">Dragged item</div>
+</div>"""),
+        ("Elevation utilities", """<div class="orca-row orca-row--16">
+  <div class="orca-elevation-0" style="padding: var(--orca-space-8)">0 · flat</div>
+  <div class="orca-elevation-1" style="padding: var(--orca-space-8)">1 · card hover</div>
+  <div class="orca-elevation-2" style="padding: var(--orca-space-8)">2 · floating</div>
+  <div class="orca-elevation-3" style="padding: var(--orca-space-8)">3 · lifted</div>
+</div>"""),
+    ],
     guide=["Shadows (card, elevated, dragged)", "Elevation utilities"],
 ))
 
@@ -255,11 +297,19 @@ add(Element(
     avoid=["Raw z-index numbers."],
     how=["Order: `layer-base` 0 < `raised` 1 < `sticky` 10 < `sidebar` 20 < `dropdown` 100 < `drawer` 150 < `dialog` 200 < `toast` 300 < `tooltip` 400 < `skip` 1000.",
          "Use `z-index: var(--orca-layer-dropdown)`."],
-    tokens=["layer-sticky", "layer-dropdown", "layer-drawer", "layer-dialog", "layer-toast", "layer-tooltip"],
+    tokens=["layer-base", "layer-raised", "layer-sticky", "layer-sidebar", "layer-dropdown", "layer-drawer", "layer-dialog", "layer-toast", "layer-tooltip", "layer-skip"],
     laws=["peak-end"],
-    examples=[("Using a layer", """<div style="position: relative; height: 4rem; background: var(--orca-bg-alt)">
-  <div class="orca-elevation-2" style="position: absolute; z-index: var(--orca-layer-dropdown); top: var(--orca-space-8); left: var(--orca-space-8); padding: var(--orca-space-8)">Dropdown layer</div>
-</div>""")],
+    examples=[
+        ("Dropdown above page content", """<div style="position: relative; min-height: var(--orca-space-64); background: var(--orca-bg-alt)">
+  <p class="orca-p" style="padding: var(--orca-space-16)">Page content · layer-base</p>
+  <div class="orca-elevation-2" style="position: absolute; z-index: var(--orca-layer-dropdown); inset-block-start: var(--orca-space-8); inset-inline-start: var(--orca-space-8); padding: var(--orca-space-8)">Dropdown · layer-dropdown</div>
+</div>"""),
+        ("System layers", """<ul class="orca-stack">
+  <li>Dialog · <code class="orca-code">--orca-layer-dialog</code></li>
+  <li>Toast · <code class="orca-code">--orca-layer-toast</code> (above dialogs)</li>
+  <li>Skip link · <code class="orca-code">--orca-layer-skip</code> (visible on focus)</li>
+</ul>"""),
+    ],
     guide=["Layers"], source="ORCA",
 ))
 
@@ -275,30 +325,55 @@ add(Element(
          "On coarse pointers and below 620px every control grows to `--orca-control-lg` (44px) automatically."],
     tokens=["control-sm", "control-dense", "control-md", "control-lg", "control-xl"],
     laws=["fitts", "B11"],
-    examples=[("Heights side by side", """<div class="orca-row">
-  <button class="orca-button orca-button--sm" type="button">Small</button>
-  <button class="orca-button orca-button--dense" type="button">Dense</button>
-  <button class="orca-button" type="button">Default</button>
-  <button class="orca-button orca-button--lg" type="button">Large</button>
-  <button class="orca-button orca-button--xl" type="button">Extra large</button>
-</div>""")],
+    examples=[
+        ("Button heights", """<div class="orca-stack">
+  <div class="orca-row">
+    <button class="orca-button orca-button--sm" type="button">Small</button>
+    <button class="orca-button orca-button--dense" type="button">Dense</button>
+    <button class="orca-button" type="button">Default</button>
+    <button class="orca-button orca-button--lg" type="button">Large</button>
+    <button class="orca-button orca-button--xl" type="button">Extra large</button>
+  </div>
+  <p class="orca-small orca-muted">Coarse pointers and narrow screens raise small and dense controls to the touch minimum.</p>
+</div>"""),
+        ("Aligned fields and actions", """<div class="orca-row">
+  <div class="orca-field"><label class="orca-label" for="height-search">Search</label><input class="orca-input" id="height-search" type="search" value="Invoices"></div>
+  <button class="orca-button" type="button">Find</button>
+  <div class="orca-field"><label class="orca-label" for="height-sort">Sort results</label><select class="orca-select" id="height-sort"><option>Newest first</option></select></div>
+</div>"""),
+    ],
     guide=["Control heights (sm, md, lg, xl)"],
 ))
 
 add(Element(
     "motion", "Motion", C,
-    "Four durations and two easings, all under the 400 ms Doherty threshold.",
-    why="Fast, consistent feedback keeps people in flow (Doherty threshold). Motion explains change; it never "
-        "decorates. Reduced-motion users get the end state immediately (Von Restorff accessibility note).",
-    when=["snap 0.1s: hover on buttons, tabs, rows.", "fast 0.165s: field fills, chevrons, card lift.",
-          "brisk 0.333s: ticks, switches, accordions, drawers, progress."],
-    avoid=["Animations longer than 0.333s on interface feedback.", "Looping motion except spinners, skeletons and indeterminate progress."],
-    how=["`transition: background-color var(--orca-duration-snap) var(--orca-ease-in)` for hover.",
-         "`var(--orca-ease-out)` for anything arriving.",
-         "The base layer stops animations for `prefers-reduced-motion: reduce`."],
-    tokens=["duration-snap", "duration-fast", "duration-brisk", "ease-out", "ease-in"],
+    "Short, purposeful transitions explain interface changes; ORCA keeps feedback quick and respects reduced-motion preferences.",
+    why="Motion is useful when it connects an action to its result: a hover responds, a switch changes state, or a panel opens. "
+        "A consistent scale keeps feedback within the 400 ms Doherty threshold, while the global reduced-motion rule "
+        "minimizes transitions and animations for people who ask for less motion.",
+    when=["Use snap for immediate hover feedback, fast for small control changes, and brisk for switches, accordions and drawers.",
+          "Use ease-in for an element leaving or a hover fading, and ease-out for a state arriving.",
+          "Keep motion tied to a visible state change so it helps explain what just happened."],
+    avoid=["Using motion as decoration or delaying a control response.",
+           "Interface feedback longer than 0.333s; duration-slow is reserved, not a normal interaction choice.",
+           "Looping motion except for spinners, skeletons and indeterminate progress."],
+    how=["Use `--orca-duration-snap` (0.1s) for button, tab and row hover; `--orca-duration-fast` (0.165s) for field fills, chevrons and card lift.",
+         "Use `--orca-duration-brisk` (0.333s) for switches, accordions, drawers and progress; the 0.5s slow token is reserved.",
+         "Use `--orca-ease-in` for hover fading away and `--orca-ease-out` for a new state arriving.",
+         "The global `prefers-reduced-motion: reduce` rule shortens transitions and animations and disables smooth scrolling."],
+    a11y=["Respect `prefers-reduced-motion`; the ORCA base stylesheet reduces animation and transition durations and disables smooth scrolling.",
+          "Do not communicate state through movement alone: retain visible text, shape, focus and status changes."],
+    tokens=["duration-snap", "duration-fast", "duration-brisk", "duration-slow", "ease-in", "ease-out"],
     laws=["doherty", "restorff"],
-    examples=[("Hover speed", """<button class="orca-button" type="button">Hover me: 0.1s</button>""")],
+    examples=[
+        ("Button hover · snap", """<button class="orca-button" type="button" style="transition: background-color var(--orca-duration-snap) var(--orca-ease-in)">Hover for quick feedback</button>"""),
+        ("Switch state · brisk", """<label class="orca-switch"><input type="checkbox" role="switch"><span class="orca-switch__track"></span><span>Show archived items</span></label>"""),
+        ("Accordion summary · brisk", """<div class="orca-accordion"><details>
+  <summary>Why did this report change?</summary>
+  <div class="orca-accordion__panel"><p class="orca-p">The content follows the disclosure control; motion stays attached to the user's action.</p></div>
+</details></div>"""),
+        ("Reduced-motion support", """<p class="orca-p">The ORCA base stylesheet respects <code class="orca-code">prefers-reduced-motion</code> and shortens transitions and animations.</p>"""),
+    ],
     guide=["Animation", "Motion"],
 ))
 
@@ -310,26 +385,64 @@ add(Element(
     when=["Any image, video, snapshot or chart whose size is unknown until it loads."],
     how=["Wrapper: `.orca-ratio.orca-ratio--16x9` (also 1x1, 4x3, 3x2, 21x9, 3x4) with the media inside.",
          "Single element: `.orca-aspect-16x9` etc. Custom ratio: `style=\"--orca-ratio: 5 / 4\"` on `.orca-ratio`."],
-    classes=[".orca-ratio", ".orca-ratio--16x9", ".orca-aspect-16x9"],
+    classes=[".orca-ratio", ".orca-ratio--1x1", ".orca-ratio--4x3", ".orca-ratio--3x2", ".orca-ratio--16x9", ".orca-ratio--21x9", ".orca-ratio--3x4", ".orca-ratio--contain", ".orca-aspect-1x1", ".orca-aspect-4x3", ".orca-aspect-3x2", ".orca-aspect-16x9", ".orca-aspect-21x9"],
     laws=["doherty"],
-    examples=[("16:9 frame", """<div class="orca-ratio orca-ratio--16x9" style="max-width: 20rem">
-  <img src="{% static "orca/img/sample-street.svg" %}" alt="City street at dusk" loading="lazy">
-</div>""")],
+    examples=[
+        ("Landscape image · 16:9", """<figure class="orca-vstack orca-vstack--tight">
+  <div class="orca-ratio orca-ratio--16x9" style="max-width: var(--orca-space-96)">
+    <img src="{% static "orca/img/sample-street.svg" %}" alt="City street at dusk" loading="lazy">
+  </div>
+  <figcaption class="orca-small orca-muted">The frame reserves its space before the image loads.</figcaption>
+</figure>"""),
+        ("Portrait media · 3:4", """<div class="orca-ratio orca-ratio--3x4" style="max-width: var(--orca-space-48)">
+  <img src="{% static "orca/img/sample-street.svg" %}" alt="City street at dusk, cropped to a portrait frame" loading="lazy">
+</div>"""),
+        ("Square avatar crop", """<div class="orca-ratio orca-ratio--1x1" style="max-width: var(--orca-space-48)">
+  <img src="{% static "orca/img/sample-street.svg" %}" alt="City street thumbnail" loading="lazy">
+</div>"""),
+        ("Single element and custom ratio", """<div class="orca-stack">
+  <div class="orca-aspect-16x9" style="max-width: var(--orca-space-96); background: var(--orca-bg-alt)" role="img" aria-label="Reserved landscape video preview"></div>
+  <div class="orca-ratio" style="--orca-ratio: 5 / 4; max-width: var(--orca-space-64); background: var(--orca-bg-alt)" role="img" aria-label="Custom 5:4 preview frame"></div>
+</div>"""),
+    ],
     guide=["Aspect-ratio utilities"], source="ORCA",
 ))
 
 add(Element(
     "scrollbar", "Scrollbar style", C,
-    "A thin, token-coloured scrollbar for inner scrolling regions.",
-    why="Inner scroll areas need a visible cue that there is more content (Practical UI S06); a thin bar in "
-        "`border-strong` stays visible without competing with content.",
-    when=["Scrolling panels, menus, code blocks, sidebars."],
-    avoid=["Styling the page's main scrollbar: leave the OS default."],
-    how=["Add `.orca-scroll` to the element that scrolls; it sets `overflow: auto`."],
+    "A thin, token-coloured scrollbar for inner regions that scroll independently from the page.",
+    why="A visible scrollbar tells people that a panel, code sample or menu contains more content (Practical UI S06). "
+        "ORCA styles only the inner region with a thin thumb using `--orca-border-strong`; the browser and operating system "
+        "still provide the scrolling behavior, input-device support and main page scrollbar.",
+    when=["A panel, code sample, sidebar or menu needs its own vertical or horizontal scrolling.",
+          "Long content should stay available inside a bounded region without stretching the whole page."],
+    avoid=["Styling or hiding the page's main scrollbar: leave it to the browser and operating system.",
+           "Hiding an inner scrollbar when it is the only cue that more content is available.",
+           "Making a scrollable region keyboard-inaccessible or removing its visible focus indicator."],
+    how=["Add `.orca-scroll` to the element that owns overflow; it sets `overflow: auto` and a thin themed scrollbar.",
+         "Give a region a meaningful accessible name and `tabindex=\"0\"` when keyboard users need to focus and scroll it.",
+         "Use a token-based max size to bound a panel; let its content determine the scrolling direction when possible.",
+         "Scrollbar colours follow `--orca-border-strong`; the transparent track keeps the surface visible."],
+    a11y=["Keep the scrollbar visible as a cue that more content is available.",
+          "Make independently scrollable regions reachable by keyboard and give each region an accessible name.",
+          "Do not rely on a scrollbar alone to expose essential content; provide visible labels and natural page structure."],
     classes=[".orca-scroll"], tokens=["border-strong"],
     laws=["S06"],
-    examples=[("Scrolling region", """<div class="orca-scroll" style="max-height: 6rem; border: var(--orca-border-width) solid var(--orca-border); padding: var(--orca-space-8)">
-  {% for i in "123456789" %}<p class="orca-p">Row {{ i }}</p>{% endfor %}
-</div>""")],
+    examples=[
+        ("Scrollable list", """<div class="orca-scroll" role="region" aria-label="Recent activity" tabindex="0" style="max-block-size: var(--orca-space-64); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border)">
+  <ul class="orca-stack">
+    <li>Report created</li><li>Owner changed</li><li>Comment added</li><li>Review requested</li>
+    <li>Report updated</li><li>Review completed</li>
+  </ul>
+</div>"""),
+        ("Scrollable code sample", """<pre class="orca-scroll" role="region" aria-label="Long configuration example" tabindex="0"><code>ORCA = {
+    "BRAND": {"name": "Northstar"},
+    "DENSITY": "dense",
+    "THEME": "auto",
+}</code></pre>"""),
+        ("Horizontal overflow", """<div class="orca-scroll" role="region" aria-label="Monthly report periods" tabindex="0" style="max-width: var(--orca-space-96); white-space: nowrap; padding-block-end: var(--orca-space-8)">
+  <span>January · February · March · April · May · June · July · August · September · October · November · December</span>
+</div>"""),
+    ],
     guide=["Scrollbar style"], source="ORCA",
 ))

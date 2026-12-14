@@ -1,4 +1,5 @@
-from .registry import Element, add, category
+from .registry import ApiReference, Element, add, category
+from .inputs import FORM_FIELD_API
 
 INP = category(
     "planning-inputs", "Planning inputs",
@@ -32,7 +33,9 @@ add(Element(
          "Prefill a sensible default (today, next working day) instead of leaving it empty (Tesler's law).",
          "The server always receives ISO `YYYY-MM-DD`."],
     a11y=["Label it with the event, not the format: 'Report date', not 'dd/mm/yyyy'."],
-    classes=[".orca-input[type=date]"], tokens=["bg-input"],
+    classes=[".orca-input[type=date]", ".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4",
+             ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"], tokens=["bg-input"],
+    apis=[FORM_FIELD_API],
     laws=["jakob", "postel", "tesler"],
     examples=[("Date", """<label class="orca-label" for="d1">Report date</label>
 <input class="orca-input" type="date" id="d1" value="2026-11-06" max="2026-12-31">""")],
@@ -46,7 +49,9 @@ add(Element(
     when=["Start and end times, reminder times, opening hours."],
     how=["`<input class=\"orca-input\" type=\"time\" step=\"900\">` (step in seconds: 900 = 15 minutes).",
          "Add a timezone label when people may be in a different zone from the place."],
-    classes=[".orca-input[type=time]"],
+    classes=[".orca-input[type=time]", ".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4",
+             ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"],
+    apis=[FORM_FIELD_API],
     laws=["postel", "jakob"],
     examples=[("Time with timezone", """<label class="orca-label" for="t1">Opens at</label>
 <div class="orca-row"><input class="orca-input" type="time" id="t1" value="08:30" step="900"><span class="orca-tz" title="Europe/Paris">CET</span></div>""")],
@@ -60,7 +65,9 @@ add(Element(
     when=["One moment, such as when a run starts or a link expires."],
     avoid=["Ranges: use two fields (start, end) side by side."],
     how=["`<input class=\"orca-input\" type=\"datetime-local\" step=\"60\">`. The value has no timezone: store it with the place's timezone on the server."],
-    classes=[".orca-input[type=datetime-local]"],
+    classes=[".orca-input[type=datetime-local]", ".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4",
+             ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"],
+    apis=[FORM_FIELD_API],
     laws=["postel"],
     examples=[("Date-time", """<label class="orca-label" for="dt1">Start run at</label>
 <input class="orca-input" type="datetime-local" id="dt1" value="2026-11-07T07:00">""")],
@@ -76,6 +83,7 @@ add(Element(
     how=["`<fieldset class=\"orca-duration\">` with a legend and two `.orca-duration__part` groups: number input + `.orca-addon` (h, min).",
          "Accept minutes over 59 and normalise on the server (90 min → 1 h 30 min).", "Display with `{{ minutes|orca_duration }}`."],
     classes=[".orca-duration", ".orca-duration__part"],
+    apis=[ApiReference("orca_duration filter", "Formats integer minutes or a timedelta as a compact duration.")],
     laws=["R13", "postel"],
     examples=[("Duration", """<fieldset class="orca-duration" style="border: 0; padding: 0; margin: 0">
   <legend class="orca-label">Shift length</legend>
@@ -94,7 +102,8 @@ add(Element(
     how=["`<select class=\"orca-select\">{% orca_timezone_options current_zone %}</select>`.",
          "Preselect from the object (site), then the user profile, then the browser (`Intl.DateTimeFormat().resolvedOptions().timeZone`).",
          "Store the IANA name ('Europe/Paris'), never an offset."],
-    classes=[".orca-select"],
+    classes=[".orca-select", ".orca-select--sm", ".orca-select--dense", ".orca-select--lg"],
+    apis=[FORM_FIELD_API, ApiReference("{% orca_timezone_options %}", "Renders the runtime's IANA timezone options and marks the selected zone.", "timezones")],
     laws=["tesler", "postel"],
     examples=[("Timezone", """<label class="orca-label" for="tz1">Site timezone</label>
 <select class="orca-select" id="tz1" style="max-width: 20rem">{% orca_timezone_options "Europe/Paris" %}</select>""")],
@@ -127,7 +136,8 @@ add(Element(
     how=["Options: Does not repeat · Daily · Every weekday (Mon–Fri) · Weekly on {day} · Monthly on day {n} · Yearly on {date} · Custom…",
          "Write options with the actual day from the chosen date ('Weekly on Thursday').",
          "Choosing Custom… reveals the weekday toggle and interval fields."],
-    classes=[".orca-select"],
+    classes=[".orca-select", ".orca-select--sm", ".orca-select--dense", ".orca-select--lg"],
+    apis=[FORM_FIELD_API, ApiReference("Recurrence options", "Does not repeat; Daily; Every weekday; Weekly on the selected weekday; Monthly on the selected day; Yearly on the selected date; Custom…", "recurrence-options")],
     laws=["hick", "S04", "tesler"],
     examples=[("Recurrence", """<label class="orca-label" for="rec">Repeat</label>
 <select class="orca-select" id="rec" style="max-width: 20rem">
@@ -144,7 +154,8 @@ add(Element(
     when=["Event and deadline reminders."],
     how=["Options: No reminder · At time of event · 5, 10, 15, 30 minutes before · 1 hour before · 1 day before · Custom…",
          "Default to the user's last choice (Tesler's law). Several reminders: repeat the select with an Add reminder link."],
-    classes=[".orca-select"],
+    classes=[".orca-select", ".orca-select--sm", ".orca-select--dense", ".orca-select--lg"],
+    apis=[FORM_FIELD_API, ApiReference("Reminder options", "No reminder; At time of event; 5, 10, 15, or 30 minutes before; 1 hour before; 1 day before; Custom…", "reminder-options")],
     laws=["hick", "jakob", "tesler"],
     examples=[("Reminder", """<label class="orca-label" for="rem">Remind me</label>
 <select class="orca-select" id="rem" style="max-width: 16rem">
@@ -157,9 +168,10 @@ add(Element(
 # ------------------------------------------------------------------ text
 
 
-def _txt(eid, name, summary, why, when, how, example, guide, classes, laws=("postel",), avoid=()):
+def _txt(eid, name, summary, why, when, how, example, guide, classes, laws=("postel",), avoid=(), apis=()):
     add(Element(eid, name, TXT, summary, why=why, when=when, how=list(how) + [TIME], avoid=list(avoid),
                 a11y=["Use `<time datetime=\"…\">` with the ISO value, so assistive technology and scripts get the exact moment."],
+                apis=list(apis),
                 classes=classes, laws=list(laws), examples=[("Example", example)], guide=[guide], source="ORCA"))
 
 
@@ -222,7 +234,8 @@ _txt("duration-label", "Duration label", "A length of time: '45 min', '1 h 30 mi
      "Short, consistent units are scanned faster than '90 minutes' or '1.5h' (Practical UI W11).",
      ["Event lengths, dwell times, durations in tables."],
      ["`<span class=\"orca-duration-label\">{{ minutes|orca_duration }}</span>`; machine value in `<time datetime=\"PT1H30M\">` where useful."],
-     """<time class="orca-duration-label" datetime="PT1H30M">1 h 30 min</time>""", "Duration label", [".orca-duration-label"], ("W11",))
+     """<time class="orca-duration-label" datetime="PT1H30M">1 h 30 min</time>""", "Duration label", [".orca-duration-label"], ("W11",),
+     apis=[ApiReference("orca_duration filter", "Formats integer minutes or a timedelta as a compact duration.")])
 _txt("countdown-label", "Countdown label", "Time left until a moment, updating live.",
      "A visible countdown makes a deadline concrete and turns urgent in the final minute (Von Restorff), without "
      "announcing every second to screen readers.",
@@ -235,9 +248,9 @@ _txt("countdown-label", "Countdown label", "Time left until a moment, updating l
 # ------------------------------------------------------------------ marks
 
 
-def _mark(eid, name, summary, why, when, how, example, guide, classes, tokens=(), laws=("C03",), avoid=(), a11y=()):
+def _mark(eid, name, summary, why, when, how, example, guide, classes, tokens=(), laws=("C03",), avoid=(), a11y=(), apis=()):
     add(Element(eid, name, MRK, summary, why=why, when=when, how=how, avoid=list(avoid), a11y=list(a11y),
-                classes=classes, tokens=list(tokens), laws=list(laws), examples=[("Example", example)], guide=[guide], source="ORCA"))
+                classes=classes, tokens=list(tokens), apis=list(apis), laws=list(laws), examples=[("Example", example)], guide=[guide], source="ORCA"))
 
 
 _mark("today-marker", "Today marker", "Today's day number outlined in red, bold.",
@@ -318,7 +331,8 @@ _mark("event-dot", "Event dot", "A small dot showing a day has events, or markin
       ["Mini calendars (day has events), agenda rows (calendar colour)."],
       ["`<span class=\"orca-event-dot\" style=\"--orca-event: var(--orca-chart-3)\"></span>`; on a day: `.orca-day--has-events` and say 'has events' in its label."],
       """<div class="orca-row"><span class="orca-with-icon"><span class="orca-event-dot" style="--orca-event: var(--orca-chart-3)"></span>Maintenance</span><button class="orca-day orca-day--has-events" type="button" aria-label="14 November, has events">14</button></div>""",
-      "Event dot", [".orca-event-dot", ".orca-day--has-events"], ["chart-3"], ("miller",))
+      "Event dot", [".orca-event-dot", ".orca-day--has-events"], ["chart-3"], ("miller",),
+      apis=[ApiReference("--orca-event", "Sets the event dot's raw chart color; it defaults to the accent color.", "chart-values")])
 _mark("event-bar", "Event bar", "A timed event: a tinted bar with a 3px leading edge in the calendar colour.",
       "The coloured edge keys the calendar while the light tint keeps the title readable (C01); tentative events are "
       "hatched and cancelled ones struck through, so status never relies on colour (C03).",
@@ -330,13 +344,15 @@ _mark("event-bar", "Event bar", "A timed event: a tinted bar with a 3px leading 
   <div class="orca-event-bar orca-event-bar--tentative" style="--orca-event: var(--orca-chart-2)"><time class="orca-time" datetime="10:00">10:00</time> Audit (tentative)</div>
   <div class="orca-event-bar orca-event-bar--cancelled" style="--orca-event: var(--orca-chart-4)"><time class="orca-time" datetime="14:00">14:00</time> Training</div>
 </div>""",
-      "Event bar", [".orca-event-bar", ".orca-event-bar--tentative", ".orca-event-bar--cancelled"], ["chart-1"], ("C01", "C03"))
+      "Event bar", [".orca-event-bar", ".orca-event-bar--tentative", ".orca-event-bar--cancelled"], ["chart-1"], ("C01", "C03"),
+      apis=[ApiReference("--orca-event", "Sets the event bar's raw chart color; it defaults to the accent color.", "chart-values")])
 _mark("allday-bar", "All-day bar", "A solid bar for all-day and multi-day events, with arrow ends when it continues.",
       "Solid fill separates all-day events from timed ones at a glance (Von Restorff); arrow ends show continuation without words (Jakob's law: familiar from calendars).",
       ["All-day rows of week views; multi-day events in month grids."],
       ["`<div class=\"orca-allday-bar\" style=\"--orca-event: var(--orca-chart-1)\">Trade fair</div>`; add `--continues-before` / `--continues-after` at the edges of the visible range."],
       """<div class="orca-stack" style="max-width: 18rem; gap: 2px"><div class="orca-allday-bar" style="--orca-event: var(--orca-chart-1)">Inventory day</div><div class="orca-allday-bar orca-allday-bar--continues-after" style="--orca-event: var(--orca-chart-4)">Trade fair, 6–9 November</div></div>""",
-      "All-day bar", [".orca-allday-bar", ".orca-allday-bar--continues-before", ".orca-allday-bar--continues-after"], ["chart-1"], ("restorff", "jakob"))
+      "All-day bar", [".orca-allday-bar", ".orca-allday-bar--continues-before", ".orca-allday-bar--continues-after"], ["chart-1"], ("restorff", "jakob"),
+      apis=[ApiReference("--orca-event", "Sets the all-day bar's raw chart color; it defaults to the accent color.", "chart-values")])
 _mark("hour-gridline", "Hour gridline", "Hour and half-hour lines with the hour label in the gutter.",
       "Faint gridlines give scale to a day without competing with events (Practical UI S02).",
       ["Day and week views, resource schedulers."],
@@ -355,7 +371,8 @@ _mark("availability-color", "Availability colour (free, busy, tentative)", "Free
       ["Legend item: `<span class=\"orca-avail orca-avail--free\">Free</span>`; `--busy`, `--tentative`, `--off`.",
        "Fill a slot: `.orca-avail-fill--free`, `--busy`, `--tentative` on the slot element, with the state in its label."],
       """<div class="orca-row orca-row--16"><span class="orca-avail orca-avail--free">Free</span><span class="orca-avail orca-avail--busy">Busy</span><span class="orca-avail orca-avail--tentative">Tentative</span><span class="orca-avail orca-avail--off">Not working</span></div>""",
-      "Availability colour (free, busy, tentative)", [".orca-avail", ".orca-avail--free", ".orca-avail--busy", ".orca-avail--tentative", ".orca-avail-fill--free"],
+      "Availability colour (free, busy, tentative)", [".orca-avail", ".orca-avail--free", ".orca-avail--busy", ".orca-avail--tentative",
+                                                       ".orca-avail--off", ".orca-avail-fill--free", ".orca-avail-fill--busy", ".orca-avail-fill--tentative"],
       ["positive", "neutral-fill", "caution"], ("C03", "miller"))
 _mark("priority-marker", "Priority marker", "Signal bars plus a word: low, medium, high, urgent.",
       "Bars rise with priority so the order is visible in greyscale (C03); the word removes doubt.",
@@ -420,6 +437,7 @@ add(Element(
     how=["`{% icon \"calendar\" %}` etc. Aliases: `bell` → notifications, `date-pin` → pin, `calendar-today` → today.",
          "Today buttons show the word 'Today'; the icon is optional."],
     classes=[".orca-icon"],
+    apis=[ApiReference("{% icon %}", "Renders one of the planning glyphs and documented aliases from the icon registry.", "planning-icons")],
     laws=["jakob", "F09", "hick"],
     examples=[("Planning glyphs", "<div class=\"orca-row orca-row--16\">\n  "
                + "".join(f'<span class="orca-with-icon">{{% icon "{g}" %}}<span class="orca-small">{g}</span></span>' for g in PLANNING_GLYPHS)

@@ -542,8 +542,7 @@
     "Semantic colour tokens"
    ],
    "related": [
-    "color-palette",
-    "themes"
+    "color-palette"
    ],
    "server": [],
    "source": "Tangerine",
@@ -696,8 +695,16 @@
    ],
    "examples": [
     {
-     "title": "Accent in use",
-     "html": "<p class=\"orca-p\">Read the <a class=\"orca-link\" href=\"#\">retention policy</a>.</p>\n<label class=\"orca-check\"><input type=\"checkbox\" checked><span class=\"orca-check__box\"></span>Email me a daily report</label>"
+     "title": "Accent links",
+     "html": "<p class=\"orca-p\">Read the <a class=\"orca-link\" href=\"#\">retention policy</a>.</p>"
+    },
+    {
+     "title": "Selected controls",
+     "html": "<div class=\"orca-stack\">\n  <label class=\"orca-check\"><input type=\"checkbox\" name=\"daily-report\" checked><span class=\"orca-check__box\"></span>Email me a daily report</label>\n  <label class=\"orca-switch\">\n    <input type=\"checkbox\" name=\"autoplay\" role=\"switch\" checked>\n    <span class=\"orca-switch__track\"></span>\n    <span>Autoplay videos</span>\n  </label>\n</div>"
+    },
+    {
+     "title": "Progress",
+     "html": "<div class=\"orca-stack\">\n  <span id=\"accent-progress-label\">Video export</span>\n  <progress class=\"orca-progress\" value=\"64\" max=\"100\" aria-labelledby=\"accent-progress-label\">64%</progress>\n  <span class=\"orca-small orca-muted\">64% complete</span>\n</div>"
     }
    ],
    "guide": [
@@ -736,82 +743,6 @@
    "law_names": [
     "Practical UI C07: Prefer one purposeful action colour",
     "Jakob's law: work the way products people already know work"
-   ]
-  },
-  {
-   "id": "themes",
-   "name": "Themes",
-   "category": "foundations",
-   "summary": "Light and dark share every token name. ORCA has one appearance, named ORCA.",
-   "when": [
-    "Always: every page gets all three themes for free.",
-    "Set `ORCA['THEME']` to `light` or `dark` to force one. `auto` (default) follows the OS and the user's saved choice."
-   ],
-   "how": [
-    "Put `{% orca_html_attrs %}` on `<html>` and `{% orca_head %}` in `<head>`.",
-    "A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark and remembers the choice.",
-    "Appearance: ORCA only (square corners, 1.5px borders, filled borderless fields, inside focus ring)."
-   ],
-   "avoid": [
-    "Theme-specific CSS: if you need it, a token is missing, so report it.",
-    "Pure black backgrounds: dark uses #262626 and #202020."
-   ],
-   "a11y": [
-    "Contrast holds in every theme; dark lifts floating surfaces one step so elevation shows without shadows."
-   ],
-   "tokens": [
-    "bg",
-    "text"
-   ],
-   "classes": [],
-   "laws": [
-    "postel",
-    "C11",
-    "C12"
-   ],
-   "examples": [
-    {
-     "title": "Theme toggle",
-     "html": "<button class=\"orca-icon-button orca-icon-button--outlined\" type=\"button\" data-orca-theme-toggle aria-label=\"Change theme\">\n  {% icon \"sun\" %}\n</button>"
-    }
-   ],
-   "guide": [
-    "Themes (light, dark)",
-    "Appearances (Lumen, Tangerine)"
-   ],
-   "related": [
-    "toggle-button"
-   ],
-   "server": [],
-   "source": "Tangerine",
-   "level": "primitive",
-   "uses": [],
-   "template": "",
-   "preview": "",
-   "blocks": [],
-   "context": [],
-   "about": {
-    "what": "A theme is a complete set of colors for the same interface, such as light or dark. People choose one, or the system picks it for them.",
-    "uses": [
-     "Offering a dark mode for low light or light sensitivity.",
-     "Following the person's operating system setting automatically.",
-     "Offering a low-glare paper-like reading mode."
-    ],
-    "avoid": [
-     "Writing separate styles for each theme in every component; define shared color names once.",
-     "Using pure black backgrounds; very dark grays are easier on the eyes."
-    ],
-    "practices": [
-     "Respect the system theme by default and remember a manual choice.",
-     "Keep contrast readable in every theme.",
-     "Define colors by role so components need no theme-specific code.",
-     "Test every screen in all themes."
-    ]
-   },
-   "law_names": [
-    "Postel's law: accept varied input, output reliable and accessible UI",
-    "Practical UI C11: Build dark palettes independently",
-    "Practical UI C12: Use elevation consistently"
    ]
   },
   {
@@ -864,6 +795,14 @@
     {
      "title": "The scale",
      "html": "<div class=\"orca-stack\">\n  <p class=\"orca-h3\">Heading 3 · 24/32 550</p>\n  <p class=\"orca-panel-title\">Title · 18/24 550</p>\n  <p class=\"orca-p\">Body · 16/24 400</p>\n  <p class=\"orca-small orca-muted\">Detail · 14/20 400</p>\n  <p class=\"orca-card-kicker\">Label · 12/16 550</p>\n  <code class=\"orca-code\">Code · JetBrains Mono</code>\n</div>"
+    },
+    {
+     "title": "Font families",
+     "html": "<div class=\"orca-stack\">\n  <p class=\"orca-p\">Interface text · Ubuntu Sans</p>\n  <code class=\"orca-code\">const index = 0; // 0/O and 1/l/I</code>\n</div>"
+    },
+    {
+     "title": "Measure and numbers",
+     "html": "<div class=\"orca-stack\">\n  <p class=\"orca-p\" style=\"max-width: var(--orca-measure)\">Keep running text to a comfortable line length so readers can track each line without losing their place.</p>\n  <p class=\"orca-p\">Monthly total: <span class=\"orca-num\">1,234.50</span></p>\n</div>"
     }
    ],
    "guide": [
@@ -922,6 +861,7 @@
    "how": [
     "`--orca-space-4` menu rows · `-8` icon to label, related controls, label to field · `-12` field to help text · `-16` button and input side padding, card padding, between fields · `-24` between sections · `-32` between page regions · `-48` alert text inset.",
     "Work from the inside out: the innermost gap is smallest.",
+    "For a tighter interface, use `ORCA['DENSITY'] = 'dense'` or `data-density=\"dense\"` on a region instead of inventing smaller spacing values.",
     "Utilities: `.orca-stack` (column, 8px), `.orca-row` (wrapping row, 8px; `.orca-row--16`)."
    ],
    "avoid": [
@@ -930,12 +870,17 @@
    ],
    "a11y": [],
    "tokens": [
+    "space-2",
     "space-4",
     "space-8",
     "space-12",
     "space-16",
     "space-24",
-    "space-32"
+    "space-32",
+    "space-40",
+    "space-48",
+    "space-64",
+    "space-96"
    ],
    "classes": [],
    "laws": [
@@ -946,8 +891,16 @@
    ],
    "examples": [
     {
-     "title": "Nested spacing",
-     "html": "<div style=\"padding: var(--orca-space-16); border: var(--orca-border-width) solid var(--orca-border); display: grid; gap: var(--orca-space-24)\">\n  <div style=\"display: grid; gap: var(--orca-space-4)\">\n    <p class=\"orca-panel-title\">Section one</p>\n    <p class=\"orca-small orca-muted\">8px and under inside a group</p>\n  </div>\n  <div style=\"display: grid; gap: var(--orca-space-4)\">\n    <p class=\"orca-panel-title\">Section two</p>\n    <p class=\"orca-small orca-muted\">24px between groups</p>\n  </div>\n</div>"
+     "title": "Nested groups",
+     "html": "<div style=\"padding: var(--orca-space-16); border: var(--orca-border-width) solid var(--orca-border); display: grid; gap: var(--orca-space-24)\">\n  <div style=\"display: grid; gap: var(--orca-space-4)\">\n    <p class=\"orca-panel-title\">Profile</p>\n    <p class=\"orca-small orca-muted\">Name and role stay together.</p>\n  </div>\n  <div style=\"display: grid; gap: var(--orca-space-4)\">\n    <p class=\"orca-panel-title\">Activity</p>\n    <p class=\"orca-small orca-muted\">A larger gap separates this group.</p>\n  </div>\n</div>"
+    },
+    {
+     "title": "Scale steps",
+     "html": "<div class=\"orca-stack\">\n  <p class=\"orca-p\" style=\"padding-inline-start: var(--orca-space-8); border-inline-start: var(--orca-bar) solid var(--orca-accent)\">Related content · 8</p>\n  <p class=\"orca-p\" style=\"padding-inline-start: var(--orca-space-24); border-inline-start: var(--orca-bar) solid var(--orca-accent)\">Separate section · 24</p>\n  <p class=\"orca-p\" style=\"padding-inline-start: var(--orca-space-48); border-inline-start: var(--orca-bar) solid var(--orca-accent)\">Large inset · 48</p>\n</div>"
+    },
+    {
+     "title": "Layout utilities",
+     "html": "<div class=\"orca-stack\">\n  <div class=\"orca-row\">\n    <span class=\"orca-badge orca-badge--grey\">Draft</span>\n    <span class=\"orca-badge orca-badge--grey\">Review</span>\n    <span class=\"orca-badge orca-badge--grey\">Published</span>\n  </div>\n  <div class=\"orca-row orca-row--16\">\n    <button class=\"orca-button\" type=\"button\">Back</button>\n    <button class=\"orca-button\" type=\"button\">Continue</button>\n  </div>\n</div>"
     }
    ],
    "guide": [
@@ -1011,6 +964,7 @@
     "hairline",
     "border-width",
     "bar",
+    "focus-width",
     "border",
     "border-strong",
     "border-weak"
@@ -1022,8 +976,16 @@
    ],
    "examples": [
     {
-     "title": "Three weights",
-     "html": "<div class=\"orca-stack\">\n  <hr class=\"orca-divider orca-divider--flush\">\n  <div style=\"height: 2rem; border: var(--orca-border-width) solid var(--orca-border-strong)\"></div>\n  <hr class=\"orca-divider orca-divider--highlight orca-divider--flush\">\n</div>"
+     "title": "Decorative separators",
+     "html": "<div class=\"orca-stack\">\n  <p class=\"orca-p\">A paragraph ends here.</p>\n  <hr class=\"orca-divider orca-divider--flush\">\n  <p class=\"orca-p\">A hairline separates related content.</p>\n</div>"
+    },
+    {
+     "title": "Control boundaries",
+     "html": "<div class=\"orca-stack\">\n  <button class=\"orca-button\" type=\"button\">Outlined action</button>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"border-project\">Project name</label>\n    <input class=\"orca-input\" id=\"border-project\" type=\"text\" value=\"Quarterly review\">\n  </div>\n</div>"
+    },
+    {
+     "title": "Emphasis and focus",
+     "html": "<div class=\"orca-stack\">\n  <hr class=\"orca-divider orca-divider--highlight orca-divider--flush\">\n  <a class=\"orca-link\" href=\"#\">Focus a link to see its outline</a>\n</div>"
     }
    ],
    "guide": [
@@ -1093,8 +1055,16 @@
    ],
    "examples": [
     {
-     "title": "Shapes",
-     "html": "<div class=\"orca-row orca-row--16\">\n  <button class=\"orca-button\" type=\"button\">Square button</button>\n  <span class=\"orca-avatar orca-avatar--s\">AL</span>\n  <span class=\"orca-dot orca-dot--positive\"></span>\n  <span class=\"orca-count\">3</span>\n</div>"
+     "title": "Square surfaces",
+     "html": "<div class=\"orca-row orca-row--16\">\n  <button class=\"orca-button\" type=\"button\">Button</button>\n  <span class=\"orca-badge orca-badge--grey\">Badge</span>\n  <span class=\"orca-tag\">Keyword</span>\n</div>"
+    },
+    {
+     "title": "Round identity and status marks",
+     "html": "<div class=\"orca-row orca-row--16\">\n  <span class=\"orca-avatar orca-avatar--s\">AL</span>\n  <span class=\"orca-dot orca-dot--positive\" aria-hidden=\"true\"></span>\n  <span class=\"orca-small\">Available</span>\n  <span class=\"orca-radio\">\n    <input type=\"radio\" name=\"radius-demo\" checked>\n    <span class=\"orca-radio__dot\"></span>\n    <span>One choice</span>\n  </span>\n</div>"
+    },
+    {
+     "title": "Bar ends",
+     "html": "<div class=\"orca-stack\">\n  <span id=\"radius-progress-label\">Upload progress</span>\n  <progress class=\"orca-progress\" value=\"64\" max=\"100\" aria-labelledby=\"radius-progress-label\">64%</progress>\n  <span class=\"orca-small orca-muted\">The track uses the bar radius, not a rounded card.</span>\n</div>"
     }
    ],
    "guide": [
@@ -1168,8 +1138,16 @@
    ],
    "examples": [
     {
-     "title": "Elevation levels",
-     "html": "<div class=\"orca-row orca-row--16\">\n  <div class=\"orca-elevation-1\" style=\"padding: var(--orca-space-16)\">Card</div>\n  <div class=\"orca-elevation-2\" style=\"padding: var(--orca-space-16)\">Elevated</div>\n  <div class=\"orca-elevation-3\" style=\"padding: var(--orca-space-16)\">Dragged</div>\n</div>"
+     "title": "Resting and interactive cards",
+     "html": "<div class=\"orca-row orca-row--16\">\n  <article class=\"orca-card\">\n    <div class=\"orca-card__body\">\n      <h3 class=\"orca-card-title\">At rest</h3>\n      <p class=\"orca-p\">A border defines this panel.</p>\n    </div>\n  </article>\n  <article class=\"orca-card orca-card--link\">\n    <div class=\"orca-card__body\">\n      <h3 class=\"orca-card-title\">\n        <a class=\"orca-card__link\" href=\"#\">Interactive</a>\n      </h3>\n      <p class=\"orca-p\">Hover to see its restrained lift.</p>\n    </div>\n  </article>\n</div>"
+    },
+    {
+     "title": "Floating surfaces",
+     "html": "<div class=\"orca-row orca-row--16\">\n  <div class=\"orca-elevation-2\" style=\"padding: var(--orca-space-16)\">Menu or popover</div>\n  <div class=\"orca-elevation-3\" style=\"padding: var(--orca-space-16)\">Dragged item</div>\n</div>"
+    },
+    {
+     "title": "Elevation utilities",
+     "html": "<div class=\"orca-row orca-row--16\">\n  <div class=\"orca-elevation-0\" style=\"padding: var(--orca-space-8)\">0 · flat</div>\n  <div class=\"orca-elevation-1\" style=\"padding: var(--orca-space-8)\">1 · card hover</div>\n  <div class=\"orca-elevation-2\" style=\"padding: var(--orca-space-8)\">2 · floating</div>\n  <div class=\"orca-elevation-3\" style=\"padding: var(--orca-space-8)\">3 · lifted</div>\n</div>"
     }
    ],
    "guide": [
@@ -1225,12 +1203,16 @@
    ],
    "a11y": [],
    "tokens": [
+    "layer-base",
+    "layer-raised",
     "layer-sticky",
+    "layer-sidebar",
     "layer-dropdown",
     "layer-drawer",
     "layer-dialog",
     "layer-toast",
-    "layer-tooltip"
+    "layer-tooltip",
+    "layer-skip"
    ],
    "classes": [],
    "laws": [
@@ -1238,8 +1220,12 @@
    ],
    "examples": [
     {
-     "title": "Using a layer",
-     "html": "<div style=\"position: relative; height: 4rem; background: var(--orca-bg-alt)\">\n  <div class=\"orca-elevation-2\" style=\"position: absolute; z-index: var(--orca-layer-dropdown); top: var(--orca-space-8); left: var(--orca-space-8); padding: var(--orca-space-8)\">Dropdown layer</div>\n</div>"
+     "title": "Dropdown above page content",
+     "html": "<div style=\"position: relative; min-height: var(--orca-space-64); background: var(--orca-bg-alt)\">\n  <p class=\"orca-p\" style=\"padding: var(--orca-space-16)\">Page content · layer-base</p>\n  <div class=\"orca-elevation-2\" style=\"position: absolute; z-index: var(--orca-layer-dropdown); inset-block-start: var(--orca-space-8); inset-inline-start: var(--orca-space-8); padding: var(--orca-space-8)\">Dropdown · layer-dropdown</div>\n</div>"
+    },
+    {
+     "title": "System layers",
+     "html": "<ul class=\"orca-stack\">\n  <li>Dialog · <code class=\"orca-code\">--orca-layer-dialog</code></li>\n  <li>Toast · <code class=\"orca-code\">--orca-layer-toast</code> (above dialogs)</li>\n  <li>Skip link · <code class=\"orca-code\">--orca-layer-skip</code> (visible on focus)</li>\n</ul>"
     }
    ],
    "guide": [
@@ -1306,8 +1292,12 @@
    ],
    "examples": [
     {
-     "title": "Heights side by side",
-     "html": "<div class=\"orca-row\">\n  <button class=\"orca-button orca-button--sm\" type=\"button\">Small</button>\n  <button class=\"orca-button orca-button--dense\" type=\"button\">Dense</button>\n  <button class=\"orca-button\" type=\"button\">Default</button>\n  <button class=\"orca-button orca-button--lg\" type=\"button\">Large</button>\n  <button class=\"orca-button orca-button--xl\" type=\"button\">Extra large</button>\n</div>"
+     "title": "Button heights",
+     "html": "<div class=\"orca-stack\">\n  <div class=\"orca-row\">\n    <button class=\"orca-button orca-button--sm\" type=\"button\">Small</button>\n    <button class=\"orca-button orca-button--dense\" type=\"button\">Dense</button>\n    <button class=\"orca-button\" type=\"button\">Default</button>\n    <button class=\"orca-button orca-button--lg\" type=\"button\">Large</button>\n    <button class=\"orca-button orca-button--xl\" type=\"button\">Extra large</button>\n  </div>\n  <p class=\"orca-small orca-muted\">Coarse pointers and narrow screens raise small and dense controls to the touch minimum.</p>\n</div>"
+    },
+    {
+     "title": "Aligned fields and actions",
+     "html": "<div class=\"orca-row\">\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"height-search\">Search</label>\n    <input class=\"orca-input\" id=\"height-search\" type=\"search\" value=\"Invoices\">\n  </div>\n  <button class=\"orca-button\" type=\"button\">Find</button>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"height-sort\">Sort results</label>\n    <select class=\"orca-select\" id=\"height-sort\">\n      <option>Newest first</option>\n    </select>\n  </div>\n</div>"
     }
    ],
    "guide": [
@@ -1349,28 +1339,34 @@
    "id": "motion",
    "name": "Motion",
    "category": "foundations",
-   "summary": "Four durations and two easings, all under the 400 ms Doherty threshold.",
+   "summary": "Short, purposeful transitions explain interface changes; ORCA keeps feedback quick and respects reduced-motion preferences.",
    "when": [
-    "snap 0.1s: hover on buttons, tabs, rows.",
-    "fast 0.165s: field fills, chevrons, card lift.",
-    "brisk 0.333s: ticks, switches, accordions, drawers, progress."
+    "Use snap for immediate hover feedback, fast for small control changes, and brisk for switches, accordions and drawers.",
+    "Use ease-in for an element leaving or a hover fading, and ease-out for a state arriving.",
+    "Keep motion tied to a visible state change so it helps explain what just happened."
    ],
    "how": [
-    "`transition: background-color var(--orca-duration-snap) var(--orca-ease-in)` for hover.",
-    "`var(--orca-ease-out)` for anything arriving.",
-    "The base layer stops animations for `prefers-reduced-motion: reduce`."
+    "Use `--orca-duration-snap` (0.1s) for button, tab and row hover; `--orca-duration-fast` (0.165s) for field fills, chevrons and card lift.",
+    "Use `--orca-duration-brisk` (0.333s) for switches, accordions, drawers and progress; the 0.5s slow token is reserved.",
+    "Use `--orca-ease-in` for hover fading away and `--orca-ease-out` for a new state arriving.",
+    "The global `prefers-reduced-motion: reduce` rule shortens transitions and animations and disables smooth scrolling."
    ],
    "avoid": [
-    "Animations longer than 0.333s on interface feedback.",
-    "Looping motion except spinners, skeletons and indeterminate progress."
+    "Using motion as decoration or delaying a control response.",
+    "Interface feedback longer than 0.333s; duration-slow is reserved, not a normal interaction choice.",
+    "Looping motion except for spinners, skeletons and indeterminate progress."
    ],
-   "a11y": [],
+   "a11y": [
+    "Respect `prefers-reduced-motion`; the ORCA base stylesheet reduces animation and transition durations and disables smooth scrolling.",
+    "Do not communicate state through movement alone: retain visible text, shape, focus and status changes."
+   ],
    "tokens": [
     "duration-snap",
     "duration-fast",
     "duration-brisk",
-    "ease-out",
-    "ease-in"
+    "duration-slow",
+    "ease-in",
+    "ease-out"
    ],
    "classes": [],
    "laws": [
@@ -1379,8 +1375,20 @@
    ],
    "examples": [
     {
-     "title": "Hover speed",
-     "html": "<button class=\"orca-button\" type=\"button\">Hover me: 0.1s</button>"
+     "title": "Button hover · snap",
+     "html": "<button class=\"orca-button\" type=\"button\" style=\"transition: background-color var(--orca-duration-snap) var(--orca-ease-in)\">Hover for quick feedback</button>"
+    },
+    {
+     "title": "Switch state · brisk",
+     "html": "<label class=\"orca-switch\">\n  <input type=\"checkbox\" role=\"switch\">\n  <span class=\"orca-switch__track\"></span>\n  <span>Show archived items</span>\n</label>"
+    },
+    {
+     "title": "Accordion summary · brisk",
+     "html": "<div class=\"orca-accordion\">\n  <details>\n    <summary>Why did this report change?</summary>\n    <div class=\"orca-accordion__panel\">\n      <p class=\"orca-p\">The content follows the disclosure control; motion stays attached to the user's action.</p>\n    </div>\n  </details>\n</div>"
+    },
+    {
+     "title": "Reduced-motion support",
+     "html": "<p class=\"orca-p\">The ORCA base stylesheet respects <code class=\"orca-code\">prefers-reduced-motion</code> and shortens transitions and animations.</p>"
     }
    ],
    "guide": [
@@ -1436,16 +1444,38 @@
    "tokens": [],
    "classes": [
     ".orca-ratio",
+    ".orca-ratio--1x1",
+    ".orca-ratio--4x3",
+    ".orca-ratio--3x2",
     ".orca-ratio--16x9",
-    ".orca-aspect-16x9"
+    ".orca-ratio--21x9",
+    ".orca-ratio--3x4",
+    ".orca-ratio--contain",
+    ".orca-aspect-1x1",
+    ".orca-aspect-4x3",
+    ".orca-aspect-3x2",
+    ".orca-aspect-16x9",
+    ".orca-aspect-21x9"
    ],
    "laws": [
     "doherty"
    ],
    "examples": [
     {
-     "title": "16:9 frame",
-     "html": "<div class=\"orca-ratio orca-ratio--16x9\" style=\"max-width: 20rem\">\n  <img src=\"{% static \"orca/img/sample-street.svg\" %}\" alt=\"City street at dusk\" loading=\"lazy\">\n</div>"
+     "title": "Landscape image · 16:9",
+     "html": "<figure class=\"orca-vstack orca-vstack--tight\">\n  <div class=\"orca-ratio orca-ratio--16x9\" style=\"max-width: var(--orca-space-96)\">\n    <img src=\"{% static \"orca/img/sample-street.svg\" %}\" alt=\"City street at dusk\" loading=\"lazy\">\n  </div>\n  <figcaption class=\"orca-small orca-muted\">The frame reserves its space before the image loads.</figcaption>\n</figure>"
+    },
+    {
+     "title": "Portrait media · 3:4",
+     "html": "<div class=\"orca-ratio orca-ratio--3x4\" style=\"max-width: var(--orca-space-48)\">\n  <img src=\"{% static \"orca/img/sample-street.svg\" %}\" alt=\"City street at dusk, cropped to a portrait frame\" loading=\"lazy\">\n</div>"
+    },
+    {
+     "title": "Square avatar crop",
+     "html": "<div class=\"orca-ratio orca-ratio--1x1\" style=\"max-width: var(--orca-space-48)\">\n  <img src=\"{% static \"orca/img/sample-street.svg\" %}\" alt=\"City street thumbnail\" loading=\"lazy\">\n</div>"
+    },
+    {
+     "title": "Single element and custom ratio",
+     "html": "<div class=\"orca-stack\">\n  <div class=\"orca-aspect-16x9\" style=\"max-width: var(--orca-space-96); background: var(--orca-bg-alt)\" role=\"img\" aria-label=\"Reserved landscape video preview\"></div>\n  <div class=\"orca-ratio\" style=\"--orca-ratio: 5 / 4; max-width: var(--orca-space-64); background: var(--orca-bg-alt)\" role=\"img\" aria-label=\"Custom 5:4 preview frame\"></div>\n</div>"
     }
    ],
    "guide": [
@@ -1486,17 +1516,27 @@
    "id": "scrollbar",
    "name": "Scrollbar style",
    "category": "foundations",
-   "summary": "A thin, token-coloured scrollbar for inner scrolling regions.",
+   "summary": "A thin, token-coloured scrollbar for inner regions that scroll independently from the page.",
    "when": [
-    "Scrolling panels, menus, code blocks, sidebars."
+    "A panel, code sample, sidebar or menu needs its own vertical or horizontal scrolling.",
+    "Long content should stay available inside a bounded region without stretching the whole page."
    ],
    "how": [
-    "Add `.orca-scroll` to the element that scrolls; it sets `overflow: auto`."
+    "Add `.orca-scroll` to the element that owns overflow; it sets `overflow: auto` and a thin themed scrollbar.",
+    "Give a region a meaningful accessible name and `tabindex=\"0\"` when keyboard users need to focus and scroll it.",
+    "Use a token-based max size to bound a panel; let its content determine the scrolling direction when possible.",
+    "Scrollbar colours follow `--orca-border-strong`; the transparent track keeps the surface visible."
    ],
    "avoid": [
-    "Styling the page's main scrollbar: leave the OS default."
+    "Styling or hiding the page's main scrollbar: leave it to the browser and operating system.",
+    "Hiding an inner scrollbar when it is the only cue that more content is available.",
+    "Making a scrollable region keyboard-inaccessible or removing its visible focus indicator."
    ],
-   "a11y": [],
+   "a11y": [
+    "Keep the scrollbar visible as a cue that more content is available.",
+    "Make independently scrollable regions reachable by keyboard and give each region an accessible name.",
+    "Do not rely on a scrollbar alone to expose essential content; provide visible labels and natural page structure."
+   ],
    "tokens": [
     "border-strong"
    ],
@@ -1508,8 +1548,16 @@
    ],
    "examples": [
     {
-     "title": "Scrolling region",
-     "html": "<div class=\"orca-scroll\" style=\"max-height: 6rem; border: var(--orca-border-width) solid var(--orca-border); padding: var(--orca-space-8)\">\n  {% for i in \"123456789\" %}\n    <p class=\"orca-p\">Row {{ i }}</p>\n  {% endfor %}\n</div>"
+     "title": "Scrollable list",
+     "html": "<div class=\"orca-scroll\" role=\"region\" aria-label=\"Recent activity\" tabindex=\"0\" style=\"max-block-size: var(--orca-space-64); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border)\">\n  <ul class=\"orca-stack\">\n    <li>Report created</li>\n    <li>Owner changed</li>\n    <li>Comment added</li>\n    <li>Review requested</li>\n    <li>Report updated</li>\n    <li>Review completed</li>\n  </ul>\n</div>"
+    },
+    {
+     "title": "Scrollable code sample",
+     "html": "<pre class=\"orca-scroll\" role=\"region\" aria-label=\"Long configuration example\" tabindex=\"0\"><code>ORCA = {\n    \"BRAND\": {\"name\": \"Northstar\"},\n    \"DENSITY\": \"dense\",\n    \"THEME\": \"auto\",\n}</code></pre>"
+    },
+    {
+     "title": "Horizontal overflow",
+     "html": "<div class=\"orca-scroll\" role=\"region\" aria-label=\"Monthly report periods\" tabindex=\"0\" style=\"max-width: var(--orca-space-96); white-space: nowrap; padding-block-end: var(--orca-space-8)\">\n  <span>January · February · March · April · May · June · July · August · September · October · November · December</span>\n</div>"
     }
    ],
    "guide": [
@@ -1575,7 +1623,9 @@
     "type-h4",
     "type-h5",
     "type-h6",
-    "type-display"
+    "type-display",
+    "text",
+    "font-sans"
    ],
    "classes": [
     ".orca-h1",
@@ -1660,7 +1710,9 @@
     "A leading icon is decorative (`aria-hidden`): the words alone name the page."
    ],
    "tokens": [
-    "type-page-title"
+    "type-page-title",
+    "text",
+    "space-8"
    ],
    "classes": [
     ".orca-page-title"
@@ -1735,8 +1787,10 @@
    ],
    "a11y": [],
    "tokens": [
-    "text-muted",
-    "measure"
+    "space-4",
+    "measure",
+    "type-body",
+    "text-muted"
    ],
    "classes": [
     ".orca-page-subtitle"
@@ -1803,7 +1857,8 @@
    ],
    "a11y": [],
    "tokens": [
-    "type-h3"
+    "type-h3",
+    "text"
    ],
    "classes": [
     ".orca-section-title"
@@ -1872,7 +1927,8 @@
    ],
    "a11y": [],
    "tokens": [
-    "type-title"
+    "type-title",
+    "text"
    ],
    "classes": [
     ".orca-panel-title"
@@ -1937,7 +1993,8 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "type-body-strong"
+    "type-body-strong",
+    "text"
    ],
    "classes": [
     ".orca-alert-title"
@@ -2005,7 +2062,9 @@
    "a11y": [],
    "tokens": [
     "type-body",
-    "measure"
+    "measure",
+    "space-16",
+    "text"
    ],
    "classes": [
     ".orca-p",
@@ -2084,7 +2143,8 @@
    "tokens": [
     "accent",
     "accent-hover",
-    "link-visited"
+    "link-visited",
+    "radius-none"
    ],
    "classes": [
     ".orca-link",
@@ -2356,7 +2416,12 @@
    ],
    "tokens": [
     "font-mono",
-    "bg-code"
+    "bg-code",
+    "space-4",
+    "text",
+    "hairline",
+    "border",
+    "radius-none"
    ],
    "classes": [
     ".orca-kbd"
@@ -2420,7 +2485,8 @@
    "a11y": [],
    "tokens": [
     "type-detail",
-    "text-muted"
+    "text-muted",
+    "space-4"
    ],
    "classes": [
     ".orca-stat-label"
@@ -2490,7 +2556,9 @@
    ],
    "a11y": [],
    "tokens": [
-    "type-stat"
+    "type-stat",
+    "text",
+    "type-h3"
    ],
    "classes": [
     ".orca-stat-value",
@@ -2566,7 +2634,9 @@
    "tokens": [
     "positive",
     "negative",
-    "text-muted"
+    "text-muted",
+    "space-2",
+    "type-detail"
    ],
    "classes": [
     ".orca-delta",
@@ -2636,7 +2706,9 @@
    "tokens": [
     "type-code",
     "font-mono",
-    "bg-code"
+    "bg-code",
+    "space-4",
+    "radius-none"
    ],
    "classes": [
     ".orca-code"
@@ -2772,7 +2844,8 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "type-title"
+    "type-title",
+    "text"
    ],
    "classes": [
     ".orca-card-title"
@@ -2908,7 +2981,8 @@
     "Reference it with `aria-labelledby` on the `<dialog>`."
    ],
    "tokens": [
-    "type-h4"
+    "type-h4",
+    "text"
    ],
    "classes": [
     ".orca-dialog-title"
@@ -2976,7 +3050,8 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "type-h4"
+    "type-h4",
+    "text"
    ],
    "classes": [
     ".orca-empty-title"
@@ -3046,7 +3121,8 @@
    ],
    "a11y": [],
    "tokens": [
-    "text-muted"
+    "text-muted",
+    "type-body"
    ],
    "classes": [
     ".orca-empty-text"
@@ -3123,7 +3199,8 @@
    ],
    "tokens": [
     "type-body",
-    "space-8"
+    "space-8",
+    "text"
    ],
    "classes": [
     ".orca-label"
@@ -3201,7 +3278,9 @@
     "`required` tells assistive technology; the word shows it to everyone."
    ],
    "tokens": [
-    "text-muted"
+    "text-muted",
+    "space-4",
+    "type-detail"
    ],
    "classes": [
     ".orca-required",
@@ -3276,7 +3355,10 @@
    ],
    "tokens": [
     "type-detail",
-    "text-muted"
+    "text-muted",
+    "space-4",
+    "space-8",
+    "measure"
    ],
    "classes": [
     ".orca-help"
@@ -3352,7 +3434,9 @@
    ],
    "tokens": [
     "negative",
-    "type-detail"
+    "type-detail",
+    "space-8",
+    "space-4"
    ],
    "classes": [
     ".orca-error"
@@ -3427,7 +3511,21 @@
    "a11y": [
     "`<summary>` works with the keyboard and announces expanded or collapsed; the aria-label names the topic."
    ],
-   "tokens": [],
+   "tokens": [
+    "control-dense",
+    "text-muted",
+    "text",
+    "bg-hover",
+    "bg-active",
+    "control-lg",
+    "space-4",
+    "space-8",
+    "space-12",
+    "type-detail",
+    "bg-alt",
+    "bar",
+    "info"
+   ],
    "classes": [
     ".orca-help-toggle",
     ".orca-help-toggle__text"
@@ -3497,7 +3595,16 @@
     "`role=\"alert\"` announces it; `tabindex=\"-1\"` lets code move focus to it."
    ],
    "tokens": [
-    "negative"
+    "negative",
+    "space-12",
+    "space-16",
+    "space-48",
+    "bg",
+    "border-width",
+    "border",
+    "bar",
+    "space-4",
+    "type-body-strong"
    ],
    "classes": [
     ".orca-error-list",
@@ -3591,7 +3698,38 @@
     "danger",
     "brand-strong",
     "border-strong",
-    "control-md"
+    "control-md",
+    "space-8",
+    "border-width",
+    "space-16",
+    "radius-none",
+    "bg",
+    "text",
+    "type-body",
+    "duration-snap",
+    "ease-in",
+    "bg-hover",
+    "bg-active",
+    "neutral-bg",
+    "neutral-bg-hover",
+    "neutral-bg-active",
+    "opacity-disabled",
+    "space-4",
+    "control-lg",
+    "primary-on",
+    "primary-active",
+    "brand-on",
+    "brand-strong-hover",
+    "brand-strong-active",
+    "focus-width",
+    "danger-on",
+    "danger-hover",
+    "danger-active",
+    "bg-elevated",
+    "shadow-elevated",
+    "accent",
+    "negative",
+    "accent-hover"
    ],
    "classes": [
     ".orca-button",
@@ -3602,7 +3740,8 @@
     ".orca-button--ghost",
     ".orca-button--elevated",
     ".orca-button--outline-accent",
-    ".orca-button--outline-danger"
+    ".orca-button--outline-danger",
+    ".orca-button--link"
    ],
    "laws": [
     "B01",
@@ -3699,7 +3838,12 @@
     "control-dense",
     "control-md",
     "control-lg",
-    "control-xl"
+    "control-xl",
+    "space-8",
+    "type-detail",
+    "border-width",
+    "space-24",
+    "type-body-strong"
    ],
    "classes": [
     ".orca-button--sm",
@@ -3776,7 +3920,8 @@
    ],
    "a11y": [],
    "tokens": [
-    "accent"
+    "accent",
+    "accent-hover"
    ],
    "classes": [
     ".orca-button--link"
@@ -3915,7 +4060,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-email-button__fallback"
    ],
@@ -3982,7 +4131,25 @@
     "Do not change the label when pressed unless you remove aria-pressed; both together confuse."
    ],
    "tokens": [
-    "bg-active"
+    "bg-active",
+    "control-md",
+    "space-8",
+    "border-width",
+    "space-16",
+    "border-strong",
+    "radius-none",
+    "bg",
+    "text",
+    "type-body",
+    "duration-snap",
+    "ease-in",
+    "bg-hover",
+    "neutral-bg",
+    "neutral-bg-hover",
+    "neutral-bg-active",
+    "opacity-disabled",
+    "space-4",
+    "control-lg"
    ],
    "classes": [
     ".orca-button[aria-pressed]"
@@ -4058,13 +4225,30 @@
    "tokens": [
     "icon",
     "bg-hover",
-    "control-md"
+    "control-md",
+    "border-width",
+    "radius-none",
+    "duration-snap",
+    "ease-in",
+    "bg-active",
+    "opacity-disabled",
+    "control-lg",
+    "border-strong",
+    "bg",
+    "accent",
+    "neutral-bg",
+    "neutral-bg-hover",
+    "control-sm",
+    "control-dense"
    ],
    "classes": [
     ".orca-icon-button",
     ".orca-icon-button--outlined",
     ".orca-icon-button--accent",
-    ".orca-icon-button--neutral"
+    ".orca-icon-button--neutral",
+    ".orca-icon-button--sm",
+    ".orca-icon-button--dense",
+    ".orca-icon-button--lg"
    ],
    "laws": [
     "fitts",
@@ -4141,7 +4325,17 @@
    "tokens": [
     "primary",
     "shadow-dragged",
-    "layer-sticky"
+    "layer-sticky",
+    "space-16",
+    "space-8",
+    "radius-none",
+    "primary-on",
+    "shadow-elevated",
+    "type-body-strong",
+    "primary-hover",
+    "primary-active",
+    "icon-l",
+    "space-24"
    ],
    "classes": [
     ".orca-fab",
@@ -4227,7 +4421,8 @@
     "space-12",
     "space-16",
     "focus",
-    "focus-width"
+    "focus-width",
+    "control-lg"
    ],
    "classes": [
     ".orca-segmented",
@@ -4306,14 +4501,36 @@
     "bg-input",
     "focus",
     "negative-bg",
-    "control-md"
+    "control-md",
+    "space-16",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "text-muted",
+    "bg-hover",
+    "focus-width",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "bg-alt",
+    "control-lg",
+    "control-sm",
+    "space-8",
+    "type-detail",
+    "control-dense"
    ],
    "classes": [
     ".orca-input",
     ".orca-input--sm",
     ".orca-input--dense",
     ".orca-input--lg",
+    ".orca-input--w2",
+    ".orca-input--w4",
     ".orca-input--w8",
+    ".orca-input--w12",
+    ".orca-input--w20",
     ".orca-input--w30"
    ],
    "laws": [
@@ -4372,6 +4589,13 @@
      "Explain errors next to the field and say how to fix them."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -4398,7 +4622,23 @@
    "a11y": [],
    "tokens": [
     "bg-input",
-    "control-md"
+    "control-md",
+    "space-16",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "text-muted",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "negative-bg",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "bg-alt",
+    "space-8"
    ],
    "classes": [
     ".orca-textarea",
@@ -4450,6 +4690,13 @@
      "Let people resize it vertically when the layout allows."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI R06: Match input width to the expected answer",
     "Practical UI R08: Put essential help before the input"
@@ -4476,11 +4723,32 @@
    "a11y": [],
    "tokens": [
     "bg-input",
-    "control-md"
+    "control-md",
+    "space-16",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "negative-bg",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "icon-s",
+    "space-8",
+    "control-lg",
+    "control-sm",
+    "type-detail",
+    "control-dense"
    ],
    "classes": [
     ".orca-select",
-    ".orca-select--dense"
+    ".orca-select--sm",
+    ".orca-select--dense",
+    ".orca-select--lg"
    ],
    "laws": [
     "jakob",
@@ -4528,6 +4796,13 @@
      "Prefer the browser's own dropdown, especially on phones."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -4553,7 +4828,11 @@
    "a11y": [],
    "tokens": [
     "bg-input",
-    "bg-active"
+    "bg-active",
+    "control-md",
+    "space-4",
+    "space-16",
+    "text"
    ],
    "classes": [
     ".orca-listbox"
@@ -4598,6 +4877,13 @@
      "Make sure it works with the keyboard alone."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -4622,7 +4908,14 @@
    ],
    "tokens": [
     "bg-input",
-    "text-muted"
+    "text-muted",
+    "space-12",
+    "icon-s",
+    "space-8",
+    "control-md",
+    "icon",
+    "bg-active",
+    "control-lg"
    ],
    "classes": [
     ".orca-search",
@@ -4701,7 +4994,22 @@
    "tokens": [
     "accent",
     "border-strong",
-    "focus"
+    "focus",
+    "space-16",
+    "type-body",
+    "text",
+    "bg-hover",
+    "focus-width",
+    "border-width",
+    "negative",
+    "opacity-disabled",
+    "control-lg",
+    "bg",
+    "duration-brisk",
+    "ease-out",
+    "radius-none",
+    "type-detail",
+    "text-muted"
    ],
    "classes": [
     ".orca-check",
@@ -4754,6 +5062,13 @@
      "Never pre-tick boxes that help the business more than the user."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI R07: Keep recognisable control features",
     "Practical UI R14: Checkbox or switch according to timing",
@@ -4782,7 +5097,20 @@
    ],
    "tokens": [
     "accent",
-    "border-strong"
+    "border-strong",
+    "space-16",
+    "type-body",
+    "text",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "border-width",
+    "opacity-disabled",
+    "control-lg",
+    "bg",
+    "duration-brisk",
+    "ease-out",
+    "radius-round"
    ],
    "classes": [
     ".orca-radio",
@@ -4830,6 +5158,13 @@
      "Make the whole label clickable."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI R11: Visible choices for small sets",
     "Practical UI R07: Keep recognisable control features",
@@ -4859,7 +5194,19 @@
    "tokens": [
     "accent",
     "border-strong",
-    "duration-brisk"
+    "duration-brisk",
+    "space-8",
+    "type-body",
+    "text",
+    "focus-width",
+    "focus",
+    "border-width",
+    "opacity-disabled",
+    "control-lg",
+    "radius-pill",
+    "ease-out",
+    "radius-round",
+    "bg"
    ],
    "classes": [
     ".orca-switch",
@@ -4906,6 +5253,13 @@
      "Undo the change and explain if saving fails."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI R14: Checkbox or switch according to timing",
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
@@ -4931,7 +5285,9 @@
     "Buttons need `aria-label` naming the field ('Decrease capacity'); the input keeps its own label."
    ],
    "tokens": [
-    "control-md"
+    "control-md",
+    "space-4",
+    "border-strong"
    ],
    "classes": [
     ".orca-number"
@@ -4977,6 +5333,13 @@
      "Name the buttons so screen readers say what they change."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI R13: Steppers for small numeric changes",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -4999,7 +5362,14 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "border-strong"
+    "border-strong",
+    "space-8",
+    "control-md",
+    "space-4",
+    "border-width",
+    "radius-none",
+    "bg",
+    "font-mono"
    ],
    "classes": [
     ".orca-color"
@@ -5044,6 +5414,23 @@
      "Offer a few preset colours for quick picks."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    },
+    {
+     "name": "orca.color.normalize",
+     "description": "Normalizes the submitted hex value to the supported color format.",
+     "source": ""
+    },
+    {
+     "name": "orca.color.contrast",
+     "description": "Checks whether a chosen color maintains readable text contrast.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Postel's law: accept varied input, output reliable and accessible UI",
     "Practical UI C01: Check contrast for meaningful content"
@@ -5065,7 +5452,17 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "border-strong"
+    "border-strong",
+    "type-body",
+    "text",
+    "space-12",
+    "control-md",
+    "space-16",
+    "border-width",
+    "radius-none",
+    "bg",
+    "bg-hover",
+    "control-lg"
    ],
    "classes": [
     ".orca-file"
@@ -5110,6 +5507,13 @@
      "Allow several files only when you can handle them."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Postel's law: accept varied input, output reliable and accessible UI",
     "Practical UI R08: Put essential help before the input"
@@ -5136,7 +5540,8 @@
     "Each box names its position ('Digit 3 of 6')."
    ],
    "tokens": [
-    "font-mono"
+    "font-mono",
+    "accent"
    ],
    "classes": [
     ".orca-otp-digit"
@@ -5206,7 +5611,14 @@
    "a11y": [],
    "tokens": [
     "bg-alt",
-    "border-strong"
+    "border-strong",
+    "border-width",
+    "control-md",
+    "space-4",
+    "space-12",
+    "text-muted",
+    "type-body",
+    "control-lg"
    ],
    "classes": [
     ".orca-input-group",
@@ -5287,14 +5699,18 @@
     "icon-m",
     "icon-l",
     "icon-xl",
-    "icon"
+    "icon",
+    "space-8"
    ],
    "classes": [
     ".orca-icon",
     ".orca-icon--xs",
+    ".orca-icon--small",
     ".orca-icon--m",
     ".orca-icon--l",
+    ".orca-icon--large",
     ".orca-icon--xl",
+    ".orca-icon--spin",
     ".orca-with-icon"
    ],
    "laws": [
@@ -5347,6 +5763,13 @@
      "Let icons inherit the colour of the text."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Hick's law: fewer, clearer choices mean faster decisions",
@@ -5376,13 +5799,15 @@
     "positive",
     "caution",
     "negative",
-    "info"
+    "info",
+    "neutral"
    ],
    "classes": [
     ".orca-status-icon--positive",
     ".orca-status-icon--caution",
     ".orca-status-icon--negative",
-    ".orca-status-icon--info"
+    ".orca-status-icon--info",
+    ".orca-status-icon--neutral"
    ],
    "laws": [
     "C03",
@@ -5430,6 +5855,13 @@
      "Keep colours with enough contrast."
     ]
    },
+   "apis": [
+    {
+     "name": "{% status_icon %}",
+     "description": "Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.",
+     "source": "status-icons"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Practical UI C04: Reserve status colours for their meanings",
@@ -5528,6 +5960,13 @@
      "Add new icons in the same style."
     ]
    },
+   "apis": [
+    {
+     "name": "Glyph names and aliases",
+     "description": "The icon registry is the source of accepted names and aliases for the icon tag.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI F09: Keep visual and functional behaviour consistent",
     "Aesthetic–usability effect: consistent, careful visuals earn trust",
@@ -5557,7 +5996,16 @@
     "caution",
     "negative",
     "info",
-    "neutral"
+    "neutral",
+    "space-8",
+    "type-body",
+    "text",
+    "icon-xs",
+    "radius-round",
+    "purple",
+    "brand",
+    "ease-out",
+    "negative-bg-hover"
    ],
    "classes": [
     ".orca-status",
@@ -5566,6 +6014,9 @@
     ".orca-dot--negative",
     ".orca-dot--caution",
     ".orca-dot--info",
+    ".orca-dot--purple",
+    ".orca-dot--brand",
+    ".orca-dot--sm",
     ".orca-dot--pulse"
    ],
    "laws": [
@@ -5645,7 +6096,28 @@
     "negative-fill",
     "neutral-fill",
     "on-fill",
-    "on-caution"
+    "on-caution",
+    "space-4",
+    "space-2",
+    "space-8",
+    "radius-none",
+    "type-label",
+    "icon-xs",
+    "neutral-bg",
+    "text",
+    "purple",
+    "accent",
+    "bg",
+    "brand-strong",
+    "brand-on",
+    "info-bg",
+    "positive-bg",
+    "caution-bg",
+    "negative-bg",
+    "info",
+    "positive",
+    "caution",
+    "negative"
    ],
    "classes": [
     ".orca-badge",
@@ -5784,6 +6256,13 @@
      "Match the symbol to the colour of the message."
     ]
    },
+   "apis": [
+    {
+     "name": "{% status_icon %}",
+     "description": "Renders the glyph and color for the alert's status tone.",
+     "source": "status-icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -5809,7 +6288,14 @@
    "a11y": [],
    "tokens": [
     "negative-fill",
-    "radius-pill"
+    "radius-pill",
+    "space-4",
+    "on-fill",
+    "font-sans",
+    "neutral-bg",
+    "text",
+    "accent",
+    "bg"
    ],
    "classes": [
     ".orca-count",
@@ -5885,7 +6371,21 @@
    ],
    "tokens": [
     "neutral-bg",
-    "accent"
+    "accent",
+    "space-4",
+    "control-sm",
+    "space-8",
+    "border-width",
+    "radius-none",
+    "text",
+    "type-detail",
+    "neutral-bg-hover",
+    "bg",
+    "space-2",
+    "icon",
+    "neutral-bg-active",
+    "icon-xs",
+    "control-lg"
    ],
    "classes": [
     ".orca-tag",
@@ -5962,7 +6462,13 @@
    "a11y": [],
    "tokens": [
     "border",
-    "type-detail"
+    "type-detail",
+    "space-4",
+    "space-8",
+    "hairline",
+    "bg",
+    "text",
+    "icon-xs"
    ],
    "classes": [
     ".orca-chip",
@@ -6031,7 +6537,11 @@
     "The image alt is the product name, also for a linked logo (not 'logo')."
    ],
    "tokens": [
-    "brand"
+    "brand",
+    "space-8",
+    "text",
+    "font-sans",
+    "bar"
    ],
    "classes": [
     ".orca-logo",
@@ -6082,6 +6592,13 @@
      "Give it the product name as alt text."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_logo %}",
+     "description": "Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.",
+     "source": "brand:logo,name"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Tesler's law: move unavoidable complexity from the user to the system"
@@ -6114,7 +6631,12 @@
     "avatar-m",
     "avatar-l",
     "avatar-xl",
-    "neutral-bg"
+    "neutral-bg",
+    "radius-round",
+    "text",
+    "font-sans",
+    "radius-none",
+    "bg"
    ],
    "classes": [
     ".orca-avatar",
@@ -6168,6 +6690,13 @@
      "Give a text alternative when it stands alone."
     ]
    },
+   "apis": [
+    {
+     "name": "orca_initials filter",
+     "description": "Returns initials from a person's name for a text avatar.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -6234,6 +6763,18 @@
      "Match it to the brand."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_head %}",
+     "description": "Emits the configured favicon link and theme color in the document head.",
+     "source": "brand:favicon,color"
+    },
+    {
+     "name": "{% orca_brand %}",
+     "description": "Reads a configured brand value used by the head metadata.",
+     "source": "brand:all"
+    }
+   ],
    "law_names": [
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly"
    ]
@@ -6257,7 +6798,8 @@
    ],
    "tokens": [
     "bg-alt",
-    "border"
+    "border",
+    "border-width"
    ],
    "classes": [
     ".orca-img",
@@ -6329,7 +6871,10 @@
    "a11y": [],
    "tokens": [
     "thumb",
-    "thumb-lg"
+    "thumb-lg",
+    "bg-alt",
+    "hairline",
+    "border-weak"
    ],
    "classes": [
     ".orca-thumb",
@@ -6511,6 +7056,13 @@
      "Always give the media a text alternative."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-ratio",
+     "description": "Overrides the frame's aspect ratio as width / height; named ratio classes set preset values.",
+     "source": "ratio"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Fitts's law: big, close, well-spaced targets are faster and safer"
@@ -6532,7 +7084,14 @@
    "a11y": [
     "Alt text says what was captured and when; the visible caption repeats it."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "type-detail",
+    "text-muted",
+    "bg-alt",
+    "bg-hover"
+   ],
    "classes": [
     ".orca-frame__caption",
     ".orca-frame--removed"
@@ -6597,7 +7156,12 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "negative"
+    "negative",
+    "border-width",
+    "space-8",
+    "space-4",
+    "space-2",
+    "type-label"
    ],
    "classes": [
     ".orca-frame--recording",
@@ -6733,7 +7297,9 @@
    "tokens": [
     "brand",
     "accent",
-    "border-strong"
+    "border-strong",
+    "bg",
+    "bg-active"
    ],
    "classes": [
     ".orca-illustration"
@@ -6780,6 +7346,13 @@
      "Make sure it works in light and dark themes."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_illustration %}",
+     "description": "Renders the empty, search, or error illustration as decorative SVG.",
+     "source": "illustrations"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Aesthetic–usability effect: consistent, careful visuals earn trust"
@@ -6802,7 +7375,13 @@
    "a11y": [
     "Give the code a text alternative: the link or secret written out."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "border-width",
+    "border",
+    "type-code"
+   ],
    "classes": [
     ".orca-code-frame",
     ".orca-code-frame__text"
@@ -6935,13 +7514,22 @@
     "border",
     "border-weak",
     "hairline",
-    "bar"
+    "bar",
+    "space-16",
+    "space-24",
+    "space-48",
+    "space-8",
+    "type-detail",
+    "text-muted",
+    "text",
+    "brand"
    ],
    "classes": [
     ".orca-divider",
     ".orca-divider--muted",
     ".orca-divider--md",
     ".orca-divider--lg",
+    ".orca-divider--flush",
     ".orca-divider--vertical",
     ".orca-divider--labeled",
     ".orca-divider--highlight",
@@ -7017,7 +7605,15 @@
     "hairline",
     "bg-panel",
     "bg-hover",
-    "type-label"
+    "type-label",
+    "space-8",
+    "space-2",
+    "type-body",
+    "text",
+    "space-12",
+    "bg-active",
+    "text-muted",
+    "space-4"
    ],
    "classes": [
     ".orca-table-wrap",
@@ -7082,7 +7678,9 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "text-muted"
+    "text-muted",
+    "space-4",
+    "icon-xs"
    ],
    "classes": [
     ".orca-sep"
@@ -7215,7 +7813,12 @@
    "a11y": [],
    "tokens": [
     "layer-skip",
-    "bg-elevated"
+    "bg-elevated",
+    "space-8",
+    "space-16",
+    "text",
+    "type-body-strong",
+    "shadow-elevated"
    ],
    "classes": [
     ".orca-skip-link"
@@ -7287,7 +7890,8 @@
    "tokens": [
     "focus",
     "focus-width",
-    "focus-on-fill"
+    "focus-on-fill",
+    "border-width"
    ],
    "classes": [
     ".orca-focus-ring",
@@ -7357,7 +7961,8 @@
     "`<details>`/`<summary>` or `aria-expanded` announces the state; the chevron is decorative."
    ],
    "tokens": [
-    "duration-fast"
+    "duration-fast",
+    "ease-out"
    ],
    "classes": [
     ".orca-chevron"
@@ -7426,7 +8031,12 @@
    "tokens": [
     "accent",
     "border-strong",
-    "negative"
+    "negative",
+    "radius-round",
+    "border-width",
+    "bg",
+    "on-fill",
+    "font-sans"
    ],
    "classes": [
     ".orca-step-marker",
@@ -7496,7 +8106,12 @@
    "a11y": [],
    "tokens": [
     "text",
-    "border-strong"
+    "border-strong",
+    "control-dense",
+    "radius-round",
+    "border-width",
+    "radius-pill",
+    "control-lg"
    ],
    "classes": [
     ".orca-carousel-dot"
@@ -7636,11 +8251,18 @@
     "bg-overlay",
     "bg-elevated",
     "shadow-dragged",
-    "layer-dialog"
+    "layer-dialog",
+    "border-width",
+    "border",
+    "radius-none",
+    "text",
+    "duration-brisk",
+    "ease-out"
    ],
    "classes": [
     ".orca-dialog",
-    ".orca-backdrop"
+    ".orca-backdrop",
+    ".orca-backdrop--contained"
    ],
    "laws": [
     "restorff",
@@ -7706,7 +8328,9 @@
    "a11y": [],
    "tokens": [
     "bg-overlay",
-    "layer-drawer"
+    "layer-drawer",
+    "duration-brisk",
+    "ease-out"
    ],
    "classes": [
     ".orca-scrim",
@@ -7776,10 +8400,14 @@
    "tokens": [
     "bg-elevated",
     "shadow-elevated",
-    "layer-dropdown"
+    "layer-dropdown",
+    "space-2",
+    "space-4",
+    "text"
    ],
    "classes": [
     ".orca-anchor",
+    ".orca-anchor--block",
     ".orca-popover",
     ".orca-popover--end",
     ".orca-popover--up"
@@ -7844,7 +8472,16 @@
     "More sections: use the sidebar."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "nav-height",
+    "space-8",
+    "space-16",
+    "text-inactive",
+    "bg-hover",
+    "text",
+    "bar",
+    "brand"
+   ],
    "classes": [
     ".orca-topnav"
    ],
@@ -7910,7 +8547,23 @@
     "Day-level scheduling: use a Gantt chart."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "type-label",
+    "text-muted",
+    "border-width",
+    "border",
+    "text",
+    "bar",
+    "brand",
+    "type-body-strong",
+    "hairline",
+    "border-weak",
+    "space-4",
+    "accent",
+    "bg",
+    "type-detail"
+   ],
    "classes": [
     ".orca-roadmap",
     ".orca-roadmap__head",
@@ -7959,6 +8612,23 @@
      "Update it regularly so it stays trusted."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-cols",
+     "description": "Sets the number of roadmap periods; the default is 4.",
+     "source": "positive-integer"
+    },
+    {
+     "name": "--orca-event",
+     "description": "Sets an item's raw chart color for its theme lane.",
+     "source": "chart-values"
+    },
+    {
+     "name": "--orca-span",
+     "description": "Sets how many roadmap periods a spanning item covers; the default is 1.",
+     "source": "positive-integer"
+    }
+   ],
    "law_names": [
     "Practical UI L01: Group related information",
     "Peak–end rule: people judge an experience by its peak and its end"
@@ -7991,13 +8661,23 @@
     "border",
     "bar",
     "radius-bar",
-    "duration-brisk"
+    "duration-brisk",
+    "ease-out",
+    "positive",
+    "caution",
+    "negative"
    ],
    "classes": [
     ".orca-progress",
     ".orca-progress--lg",
+    ".orca-progress--positive",
+    ".orca-progress--caution",
+    ".orca-progress--negative",
     ".orca-progress-track",
-    ".orca-progress-fill"
+    ".orca-progress-fill",
+    ".orca-progress-fill--positive",
+    ".orca-progress-fill--caution",
+    ".orca-progress-fill--negative"
    ],
    "laws": [
     "doherty",
@@ -8044,6 +8724,13 @@
      "Use color tones only with a text value."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-value",
+     "description": "Sets the custom meter fill as a percentage; the native progress element uses value and max attributes.",
+     "source": "percentage"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Peak–end rule: people judge an experience by its peak and its end"
@@ -8067,7 +8754,10 @@
    "a11y": [],
    "tokens": [
     "accent",
-    "border"
+    "border",
+    "duration-brisk",
+    "ease-out",
+    "font-sans"
    ],
    "classes": [
     ".orca-ring",
@@ -8116,6 +8806,13 @@
      "Do not rely on color alone."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-value",
+     "description": "Sets the ring's numeric progress from 0 to 100.",
+     "source": "percentage"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -8141,7 +8838,11 @@
     "Pair with text ('Searching the library…') in a `role=\"status\"` element."
    ],
    "tokens": [
-    "text-muted"
+    "text-muted",
+    "icon-s",
+    "radius-round",
+    "icon-xs",
+    "icon-xl"
    ],
    "classes": [
     ".orca-spinner",
@@ -8212,7 +8913,10 @@
    ],
    "tokens": [
     "bg-hover",
-    "bg-active"
+    "bg-active",
+    "radius-none",
+    "avatar-m",
+    "radius-round"
    ],
    "classes": [
     ".orca-skeleton",
@@ -8279,7 +8983,12 @@
    "tokens": [
     "chart-1",
     "chart-2",
-    "chart-3"
+    "chart-3",
+    "icon-s",
+    "hairline",
+    "border",
+    "icon-xs",
+    "bar"
    ],
    "classes": [
     ".orca-swatch",
@@ -8327,6 +9036,13 @@
      "Keep the order the same as in the chart."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-swatch",
+     "description": "Set the swatch's chart-series color with one of the chart palette values.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour"
    ]
@@ -8392,6 +9108,13 @@
      "Keep outline and fill the same as on the image."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-zone",
+     "description": "Set the zone mark's raw palette color; excluded zones use the hatch variant.",
+     "source": "palette-values"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -8413,7 +9136,9 @@
    "a11y": [],
    "tokens": [
     "chart-1",
-    "chart-2"
+    "chart-2",
+    "radius-round",
+    "bg"
    ],
    "classes": [
     ".orca-mark-dot",
@@ -8460,6 +9185,13 @@
      "Use the same marker in the chart and the legend."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-swatch",
+     "description": "Set the marker's chart-series color with one of the chart palette values.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour"
    ]
@@ -8485,11 +9217,26 @@
    ],
    "tokens": [
     "heat-0",
-    "heat-5"
+    "heat-5",
+    "space-2",
+    "text",
+    "type-detail",
+    "heat-1",
+    "heat-2",
+    "heat-3",
+    "heat-4",
+    "bg",
+    "hairline",
+    "border",
+    "text-muted"
    ],
    "classes": [
     ".orca-heat",
+    ".orca-heat--0",
     ".orca-heat--1",
+    ".orca-heat--2",
+    ".orca-heat--3",
+    ".orca-heat--4",
     ".orca-heat--5",
     ".orca-heat--empty"
    ],
@@ -8560,10 +9307,40 @@
     "Label it with the event, not the format: 'Report date', not 'dd/mm/yyyy'."
    ],
    "tokens": [
-    "bg-input"
+    "bg-input",
+    "control-md",
+    "space-16",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "text-muted",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "negative-bg",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "bg-alt",
+    "control-lg",
+    "control-sm",
+    "space-8",
+    "type-detail",
+    "control-dense"
    ],
    "classes": [
-    ".orca-input[type=date]"
+    ".orca-input[type=date]",
+    ".orca-input--sm",
+    ".orca-input--dense",
+    ".orca-input--lg",
+    ".orca-input--w2",
+    ".orca-input--w4",
+    ".orca-input--w8",
+    ".orca-input--w12",
+    ".orca-input--w20",
+    ".orca-input--w30"
    ],
    "laws": [
     "jakob",
@@ -8609,6 +9386,13 @@
      "Explain the accepted range in help text."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -8629,9 +9413,41 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "space-16",
+    "bg-input",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "text-muted",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "negative-bg",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "bg-alt",
+    "control-lg",
+    "control-sm",
+    "space-8",
+    "type-detail",
+    "control-dense"
+   ],
    "classes": [
-    ".orca-input[type=time]"
+    ".orca-input[type=time]",
+    ".orca-input--sm",
+    ".orca-input--dense",
+    ".orca-input--lg",
+    ".orca-input--w2",
+    ".orca-input--w4",
+    ".orca-input--w8",
+    ".orca-input--w12",
+    ".orca-input--w20",
+    ".orca-input--w30"
    ],
    "laws": [
     "postel",
@@ -8675,6 +9491,13 @@
      "Validate that end times come after start times."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Postel's law: accept varied input, output reliable and accessible UI",
     "Jakob's law: work the way products people already know work"
@@ -8695,9 +9518,41 @@
     "Ranges: use two fields (start, end) side by side."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "space-16",
+    "bg-input",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "text-muted",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "negative-bg",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "bg-alt",
+    "control-lg",
+    "control-sm",
+    "space-8",
+    "type-detail",
+    "control-dense"
+   ],
    "classes": [
-    ".orca-input[type=datetime-local]"
+    ".orca-input[type=datetime-local]",
+    ".orca-input--sm",
+    ".orca-input--dense",
+    ".orca-input--lg",
+    ".orca-input--w2",
+    ".orca-input--w4",
+    ".orca-input--w8",
+    ".orca-input--w12",
+    ".orca-input--w20",
+    ".orca-input--w30"
    ],
    "laws": [
     "postel"
@@ -8738,6 +9593,13 @@
      "Test on phones, where pickers differ from desktop."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Postel's law: accept varied input, output reliable and accessible UI"
    ]
@@ -8757,7 +9619,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8"
+   ],
    "classes": [
     ".orca-duration",
     ".orca-duration__part"
@@ -8802,6 +9666,13 @@
      "Show the total in plain words after entry."
     ]
    },
+   "apis": [
+    {
+     "name": "orca_duration filter",
+     "description": "Formats integer minutes or a timedelta as a compact duration.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI R13: Steppers for small numeric changes",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -8822,9 +9693,34 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "space-16",
+    "bg-input",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "negative-bg",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "icon-s",
+    "space-8",
+    "control-lg",
+    "control-sm",
+    "type-detail",
+    "control-dense"
+   ],
    "classes": [
-    ".orca-select"
+    ".orca-select",
+    ".orca-select--sm",
+    ".orca-select--dense",
+    ".orca-select--lg"
    ],
    "laws": [
     "tesler",
@@ -8868,6 +9764,18 @@
      "Make long lists searchable."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    },
+    {
+     "name": "{% orca_timezone_options %}",
+     "description": "Renders the runtime's IANA timezone options and marks the selected zone.",
+     "source": "timezones"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -8892,7 +9800,20 @@
    ],
    "tokens": [
     "accent",
-    "border-strong"
+    "border-strong",
+    "space-4",
+    "control-md",
+    "border-width",
+    "bg",
+    "text",
+    "type-detail",
+    "duration-snap",
+    "ease-in",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "opacity-disabled",
+    "control-lg"
    ],
    "classes": [
     ".orca-weekday-toggles",
@@ -8960,9 +9881,34 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "space-16",
+    "bg-input",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "negative-bg",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "icon-s",
+    "space-8",
+    "control-lg",
+    "control-sm",
+    "type-detail",
+    "control-dense"
+   ],
    "classes": [
-    ".orca-select"
+    ".orca-select",
+    ".orca-select--sm",
+    ".orca-select--dense",
+    ".orca-select--lg"
    ],
    "laws": [
     "hick",
@@ -9005,6 +9951,18 @@
      "Let users set when the repeat ends."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    },
+    {
+     "name": "Recurrence options",
+     "description": "Does not repeat; Daily; Every weekday; Weekly on the selected weekday; Monthly on the selected day; Yearly on the selected date; Custom…",
+     "source": "recurrence-options"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Practical UI S04: Reveal secondary information when needed",
@@ -9025,9 +9983,34 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "space-16",
+    "bg-input",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "negative-bg",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "icon-s",
+    "space-8",
+    "control-lg",
+    "control-sm",
+    "type-detail",
+    "control-dense"
+   ],
    "classes": [
-    ".orca-select"
+    ".orca-select",
+    ".orca-select--sm",
+    ".orca-select--dense",
+    ".orca-select--lg"
    ],
    "laws": [
     "hick",
@@ -9070,6 +10053,18 @@
      "Allow more than one reminder per event."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    },
+    {
+     "name": "Reminder options",
+     "description": "No reminder; At time of event; 5, 10, 15, or 30 minutes before; 1 hour before; 1 day before; Custom…",
+     "source": "reminder-options"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Jakob's law: work the way products people already know work",
@@ -9092,7 +10087,10 @@
    "a11y": [
     "Use `<time datetime=\"…\">` with the ISO value, so assistive technology and scripts get the exact moment."
    ],
-   "tokens": [],
+   "tokens": [
+    "type-detail",
+    "text"
+   ],
    "classes": [
     ".orca-day-number"
    ],
@@ -9156,7 +10154,10 @@
    "a11y": [
     "Use `<time datetime=\"…\">` with the ISO value, so assistive technology and scripts get the exact moment."
    ],
-   "tokens": [],
+   "tokens": [
+    "type-label",
+    "text-muted"
+   ],
    "classes": [
     ".orca-weekday-name"
    ],
@@ -9220,7 +10221,10 @@
    "a11y": [
     "Use `<time datetime=\"…\">` with the ISO value, so assistive technology and scripts get the exact moment."
    ],
-   "tokens": [],
+   "tokens": [
+    "type-title",
+    "text"
+   ],
    "classes": [
     ".orca-month-name"
    ],
@@ -9283,7 +10287,10 @@
    "a11y": [
     "Use `<time datetime=\"…\">` with the ISO value, so assistive technology and scripts get the exact moment."
    ],
-   "tokens": [],
+   "tokens": [
+    "type-body",
+    "text-muted"
+   ],
    "classes": [
     ".orca-year"
    ],
@@ -9347,7 +10354,10 @@
    "a11y": [
     "Use `<time datetime=\"…\">` with the ISO value, so assistive technology and scripts get the exact moment."
    ],
-   "tokens": [],
+   "tokens": [
+    "type-label",
+    "text-muted"
+   ],
    "classes": [
     ".orca-week-number"
    ],
@@ -9543,7 +10553,9 @@
    "a11y": [
     "Use `<time datetime=\"…\">` with the ISO value, so assistive technology and scripts get the exact moment."
    ],
-   "tokens": [],
+   "tokens": [
+    "text-muted"
+   ],
    "classes": [
     ".orca-relative-time"
    ],
@@ -9607,7 +10619,13 @@
    "a11y": [
     "Use `<time datetime=\"…\">` with the ISO value, so assistive technology and scripts get the exact moment."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "type-label",
+    "text-muted",
+    "hairline",
+    "border"
+   ],
    "classes": [
     ".orca-tz"
    ],
@@ -9715,6 +10733,13 @@
      "Include a machine-readable value for assistive tools."
     ]
    },
+   "apis": [
+    {
+     "name": "orca_duration filter",
+     "description": "Formats integer minutes or a timedelta as a compact duration.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI W11: Make numbers scannable"
    ]
@@ -9736,7 +10761,10 @@
    "a11y": [
     "Use `<time datetime=\"…\">` with the ISO value, so assistive technology and scripts get the exact moment."
    ],
-   "tokens": [],
+   "tokens": [
+    "type-stat",
+    "negative"
+   ],
    "classes": [
     ".orca-countdown",
     ".orca-countdown--urgent"
@@ -9803,7 +10831,17 @@
     "`aria-current=\"date\"` announces 'current date'."
    ],
    "tokens": [
-    "today"
+    "today",
+    "radius-round",
+    "text",
+    "type-detail",
+    "bg-hover",
+    "border-width",
+    "accent",
+    "bg",
+    "accent-hover",
+    "opacity-disabled",
+    "control-lg"
    ],
    "classes": [
     ".orca-day",
@@ -9868,7 +10906,9 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "accent"
+    "accent",
+    "bg",
+    "accent-hover"
    ],
    "classes": [
     ".orca-day--selected"
@@ -10119,7 +11159,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "holiday-bg",
+    "text",
+    "font-sans",
+    "purple"
+   ],
    "classes": [
     ".orca-holiday-label"
    ],
@@ -10181,7 +11227,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "accent",
+    "font-sans",
+    "bg-hover"
+   ],
    "classes": [
     ".orca-more-link"
    ],
@@ -10243,7 +11294,18 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "hairline",
+    "gridline",
+    "text-muted",
+    "type-detail",
+    "info-bg",
+    "text",
+    "accent",
+    "bg",
+    "neutral-bg-active"
+   ],
    "classes": [
     ".orca-slot",
     ".orca-slot__hint",
@@ -10310,7 +11372,9 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "chart-3"
+    "chart-3",
+    "radius-round",
+    "accent"
    ],
    "classes": [
     ".orca-event-dot",
@@ -10355,6 +11419,13 @@
      "Keep dots few and spaced clearly."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-event",
+     "description": "Sets the event dot's raw chart color; it defaults to the accent color.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded"
    ]
@@ -10374,7 +11445,14 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "chart-1"
+    "chart-1",
+    "space-4",
+    "bar",
+    "accent",
+    "bg",
+    "text",
+    "type-detail",
+    "text-muted"
    ],
    "classes": [
     ".orca-event-bar",
@@ -10421,6 +11499,13 @@
      "Keep text readable on the tint."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-event",
+     "description": "Sets the event bar's raw chart color; it defaults to the accent color.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Practical UI C01: Check contrast for meaningful content",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -10440,7 +11525,13 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "chart-1"
+    "chart-1",
+    "space-4",
+    "space-8",
+    "accent",
+    "bg",
+    "font-sans",
+    "space-12"
    ],
    "classes": [
     ".orca-allday-bar",
@@ -10487,6 +11578,13 @@
      "Group all-day bars in their own row."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-event",
+     "description": "Sets the all-day bar's raw chart color; it defaults to the accent color.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
     "Jakob's law: work the way products people already know work"
@@ -10506,7 +11604,12 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "gridline"
+    "gridline",
+    "hairline",
+    "space-4",
+    "bg",
+    "type-label",
+    "text-muted"
    ],
    "classes": [
     ".orca-hour-line",
@@ -10570,7 +11673,8 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "today"
+    "today",
+    "radius-round"
    ],
    "classes": [
     ".orca-now-line"
@@ -10635,14 +11739,26 @@
    "tokens": [
     "positive",
     "neutral-fill",
-    "caution"
+    "caution",
+    "space-8",
+    "type-detail",
+    "hairline",
+    "positive-bg-hover",
+    "bg-alt",
+    "border",
+    "positive-bg",
+    "neutral-bg-active",
+    "caution-bg-hover"
    ],
    "classes": [
     ".orca-avail",
     ".orca-avail--free",
     ".orca-avail--busy",
     ".orca-avail--tentative",
-    ".orca-avail-fill--free"
+    ".orca-avail--off",
+    ".orca-avail-fill--free",
+    ".orca-avail-fill--busy",
+    ".orca-avail-fill--tentative"
    ],
    "laws": [
     "C03",
@@ -10704,7 +11820,10 @@
    "a11y": [],
    "tokens": [
     "caution",
-    "negative"
+    "negative",
+    "space-8",
+    "type-detail",
+    "text-muted"
    ],
    "classes": [
     ".orca-priority",
@@ -10772,7 +11891,11 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "caution"
+    "caution",
+    "space-4",
+    "type-detail",
+    "text",
+    "negative"
    ],
    "classes": [
     ".orca-deadline",
@@ -10839,7 +11962,9 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "negative"
+    "negative",
+    "space-4",
+    "type-detail"
    ],
    "classes": [
     ".orca-overdue"
@@ -10905,7 +12030,9 @@
    "a11y": [],
    "tokens": [
     "positive",
-    "negative"
+    "negative",
+    "text",
+    "bg"
    ],
    "classes": [
     ".orca-milestone",
@@ -10977,7 +12104,11 @@
    ],
    "tokens": [
     "text-muted",
-    "shadow-dragged"
+    "shadow-dragged",
+    "text",
+    "bg-hover",
+    "bg-active",
+    "control-lg"
    ],
    "classes": [
     ".orca-drag-handle",
@@ -11112,7 +12243,9 @@
     "An icon without its word, except in icon buttons with an aria-label."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "icon-s"
+   ],
    "classes": [
     ".orca-icon"
    ],
@@ -11169,6 +12302,13 @@
      "Keep size and weight consistent."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders one of the planning glyphs and documented aliases from the icon registry.",
+     "source": "planning-icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI F09: Keep visual and functional behaviour consistent",
@@ -17372,7 +18512,7 @@
    "how": [
     "`<fieldset class=\"orca-segmented\" data-orca-theme-choice>` with a legend and three radio labels `.orca-segmented__item` (values auto, light, dark).",
     "orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.",
-    "A compact top-bar alternative is the theme toggle button (`data-orca-theme-toggle`, see Themes)."
+    "A compact top-bar alternative is a theme toggle button (`data-orca-theme-toggle`)."
    ],
    "avoid": [],
    "a11y": [],
@@ -17393,11 +18533,11 @@
     }
    ],
    "guide": [
-    "Theme toggle"
+    "Theme toggle",
+    "Themes (light, dark)",
+    "Appearances (Lumen, Tangerine)"
    ],
-   "related": [
-    "themes"
-   ],
+   "related": [],
    "server": [],
    "source": "Tangerine",
    "level": "complex",

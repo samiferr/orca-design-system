@@ -138,7 +138,7 @@ Semantic colors are named by their purpose, such as text, border, error or succe
 
 **Principles applied:** Practical UI C09: Give each palette token a role; Practical UI C18: Name raw colours separately from their uses; Practical UI C01: Check contrast for meaningful content; Practical UI C04: Reserve status colours for their meanings
 
-**Related:** `color-palette`, `themes`
+**Related:** `color-palette`
 
 **ORCA guide items covered:** Semantic colour tokens
 
@@ -264,11 +264,33 @@ The accent color is the single color that signals something is interactive or se
 
 - Holds 4.5:1 on `bg` and `bg-alt` in every theme, so it works for link text.
 
-#### Example: Accent in use
+#### Example: Accent links
 
 ```django
 <p class="orca-p">Read the <a class="orca-link" href="#">retention policy</a>.</p>
-<label class="orca-check"><input type="checkbox" checked><span class="orca-check__box"></span>Email me a daily report</label>
+```
+
+#### Example: Selected controls
+
+```django
+<div class="orca-stack">
+  <label class="orca-check"><input type="checkbox" name="daily-report" checked><span class="orca-check__box"></span>Email me a daily report</label>
+  <label class="orca-switch">
+    <input type="checkbox" name="autoplay" role="switch" checked>
+    <span class="orca-switch__track"></span>
+    <span>Autoplay videos</span>
+  </label>
+</div>
+```
+
+#### Example: Progress
+
+```django
+<div class="orca-stack">
+  <span id="accent-progress-label">Video export</span>
+  <progress class="orca-progress" value="64" max="100" aria-labelledby="accent-progress-label">64%</progress>
+  <span class="orca-small orca-muted">64% complete</span>
+</div>
 ```
 
 **Tokens:** `--orca-accent`, `--orca-accent-hover`
@@ -278,72 +300,6 @@ The accent color is the single color that signals something is interactive or se
 **Related:** `text-link`, `checkbox`
 
 **ORCA guide items covered:** Accent colour
-
----
-
-## Themes
-
-`id: themes` · level: primitives · source: Tangerine
-
-Light and dark share every token name. ORCA has one appearance, named ORCA.
-
-### General description
-
-A theme is a complete set of colors for the same interface, such as light or dark. People choose one, or the system picks it for them.
-
-#### Use cases
-
-- Offering a dark mode for low light or light sensitivity.
-- Following the person's operating system setting automatically.
-- Offering a low-glare paper-like reading mode.
-
-#### When not to use it
-
-- Writing separate styles for each theme in every component; define shared color names once.
-- Using pure black backgrounds; very dark grays are easier on the eyes.
-
-#### Best practices
-
-- Respect the system theme by default and remember a manual choice.
-- Keep contrast readable in every theme.
-- Define colors by role so components need no theme-specific code.
-- Test every screen in all themes.
-
-### When to use
-
-- Always: every page gets all three themes for free.
-- Set `ORCA['THEME']` to `light` or `dark` to force one. `auto` (default) follows the OS and the user's saved choice.
-
-### When not to use
-
-- Theme-specific CSS: if you need it, a token is missing, so report it.
-- Pure black backgrounds: dark uses #262626 and #202020.
-
-### How to use
-
-- Put `{% orca_html_attrs %}` on `<html>` and `{% orca_head %}` in `<head>`.
-- A theme toggle is a button with `data-orca-theme-toggle`; it cycles light → dark and remembers the choice.
-- Appearance: ORCA only (square corners, 1.5px borders, filled borderless fields, inside focus ring).
-
-### Accessibility
-
-- Contrast holds in every theme; dark lifts floating surfaces one step so elevation shows without shadows.
-
-#### Example: Theme toggle
-
-```django
-<button class="orca-icon-button orca-icon-button--outlined" type="button" data-orca-theme-toggle aria-label="Change theme">
-  {% icon "sun" %}
-</button>
-```
-
-**Tokens:** `--orca-bg`, `--orca-text`
-
-**Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Practical UI C11: Build dark palettes independently; Practical UI C12: Use elevation consistently
-
-**Related:** `toggle-button`
-
-**ORCA guide items covered:** Themes (light, dark); Appearances (Lumen, Tangerine)
 
 ---
 
@@ -414,6 +370,24 @@ Typography is the choice and arrangement of fonts, sizes and weights so text is 
 </div>
 ```
 
+#### Example: Font families
+
+```django
+<div class="orca-stack">
+  <p class="orca-p">Interface text · Ubuntu Sans</p>
+  <code class="orca-code">const index = 0; // 0/O and 1/l/I</code>
+</div>
+```
+
+#### Example: Measure and numbers
+
+```django
+<div class="orca-stack">
+  <p class="orca-p" style="max-width: var(--orca-measure)">Keep running text to a comfortable line length so readers can track each line without losing their place.</p>
+  <p class="orca-p">Monthly total: <span class="orca-num">1,234.50</span></p>
+</div>
+```
+
 **Tokens:** `--orca-type-h1`, `--orca-type-title`, `--orca-type-body`, `--orca-type-detail`, `--orca-type-label`, `--orca-type-code`, `--orca-font-sans`, `--orca-font-mono`
 
 **Principles applied:** Practical UI T01: One legible sans serif family; Practical UI T04: Limit the working set of weights; Practical UI T05: Build sizes from a type scale; Practical UI T07: Comfortable line spacing; Practical UI T09: Limit reading measure; Aesthetic–usability effect: consistent, careful visuals earn trust
@@ -465,24 +439,51 @@ Spacing is the empty room around and between elements. A fixed scale of steps ma
 
 - `--orca-space-4` menu rows · `-8` icon to label, related controls, label to field · `-12` field to help text · `-16` button and input side padding, card padding, between fields · `-24` between sections · `-32` between page regions · `-48` alert text inset.
 - Work from the inside out: the innermost gap is smallest.
+- For a tighter interface, use `ORCA['DENSITY'] = 'dense'` or `data-density="dense"` on a region instead of inventing smaller spacing values.
 - Utilities: `.orca-stack` (column, 8px), `.orca-row` (wrapping row, 8px; `.orca-row--16`).
 
-#### Example: Nested spacing
+#### Example: Nested groups
 
 ```django
 <div style="padding: var(--orca-space-16); border: var(--orca-border-width) solid var(--orca-border); display: grid; gap: var(--orca-space-24)">
   <div style="display: grid; gap: var(--orca-space-4)">
-    <p class="orca-panel-title">Section one</p>
-    <p class="orca-small orca-muted">8px and under inside a group</p>
+    <p class="orca-panel-title">Profile</p>
+    <p class="orca-small orca-muted">Name and role stay together.</p>
   </div>
   <div style="display: grid; gap: var(--orca-space-4)">
-    <p class="orca-panel-title">Section two</p>
-    <p class="orca-small orca-muted">24px between groups</p>
+    <p class="orca-panel-title">Activity</p>
+    <p class="orca-small orca-muted">A larger gap separates this group.</p>
   </div>
 </div>
 ```
 
-**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-space-12`, `--orca-space-16`, `--orca-space-24`, `--orca-space-32`
+#### Example: Scale steps
+
+```django
+<div class="orca-stack">
+  <p class="orca-p" style="padding-inline-start: var(--orca-space-8); border-inline-start: var(--orca-bar) solid var(--orca-accent)">Related content · 8</p>
+  <p class="orca-p" style="padding-inline-start: var(--orca-space-24); border-inline-start: var(--orca-bar) solid var(--orca-accent)">Separate section · 24</p>
+  <p class="orca-p" style="padding-inline-start: var(--orca-space-48); border-inline-start: var(--orca-bar) solid var(--orca-accent)">Large inset · 48</p>
+</div>
+```
+
+#### Example: Layout utilities
+
+```django
+<div class="orca-stack">
+  <div class="orca-row">
+    <span class="orca-badge orca-badge--grey">Draft</span>
+    <span class="orca-badge orca-badge--grey">Review</span>
+    <span class="orca-badge orca-badge--grey">Published</span>
+  </div>
+  <div class="orca-row orca-row--16">
+    <button class="orca-button" type="button">Back</button>
+    <button class="orca-button" type="button">Continue</button>
+  </div>
+</div>
+```
+
+**Tokens:** `--orca-space-2`, `--orca-space-4`, `--orca-space-8`, `--orca-space-12`, `--orca-space-16`, `--orca-space-24`, `--orca-space-32`, `--orca-space-40`, `--orca-space-48`, `--orca-space-64`, `--orca-space-96`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L08: Define a limited spacing scale; Practical UI L09: Set spacing by relationship; Practical UI L01: Group related information
 
@@ -535,17 +536,38 @@ Borders are lines drawn around or between elements to outline them and separate 
 - Width tokens: `--orca-hairline`, `--orca-border-width`, `--orca-bar`.
 - Colour tokens: `--orca-border` (decorative), `--orca-border-strong` (controls, 3:1), `--orca-border-weak` (rows).
 
-#### Example: Three weights
+#### Example: Decorative separators
 
 ```django
 <div class="orca-stack">
+  <p class="orca-p">A paragraph ends here.</p>
   <hr class="orca-divider orca-divider--flush">
-  <div style="height: 2rem; border: var(--orca-border-width) solid var(--orca-border-strong)"></div>
-  <hr class="orca-divider orca-divider--highlight orca-divider--flush">
+  <p class="orca-p">A hairline separates related content.</p>
 </div>
 ```
 
-**Tokens:** `--orca-hairline`, `--orca-border-width`, `--orca-bar`, `--orca-border`, `--orca-border-strong`, `--orca-border-weak`
+#### Example: Control boundaries
+
+```django
+<div class="orca-stack">
+  <button class="orca-button" type="button">Outlined action</button>
+  <div class="orca-field">
+    <label class="orca-label" for="border-project">Project name</label>
+    <input class="orca-input" id="border-project" type="text" value="Quarterly review">
+  </div>
+</div>
+```
+
+#### Example: Emphasis and focus
+
+```django
+<div class="orca-stack">
+  <hr class="orca-divider orca-divider--highlight orca-divider--flush">
+  <a class="orca-link" href="#">Focus a link to see its outline</a>
+</div>
+```
+
+**Tokens:** `--orca-hairline`, `--orca-border-width`, `--orca-bar`, `--orca-focus-width`, `--orca-border`, `--orca-border-strong`, `--orca-border-weak`
 
 **Principles applied:** Practical UI R18: Keep control boundaries visible; Practical UI S02: Remove styles that compete without communicating
 
@@ -597,14 +619,38 @@ Corner radii set how rounded the corners of elements are. A consistent corner st
 
 - Use the tokens even for 0, so a later rounding change only edits a token.
 
-#### Example: Shapes
+#### Example: Square surfaces
 
 ```django
 <div class="orca-row orca-row--16">
-  <button class="orca-button" type="button">Square button</button>
+  <button class="orca-button" type="button">Button</button>
+  <span class="orca-badge orca-badge--grey">Badge</span>
+  <span class="orca-tag">Keyword</span>
+</div>
+```
+
+#### Example: Round identity and status marks
+
+```django
+<div class="orca-row orca-row--16">
   <span class="orca-avatar orca-avatar--s">AL</span>
-  <span class="orca-dot orca-dot--positive"></span>
-  <span class="orca-count">3</span>
+  <span class="orca-dot orca-dot--positive" aria-hidden="true"></span>
+  <span class="orca-small">Available</span>
+  <span class="orca-radio">
+    <input type="radio" name="radius-demo" checked>
+    <span class="orca-radio__dot"></span>
+    <span>One choice</span>
+  </span>
+</div>
+```
+
+#### Example: Bar ends
+
+```django
+<div class="orca-stack">
+  <span id="radius-progress-label">Upload progress</span>
+  <progress class="orca-progress" value="64" max="100" aria-labelledby="radius-progress-label">64%</progress>
+  <span class="orca-small orca-muted">The track uses the bar radius, not a rounded card.</span>
 </div>
 ```
 
@@ -659,13 +705,44 @@ Shadows suggest depth by making an element look lifted above the page. They help
 - Utilities: `.orca-elevation-0` … `.orca-elevation-3` (2 and 3 also set `--orca-bg-elevated`).
 - In dark themes elevation also comes from the lighter `--orca-bg-elevated` surface.
 
-#### Example: Elevation levels
+#### Example: Resting and interactive cards
 
 ```django
 <div class="orca-row orca-row--16">
-  <div class="orca-elevation-1" style="padding: var(--orca-space-16)">Card</div>
-  <div class="orca-elevation-2" style="padding: var(--orca-space-16)">Elevated</div>
-  <div class="orca-elevation-3" style="padding: var(--orca-space-16)">Dragged</div>
+  <article class="orca-card">
+    <div class="orca-card__body">
+      <h3 class="orca-card-title">At rest</h3>
+      <p class="orca-p">A border defines this panel.</p>
+    </div>
+  </article>
+  <article class="orca-card orca-card--link">
+    <div class="orca-card__body">
+      <h3 class="orca-card-title">
+        <a class="orca-card__link" href="#">Interactive</a>
+      </h3>
+      <p class="orca-p">Hover to see its restrained lift.</p>
+    </div>
+  </article>
+</div>
+```
+
+#### Example: Floating surfaces
+
+```django
+<div class="orca-row orca-row--16">
+  <div class="orca-elevation-2" style="padding: var(--orca-space-16)">Menu or popover</div>
+  <div class="orca-elevation-3" style="padding: var(--orca-space-16)">Dragged item</div>
+</div>
+```
+
+#### Example: Elevation utilities
+
+```django
+<div class="orca-row orca-row--16">
+  <div class="orca-elevation-0" style="padding: var(--orca-space-8)">0 · flat</div>
+  <div class="orca-elevation-1" style="padding: var(--orca-space-8)">1 · card hover</div>
+  <div class="orca-elevation-2" style="padding: var(--orca-space-8)">2 · floating</div>
+  <div class="orca-elevation-3" style="padding: var(--orca-space-8)">3 · lifted</div>
 </div>
 ```
 
@@ -720,15 +797,26 @@ Layers define the stacking order of elements that overlap, such as sticky header
 - Order: `layer-base` 0 < `raised` 1 < `sticky` 10 < `sidebar` 20 < `dropdown` 100 < `drawer` 150 < `dialog` 200 < `toast` 300 < `tooltip` 400 < `skip` 1000.
 - Use `z-index: var(--orca-layer-dropdown)`.
 
-#### Example: Using a layer
+#### Example: Dropdown above page content
 
 ```django
-<div style="position: relative; height: 4rem; background: var(--orca-bg-alt)">
-  <div class="orca-elevation-2" style="position: absolute; z-index: var(--orca-layer-dropdown); top: var(--orca-space-8); left: var(--orca-space-8); padding: var(--orca-space-8)">Dropdown layer</div>
+<div style="position: relative; min-height: var(--orca-space-64); background: var(--orca-bg-alt)">
+  <p class="orca-p" style="padding: var(--orca-space-16)">Page content · layer-base</p>
+  <div class="orca-elevation-2" style="position: absolute; z-index: var(--orca-layer-dropdown); inset-block-start: var(--orca-space-8); inset-inline-start: var(--orca-space-8); padding: var(--orca-space-8)">Dropdown · layer-dropdown</div>
 </div>
 ```
 
-**Tokens:** `--orca-layer-sticky`, `--orca-layer-dropdown`, `--orca-layer-drawer`, `--orca-layer-dialog`, `--orca-layer-toast`, `--orca-layer-tooltip`
+#### Example: System layers
+
+```django
+<ul class="orca-stack">
+  <li>Dialog · <code class="orca-code">--orca-layer-dialog</code></li>
+  <li>Toast · <code class="orca-code">--orca-layer-toast</code> (above dialogs)</li>
+  <li>Skip link · <code class="orca-code">--orca-layer-skip</code> (visible on focus)</li>
+</ul>
+```
+
+**Tokens:** `--orca-layer-base`, `--orca-layer-raised`, `--orca-layer-sticky`, `--orca-layer-sidebar`, `--orca-layer-dropdown`, `--orca-layer-drawer`, `--orca-layer-dialog`, `--orca-layer-toast`, `--orca-layer-tooltip`, `--orca-layer-skip`
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end
 
@@ -777,15 +865,36 @@ Control heights are the standard sizes shared by buttons, fields and selects, so
 - Modifiers: `--sm`, `--dense`, `--lg`, `--xl` on `.orca-button`, `.orca-input`, `.orca-select`, `.orca-icon-button`.
 - On coarse pointers and below 620px every control grows to `--orca-control-lg` (44px) automatically.
 
-#### Example: Heights side by side
+#### Example: Button heights
+
+```django
+<div class="orca-stack">
+  <div class="orca-row">
+    <button class="orca-button orca-button--sm" type="button">Small</button>
+    <button class="orca-button orca-button--dense" type="button">Dense</button>
+    <button class="orca-button" type="button">Default</button>
+    <button class="orca-button orca-button--lg" type="button">Large</button>
+    <button class="orca-button orca-button--xl" type="button">Extra large</button>
+  </div>
+  <p class="orca-small orca-muted">Coarse pointers and narrow screens raise small and dense controls to the touch minimum.</p>
+</div>
+```
+
+#### Example: Aligned fields and actions
 
 ```django
 <div class="orca-row">
-  <button class="orca-button orca-button--sm" type="button">Small</button>
-  <button class="orca-button orca-button--dense" type="button">Dense</button>
-  <button class="orca-button" type="button">Default</button>
-  <button class="orca-button orca-button--lg" type="button">Large</button>
-  <button class="orca-button orca-button--xl" type="button">Extra large</button>
+  <div class="orca-field">
+    <label class="orca-label" for="height-search">Search</label>
+    <input class="orca-input" id="height-search" type="search" value="Invoices">
+  </div>
+  <button class="orca-button" type="button">Find</button>
+  <div class="orca-field">
+    <label class="orca-label" for="height-sort">Sort results</label>
+    <select class="orca-select" id="height-sort">
+      <option>Newest first</option>
+    </select>
+  </div>
 </div>
 ```
 
@@ -801,7 +910,7 @@ Control heights are the standard sizes shared by buttons, fields and selects, so
 
 `id: motion` · level: primitives · source: Tangerine
 
-Four durations and two easings, all under the 400 ms Doherty threshold.
+Short, purposeful transitions explain interface changes; ORCA keeps feedback quick and respects reduced-motion preferences.
 
 ### General description
 
@@ -827,28 +936,64 @@ Motion is movement and transition in an interface, such as fades and slides, use
 
 ### When to use
 
-- snap 0.1s: hover on buttons, tabs, rows.
-- fast 0.165s: field fills, chevrons, card lift.
-- brisk 0.333s: ticks, switches, accordions, drawers, progress.
+- Use snap for immediate hover feedback, fast for small control changes, and brisk for switches, accordions and drawers.
+- Use ease-in for an element leaving or a hover fading, and ease-out for a state arriving.
+- Keep motion tied to a visible state change so it helps explain what just happened.
 
 ### When not to use
 
-- Animations longer than 0.333s on interface feedback.
-- Looping motion except spinners, skeletons and indeterminate progress.
+- Using motion as decoration or delaying a control response.
+- Interface feedback longer than 0.333s; duration-slow is reserved, not a normal interaction choice.
+- Looping motion except for spinners, skeletons and indeterminate progress.
 
 ### How to use
 
-- `transition: background-color var(--orca-duration-snap) var(--orca-ease-in)` for hover.
-- `var(--orca-ease-out)` for anything arriving.
-- The base layer stops animations for `prefers-reduced-motion: reduce`.
+- Use `--orca-duration-snap` (0.1s) for button, tab and row hover; `--orca-duration-fast` (0.165s) for field fills, chevrons and card lift.
+- Use `--orca-duration-brisk` (0.333s) for switches, accordions, drawers and progress; the 0.5s slow token is reserved.
+- Use `--orca-ease-in` for hover fading away and `--orca-ease-out` for a new state arriving.
+- The global `prefers-reduced-motion: reduce` rule shortens transitions and animations and disables smooth scrolling.
 
-#### Example: Hover speed
+### Accessibility
+
+- Respect `prefers-reduced-motion`; the ORCA base stylesheet reduces animation and transition durations and disables smooth scrolling.
+- Do not communicate state through movement alone: retain visible text, shape, focus and status changes.
+
+#### Example: Button hover · snap
 
 ```django
-<button class="orca-button" type="button">Hover me: 0.1s</button>
+<button class="orca-button" type="button" style="transition: background-color var(--orca-duration-snap) var(--orca-ease-in)">Hover for quick feedback</button>
 ```
 
-**Tokens:** `--orca-duration-snap`, `--orca-duration-fast`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-ease-in`
+#### Example: Switch state · brisk
+
+```django
+<label class="orca-switch">
+  <input type="checkbox" role="switch">
+  <span class="orca-switch__track"></span>
+  <span>Show archived items</span>
+</label>
+```
+
+#### Example: Accordion summary · brisk
+
+```django
+<div class="orca-accordion">
+  <details>
+    <summary>Why did this report change?</summary>
+    <div class="orca-accordion__panel">
+      <p class="orca-p">The content follows the disclosure control; motion stays attached to the user's action.</p>
+    </div>
+  </details>
+</div>
+```
+
+#### Example: Reduced-motion support
+
+```django
+<p class="orca-p">The ORCA base stylesheet respects <code class="orca-code">prefers-reduced-motion</code> and shortens transitions and animations.</p>
+```
+
+**Tokens:** `--orca-duration-snap`, `--orca-duration-fast`, `--orca-duration-brisk`, `--orca-duration-slow`, `--orca-ease-in`, `--orca-ease-out`
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
@@ -893,15 +1038,43 @@ An aspect ratio is the proportion of an element's width to its height. Setting i
 - Wrapper: `.orca-ratio.orca-ratio--16x9` (also 1x1, 4x3, 3x2, 21x9, 3x4) with the media inside.
 - Single element: `.orca-aspect-16x9` etc. Custom ratio: `style="--orca-ratio: 5 / 4"` on `.orca-ratio`.
 
-#### Example: 16:9 frame
+#### Example: Landscape image · 16:9
 
 ```django
-<div class="orca-ratio orca-ratio--16x9" style="max-width: 20rem">
-  <img src="{% static "orca/img/sample-street.svg" %}" alt="City street at dusk" loading="lazy">
+<figure class="orca-vstack orca-vstack--tight">
+  <div class="orca-ratio orca-ratio--16x9" style="max-width: var(--orca-space-96)">
+    <img src="{% static "orca/img/sample-street.svg" %}" alt="City street at dusk" loading="lazy">
+  </div>
+  <figcaption class="orca-small orca-muted">The frame reserves its space before the image loads.</figcaption>
+</figure>
+```
+
+#### Example: Portrait media · 3:4
+
+```django
+<div class="orca-ratio orca-ratio--3x4" style="max-width: var(--orca-space-48)">
+  <img src="{% static "orca/img/sample-street.svg" %}" alt="City street at dusk, cropped to a portrait frame" loading="lazy">
 </div>
 ```
 
-**Classes:** `.orca-ratio`, `.orca-ratio--16x9`, `.orca-aspect-16x9`
+#### Example: Square avatar crop
+
+```django
+<div class="orca-ratio orca-ratio--1x1" style="max-width: var(--orca-space-48)">
+  <img src="{% static "orca/img/sample-street.svg" %}" alt="City street thumbnail" loading="lazy">
+</div>
+```
+
+#### Example: Single element and custom ratio
+
+```django
+<div class="orca-stack">
+  <div class="orca-aspect-16x9" style="max-width: var(--orca-space-96); background: var(--orca-bg-alt)" role="img" aria-label="Reserved landscape video preview"></div>
+  <div class="orca-ratio" style="--orca-ratio: 5 / 4; max-width: var(--orca-space-64); background: var(--orca-bg-alt)" role="img" aria-label="Custom 5:4 preview frame"></div>
+</div>
+```
+
+**Classes:** `.orca-ratio`, `.orca-ratio--1x1`, `.orca-ratio--4x3`, `.orca-ratio--3x2`, `.orca-ratio--16x9`, `.orca-ratio--21x9`, `.orca-ratio--3x4`, `.orca-ratio--contain`, `.orca-aspect-1x1`, `.orca-aspect-4x3`, `.orca-aspect-3x2`, `.orca-aspect-16x9`, `.orca-aspect-21x9`
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower
 
@@ -913,7 +1086,7 @@ An aspect ratio is the proportion of an element's width to its height. Setting i
 
 `id: scrollbar` · level: primitives · source: ORCA
 
-A thin, token-coloured scrollbar for inner scrolling regions.
+A thin, token-coloured scrollbar for inner regions that scroll independently from the page.
 
 ### General description
 
@@ -939,23 +1112,58 @@ A scrollbar shows that content continues beyond the visible area and lets people
 
 ### When to use
 
-- Scrolling panels, menus, code blocks, sidebars.
+- A panel, code sample, sidebar or menu needs its own vertical or horizontal scrolling.
+- Long content should stay available inside a bounded region without stretching the whole page.
 
 ### When not to use
 
-- Styling the page's main scrollbar: leave the OS default.
+- Styling or hiding the page's main scrollbar: leave it to the browser and operating system.
+- Hiding an inner scrollbar when it is the only cue that more content is available.
+- Making a scrollable region keyboard-inaccessible or removing its visible focus indicator.
 
 ### How to use
 
-- Add `.orca-scroll` to the element that scrolls; it sets `overflow: auto`.
+- Add `.orca-scroll` to the element that owns overflow; it sets `overflow: auto` and a thin themed scrollbar.
+- Give a region a meaningful accessible name and `tabindex="0"` when keyboard users need to focus and scroll it.
+- Use a token-based max size to bound a panel; let its content determine the scrolling direction when possible.
+- Scrollbar colours follow `--orca-border-strong`; the transparent track keeps the surface visible.
 
-#### Example: Scrolling region
+### Accessibility
+
+- Keep the scrollbar visible as a cue that more content is available.
+- Make independently scrollable regions reachable by keyboard and give each region an accessible name.
+- Do not rely on a scrollbar alone to expose essential content; provide visible labels and natural page structure.
+
+#### Example: Scrollable list
 
 ```django
-<div class="orca-scroll" style="max-height: 6rem; border: var(--orca-border-width) solid var(--orca-border); padding: var(--orca-space-8)">
-  {% for i in "123456789" %}
-    <p class="orca-p">Row {{ i }}</p>
-  {% endfor %}
+<div class="orca-scroll" role="region" aria-label="Recent activity" tabindex="0" style="max-block-size: var(--orca-space-64); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border)">
+  <ul class="orca-stack">
+    <li>Report created</li>
+    <li>Owner changed</li>
+    <li>Comment added</li>
+    <li>Review requested</li>
+    <li>Report updated</li>
+    <li>Review completed</li>
+  </ul>
+</div>
+```
+
+#### Example: Scrollable code sample
+
+```django
+<pre class="orca-scroll" role="region" aria-label="Long configuration example" tabindex="0"><code>ORCA = {
+    "BRAND": {"name": "Northstar"},
+    "DENSITY": "dense",
+    "THEME": "auto",
+}</code></pre>
+```
+
+#### Example: Horizontal overflow
+
+```django
+<div class="orca-scroll" role="region" aria-label="Monthly report periods" tabindex="0" style="max-width: var(--orca-space-96); white-space: nowrap; padding-block-end: var(--orca-space-8)">
+  <span>January · February · March · April · May · June · July · August · September · October · November · December</span>
 </div>
 ```
 

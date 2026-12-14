@@ -1,4 +1,4 @@
-from .registry import Element, add, category
+from .registry import ApiReference, Element, add, category
 
 C = category(
     "identity", "Identity",
@@ -17,6 +17,7 @@ add(Element(
     a11y=["The image alt is the product name, also for a linked logo (not 'logo')."],
     classes=[".orca-logo", ".orca-logo__img", ".orca-logo__mark", ".orca-logo--lg"],
     tokens=["brand"],
+    apis=[ApiReference("{% orca_logo %}", "Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.", "brand:logo,name")],
     laws=["jakob", "tesler"],
     examples=[("Logo", """<div class="orca-row orca-row--16">{% orca_logo %}{% orca_logo href="" size="lg" %}</div>""")],
     guide=["Logo"],
@@ -37,6 +38,7 @@ add(Element(
     a11y=["A standalone avatar needs the person's name: `alt` on the image, or `role=\"img\" aria-label` on initials."],
     classes=[".orca-avatar", ".orca-avatar--xs", ".orca-avatar--s", ".orca-avatar--l", ".orca-avatar--xl", ".orca-avatar--square", ".orca-avatar__presence"],
     tokens=["avatar-xs", "avatar-s", "avatar-m", "avatar-l", "avatar-xl", "neutral-bg"],
+    apis=[ApiReference("orca_initials filter", "Returns initials from a person's name for a text avatar.")],
     laws=["miller", "postel"],
     examples=[("Sizes and kinds", """<div class="orca-row orca-row--16">
   <span class="orca-avatar orca-avatar--xs" aria-hidden="true">AL</span>
@@ -57,6 +59,8 @@ add(Element(
          "Installable apps also need apple-touch-icon (180px), 192px and 512px icons and a manifest in the base template.",
          "`theme-color` is written from the brand fill automatically."],
     tokens=["brand-strong"],
+    apis=[ApiReference("{% orca_head %}", "Emits the configured favicon link and theme color in the document head.", "brand:favicon,color"),
+          ApiReference("{% orca_brand %}", "Reads a configured brand value used by the head metadata.", "brand:all")],
     laws=["restorff"],
     examples=[("What orca_head writes", """<pre class="orca-code" style="display: block; white-space: pre-wrap">&lt;link rel="icon" href="/static/brand/favicon.svg" type="image/svg+xml"&gt;
 &lt;meta name="theme-color" content="{% orca_brand "color" %}"&gt;</pre>""")],

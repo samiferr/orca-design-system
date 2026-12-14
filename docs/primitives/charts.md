@@ -52,7 +52,9 @@ A small square of colour that stands for a series or a chosen colour. It links a
 
 **Classes:** `.orca-swatch`, `.orca-swatch--sm`, `.orca-swatch--line`
 
-**Tokens:** `--orca-chart-1`, `--orca-chart-2`, `--orca-chart-3`
+**Tokens:** `--orca-chart-1`, `--orca-chart-2`, `--orca-chart-3`, `--orca-icon-s`, `--orca-hairline`, `--orca-border`, `--orca-icon-xs`, `--orca-bar`
+
+**APIs:** `--orca-swatch` — Set the swatch's chart-series color with one of the chart palette values.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour
 
@@ -112,6 +114,8 @@ A small mark that copies how a region is drawn on an image or video, so a list e
 
 **Tokens:** `--orca-chart-1`
 
+**APIs:** `--orca-zone` — Set the zone mark's raw palette color; excluded zones use the hatch variant.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Zone swatch
@@ -168,7 +172,9 @@ A small shape that marks a data point on a chart or in a legend, such as a circl
 
 **Classes:** `.orca-mark-dot`, `.orca-mark-dot--square`, `.orca-mark-dot--diamond`, `.orca-mark-dot--ring`
 
-**Tokens:** `--orca-chart-1`, `--orca-chart-2`
+**Tokens:** `--orca-chart-1`, `--orca-chart-2`, `--orca-radius-round`, `--orca-bg`
+
+**APIs:** `--orca-swatch` — Set the marker's chart-series color with one of the chart palette values.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour
 
@@ -240,9 +246,9 @@ A table cell shaded from light to dark to show how large a value is. A grid of t
 </table>
 ```
 
-**Classes:** `.orca-heat`, `.orca-heat--1`, `.orca-heat--5`, `.orca-heat--empty`
+**Classes:** `.orca-heat`, `.orca-heat--0`, `.orca-heat--1`, `.orca-heat--2`, `.orca-heat--3`, `.orca-heat--4`, `.orca-heat--5`, `.orca-heat--empty`
 
-**Tokens:** `--orca-heat-0`, `--orca-heat-5`
+**Tokens:** `--orca-heat-0`, `--orca-heat-5`, `--orca-space-2`, `--orca-text`, `--orca-type-detail`, `--orca-heat-1`, `--orca-heat-2`, `--orca-heat-3`, `--orca-heat-4`, `--orca-bg`, `--orca-hairline`, `--orca-border`, `--orca-text-muted`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 

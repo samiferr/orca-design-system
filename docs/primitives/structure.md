@@ -64,9 +64,9 @@ A divider is a thin line that separates groups of content, either across a page 
 </div>
 ```
 
-**Classes:** `.orca-divider`, `.orca-divider--muted`, `.orca-divider--md`, `.orca-divider--lg`, `.orca-divider--vertical`, `.orca-divider--labeled`, `.orca-divider--highlight`, `.orca-divider--brand`
+**Classes:** `.orca-divider`, `.orca-divider--muted`, `.orca-divider--md`, `.orca-divider--lg`, `.orca-divider--flush`, `.orca-divider--vertical`, `.orca-divider--labeled`, `.orca-divider--highlight`, `.orca-divider--brand`
 
-**Tokens:** `--orca-border`, `--orca-border-weak`, `--orca-hairline`, `--orca-bar`
+**Tokens:** `--orca-border`, `--orca-border-weak`, `--orca-hairline`, `--orca-bar`, `--orca-space-16`, `--orca-space-24`, `--orca-space-48`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`, `--orca-text`, `--orca-brand`
 
 **Principles applied:** Practical UI L01: Group related information; Miller's law: chunk information so working memory is not overloaded
 
@@ -145,7 +145,7 @@ A table sets out records in rows and attributes in columns, so people can compar
 
 **Classes:** `.orca-table-wrap`, `.orca-table`, `.orca-table--compact`
 
-**Tokens:** `--orca-border`, `--orca-border-weak`, `--orca-hairline`, `--orca-bg-panel`, `--orca-bg-hover`, `--orca-type-label`
+**Tokens:** `--orca-border`, `--orca-border-weak`, `--orca-hairline`, `--orca-bg-panel`, `--orca-bg-hover`, `--orca-type-label`, `--orca-space-8`, `--orca-space-2`, `--orca-type-body`, `--orca-text`, `--orca-space-12`, `--orca-bg-active`, `--orca-text-muted`, `--orca-space-4`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L12: Give text a stable alignment anchor
 
@@ -206,7 +206,7 @@ A chevron separator is a small arrow-like mark placed between items in a path, s
 
 **Classes:** `.orca-sep`
 
-**Tokens:** `--orca-text-muted`
+**Tokens:** `--orca-text-muted`, `--orca-space-4`, `--orca-icon-xs`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -322,7 +322,7 @@ A skip link is a link at the very top of a page that lets keyboard and screen re
 
 **Classes:** `.orca-skip-link`
 
-**Tokens:** `--orca-layer-skip`, `--orca-bg-elevated`
+**Tokens:** `--orca-layer-skip`, `--orca-bg-elevated`, `--orca-space-8`, `--orca-space-16`, `--orca-text`, `--orca-type-body-strong`, `--orca-shadow-elevated`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI F01: Design for a diverse audience
 
@@ -387,7 +387,7 @@ A focus ring is the visible outline around the element that currently has keyboa
 
 **Classes:** `.orca-focus-ring`, `.orca-focus-ring--outside`
 
-**Tokens:** `--orca-focus`, `--orca-focus-width`, `--orca-focus-on-fill`
+**Tokens:** `--orca-focus`, `--orca-focus-width`, `--orca-focus-on-fill`, `--orca-border-width`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI F10: Specify every interaction state; Practical UI C01: Check contrast for meaningful content
 
@@ -452,7 +452,7 @@ A chevron is a small arrow that points down when a section is open and sideways 
 
 **Classes:** `.orca-chevron`
 
-**Tokens:** `--orca-duration-fast`
+**Tokens:** `--orca-duration-fast`, `--orca-ease-out`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI F06: Prefer established patterns
 
@@ -518,7 +518,7 @@ A step marker is a small mark showing one step of a process, with its state such
 
 **Classes:** `.orca-step-marker`, `.orca-step-marker--current`, `.orca-step-marker--done`, `.orca-step-marker--error`
 
-**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-negative`
+**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-negative`, `--orca-radius-round`, `--orca-border-width`, `--orca-bg`, `--orca-on-fill`, `--orca-font-sans`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Peak–end rule: people judge an experience by its peak and its end
 
@@ -579,7 +579,7 @@ A carousel dot is a small clickable marker for one slide in a carousel or galler
 
 **Classes:** `.orca-carousel-dot`
 
-**Tokens:** `--orca-text`, `--orca-border-strong`
+**Tokens:** `--orca-text`, `--orca-border-strong`, `--orca-control-dense`, `--orca-radius-round`, `--orca-border-width`, `--orca-radius-pill`, `--orca-control-lg`
 
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Practical UI C03: Communicate meaning beyond colour; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -707,9 +707,9 @@ A dialog backdrop is the dimmed layer behind a modal dialog. It focuses attentio
 </dialog>
 ```
 
-**Classes:** `.orca-dialog`, `.orca-backdrop`
+**Classes:** `.orca-dialog`, `.orca-backdrop`, `.orca-backdrop--contained`
 
-**Tokens:** `--orca-bg-overlay`, `--orca-bg-elevated`, `--orca-shadow-dragged`, `--orca-layer-dialog`
+**Tokens:** `--orca-bg-overlay`, `--orca-bg-elevated`, `--orca-shadow-dragged`, `--orca-layer-dialog`, `--orca-border-width`, `--orca-border`, `--orca-radius-none`, `--orca-text`, `--orca-duration-brisk`, `--orca-ease-out`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Doherty threshold: respond within 400 ms; show progress for anything slower; Practical UI B13: Scale friction to the consequence
 
@@ -769,7 +769,7 @@ A drawer backdrop is the dimmed layer behind a panel that slides in from the sid
 
 **Classes:** `.orca-scrim`, `.orca-scrim--contained`
 
-**Tokens:** `--orca-bg-overlay`, `--orca-layer-drawer`
+**Tokens:** `--orca-bg-overlay`, `--orca-layer-drawer`, `--orca-duration-brisk`, `--orca-ease-out`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Jakob's law: work the way products people already know work
 
@@ -829,9 +829,9 @@ A popover is a raised surface that opens next to the control that opened it, hol
 </div>
 ```
 
-**Classes:** `.orca-anchor`, `.orca-popover`, `.orca-popover--end`, `.orca-popover--up`
+**Classes:** `.orca-anchor`, `.orca-anchor--block`, `.orca-popover`, `.orca-popover--end`, `.orca-popover--up`
 
-**Tokens:** `--orca-bg-elevated`, `--orca-shadow-elevated`, `--orca-layer-dropdown`
+**Tokens:** `--orca-bg-elevated`, `--orca-shadow-elevated`, `--orca-layer-dropdown`, `--orca-space-2`, `--orca-space-4`, `--orca-text`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI C12: Use elevation consistently
 
@@ -901,6 +901,8 @@ A row of links, usually across the top of a site or app, that leads to its main 
 ```
 
 **Classes:** `.orca-topnav`
+
+**Tokens:** `--orca-nav-height`, `--orca-space-8`, `--orca-space-16`, `--orca-text-inactive`, `--orca-bg-hover`, `--orca-text`, `--orca-bar`, `--orca-brand`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI C03: Communicate meaning beyond colour; Hick's law: fewer, clearer choices mean faster decisions
 
@@ -985,6 +987,10 @@ A high-level plan showing what is planned for which period, such as quarters or 
 ```
 
 **Classes:** `.orca-roadmap`, `.orca-roadmap__head`, `.orca-roadmap__lane`, `.orca-roadmap__cell`, `.orca-roadmap__item`
+
+**Tokens:** `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`, `--orca-border-width`, `--orca-border`, `--orca-text`, `--orca-bar`, `--orca-brand`, `--orca-type-body-strong`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-4`, `--orca-accent`, `--orca-bg`, `--orca-type-detail`
+
+**APIs:** `--orca-cols` — Sets the number of roadmap periods; the default is 4.; `--orca-event` — Sets an item's raw chart color for its theme lane.; `--orca-span` — Sets how many roadmap periods a spanning item covers; the default is 1.
 
 **Principles applied:** Practical UI L01: Group related information; Peak–end rule: people judge an experience by its peak and its end
 

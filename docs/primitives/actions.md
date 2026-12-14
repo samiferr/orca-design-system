@@ -99,9 +99,9 @@ A control that triggers an action when pressed, such as saving a form or opening
 </div>
 ```
 
-**Classes:** `.orca-button`, `.orca-button--primary`, `.orca-button--brand`, `.orca-button--danger`, `.orca-button--neutral`, `.orca-button--ghost`, `.orca-button--elevated`, `.orca-button--outline-accent`, `.orca-button--outline-danger`
+**Classes:** `.orca-button`, `.orca-button--primary`, `.orca-button--brand`, `.orca-button--danger`, `.orca-button--neutral`, `.orca-button--ghost`, `.orca-button--elevated`, `.orca-button--outline-accent`, `.orca-button--outline-danger`, `.orca-button--link`
 
-**Tokens:** `--orca-primary`, `--orca-primary-hover`, `--orca-danger`, `--orca-brand-strong`, `--orca-border-strong`, `--orca-control-md`
+**Tokens:** `--orca-primary`, `--orca-primary-hover`, `--orca-danger`, `--orca-brand-strong`, `--orca-border-strong`, `--orca-control-md`, `--orca-space-8`, `--orca-border-width`, `--orca-space-16`, `--orca-radius-none`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-opacity-disabled`, `--orca-space-4`, `--orca-control-lg`, `--orca-primary-on`, `--orca-primary-active`, `--orca-brand-on`, `--orca-brand-strong-hover`, `--orca-brand-strong-active`, `--orca-focus-width`, `--orca-danger-on`, `--orca-danger-hover`, `--orca-danger-active`, `--orca-bg-elevated`, `--orca-shadow-elevated`, `--orca-accent`, `--orca-negative`, `--orca-accent-hover`
 
 **Principles applied:** Practical UI B01: Three distinguishable action weights; Practical UI B03: One primary action; Practical UI B10: Name the action clearly; Practical UI B13: Scale friction to the consequence; Hick's law: fewer, clearer choices mean faster decisions; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -174,7 +174,7 @@ Different heights and widths for buttons, such as small, regular and large, chos
 
 **Classes:** `.orca-button--sm`, `.orca-button--dense`, `.orca-button--lg`, `.orca-button--xl`, `.orca-button--block`, `.orca-button--icon-only`
 
-**Tokens:** `--orca-control-sm`, `--orca-control-dense`, `--orca-control-md`, `--orca-control-lg`, `--orca-control-xl`
+**Tokens:** `--orca-control-sm`, `--orca-control-dense`, `--orca-control-md`, `--orca-control-lg`, `--orca-control-xl`, `--orca-space-8`, `--orca-type-detail`, `--orca-border-width`, `--orca-space-24`, `--orca-type-body-strong`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI B11: Make targets large and separated
 
@@ -234,7 +234,7 @@ A button or link drawn as plain text for low-priority actions, such as 'Clear fi
 
 **Classes:** `.orca-button--link`
 
-**Tokens:** `--orca-accent`
+**Tokens:** `--orca-accent`, `--orca-accent-hover`
 
 **Principles applied:** Practical UI B01: Three distinguishable action weights; Practical UI B05: Keep low-priority actions quieter; Practical UI W14: Give links meaningful destination names
 
@@ -356,6 +356,8 @@ A link that opens the user's email app with the recipient, subject and body fill
 
 **Classes:** `.orca-email-button__fallback`
 
+**Tokens:** `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`
+
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Email button
@@ -419,7 +421,7 @@ A button that stays pressed to show something is on and pops back when pressed a
 
 **Classes:** `.orca-button[aria-pressed]`
 
-**Tokens:** `--orca-bg-active`
+**Tokens:** `--orca-bg-active`, `--orca-control-md`, `--orca-space-8`, `--orca-border-width`, `--orca-space-16`, `--orca-border-strong`, `--orca-radius-none`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-opacity-disabled`, `--orca-space-4`, `--orca-control-lg`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI C03: Communicate meaning beyond colour; Practical UI R14: Checkbox or switch according to timing
 
@@ -494,9 +496,9 @@ A button that shows only an icon, used for common actions such as close, search 
 </div>
 ```
 
-**Classes:** `.orca-icon-button`, `.orca-icon-button--outlined`, `.orca-icon-button--accent`, `.orca-icon-button--neutral`
+**Classes:** `.orca-icon-button`, `.orca-icon-button--outlined`, `.orca-icon-button--accent`, `.orca-icon-button--neutral`, `.orca-icon-button--sm`, `.orca-icon-button--dense`, `.orca-icon-button--lg`
 
-**Tokens:** `--orca-icon`, `--orca-bg-hover`, `--orca-control-md`
+**Tokens:** `--orca-icon`, `--orca-bg-hover`, `--orca-control-md`, `--orca-border-width`, `--orca-radius-none`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-active`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-border-strong`, `--orca-bg`, `--orca-accent`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-control-sm`, `--orca-control-dense`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Hick's law: fewer, clearer choices mean faster decisions; Practical UI B11: Make targets large and separated; Practical UI B12: Balance icons and labels
 
@@ -569,7 +571,7 @@ A large round or pill-shaped button that floats above the page, usually at the b
 
 **Classes:** `.orca-fab`, `.orca-fab--extended`, `.orca-fab--static`
 
-**Tokens:** `--orca-primary`, `--orca-shadow-dragged`, `--orca-layer-sticky`
+**Tokens:** `--orca-primary`, `--orca-shadow-dragged`, `--orca-layer-sticky`, `--orca-space-16`, `--orca-space-8`, `--orca-radius-none`, `--orca-primary-on`, `--orca-shadow-elevated`, `--orca-type-body-strong`, `--orca-primary-hover`, `--orca-primary-active`, `--orca-icon-l`, `--orca-space-24`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Jakob's law: work the way products people already know work
 
@@ -630,7 +632,7 @@ A segmented control joins two to five options into one row, with exactly one cur
 
 **Classes:** `.orca-segmented`, `.orca-segmented__item`, `.orca-segmented--dense`, `.orca-segmented--icons`
 
-**Tokens:** `--orca-border-width`, `--orca-border-weak`, `--orca-bg`, `--orca-bg-hover`, `--orca-text`, `--orca-accent`, `--orca-control-md`, `--orca-control-dense`, `--orca-type-body`, `--orca-space-8`, `--orca-space-12`, `--orca-space-16`, `--orca-focus`, `--orca-focus-width`
+**Tokens:** `--orca-border-width`, `--orca-border-weak`, `--orca-bg`, `--orca-bg-hover`, `--orca-text`, `--orca-accent`, `--orca-control-md`, `--orca-control-dense`, `--orca-type-body`, `--orca-space-8`, `--orca-space-12`, `--orca-space-16`, `--orca-focus`, `--orca-focus-width`, `--orca-control-lg`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI R11: Visible choices for small sets
 

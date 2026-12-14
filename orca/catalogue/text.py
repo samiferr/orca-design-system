@@ -65,7 +65,7 @@ add(Element(
     avoid=["Repeating the title.", "Instructions longer than one sentence: put them in help text where needed."],
     how=["`<p class=\"orca-page-subtitle\">` directly after the page title; muted, max 70ch.",
          "Under 20 words (W01). A full sentence ends with a full stop."],
-    classes=[".orca-page-subtitle"], tokens=["text-muted", "measure"],
+    classes=[".orca-page-subtitle"], tokens=["space-4", "measure", "type-body", "text-muted"],
     laws=["tesler", "W01"],
     examples=[("Subtitle", """<h1 class="orca-page-title">Alert rules</h1>
 <p class="orca-page-subtitle">Rules decide who gets an email when a video upload fails or a KPI crosses a limit.</p>""")],

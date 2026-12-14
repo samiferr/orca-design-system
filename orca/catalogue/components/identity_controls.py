@@ -67,17 +67,16 @@ add(Component(
     when=["Settings panels and account settings."],
     how=["`<fieldset class=\"orca-segmented\" data-orca-theme-choice>` with a legend and three radio labels `.orca-segmented__item` (values auto, light, dark).",
          "orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.",
-         "A compact top-bar alternative is the theme toggle button (`data-orca-theme-toggle`, see Themes)."],
+         "A compact top-bar alternative is a theme toggle button (`data-orca-theme-toggle`)."],
     classes=[".orca-segmented", ".orca-segmented__item"],
     laws=["R11", "tesler", "postel"],
     uses=["segmented-control", "icon", "label"],
-    related=["themes"],
     examples=[("Theme choice", """<fieldset class="orca-segmented" data-orca-theme-choice><legend class="orca-label">Theme</legend>
   <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="auto" checked>Auto</label>
   <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="light">{% icon "sun" %}Light</label>
   <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="dark">{% icon "moon" %}Dark</label>
 </fieldset>""")],
-    guide=["Theme toggle"], source="Tangerine",
+    guide=["Theme toggle", "Themes (light, dark)", "Appearances (Lumen, Tangerine)"], source="Tangerine",
 ))
 
 add(Component(

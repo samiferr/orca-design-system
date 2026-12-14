@@ -96,6 +96,10 @@ A set of small pictures for time and scheduling ideas, such as calendar, clock, 
 
 **Classes:** `.orca-icon`
 
+**Tokens:** `--orca-icon-s`
+
+**APIs:** `{% icon %}` — Renders one of the planning glyphs and documented aliases from the icon registry.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI F09: Keep visual and functional behaviour consistent; Hick's law: fewer, clearer choices mean faster decisions
 
 **Related:** `icon-set`

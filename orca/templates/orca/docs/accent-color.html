@@ -1,0 +1,46 @@
+{% extends "orca/docs/base.html" %}{% load orca %}
+{% block page_subtitle %}<p class="orca-p orca-p--lead orca-blog__intro">{{ el.summary|orca_inline_code }}</p>{% endblock %}
+{% block blog_meta %}{{ block.super }}
+<div class="orca-page-head__meta"><code class="orca-code">id: {{ el.id }}</code><a class="orca-badge orca-badge--grey" href="{{ level_url }}">{{ level_title }}</a><span class="orca-badge orca-badge--subtle orca-badge--info">Source: {{ el.source }}</span></div>{% endblock %}
+{% block page %}
+{% for ex in examples %}{% include "orca/docs/_element_example.html" with ex=ex key=forloop.counter %}{% endfor %}
+
+<section class="orca-panel" aria-labelledby="definition-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="definition-h">Definition</h2></div></div>
+  <div class="orca-panel__body"><p class="orca-p">{{ el.about.what }}</p></div>
+</section>
+
+<section class="orca-panel" aria-labelledby="practices-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="practices-h">Best practices</h2></div></div>
+  <div class="orca-panel__body orca-vstack orca-vstack--tight">
+    <ul>{% for practice in el.about.practices %}<li>{{ practice }}</li>{% endfor %}
+      <li>Keep links underlined so colour is not the only sign that they are interactive.</li>
+      <li>Set <code class="orca-code">settings.ORCA["BRAND"]["accent"]</code> for light mode and optionally <code class="orca-code">accent_dark</code>; ORCA adjusts both values to preserve 4.5:1 contrast.</li>
+      <li>Use <code class="orca-code">--orca-bg</code> for text on accent fills, and avoid using accent as a large background behind long text.</li>
+      <li>Check both themes and use the accent only for interactive or selected states.</li>
+    </ul>
+    <p class="orca-p">See <a class="orca-link" href="{% url 'orca:guide' 'brand-and-themes' %}">Brand and themes</a> for the settings guide, or <a class="orca-link" href="{% url 'orca:element' 'semantic-colors' %}">semantic colour tokens</a> for other interface colours.</p>
+  </div>
+</section>
+
+<section class="orca-table-card" aria-labelledby="references-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="references-h">References</h2><p class="orca-panel-header__desc">Computed accent colours by theme, the settings that control them, and the grounds used for the contrast guarantee. See the <a class="orca-link" href="{% url 'orca:tokens' %}">complete token reference</a> or the <a class="orca-link" href="{% url 'orca:element' 'brand-color' %}">brand colour and surfaces</a>.</p></div></div>
+  <div class="orca-accordion"><details>
+    <summary>View all accent and contrast references</summary>
+    <div class="orca-accordion__panel"><div class="orca-table-wrap"><table class="orca-table">
+      <thead><tr><th scope="col">Token</th><th scope="col">Setting or source</th><th scope="col">Usage</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+      <tbody>
+        {% for reference in accent_references %}<tr>
+          <th scope="row"><span class="orca-with-icon"><span class="orca-swatch" style="--orca-swatch: {{ reference.swatch }}" aria-hidden="true"></span><code class="orca-code">{{ reference.name }}</code></span></th>
+          <td>{% if reference.settings %}{% for setting in reference.settings %}<div><code class="orca-code">settings.ORCA["BRAND"]["{{ setting.key }}"]</code> · {{ setting.theme }} setting</div><p class="orca-small">{{ setting.usage }}</p>{% endfor %}{% else %}{{ reference.fixed }}{% endif %}</td>
+          <td>{{ reference.usage }}</td>
+          <td class="orca-small"><code class="orca-code">{{ reference.light }}</code></td>
+          <td class="orca-small"><code class="orca-code">{{ reference.dark }}</code></td>
+        </tr>{% endfor %}
+      </tbody>
+    </table></div></div>
+  </details></div>
+</section>
+
+{% include "orca/docs/_primitive_pager.html" %}
+{% endblock %}

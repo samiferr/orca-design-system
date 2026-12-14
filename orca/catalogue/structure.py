@@ -1,4 +1,4 @@
-from .registry import Element, add, category
+from .registry import ApiReference, Element, add, category
 
 C = category(
     "structure", "Structure marks",
@@ -16,7 +16,7 @@ add(Element(
          "Vertical: `<span class=\"orca-divider orca-divider--vertical\" role=\"separator\" aria-orientation=\"vertical\"></span>` inside a flex row.",
          "Labelled: `<div class=\"orca-divider orca-divider--labeled\" role=\"separator\">or</div>`.",
          "Emphasis: `--highlight` (3px text colour) or `--brand` (3px brand)."],
-    classes=[".orca-divider", ".orca-divider--muted", ".orca-divider--md", ".orca-divider--lg", ".orca-divider--vertical",
+    classes=[".orca-divider", ".orca-divider--muted", ".orca-divider--md", ".orca-divider--lg", ".orca-divider--flush", ".orca-divider--vertical",
              ".orca-divider--labeled", ".orca-divider--highlight", ".orca-divider--brand"],
     tokens=["border", "border-weak", "hairline", "bar"],
     laws=["L01", "miller"],
@@ -197,7 +197,7 @@ add(Element(
          "Non-native overlays: `<div class=\"orca-backdrop\"></div>` (`--contained` to stay in a parent).",
          "Body padding 24px; actions at the bottom; Escape and a Cancel button close it."],
     a11y=["`showModal()` traps focus and restores it on close; return focus to the opener."],
-    classes=[".orca-dialog", ".orca-backdrop"], tokens=["bg-overlay", "bg-elevated", "shadow-dragged", "layer-dialog"],
+    classes=[".orca-dialog", ".orca-backdrop", ".orca-backdrop--contained"], tokens=["bg-overlay", "bg-elevated", "shadow-dragged", "layer-dialog"],
     laws=["restorff", "doherty", "B13"],
     examples=[("Dialog", """<button class="orca-button" type="button" onclick="this.nextElementSibling.showModal()">Open dialog</button>
 <dialog class="orca-dialog" aria-labelledby="dlg-demo-title">
@@ -236,7 +236,7 @@ add(Element(
     avoid=["Long forms or content that needs scrolling twice: use a dialog or drawer."],
     how=["Wrap the control and the surface in `<div class=\"orca-anchor\">`; the surface is `<div class=\"orca-popover\">` (or a `<ul>` of options), hidden with `hidden` until opened.",
          "`--end` aligns it to the end of the control; `--up` opens it above when there is no room below."],
-    classes=[".orca-anchor", ".orca-popover", ".orca-popover--end", ".orca-popover--up"],
+    classes=[".orca-anchor", ".orca-anchor--block", ".orca-popover", ".orca-popover--end", ".orca-popover--up"],
     tokens=["bg-elevated", "shadow-elevated", "layer-dropdown"],
     laws=["fitts", "C12"],
     examples=[("Popover", """<div class="orca-anchor" style="min-height: 7rem">
@@ -274,6 +274,9 @@ add(Element(
     avoid=["Day-level scheduling: use a Gantt chart."],
     how=["`<div class=\"orca-roadmap\" style=\"--orca-cols: 4\">`: a corner then `.orca-roadmap__head` per period (current one `is-now`), then per lane `.orca-roadmap__lane` and one `.orca-roadmap__cell` per period holding `.orca-roadmap__item` links (`--orca-event` for the theme colour)."],
     classes=[".orca-roadmap", ".orca-roadmap__head", ".orca-roadmap__lane", ".orca-roadmap__cell", ".orca-roadmap__item"],
+    apis=[ApiReference("--orca-cols", "Sets the number of roadmap periods; the default is 4.", "positive-integer"),
+          ApiReference("--orca-event", "Sets an item's raw chart color for its theme lane.", "chart-values"),
+          ApiReference("--orca-span", "Sets how many roadmap periods a spanning item covers; the default is 1.", "positive-integer")],
     laws=["L01", "peak-end"],
     examples=[("2026–27", """<div class="orca-table-wrap"><div class="orca-roadmap" style="--orca-cols: 4"><span></span><span class="orca-roadmap__head">Q3 2026</span><span class="orca-roadmap__head is-now">Q4 2026</span><span class="orca-roadmap__head">Q1 2027</span><span class="orca-roadmap__head">Q2 2027</span>
   <span class="orca-roadmap__lane">Counting</span><div class="orca-roadmap__cell"><a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Zone counts</a></div><div class="orca-roadmap__cell"><a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Dwell time</a></div><div class="orca-roadmap__cell"><a class="orca-roadmap__item" href="#" style="--orca-event: var(--orca-chart-1)">Queue length</a></div><div class="orca-roadmap__cell"></div>

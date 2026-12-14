@@ -69,9 +69,11 @@ A progress bar is a horizontal track that fills to show how much of a task is do
 </div>
 ```
 
-**Classes:** `.orca-progress`, `.orca-progress--lg`, `.orca-progress-track`, `.orca-progress-fill`
+**Classes:** `.orca-progress`, `.orca-progress--lg`, `.orca-progress--positive`, `.orca-progress--caution`, `.orca-progress--negative`, `.orca-progress-track`, `.orca-progress-fill`, `.orca-progress-fill--positive`, `.orca-progress-fill--caution`, `.orca-progress-fill--negative`
 
-**Tokens:** `--orca-accent`, `--orca-border`, `--orca-bar`, `--orca-radius-bar`, `--orca-duration-brisk`
+**Tokens:** `--orca-accent`, `--orca-border`, `--orca-bar`, `--orca-radius-bar`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-positive`, `--orca-caution`, `--orca-negative`
+
+**APIs:** `--orca-value` — Sets the custom meter fill as a percentage; the native progress element uses value and max attributes.
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Peak–end rule: people judge an experience by its peak and its end
 
@@ -145,7 +147,9 @@ A progress ring is a circular indicator that fills to show a percentage, often w
 
 **Classes:** `.orca-ring`, `.orca-ring__track`, `.orca-ring__indicator`, `.orca-ring__label`, `.orca-ring--lg`
 
-**Tokens:** `--orca-accent`, `--orca-border`
+**Tokens:** `--orca-accent`, `--orca-border`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-font-sans`
+
+**APIs:** `--orca-value` — Sets the ring's numeric progress from 0 to 100.
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Practical UI C03: Communicate meaning beyond colour
 
@@ -212,7 +216,7 @@ A spinner is a small rotating icon showing that something is loading when the wa
 
 **Classes:** `.orca-spinner`, `.orca-spinner--sm`, `.orca-spinner--lg`
 
-**Tokens:** `--orca-text-muted`
+**Tokens:** `--orca-text-muted`, `--orca-icon-s`, `--orca-radius-round`, `--orca-icon-xs`, `--orca-icon-xl`
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower
 
@@ -280,7 +284,7 @@ A skeleton is a grey placeholder shaped like the content that is loading. It sho
 
 **Classes:** `.orca-skeleton`, `.orca-skeleton--text`, `.orca-skeleton--title`, `.orca-skeleton--circle`
 
-**Tokens:** `--orca-bg-hover`, `--orca-bg-active`
+**Tokens:** `--orca-bg-hover`, `--orca-bg-active`, `--orca-radius-none`, `--orca-avatar-m`, `--orca-radius-round`
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower
 

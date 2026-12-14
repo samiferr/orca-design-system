@@ -1,7 +1,7 @@
 {% load orca %}
 <section class="orca-vstack orca-vstack--tight" aria-labelledby="ex-{{ key }}-t">
   <div class="orca-panel-header">
-    <div class="orca-panel-header__text"><h2 class="orca-panel-title" id="ex-{{ key }}-t">{{ ex.title }}</h2></div>
+    <div class="orca-panel-header__text">{% if nested_heading %}<h3 class="orca-panel-title" id="ex-{{ key }}-t">{{ ex.title }}</h3>{% else %}<h2 class="orca-panel-title" id="ex-{{ key }}-t">{{ ex.title }}</h2>{% endif %}</div>
     {% if ex.preview_url %}<div class="orca-panel-header__actions">
       <fieldset class="orca-segmented orca-segmented--dense"><legend class="orca-sr-only">Preview width</legend>
         <label class="orca-segmented__item"><input type="radio" name="ex-{{ key }}-width" value="none" data-orca-token="max-width" aria-controls="{{ ex.frame_id }}" checked>Desktop</label>

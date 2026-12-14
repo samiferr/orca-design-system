@@ -1,0 +1,58 @@
+{% extends "orca/docs/base.html" %}{% load orca %}
+{% block page_subtitle %}<p class="orca-p orca-p--lead orca-blog__intro">{{ el.summary|orca_inline_code }}</p>{% endblock %}
+{% block blog_meta %}{{ block.super }}
+<div class="orca-page-head__meta"><code class="orca-code">id: {{ el.id }}</code><a class="orca-badge orca-badge--grey" href="{{ level_url }}">{{ level_title }}</a><span class="orca-badge orca-badge--subtle orca-badge--info">Source: {{ el.source }}</span></div>{% endblock %}
+{% block page %}
+{% block example %}
+{% for ex in examples %}{% include "orca/docs/_element_example.html" with ex=ex key=forloop.counter %}{% endfor %}
+{% endblock %}
+
+{% block definition %}
+<section class="orca-panel" aria-labelledby="definition-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="definition-h">Definition</h2></div></div>
+  <div class="orca-panel__body orca-vstack orca-vstack--tight">
+    <p class="orca-p">{{ el.about.what|orca_inline_code }}</p>
+    <p class="orca-p">{{ el.why|orca_inline_code }}</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block practices %}
+<section class="orca-panel" aria-labelledby="practices-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="practices-h">Best practices</h2></div></div>
+  <div class="orca-panel__body orca-vstack orca-vstack--tight">
+    <h3 class="orca-h5">Use cases</h3>
+    <ul>{% for item in el.about.uses %}<li>{{ item|orca_inline_code }}</li>{% endfor %}</ul>
+    {% if el.when %}<h3 class="orca-h5">When to use it in ORCA</h3><ul>{% for item in el.when %}<li>{{ item|orca_inline_code }}</li>{% endfor %}</ul>{% endif %}
+    <h3 class="orca-h5">Recommended practices</h3>
+    <ul>{% for item in el.about.practices %}<li>{{ item|orca_inline_code }}</li>{% endfor %}</ul>
+    {% if el.how %}<h3 class="orca-h5">How to use it</h3><ul>{% for item in el.how %}<li>{{ item|orca_inline_code }}</li>{% endfor %}</ul>{% endif %}
+    {% if el.about.avoid or el.avoid %}<h3 class="orca-h5">When not to use it</h3>
+      {% if el.about.avoid %}<ul>{% for item in el.about.avoid %}<li>{{ item|orca_inline_code }}</li>{% endfor %}</ul>{% endif %}
+      {% if el.avoid %}<ul>{% for item in el.avoid %}<li>{{ item|orca_inline_code }}</li>{% endfor %}</ul>{% endif %}
+    {% endif %}
+    {% if el.a11y %}<h3 class="orca-h5">Accessibility</h3><ul>{% for item in el.a11y %}<li>{{ item|orca_inline_code }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block references %}
+<section class="orca-panel" aria-labelledby="references-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="references-h">References</h2></div></div>
+  <div class="orca-panel__body orca-vstack orca-vstack--tight">
+    {% if el.classes or el.tokens %}<dl class="orca-kv orca-kv--stacked">
+      {% if el.classes %}<div><dt>Classes</dt><dd><span class="orca-row">{% for class in el.classes %}<code class="orca-code">{{ class }}</code>{% endfor %}</span></dd></div>{% endif %}
+      {% if el.tokens %}<div><dt>Tokens</dt><dd><span class="orca-row">{% for token in el.tokens %}<code class="orca-code">--orca-{{ token }}</code>{% endfor %}</span></dd></div>{% endif %}
+    </dl>{% endif %}
+    {% if el.tokens %}<p class="orca-small"><a class="orca-link" href="{% url 'orca:tokens' %}">Browse the token reference</a></p>{% endif %}
+    {% if principle_references %}<div><h3 class="orca-h5">Principles</h3><ul>{% for principle in principle_references %}<li><strong>{{ principle.kind }} {{ principle.key }}:</strong> {{ principle.name }}{% if principle.description %} — {{ principle.description }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}
+    {% if el.guide %}<div><h3 class="orca-h5">Guide items</h3><p class="orca-p">{{ el.guide|join:" · " }}</p></div>{% endif %}
+    {% if related %}<div><h3 class="orca-h5">Related elements</h3><ul>{% for item in related %}<li><a class="orca-link" href="{% url 'orca:element' item.id %}">{{ item.name }}</a></li>{% endfor %}</ul></div>{% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block pager %}
+{% include "orca/docs/_primitive_pager.html" %}
+{% endblock %}
+{% endblock %}

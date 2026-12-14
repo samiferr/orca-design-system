@@ -1,9 +1,10 @@
-from .registry import Element, add, category
+from .registry import ApiReference, Element, add, category
 
 C = category(
     "inputs", "Inputs",
     "Native form controls, styled. They work with keyboards, screen readers, autofill and phones for free.",
 )
+FORM_FIELD_API = ApiReference("{% orca_field %}", "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.")
 
 add(Element(
     "text-input", "Text input", C,
@@ -20,7 +21,9 @@ add(Element(
          "States: hover fill, inside focus ring, `aria-invalid=\"true\"` (red tint), `disabled`, `readonly` (muted fill).",
          "Accept loose input and clean it on the server: trim spaces, ignore case, strip separators (Postel's law)."],
     a11y=["Field text is 16px on touch so iOS does not zoom.", "Never put essential instructions in `placeholder`."],
-    classes=[".orca-input", ".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w8", ".orca-input--w30"],
+    classes=[".orca-input", ".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4",
+             ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"],
+    apis=[FORM_FIELD_API],
     tokens=["bg-input", "focus", "negative-bg", "control-md"],
     laws=["jakob", "postel", "tesler", "R06", "R07", "R18"],
     examples=[
@@ -51,6 +54,7 @@ add(Element(
          "With Django's `{% orca_field %}`, the framework's default 10 rows and explicit `rows=\"10\"` are indistinguishable; use another row count to override the three-row default.",
          "For a limit, say so in the help text and show a count (`maxlength` plus a live count, phase 2)."],
     classes=[".orca-textarea", ".orca-textarea--fixed"], tokens=["bg-input", "control-md"],
+    apis=[FORM_FIELD_API],
     laws=["R06", "R08"],
     examples=[("Textarea", """<label class="orca-label" for="ta-1">Note <span class="orca-optional">(optional)</span></label>
 <textarea class="orca-textarea" id="ta-1" rows="3">Mounted 3 m above the door, facing inward.</textarea>
@@ -69,7 +73,8 @@ add(Element(
            "A pre-selected value that looks like an answer: start with an empty 'Choose…' option unless a default is right."],
     how=["`<select class=\"orca-select\" id=… name=…>`. It is borderless and shares the input control height. Sizes `--sm`, `--dense`, `--lg`.",
          "Group long lists with `<optgroup>`.", "Sort options in a meaningful order (frequency, alphabet, time)."],
-    classes=[".orca-select", ".orca-select--dense"], tokens=["bg-input", "control-md"],
+    classes=[".orca-select", ".orca-select--sm", ".orca-select--dense", ".orca-select--lg"], tokens=["bg-input", "control-md"],
+    apis=[FORM_FIELD_API],
     laws=["jakob", "postel", "R11", "R12"],
     examples=[("Select", """<label class="orca-label" for="sel-1">Album</label>
 <select class="orca-select" id="sel-1" style="max-width: 20rem">
@@ -89,7 +94,7 @@ add(Element(
     avoid=["Most end-user forms: use a checkbox group or multi-picker, since ctrl-click is hard to discover."],
     how=["`<select class=\"orca-select orca-listbox\" multiple size=\"6\">`.",
          "Say in the help text how to pick several: 'Hold Ctrl (Cmd on Mac) to choose more than one.'"],
-    classes=[".orca-listbox"], tokens=["bg-input", "bg-active"],
+    classes=[".orca-listbox"], tokens=["bg-input", "bg-active"], apis=[FORM_FIELD_API],
     laws=["miller", "postel"],
     examples=[("Listbox", """<label class="orca-label" for="lb-1">Albums</label>
 <p class="orca-help" id="lb-1-help">Hold Ctrl (Cmd on Mac) to choose more than one.</p>
@@ -132,7 +137,7 @@ add(Element(
          "Phrase the label positively, so 'Yes' makes sense in front of it (R15)."],
     a11y=["The native input stays focusable; the ring is drawn outside the box with a gap.", "Groups use `<fieldset>` + `<legend>`."],
     classes=[".orca-check", ".orca-check__box", ".orca-check__text", ".orca-check__desc"],
-    tokens=["accent", "border-strong", "focus"],
+    tokens=["accent", "border-strong", "focus"], apis=[FORM_FIELD_API],
     laws=["R07", "R14", "R15", "fitts"],
     examples=[("Checkboxes", """<fieldset style="border: 0; margin: 0; padding: 0" class="orca-stack">
   <legend class="orca-label">Daily report</legend>
@@ -154,7 +159,7 @@ add(Element(
     how=["`<label class=\"orca-radio\"><input type=\"radio\" name=\"grp\" value=…><span class=\"orca-radio__dot\"></span>Label</label>` inside a fieldset.",
          "Stack vertically (R01). Pre-select an option only when it is truly the right default (Hick's law; ethics of defaults)."],
     a11y=["Arrow keys move between radios of the same `name`."],
-    classes=[".orca-radio", ".orca-radio__dot"], tokens=["accent", "border-strong"],
+    classes=[".orca-radio", ".orca-radio__dot"], tokens=["accent", "border-strong"], apis=[FORM_FIELD_API],
     laws=["R11", "R07", "hick", "jakob"],
     examples=[("Radio group", """<fieldset style="border: 0; margin: 0; padding: 0" class="orca-stack">
   <legend class="orca-label">Thumbnail interval</legend>
@@ -176,7 +181,7 @@ add(Element(
          "Save on change (htmx `hx-trigger=\"change\"`) and confirm with a status message; revert and explain on failure.",
          "Name the setting, not the action ('Notifications', not 'Turn on notifications')."],
     a11y=["`role=\"switch\"` announces on/off."],
-    classes=[".orca-switch", ".orca-switch__track"], tokens=["accent", "border-strong", "duration-brisk"],
+    classes=[".orca-switch", ".orca-switch__track"], tokens=["accent", "border-strong", "duration-brisk"], apis=[FORM_FIELD_API],
     laws=["R14", "doherty", "jakob"],
     examples=[("Switches", """<div class="orca-stack">
   <label class="orca-switch"><input type="checkbox" role="switch" checked><span class="orca-switch__track"></span><span>Autoplay videos</span></label>
@@ -196,7 +201,7 @@ add(Element(
     how=["`<div class=\"orca-number\">` with a minus `orca-icon-button` (`data-orca-step=\"-1\"`), the `<input type=\"number\" class=\"orca-input\" min max step>`, and a plus button (`data-orca-step=\"1\"`).",
          "Show the unit in the label or an addon ('Minutes')."],
     a11y=["Buttons need `aria-label` naming the field ('Decrease capacity'); the input keeps its own label."],
-    classes=[".orca-number"], tokens=["control-md"],
+    classes=[".orca-number"], tokens=["control-md"], apis=[FORM_FIELD_API],
     laws=["R13", "postel", "fitts"],
     examples=[("Stepper", """<label class="orca-label" for="cap">Zone capacity</label>
 <div class="orca-number">
@@ -216,6 +221,9 @@ add(Element(
          "Accept 3 or 6 digits, with or without #, any case; normalise on the server (`orca.color.normalize`).",
          "Warn if the colour will carry text and falls below 4.5:1 (`orca.color.contrast`)."],
     classes=[".orca-color"], tokens=["border-strong"],
+    apis=[FORM_FIELD_API,
+          ApiReference("orca.color.normalize", "Normalizes the submitted hex value to the supported color format."),
+          ApiReference("orca.color.contrast", "Checks whether a chosen color maintains readable text contrast.")],
     laws=["postel", "C01"],
     examples=[("Colour", """<label class="orca-label" for="zc">Zone colour</label>
 <div class="orca-color"><input type="color" id="zc" value="#0f95a1"><input class="orca-input" value="#0f95a1" aria-label="Zone colour hex value"></div>""")],
@@ -230,7 +238,7 @@ add(Element(
     how=["`<input class=\"orca-file\" type=\"file\" id=… accept=\"image/*\">`.",
          "State accepted types and the size limit in help text before the field; validate again on the server.",
          "Multiple: add `multiple`."],
-    classes=[".orca-file"], tokens=["border-strong"],
+    classes=[".orca-file"], tokens=["border-strong"], apis=[FORM_FIELD_API],
     laws=["postel", "R08"],
     examples=[("File", """<label class="orca-label" for="fi">Floor plan</label>
 <p class="orca-help" id="fi-help">PNG or JPG, up to 10 MB.</p>

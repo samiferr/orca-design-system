@@ -1,0 +1,38 @@
+{% extends "orca/docs/base.html" %}{% load orca %}
+{% block page_subtitle %}<p class="orca-p orca-p--lead orca-blog__intro">{{ el.summary|orca_inline_code }}</p>{% endblock %}
+{% block blog_meta %}{{ block.super }}
+<div class="orca-page-head__meta"><code class="orca-code">id: {{ el.id }}</code><a class="orca-badge orca-badge--grey" href="{{ level_url }}">{{ level_title }}</a><span class="orca-badge orca-badge--subtle orca-badge--info">Source: {{ el.source }}</span></div>{% endblock %}
+{% block page %}
+{% for ex in examples %}{% include "orca/docs/_element_example.html" with ex=ex key=forloop.counter %}{% endfor %}
+
+<section class="orca-panel" aria-labelledby="definition-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="definition-h">Definition</h2></div></div>
+  <div class="orca-panel__body"><p class="orca-p">{{ el.about.what }}</p></div>
+</section>
+
+<section class="orca-panel" aria-labelledby="practices-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="practices-h">Best practices</h2></div></div>
+  <div class="orca-panel__body"><ul>{% for practice in el.about.practices %}<li>{{ practice }}</li>{% endfor %}</ul></div>
+</section>
+
+<section class="orca-table-card" aria-labelledby="references-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="references-h">References</h2><p class="orca-panel-header__desc">The complete type scale, comfortable and dense values, reading measure, and configurable font-family tokens.</p></div></div>
+  <div class="orca-accordion"><details>
+    <summary>View all typography token references</summary>
+    <div class="orca-accordion__panel"><div class="orca-table-wrap"><table class="orca-table">
+      <thead><tr><th scope="col">Token</th><th scope="col">Setting or source</th><th scope="col">Comfortable</th><th scope="col">Dense</th><th scope="col">Usage</th></tr></thead>
+      <tbody>
+        {% for reference in typography_references %}<tr>
+          <th scope="row"><code class="orca-code">{{ reference.name }}</code></th>
+          <td>{% if reference.setting %}<code class="orca-code">{{ reference.setting }}</code>{% else %}Fixed ORCA token{% endif %}</td>
+          <td class="orca-small"><code class="orca-code">{{ reference.value }}</code></td>
+          <td class="orca-small"><code class="orca-code">{{ reference.dense }}</code></td>
+          <td>{{ reference.usage }}</td>
+        </tr>{% endfor %}
+      </tbody>
+    </table></div></div>
+  </details></div>
+</section>
+
+{% include "orca/docs/_primitive_pager.html" %}
+{% endblock %}

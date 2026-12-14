@@ -51,6 +51,8 @@ The number of the day within a month, shown in a calendar cell or date badge, su
 
 **Classes:** `.orca-day-number`
 
+**Tokens:** `--orca-type-detail`, `--orca-text`
+
 **Principles applied:** Practical UI W11: Make numbers scannable
 
 **ORCA guide items covered:** Day number
@@ -111,6 +113,8 @@ The name of a day of the week, short in column headers (Mon) or in full in lists
 
 **Classes:** `.orca-weekday-name`
 
+**Tokens:** `--orca-type-label`, `--orca-text-muted`
+
 **Principles applied:** Practical UI W07: Reserve uppercase for short labels
 
 **ORCA guide items covered:** Weekday name
@@ -170,6 +174,8 @@ The name of a month, often with its year, used as a heading for a calendar or a 
 
 **Classes:** `.orca-month-name`
 
+**Tokens:** `--orca-type-title`, `--orca-text`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Month name
@@ -224,6 +230,8 @@ The year shown as a small, quiet label next to a month or as the heading of a ye
 ```
 
 **Classes:** `.orca-year`
+
+**Tokens:** `--orca-type-body`, `--orca-text-muted`
 
 **Principles applied:** Practical UI L03: Establish an order of importance
 
@@ -280,6 +288,8 @@ The number of a week within the year, such as W45. Some regions and teams plan b
 ```
 
 **Classes:** `.orca-week-number`
+
+**Tokens:** `--orca-type-label`, `--orca-text-muted`
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system
 
@@ -457,6 +467,8 @@ A time written as how long ago or from now it is, such as '2 minutes ago' or 'in
 
 **Classes:** `.orca-relative-time`
 
+**Tokens:** `--orca-text-muted`
+
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Relative time label
@@ -514,6 +526,8 @@ A short label, such as CET or UTC+1, that tells readers which timezone a time is
 
 **Classes:** `.orca-tz`
 
+**Tokens:** `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-hairline`, `--orca-border`
+
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Timezone label
@@ -568,6 +582,8 @@ A length of time written in short form, such as 45 min, 1 h 30 min or 3 d.
 ```
 
 **Classes:** `.orca-duration-label`
+
+**APIs:** `orca_duration filter` — Formats integer minutes or a timedelta as a compact duration.
 
 **Principles applied:** Practical UI W11: Make numbers scannable
 
@@ -624,6 +640,8 @@ A label that shows the time left until a moment and updates as it runs down.
 ```
 
 **Classes:** `.orca-countdown`, `.orca-countdown--urgent`
+
+**Tokens:** `--orca-type-stat`, `--orca-negative`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Doherty threshold: respond within 400 ms; show progress for anything slower
 

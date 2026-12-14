@@ -1,4 +1,4 @@
-from .registry import Element, add, category
+from .registry import ApiReference, Element, add, category
 
 C = category(
     "imagery", "Imagery",
@@ -59,6 +59,7 @@ add(Element(
     how=["`<div class=\"orca-ratio orca-ratio--16x9\"><img src=… alt=…></div>`. Ratios: 1x1, 4x3, 3x2, 16x9, 21x9, 3x4, or `style=\"--orca-ratio: 5 / 4\"`.",
          "Media fills and crops by default; `.orca-ratio--contain` letterboxes instead (floor plans, documents)."],
     classes=[".orca-ratio", ".orca-ratio--16x9", ".orca-ratio--contain"], tokens=["bg-alt"],
+    apis=[ApiReference("--orca-ratio", "Overrides the frame's aspect ratio as width / height; named ratio classes set preset values.", "ratio")],
     laws=["doherty", "fitts"],
     examples=[("4:3 frame", """<div class="orca-ratio orca-ratio--4x3" style="max-width: 16rem"><img src="{% static "orca/img/sample-street.svg" %}" alt="City street at night"></div>""")],
     guide=["Aspect-ratio frame"],
@@ -125,6 +126,7 @@ add(Element(
     avoid=["Decorating normal content."],
     how=["`{% orca_illustration \"empty\" %}`, `\"search\"` or `\"error\"`. They are decorative (`aria-hidden`); the title and text carry the meaning."],
     classes=[".orca-illustration"], tokens=["brand", "accent", "border-strong"],
+    apis=[ApiReference("{% orca_illustration %}", "Renders the empty, search, or error illustration as decorative SVG.", "illustrations")],
     laws=["peak-end", "aesthetic"],
     examples=[("Illustrations", """<div class="orca-row orca-row--16">{% orca_illustration "empty" %}{% orca_illustration "search" %}{% orca_illustration "error" %}</div>""")],
     guide=["Illustration (empty, search)"],

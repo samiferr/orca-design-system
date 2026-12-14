@@ -30,7 +30,8 @@ add(Element(
     a11y=["The focus ring is drawn inside the button; on filled variants it uses the on-fill colour so it stays visible.",
           "Disabled buttons cannot be focused: explain why nearby or keep the button enabled and validate on press (B06, B07)."],
     classes=[".orca-button", ".orca-button--primary", ".orca-button--brand", ".orca-button--danger", ".orca-button--neutral",
-             ".orca-button--ghost", ".orca-button--elevated", ".orca-button--outline-accent", ".orca-button--outline-danger"],
+             ".orca-button--ghost", ".orca-button--elevated", ".orca-button--outline-accent", ".orca-button--outline-danger",
+             ".orca-button--link"],
     tokens=["primary", "primary-hover", "danger", "brand-strong", "border-strong", "control-md"],
     laws=["B01", "B03", "B10", "B13", "hick", "restorff", "fitts"],
     examples=[
@@ -158,7 +159,8 @@ add(Element(
          "Variants: default quiet, `--outlined`, `--accent`, `--neutral`. Sizes: `--sm`, `--dense`, `--lg`.",
          "Add a visible tooltip with the same text when the meaning may be unclear (tooltip: phase 2)."],
     a11y=["`aria-label` is required. The icon is decorative.", "Target grows to 44px on touch."],
-    classes=[".orca-icon-button", ".orca-icon-button--outlined", ".orca-icon-button--accent", ".orca-icon-button--neutral"],
+    classes=[".orca-icon-button", ".orca-icon-button--outlined", ".orca-icon-button--accent", ".orca-icon-button--neutral",
+             ".orca-icon-button--sm", ".orca-icon-button--dense", ".orca-icon-button--lg"],
     tokens=["icon", "bg-hover", "control-md"],
     laws=["fitts", "hick", "B11", "B12"],
     examples=[("Variants", """<div class="orca-row">

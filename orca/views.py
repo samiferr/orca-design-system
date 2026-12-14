@@ -7,12 +7,16 @@ the code. Serve it with ``path("orca/", include("orca.urls"))``; export it as st
 
 from __future__ import annotations
 
+import re
+from functools import lru_cache
+
 from django.http import Http404, HttpResponsePermanentRedirect, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.template import Context, Template, TemplateSyntaxError
 from django.urls import reverse
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
+from zoneinfo import available_timezones
 
 from . import __released__, __version__, icons, javascript as js_reference, tokens
 from .catalogue import registry
@@ -49,6 +53,13 @@ REFERENCE_GUIDES = {"principles", "accessibility", "roadmap"}
 GUIDE_ICONS = {"installation": "repository", "usage": "code", "brand-and-themes": "sun", "brand-generator": "settings", "ai-agents": "generative-ai",
                "principles": "book", "accessibility": "show", "localization": "website", "tooling": "devtools", "roadmap": "map"}
 LEVEL_ICONS = {"primitive": "grid", "simple": "cluster-host", "complex": "blueprint", "template": "folder"}
+
+
+@lru_cache(maxsize=1)
+def _raw_palette_values() -> dict[str, str]:
+    values = {f"gray-{step}": value for step, value in tokens.NEUTRAL}
+    values.update(dict(tokens.hue_scale()))
+    return values
 
 
 # Live examples of the Usage guide page: (key, title, template). Rendered with ORCA's tags, shown with their code.
@@ -362,12 +373,287 @@ def _brand_color_references(brand) -> list[dict]:
     return rows
 
 
+def _accent_color_references(brand) -> list[dict]:
+    settings = {token.key: token for token in tokens.BRAND_TOKENS}
+    usage = {
+        "--orca-accent": "Interactive colour for links, checked controls and selected states.",
+        "--orca-accent-hover": "Hover colour derived from the accent for interactive elements.",
+    }
+    rows = []
+    for name, light in brand.css["light"].items():
+        if not name.startswith("--orca-accent"):
+            continue
+        is_accent = name == "--orca-accent"
+        rows.append({
+            "name": name,
+            "settings": [
+                {"key": key, "usage": settings[key].usage, "theme": "Light" if key == "accent" else "Dark"}
+                for key in ("accent", "accent_dark") if is_accent
+            ],
+            "fixed": "Derived from the accent settings" if not is_accent else "",
+            "usage": usage[name],
+            "light": light,
+            "dark": brand.css["dark"][name],
+            "swatch": f"var({name})",
+        })
+
+    rows.extend(
+        {
+            "name": f"--orca-{token.name}",
+            "settings": [],
+            "fixed": "Fixed ORCA token",
+            "usage": token.usage,
+            "light": token.light,
+            "dark": token.dark or token.light,
+            "swatch": f"var(--orca-{token.name})",
+        }
+        for token in tokens.semantic_tokens() if token.name in {"bg", "bg-alt"}
+    )
+    return rows
+
+
+def _typography_references(brand) -> list[dict]:
+    rows = [
+        {
+            "name": f"--orca-{scale.name}",
+            "setting": "",
+            "value": scale.value,
+            "dense": tokens.DENSE.get(scale.name, scale.value),
+            "usage": scale.usage,
+        }
+        for scale in tokens.TYPE
+    ]
+    measure = next(scale for scale in tokens.SIZES if scale.name == "measure")
+    rows.append({
+        "name": "--orca-measure",
+        "setting": "",
+        "value": measure.value,
+        "dense": measure.value,
+        "usage": measure.usage,
+    })
+    brand_tokens = {token.key: token for token in tokens.BRAND_TOKENS}
+    for key in ("font_sans", "font_mono"):
+        name = f"--orca-{key.replace('_', '-')}"
+        rows.append({
+            "name": name,
+            "setting": f'settings.ORCA["BRAND"]["{key}"]',
+            "value": brand.css["light"][name],
+            "dense": brand.css["light"][name],
+            "usage": brand_tokens[key].usage,
+        })
+    return rows
+
+
+def _foundation_token_references(el) -> list[dict]:
+    scales = {scale.name: scale for scale in tokens.ALL_SCALES}
+    semantic = {token.name: token for token in tokens.semantic_tokens()}
+    rows = []
+    for name in el.tokens:
+        if name in scales:
+            scale = scales[name]
+            rows.append({
+                "name": f"--orca-{name}",
+                "kind": "scale",
+                "value": scale.value,
+                "dense": tokens.DENSE.get(name, scale.value),
+                "usage": scale.usage,
+            })
+        elif name in semantic:
+            token = semantic[name]
+            rows.append({
+                "name": f"--orca-{name}",
+                "kind": "semantic",
+                "light": token.light,
+                "dark": token.dark or token.light,
+                "usage": token.usage,
+            })
+    return rows
+
+
+def _primitive_reference_rows(el, brand) -> list[dict]:
+    scales = {scale.name: scale for scale in tokens.ALL_SCALES}
+    semantic = {token.name: token for token in tokens.semantic_tokens()}
+    brand_tokens = {token.key: token for token in tokens.BRAND_TOKENS}
+    brand_css = {name: brand.css for name in tokens.BRAND_CSS_NAMES}
+    raw_palette = _raw_palette_values()
+
+    def palette_value(value: str) -> str:
+        match = re.fullmatch(r"var\(--orca-([a-z0-9-]+)\)", value.strip())
+        return raw_palette.get(match.group(1), value) if match else value
+
+    def brand_usage(name: str) -> str:
+        key = name.removeprefix("--orca-").replace("-", "_")
+        if name == "--orca-brand-on":
+            return brand_tokens["on_color"].usage
+        if key in brand_tokens:
+            return brand_tokens[key].usage
+        if name.startswith("--orca-brand-"):
+            return brand_tokens["color"].usage
+        if name.startswith("--orca-primary"):
+            return brand_tokens["primary_on" if name.endswith("-on") else "primary"].usage
+        if name.startswith("--orca-accent"):
+            return " ".join(brand_tokens[key].usage for key in ("accent", "accent_dark"))
+        return "Computed from the configured ORCA brand settings."
+
+    def api_values(api) -> tuple[str, str]:
+        source = api.source
+        if source == "icons":
+            names = ", ".join(icons.names())
+            aliases = ", ".join(f"{name} → {glyph}" for name, glyph in sorted(icons.ALIASES.items()))
+            sizes = ", ".join(f"{name}={value}" for name, value in icons.SIZES.items())
+            return f"Names: {names}; aliases: {aliases}; sizes: {sizes}.", "Same registry in both themes and densities."
+        if source == "status-icons":
+            return "; ".join(f"{tone} → {glyph}" for tone, glyph in icons.STATUS_GLYPHS.items()), "Not applicable"
+        if source == "illustrations":
+            from .templatetags.orca import _ILLUSTRATIONS
+
+            return ", ".join(sorted(_ILLUSTRATIONS)), "Not applicable"
+        if source == "timezones":
+            zones = sorted(zone for zone in available_timezones() if "/" in zone and not zone.startswith(("Etc/", "SystemV/")))
+            return ", ".join(["UTC", *zones]), "Not applicable"
+        if source == "planning-icons":
+            from .catalogue.planning import PLANNING_GLYPHS
+
+            return ", ".join(PLANNING_GLYPHS), "Not applicable"
+        if source == "chart-values":
+            charts = [token for token in tokens.chart_tokens() if token.name.startswith("chart-")]
+            return (
+                "; ".join(f"{token.name}: {palette_value(token.light)}" for token in charts),
+                "; ".join(f"{token.name}: {palette_value(token.dark or token.light)}" for token in charts),
+            )
+        if source == "palette-values":
+            values = "; ".join(f"{name}: {value}" for name, value in raw_palette.items())
+            return values, "Same raw palette values in both themes and densities."
+        if source == "percentage":
+            return "0–100 percent", "Not applicable"
+        if source == "ratio":
+            return "Positive width / height ratio; for example, 5 / 4. Presets: 1 / 1, 4 / 3, 3 / 2, 16 / 9, 21 / 9, 3 / 4.", "Not applicable"
+        if source == "positive-integer":
+            return "Positive integer; see the default in the description.", "Not applicable"
+        if source in {"recurrence-options", "reminder-options"}:
+            return api.description, "Not applicable"
+        if source.startswith("brand"):
+            keys = source.partition(":")[2].split(",") if ":" in source else ["all"]
+            if "all" in keys:
+                keys = [token.key for token in tokens.BRAND_TOKENS]
+            settings = "; ".join(f"{key}={brand.values.get(key) or 'unset (ORCA default)'}" for key in keys)
+            light_css = "; ".join(f"{name}: {value}" for name, value in brand.css["light"].items())
+            dark_css = "; ".join(f"{name}: {value}" for name, value in brand.css["dark"].items())
+            if keys == [token.key for token in tokens.BRAND_TOKENS]:
+                return f"{settings}; light theme: {light_css}", f"Dark theme: {dark_css}"
+            if "color" in keys:
+                return f"{settings}; light theme --orca-brand-strong: {brand.css['light']['--orca-brand-strong']}", f"Dark theme --orca-brand-strong: {brand.css['dark']['--orca-brand-strong']}"
+            return settings, "Not theme-specific"
+        return "Not applicable", "Not applicable"
+
+    rows = []
+    for class_name in el.classes:
+        suffix = class_name.split("--", 1)[1] if "--" in class_name else ""
+        details = [item for item in el.how if class_name in item or (suffix and f"--{suffix}" in item)]
+        if not details:
+            details = el.how[:2]
+        usage = " ".join([el.summary, *details[:2]])
+        rows.append({
+            "name": class_name,
+            "kind": "Class",
+            "usage": usage,
+            "light": "Not applicable",
+            "dark": "Not applicable",
+        })
+
+    for name in el.tokens:
+        token_name = f"--orca-{name}"
+        if name in scales:
+            scale = scales[name]
+            rows.append({
+                "name": token_name,
+                "kind": f"Scale · {scale.group}",
+                "usage": scale.usage,
+                "light": scale.value,
+                "dark": tokens.DENSE.get(name, scale.value),
+            })
+        elif token_name in brand_css:
+            rows.append({
+                "name": token_name,
+                "kind": "Brand token",
+                "usage": brand_usage(token_name),
+                "light": brand.css["light"].get(token_name, "Not available"),
+                "dark": brand.css["dark"].get(token_name, "Not available"),
+            })
+        elif name in semantic:
+            token = semantic[name]
+            rows.append({
+                "name": token_name,
+                "kind": f"Semantic · {token.group}",
+                "usage": token.usage,
+                "light": palette_value(token.light),
+                "dark": palette_value(token.dark or token.light),
+            })
+        elif name in raw_palette:
+            rows.append({
+                "name": token_name,
+                "kind": "Raw palette",
+                "usage": "Raw palette value for charts, zones, and categorical marks; theme-independent.",
+                "light": raw_palette[name],
+                "dark": raw_palette[name],
+            })
+        else:
+            rows.append({
+                "name": token_name,
+                "kind": "Unresolved token",
+                "usage": "No canonical token definition was found; do not omit this reference.",
+                "light": "Unresolved",
+                "dark": "Unresolved",
+            })
+
+    for api in el.apis:
+        light, dark = api_values(api)
+        rows.append({"name": api.name, "kind": "API", "usage": api.description, "light": light, "dark": dark})
+    return rows
+
+
+def _aspect_ratio_references() -> list[dict]:
+    return [
+        {"ratio": "1:1", "wrapper": ".orca-ratio--1x1", "single": ".orca-aspect-1x1"},
+        {"ratio": "4:3", "wrapper": ".orca-ratio--4x3", "single": ".orca-aspect-4x3"},
+        {"ratio": "3:2", "wrapper": ".orca-ratio--3x2", "single": ".orca-aspect-3x2"},
+        {"ratio": "16:9", "wrapper": ".orca-ratio--16x9", "single": ".orca-aspect-16x9"},
+        {"ratio": "21:9", "wrapper": ".orca-ratio--21x9", "single": ".orca-aspect-21x9"},
+        {"ratio": "3:4", "wrapper": ".orca-ratio--3x4", "single": "Not available"},
+    ]
+
+
 def _primitive_neighbors(element_id: str) -> tuple[tuple[str, str], tuple[str, str] | None]:
     primitives = [el for category in registry.categories("primitive") for el in registry.by_category(category.key)]
     index = next(i for i, el in enumerate(primitives) if el.id == element_id)
     previous = (reverse("orca:element", args=[primitives[index - 1].id]), primitives[index - 1].name) if index else (reverse("orca:index"), "Primitives")
     following = (reverse("orca:element", args=[primitives[index + 1].id]), primitives[index + 1].name) if index + 1 < len(primitives) else None
     return previous, following
+
+
+def _primitive_practices(el) -> list[dict[str, str]]:
+    about = el.about or {}
+    groups = [
+        ("When to use", [*about.get("uses", []), *el.when]),
+        ("Avoid", [*about.get("avoid", []), *el.avoid]),
+        ("Implementation and states", [*about.get("practices", []), *el.how]),
+        ("Accessibility", list(el.a11y)),
+    ]
+    seen = set()
+    practices = []
+    for label, items in groups:
+        unique = []
+        for item in items:
+            text = " ".join(item.split())
+            key = text.casefold()
+            if text and key not in seen:
+                seen.add(key)
+                unique.append(text.rstrip(" .;"))
+        if label == "Accessibility" and not unique:
+            unique.append("Every interactive element shows a 3px ring on keyboard focus; never removed")
+        if unique:
+            practices.append({"label": label, "text": "; ".join(unique) + "."})
+    return practices
 
 
 def element(request, element_id):
@@ -391,18 +677,56 @@ def element(request, element_id):
         "color-palette": "orca/docs/color-palette.html",
         "semantic-colors": "orca/docs/semantic-colors.html",
         "brand-color": "orca/docs/brand-color.html",
-    }.get(el.id, "orca/docs/element.html")
+        "accent-color": "orca/docs/accent-color.html",
+        "heading": "orca/docs/heading.html",
+        "page-subtitle": "orca/docs/page-subtitle.html",
+        "typography": "orca/docs/typography.html",
+        "spacing": "orca/docs/foundations.html",
+        "borders": "orca/docs/foundations.html",
+        "radii": "orca/docs/foundations.html",
+        "shadows": "orca/docs/foundations.html",
+        "layers": "orca/docs/foundations.html",
+        "control-heights": "orca/docs/foundations.html",
+        "motion": "orca/docs/foundations.html",
+        "aspect-ratio": "orca/docs/foundations.html",
+        "scrollbar": "orca/docs/foundations.html",
+    }.get(el.id)
+    if template is None:
+        if el.level == "primitive":
+            template = "orca/docs/primitive.html" if el.category == "foundations" else "orca/docs/primitive-standard.html"
+        else:
+            template = "orca/docs/element.html"
     palette_references = _color_palette_references() if el.id == "color-palette" else []
     semantic_references = _semantic_color_references() if el.id == "semantic-colors" else []
     brand_references = _brand_color_references(compute_brand()) if el.id == "brand-color" else []
-    palette_prev, palette_next = _primitive_neighbors(el.id) if el.id in {"color-palette", "semantic-colors", "brand-color"} else (None, None)
+    accent_references = _accent_color_references(compute_brand()) if el.id == "accent-color" else []
+    typography_references = _typography_references(compute_brand()) if el.id == "typography" else []
+    foundation_references = _foundation_token_references(el) if template in {
+        "orca/docs/foundations.html",
+    } else []
+    ratio_references = _aspect_ratio_references() if el.id == "aspect-ratio" else []
+    primitive_prev, primitive_next = _primitive_neighbors(el.id) if el.level == "primitive" else (None, None)
+    principle_references = [
+        {
+            "key": key,
+            "kind": "Laws of UX" if key in registry.LAWS else "Practical UI",
+            "name": registry.LAWS.get(key, registry.PRACTICAL_UI.get(key, key)),
+            "description": PRINCIPLE_DESCRIPTIONS.get(key, ""),
+        }
+        for key in el.laws
+    ] if el.level == "primitive" else []
+    primitive_practices = _primitive_practices(el) if el.level == "primitive" and el.category != "foundations" else []
+    primitive_references = _primitive_reference_rows(el, compute_brand()) if el.level == "primitive" and el.category != "foundations" else []
     return render(request, template, _ctx(
         el.id, el=el, examples=examples, related=related, uses=uses, used_by=used_by, title=el.name, needs=levels.needs(el),
         composition=composition.svg(el.id), composition_text=composition.explain(el.id), composition_primitives=composition.primitives(el.id) if el.level != "primitive" else [],
         level_title=registry.LEVEL_TITLES[el.level], level_url=level_url,
         palette_references=palette_references, semantic_references=semantic_references,
-        brand_references=brand_references,
-        prev=palette_prev, next=palette_next,
+        brand_references=brand_references, accent_references=accent_references,
+        typography_references=typography_references, foundation_references=foundation_references,
+        primitive_references=primitive_references, ratio_references=ratio_references,
+        principle_references=principle_references, primitive_practices=primitive_practices,
+        prev=primitive_prev, next=primitive_next,
         kicker=f"{registry.LEVEL_TITLES[el.level]} · {category.title}",
         breadcrumbs=[(registry.LEVEL_TITLES[el.level], level_url), (category.title, f"{level_url}#cat-{category.key}")],
     ))

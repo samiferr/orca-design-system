@@ -1,4 +1,4 @@
-from .registry import Element, add, category
+from .registry import ApiReference, Element, add, category
 
 C = category(
     "charts", "Chart and graphic marks",
@@ -13,6 +13,7 @@ add(Element(
     how=["`<span class=\"orca-swatch\" style=\"--orca-swatch: var(--orca-chart-2)\"></span>` followed by the series name.",
          "Line series: `.orca-swatch--line`. Small: `--sm`.", "Use `--orca-chart-1…8` in order for series."],
     classes=[".orca-swatch", ".orca-swatch--sm", ".orca-swatch--line"], tokens=["chart-1", "chart-2", "chart-3"],
+    apis=[ApiReference("--orca-swatch", "Set the swatch's chart-series color with one of the chart palette values.", "chart-values")],
     laws=["C03"],
     examples=[("Legend entries", """<ul class="orca-row orca-row--16" style="list-style: none; margin: 0; padding: 0">
   <li class="orca-with-icon"><span class="orca-swatch" style="--orca-swatch: var(--orca-chart-1)"></span>Entrance A</li>
@@ -31,6 +32,7 @@ add(Element(
     how=["`<span class=\"orca-zone-swatch\" style=\"--orca-zone: var(--orca-teal-500)\"></span>` + zone name.",
          "Excluded zone: add `.orca-zone-swatch--exclude`."],
     classes=[".orca-zone-swatch", ".orca-zone-swatch--exclude"], tokens=["chart-1"],
+    apis=[ApiReference("--orca-zone", "Set the zone mark's raw palette color; excluded zones use the hatch variant.", "palette-values")],
     laws=["miller", "C03"],
     examples=[("Zones", """<div class="orca-stack">
   <span class="orca-with-icon"><span class="orca-zone-swatch" style="--orca-zone: var(--orca-teal-500)"></span>Subject</span>
@@ -47,6 +49,7 @@ add(Element(
     how=["`<span class=\"orca-mark-dot\" style=\"--orca-swatch: var(--orca-chart-1)\"></span>`; shapes `--square`, `--diamond`, `--ring`.",
          "Give each series a different shape when there are more than three."],
     classes=[".orca-mark-dot", ".orca-mark-dot--square", ".orca-mark-dot--diamond", ".orca-mark-dot--ring"],
+    apis=[ApiReference("--orca-swatch", "Set the marker's chart-series color with one of the chart palette values.", "chart-values")],
     tokens=["chart-1", "chart-2"],
     laws=["C03"],
     examples=[("Shapes", """<div class="orca-row orca-row--16">
@@ -67,7 +70,8 @@ add(Element(
     how=["`<td class=\"orca-heat orca-heat--3\">142</td>`; levels `--0`…`--5` mapped by your own thresholds, `--empty` for no data.",
          "Text colour flips automatically on dark levels.", "Show the scale's legend with the same cells and their ranges."],
     a11y=["The value is in the cell; add row and column headers (`<th scope>`) to give screen readers context."],
-    classes=[".orca-heat", ".orca-heat--1", ".orca-heat--5", ".orca-heat--empty"], tokens=["heat-0", "heat-5"],
+    classes=[".orca-heat", ".orca-heat--0", ".orca-heat--1", ".orca-heat--2", ".orca-heat--3", ".orca-heat--4",
+             ".orca-heat--5", ".orca-heat--empty"], tokens=["heat-0", "heat-5"],
     laws=["C03", "W11"],
     examples=[("Row of cells", """<table style="border-collapse: separate; border-spacing: 2px"><tr>
   <th scope="row" class="orca-small" style="padding-inline-end: var(--orca-space-8)">Mon</th>

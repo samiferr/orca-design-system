@@ -59,7 +59,7 @@ A short text above or beside a form field that names what to enter. It tells peo
 
 **Classes:** `.orca-label`
 
-**Tokens:** `--orca-type-body`, `--orca-space-8`
+**Tokens:** `--orca-type-body`, `--orca-space-8`, `--orca-text`
 
 **Principles applied:** Practical UI R01: Keep the main form flow in one column; Practical UI R09: Persistent labels, not placeholders; Practical UI R10: Keep labels close to their inputs; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -124,7 +124,7 @@ A short note beside a label, such as '(required)' or '(optional)', that tells pe
 
 **Classes:** `.orca-required`, `.orca-optional`
 
-**Tokens:** `--orca-text-muted`
+**Tokens:** `--orca-text-muted`, `--orca-space-4`, `--orca-type-detail`
 
 **Principles applied:** Practical UI R03: Label optional information; Practical UI R05: Make requirement status clear; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -190,7 +190,7 @@ A short hint placed with a field that explains what to enter, such as a format o
 
 **Classes:** `.orca-help`
 
-**Tokens:** `--orca-type-detail`, `--orca-text-muted`
+**Tokens:** `--orca-type-detail`, `--orca-text-muted`, `--orca-space-4`, `--orca-space-8`, `--orca-measure`
 
 **Principles applied:** Practical UI R08: Put essential help before the input; Peak–end rule: people judge an experience by its peak and its end; Tesler's law: move unavoidable complexity from the user to the system
 
@@ -259,7 +259,7 @@ A message beside a field that says what is wrong and how to fix it. It helps peo
 
 **Classes:** `.orca-error`
 
-**Tokens:** `--orca-negative`, `--orca-type-detail`
+**Tokens:** `--orca-negative`, `--orca-type-detail`, `--orca-space-8`, `--orca-space-4`
 
 **Principles applied:** Practical UI R20: Submit-time validation with an error summary; Practical UI W15: Help people recover from errors; Practical UI C03: Communicate meaning beyond colour; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -331,6 +331,8 @@ A small question-mark button that reveals extra explanation on demand. It keeps 
 
 **Classes:** `.orca-help-toggle`, `.orca-help-toggle__text`
 
+**Tokens:** `--orca-control-dense`, `--orca-text-muted`, `--orca-text`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-control-lg`, `--orca-space-4`, `--orca-space-8`, `--orca-space-12`, `--orca-type-detail`, `--orca-bg-alt`, `--orca-bar`, `--orca-info`
+
 **Principles applied:** Practical UI S04: Reveal secondary information when needed; Tesler's law: move unavoidable complexity from the user to the system; Practical UI B07: Explain necessary disabled states
 
 **ORCA guide items covered:** Help icon
@@ -398,7 +400,7 @@ A summary at the top of a form that lists every problem and links to each field.
 
 **Classes:** `.orca-error-list`, `.orca-error-list__title`
 
-**Tokens:** `--orca-negative`
+**Tokens:** `--orca-negative`, `--orca-space-12`, `--orca-space-16`, `--orca-space-48`, `--orca-bg`, `--orca-border-width`, `--orca-border`, `--orca-bar`, `--orca-space-4`, `--orca-type-body-strong`
 
 **Principles applied:** Practical UI R20: Submit-time validation with an error summary; Practical UI W15: Help people recover from errors; Peak–end rule: people judge an experience by its peak and its end
 

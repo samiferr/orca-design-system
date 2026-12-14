@@ -74,9 +74,11 @@ A small picture that stands for an object or action, such as a magnifier for sea
 </span>
 ```
 
-**Classes:** `.orca-icon`, `.orca-icon--xs`, `.orca-icon--m`, `.orca-icon--l`, `.orca-icon--xl`, `.orca-with-icon`
+**Classes:** `.orca-icon`, `.orca-icon--xs`, `.orca-icon--small`, `.orca-icon--m`, `.orca-icon--l`, `.orca-icon--large`, `.orca-icon--xl`, `.orca-icon--spin`, `.orca-with-icon`
 
-**Tokens:** `--orca-icon-xs`, `--orca-icon-s`, `--orca-icon-m`, `--orca-icon-l`, `--orca-icon-xl`, `--orca-icon`
+**Tokens:** `--orca-icon-xs`, `--orca-icon-s`, `--orca-icon-m`, `--orca-icon-l`, `--orca-icon-xl`, `--orca-icon`, `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Hick's law: fewer, clearer choices mean faster decisions; Practical UI F09: Keep visual and functional behaviour consistent; Practical UI B12: Balance icons and labels
 
@@ -154,9 +156,11 @@ A symbol that shows state, such as success, warning, error or information. Each 
 </div>
 ```
 
-**Classes:** `.orca-status-icon--positive`, `.orca-status-icon--caution`, `.orca-status-icon--negative`, `.orca-status-icon--info`
+**Classes:** `.orca-status-icon--positive`, `.orca-status-icon--caution`, `.orca-status-icon--negative`, `.orca-status-icon--info`, `.orca-status-icon--neutral`
 
-**Tokens:** `--orca-positive`, `--orca-caution`, `--orca-negative`, `--orca-info`
+**Tokens:** `--orca-positive`, `--orca-caution`, `--orca-negative`, `--orca-info`, `--orca-neutral`
+
+**APIs:** `{% status_icon %}` — Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI C04: Reserve status colours for their meanings; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
@@ -306,6 +310,8 @@ The collection of icons a product draws from, all sharing one size grid, line we
 ```
 
 **Tokens:** `--orca-icon`
+
+**APIs:** `Glyph names and aliases` — The icon registry is the source of accepted names and aliases for the icon tag.
 
 **Principles applied:** Practical UI F09: Keep visual and functional behaviour consistent; Aesthetic–usability effect: consistent, careful visuals earn trust; Jakob's law: work the way products people already know work
 

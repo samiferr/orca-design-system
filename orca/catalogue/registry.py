@@ -8,6 +8,8 @@ anywhere.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
+import re
 
 from .format import format_example
 
@@ -106,6 +108,13 @@ class Category:
     level: str = "primitive"
 
 
+@dataclass(frozen=True)
+class ApiReference:
+    name: str
+    description: str
+    source: str = ""
+
+
 @dataclass
 class Element:
     id: str
@@ -136,6 +145,7 @@ class Element:
     # General guidance about this kind of UI element, shown before ORCA's own description. Loaded from
     # orca/data/about/*.json: {"what": str, "uses": [...], "avoid": [...], "practices": [...]}.
     about: dict = field(default_factory=dict)
+    apis: list[ApiReference] = field(default_factory=list)
 
     def preview_template(self) -> str:
         return f"orca/previews/{self.preview}.html" if self.preview else ""
@@ -219,6 +229,40 @@ def _load() -> None:
     levels.apply(_CATEGORIES, _ELEMENTS, _CATEGORY_LEVEL)
     server_code.attach()
     _attach_about()
+    _attach_css_tokens()
+
+
+def _attach_css_tokens() -> None:
+    """Add every token declared by the CSS rules owned by a primitive's catalogue classes."""
+    package = Path(__file__).resolve().parent.parent
+    css_dir = package / "static" / "orca" / "css"
+    token_names = set(re.findall(r"--orca-([a-z0-9-]+)\s*:", (css_dir / "tokens.css").read_text(encoding="utf-8")))
+    css = "\n".join(
+        (css_dir / name).read_text(encoding="utf-8")
+        for name in ("orca.css", "components.css", "patterns.css", "templates.css")
+    )
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    by_class: dict[str, list[str]] = {}
+    for selector_group, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        used = list(dict.fromkeys(re.findall(r"var\(--orca-([a-z0-9-]+)", declarations)))
+        used = [name for name in used if name in token_names]
+        for selector in selector_group.split(","):
+            classes = re.findall(r"\.([a-z0-9_-]+)", selector)
+            if not classes:
+                continue
+            names = by_class.setdefault(classes[0], [])
+            names.extend(name for name in used if name not in names)
+
+    for el in _ELEMENTS.values():
+        if el.level != "primitive" or el.category == "foundations":
+            continue
+        for class_name in el.classes:
+            match = re.match(r"\.([a-z0-9_-]+)", class_name)
+            if not match:
+                continue
+            for token in by_class.get(match.group(1), []):
+                if token not in el.tokens:
+                    el.tokens.append(token)
 
 
 def _attach_about() -> None:
@@ -285,7 +329,7 @@ def as_json() -> dict:
         "brand_tokens": [{"key": t.key, "css": t.css, "default": t.default, "usage": t.usage} for t in BRAND_TOKENS],
         "categories": [asdict(c) for c in categories()],
         "elements": [
-            dict({k: v for k, v in asdict(el).items() if k != "why"}, examples=[{"title": t, "html": h} for t, h in el.example_list()],
+            dict({k: v for k, v in asdict(el).items() if k != "why" and not (k == "apis" and not v)}, examples=[{"title": t, "html": h} for t, h in el.example_list()],
                  server=[{"title": t, "python": c} for t, c in el.server], law_names=el.law_names())
             for el in all_elements()
         ],

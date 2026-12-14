@@ -71,24 +71,6 @@
    "Reserve the color for things people can act on."
   ]
  },
- "themes": {
-  "what": "A theme is a complete set of colors for the same interface, such as light or dark. People choose one, or the system picks it for them.",
-  "uses": [
-   "Offering a dark mode for low light or light sensitivity.",
-   "Following the person's operating system setting automatically.",
-   "Offering a low-glare paper-like reading mode."
-  ],
-  "avoid": [
-   "Writing separate styles for each theme in every component; define shared color names once.",
-   "Using pure black backgrounds; very dark grays are easier on the eyes."
-  ],
-  "practices": [
-   "Respect the system theme by default and remember a manual choice.",
-   "Keep contrast readable in every theme.",
-   "Define colors by role so components need no theme-specific code.",
-   "Test every screen in all themes."
-  ]
- },
  "typography": {
   "what": "Typography is the choice and arrangement of fonts, sizes and weights so text is easy to read and its importance is clear.",
   "uses": [

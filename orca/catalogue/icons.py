@@ -1,4 +1,4 @@
-from .registry import Element, add, category
+from .registry import ApiReference, Element, add, category
 
 C = category(
     "icons", "Icons",
@@ -22,7 +22,9 @@ add(Element(
          "Colour follows `currentColor`: set `color` on the parent, never on the path.",
          "List all names: `python -m orca icons`."],
     a11y=["Decorative by default. Interactive icon-only controls put the name on the control, not the svg."],
-    classes=[".orca-icon", ".orca-icon--xs", ".orca-icon--m", ".orca-icon--l", ".orca-icon--xl", ".orca-with-icon"],
+    classes=[".orca-icon", ".orca-icon--xs", ".orca-icon--small", ".orca-icon--m", ".orca-icon--l", ".orca-icon--large",
+             ".orca-icon--xl", ".orca-icon--spin", ".orca-with-icon"],
+    apis=[ApiReference("{% icon %}", "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.", "icons")],
     tokens=["icon-xs", "icon-s", "icon-m", "icon-l", "icon-xl", "icon"],
     laws=["jakob", "hick", "F09", "B12"],
     examples=[("Sizes", """<div class="orca-row orca-row--16">
@@ -43,7 +45,9 @@ add(Element(
     how=["`{% status_icon \"positive\" %}` · `\"caution\"` · `\"negative\"` · `\"info\"` · `\"neutral\"`.",
          "Always add a word: 'Online', 'Needs attention', 'Failed'."],
     a11y=["Decorative unless `label=` is given; the visible word is better."],
-    classes=[".orca-status-icon--positive", ".orca-status-icon--caution", ".orca-status-icon--negative", ".orca-status-icon--info"],
+    classes=[".orca-status-icon--positive", ".orca-status-icon--caution", ".orca-status-icon--negative", ".orca-status-icon--info",
+             ".orca-status-icon--neutral"],
+    apis=[ApiReference("{% status_icon %}", "Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.", "status-icons")],
     tokens=["positive", "caution", "negative", "info"],
     laws=["C03", "C04", "restorff"],
     examples=[("Four statuses", """<div class="orca-stack">
@@ -67,6 +71,7 @@ add(Element(
          "Full list with previews: the docs site's Icons page or `python -m orca icons`.",
          "Arrows: arrow-up/down/left/right and diagonals. Chevrons: chevron-up/down/left/right (mirror left/right in RTL)."],
     tokens=["icon"],
+    apis=[ApiReference("Glyph names and aliases", "The icon registry is the source of accepted names and aliases for the icon tag.", "icons")],
     laws=["F09", "aesthetic", "jakob"],
     examples=[("Guide icons", "<div class=\"orca-row orca-row--16\" style=\"max-width: 30rem\">\n  "
                + "".join(f'<span title="{g}">{{% icon "{g}" size="m" %}}</span>' for g in GUIDE_GLYPHS)

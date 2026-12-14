@@ -84,9 +84,11 @@ A single-line box where people type short text such as a name, email address or 
 </div>
 ```
 
-**Classes:** `.orca-input`, `.orca-input--sm`, `.orca-input--dense`, `.orca-input--lg`, `.orca-input--w8`, `.orca-input--w30`
+**Classes:** `.orca-input`, `.orca-input--sm`, `.orca-input--dense`, `.orca-input--lg`, `.orca-input--w2`, `.orca-input--w4`, `.orca-input--w8`, `.orca-input--w12`, `.orca-input--w20`, `.orca-input--w30`
 
-**Tokens:** `--orca-bg-input`, `--orca-focus`, `--orca-negative-bg`, `--orca-control-md`
+**Tokens:** `--orca-bg-input`, `--orca-focus`, `--orca-negative-bg`, `--orca-control-md`, `--orca-space-16`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-bg-alt`, `--orca-control-lg`, `--orca-control-sm`, `--orca-space-8`, `--orca-type-detail`, `--orca-control-dense`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI; Tesler's law: move unavoidable complexity from the user to the system; Practical UI R06: Match input width to the expected answer; Practical UI R07: Keep recognisable control features; Practical UI R18: Keep control boundaries visible
 
@@ -161,7 +163,9 @@ class NoteForm(forms.Form):
 
 **Classes:** `.orca-textarea`, `.orca-textarea--fixed`
 
-**Tokens:** `--orca-bg-input`, `--orca-control-md`
+**Tokens:** `--orca-bg-input`, `--orca-control-md`, `--orca-space-16`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-bg-alt`, `--orca-space-8`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Practical UI R06: Match input width to the expected answer; Practical UI R08: Put essential help before the input
 
@@ -224,9 +228,11 @@ A dropdown menu that lets people pick one option from a list. It saves space whe
 </select>
 ```
 
-**Classes:** `.orca-select`, `.orca-select--dense`
+**Classes:** `.orca-select`, `.orca-select--sm`, `.orca-select--dense`, `.orca-select--lg`
 
-**Tokens:** `--orca-bg-input`, `--orca-control-md`
+**Tokens:** `--orca-bg-input`, `--orca-control-md`, `--orca-space-16`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-icon-s`, `--orca-space-8`, `--orca-control-lg`, `--orca-control-sm`, `--orca-type-detail`, `--orca-control-dense`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI; Practical UI R11: Visible choices for small sets; Practical UI R12: Autocomplete for long lists
 
@@ -292,7 +298,9 @@ A list that shows several options at once and lets people select one or more. It
 
 **Classes:** `.orca-listbox`
 
-**Tokens:** `--orca-bg-input`, `--orca-bg-active`
+**Tokens:** `--orca-bg-input`, `--orca-bg-active`, `--orca-control-md`, `--orca-space-4`, `--orca-space-16`, `--orca-text`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -356,7 +364,7 @@ A text field made for searching, usually with a magnifier icon and a button to c
 
 **Classes:** `.orca-search`, `.orca-search__clear`
 
-**Tokens:** `--orca-bg-input`, `--orca-text-muted`
+**Tokens:** `--orca-bg-input`, `--orca-text-muted`, `--orca-space-12`, `--orca-icon-s`, `--orca-space-8`, `--orca-control-md`, `--orca-icon`, `--orca-bg-active`, `--orca-control-lg`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI R09: Persistent labels, not placeholders
 
@@ -430,7 +438,9 @@ A small box that people tick or untick. It records a yes or no, or lets people p
 
 **Classes:** `.orca-check`, `.orca-check__box`, `.orca-check__text`, `.orca-check__desc`
 
-**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-focus`
+**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-focus`, `--orca-space-16`, `--orca-type-body`, `--orca-text`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-border-width`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-bg`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-radius-none`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Practical UI R07: Keep recognisable control features; Practical UI R14: Checkbox or switch according to timing; Practical UI R15: Phrase binary labels positively; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -499,7 +509,9 @@ A round button used in a group where only one option can be chosen at a time.
 
 **Classes:** `.orca-radio`, `.orca-radio__dot`
 
-**Tokens:** `--orca-accent`, `--orca-border-strong`
+**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-space-16`, `--orca-type-body`, `--orca-text`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-border-width`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-bg`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-radius-round`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Practical UI R11: Visible choices for small sets; Practical UI R07: Keep recognisable control features; Hick's law: fewer, clearer choices mean faster decisions; Jakob's law: work the way products people already know work
 
@@ -577,7 +589,9 @@ A toggle that turns a setting on or off and takes effect right away, like a phys
 
 **Classes:** `.orca-switch`, `.orca-switch__track`
 
-**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-duration-brisk`
+**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-duration-brisk`, `--orca-space-8`, `--orca-type-body`, `--orca-text`, `--orca-focus-width`, `--orca-focus`, `--orca-border-width`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-radius-pill`, `--orca-ease-out`, `--orca-radius-round`, `--orca-bg`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Practical UI R14: Checkbox or switch according to timing; Doherty threshold: respond within 400 ms; show progress for anything slower; Jakob's law: work the way products people already know work
 
@@ -647,7 +661,9 @@ A field for entering a number, often with plus and minus buttons for small chang
 
 **Classes:** `.orca-number`
 
-**Tokens:** `--orca-control-md`
+**Tokens:** `--orca-control-md`, `--orca-space-4`, `--orca-border-strong`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Practical UI R13: Steppers for small numeric changes; Postel's law: accept varied input, output reliable and accessible UI; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -705,7 +721,9 @@ A control for picking a colour, usually a swatch that opens a picker plus a text
 
 **Classes:** `.orca-color`
 
-**Tokens:** `--orca-border-strong`
+**Tokens:** `--orca-border-strong`, `--orca-space-8`, `--orca-control-md`, `--orca-space-4`, `--orca-border-width`, `--orca-radius-none`, `--orca-bg`, `--orca-font-mono`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.; `orca.color.normalize` — Normalizes the submitted hex value to the supported color format.; `orca.color.contrast` — Checks whether a chosen color maintains readable text contrast.
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Practical UI C01: Check contrast for meaningful content
 
@@ -761,7 +779,9 @@ A control that lets people choose a file from their device to upload, such as a 
 
 **Classes:** `.orca-file`
 
-**Tokens:** `--orca-border-strong`
+**Tokens:** `--orca-border-strong`, `--orca-type-body`, `--orca-text`, `--orca-space-12`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-radius-none`, `--orca-bg`, `--orca-bg-hover`, `--orca-control-lg`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Practical UI R08: Put essential help before the input
 
@@ -830,7 +850,7 @@ A row of single-digit boxes for entering a one-time code, such as a text-message
 
 **Classes:** `.orca-otp-digit`
 
-**Tokens:** `--orca-font-mono`
+**Tokens:** `--orca-font-mono`, `--orca-accent`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -894,7 +914,7 @@ A fixed piece of text or a button attached to the side of an input, such as a un
 
 **Classes:** `.orca-input-group`, `.orca-addon`
 
-**Tokens:** `--orca-bg-alt`, `--orca-border-strong`
+**Tokens:** `--orca-bg-alt`, `--orca-border-strong`, `--orca-border-width`, `--orca-control-md`, `--orca-space-4`, `--orca-space-12`, `--orca-text-muted`, `--orca-type-body`, `--orca-control-lg`
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Practical UI F03: Reduce the total effort of a task
 

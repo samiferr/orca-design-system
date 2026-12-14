@@ -51,7 +51,7 @@ A visual mark that highlights the current day in a calendar so people can find '
 
 **Classes:** `.orca-day`, `.orca-day--today`
 
-**Tokens:** `--orca-today`
+**Tokens:** `--orca-today`, `--orca-radius-round`, `--orca-text`, `--orca-type-detail`, `--orca-bg-hover`, `--orca-border-width`, `--orca-accent`, `--orca-bg`, `--orca-accent-hover`, `--orca-opacity-disabled`, `--orca-control-lg`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI C03: Communicate meaning beyond colour
 
@@ -103,7 +103,7 @@ A visual mark showing which calendar day or range the user has chosen.
 
 **Classes:** `.orca-day--selected`
 
-**Tokens:** `--orca-accent`
+**Tokens:** `--orca-accent`, `--orca-bg`, `--orca-accent-hover`
 
 **Principles applied:** Practical UI F09: Keep visual and functional behaviour consistent; Practical UI C03: Communicate meaning beyond colour
 
@@ -316,6 +316,8 @@ A short label naming a public holiday or closure on a calendar day.
 
 **Classes:** `.orca-holiday-label`
 
+**Tokens:** `--orca-space-4`, `--orca-holiday-bg`, `--orca-text`, `--orca-font-sans`, `--orca-purple`
+
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Holiday label
@@ -364,6 +366,8 @@ A short link such as '+3 more' that shows when a calendar day has more events th
 ```
 
 **Classes:** `.orca-more-link`
+
+**Tokens:** `--orca-space-4`, `--orca-accent`, `--orca-font-sans`, `--orca-bg-hover`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI S06: Make essential content visible or discoverable
 
@@ -422,6 +426,8 @@ A block of time, often half an hour, in a schedule. People pick it to book or ad
 
 **Classes:** `.orca-slot`, `.orca-slot__hint`, `.orca-slot--busy`
 
+**Tokens:** `--orca-space-8`, `--orca-hairline`, `--orca-gridline`, `--orca-text-muted`, `--orca-type-detail`, `--orca-info-bg`, `--orca-text`, `--orca-accent`, `--orca-bg`, `--orca-neutral-bg-active`
+
 **Principles applied:** Practical UI F03: Reduce the total effort of a task; Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Time slot
@@ -475,7 +481,9 @@ A small dot in a calendar cell that shows a day has events, or colour-codes an e
 
 **Classes:** `.orca-event-dot`, `.orca-day--has-events`
 
-**Tokens:** `--orca-chart-3`
+**Tokens:** `--orca-chart-3`, `--orca-radius-round`, `--orca-accent`
+
+**APIs:** `--orca-event` — Sets the event dot's raw chart color; it defaults to the accent color.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded
 
@@ -532,7 +540,9 @@ A horizontal block in a calendar that shows one timed event with its title and t
 
 **Classes:** `.orca-event-bar`, `.orca-event-bar--tentative`, `.orca-event-bar--cancelled`
 
-**Tokens:** `--orca-chart-1`
+**Tokens:** `--orca-chart-1`, `--orca-space-4`, `--orca-bar`, `--orca-accent`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `--orca-event` — Sets the event bar's raw chart color; it defaults to the accent color.
 
 **Principles applied:** Practical UI C01: Check contrast for meaningful content; Practical UI C03: Communicate meaning beyond colour
 
@@ -587,7 +597,9 @@ A bar that spans the width of a day or several days to show an event with no set
 
 **Classes:** `.orca-allday-bar`, `.orca-allday-bar--continues-before`, `.orca-allday-bar--continues-after`
 
-**Tokens:** `--orca-chart-1`
+**Tokens:** `--orca-chart-1`, `--orca-space-4`, `--orca-space-8`, `--orca-accent`, `--orca-bg`, `--orca-font-sans`, `--orca-space-12`
+
+**APIs:** `--orca-event` — Sets the all-day bar's raw chart color; it defaults to the accent color.
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Jakob's law: work the way products people already know work
 
@@ -649,7 +661,7 @@ A faint horizontal line across a day or week view that marks each hour, with a t
 
 **Classes:** `.orca-hour-line`, `.orca-hour-line--half`, `.orca-hour-line__label`
 
-**Tokens:** `--orca-gridline`
+**Tokens:** `--orca-gridline`, `--orca-hairline`, `--orca-space-4`, `--orca-bg`, `--orca-type-label`, `--orca-text-muted`
 
 **Principles applied:** Practical UI S02: Remove styles that compete without communicating
 
@@ -703,7 +715,7 @@ A line across a day or week view that shows the current time and moves as time p
 
 **Classes:** `.orca-now-line`
 
-**Tokens:** `--orca-today`
+**Tokens:** `--orca-today`, `--orca-radius-round`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
@@ -759,9 +771,9 @@ A set of marks that show whether time slots or people are free, busy, tentative 
 </div>
 ```
 
-**Classes:** `.orca-avail`, `.orca-avail--free`, `.orca-avail--busy`, `.orca-avail--tentative`, `.orca-avail-fill--free`
+**Classes:** `.orca-avail`, `.orca-avail--free`, `.orca-avail--busy`, `.orca-avail--tentative`, `.orca-avail--off`, `.orca-avail-fill--free`, `.orca-avail-fill--busy`, `.orca-avail-fill--tentative`
 
-**Tokens:** `--orca-positive`, `--orca-neutral-fill`, `--orca-caution`
+**Tokens:** `--orca-positive`, `--orca-neutral-fill`, `--orca-caution`, `--orca-space-8`, `--orca-type-detail`, `--orca-hairline`, `--orca-positive-bg-hover`, `--orca-bg-alt`, `--orca-border`, `--orca-positive-bg`, `--orca-neutral-bg-active`, `--orca-caution-bg-hover`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Miller's law: chunk information so working memory is not overloaded
 
@@ -818,7 +830,7 @@ A small mark that shows how important a task, ticket or alert is, such as low, m
 
 **Classes:** `.orca-priority`, `.orca-priority--low`, `.orca-priority--medium`, `.orca-priority--high`, `.orca-priority--urgent`
 
-**Tokens:** `--orca-caution`, `--orca-negative`
+**Tokens:** `--orca-caution`, `--orca-negative`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
@@ -879,7 +891,7 @@ A mark that shows when something is due, usually a flag icon with the date.
 
 **Classes:** `.orca-deadline`, `.orca-deadline--soon`, `.orca-deadline-line`
 
-**Tokens:** `--orca-caution`
+**Tokens:** `--orca-caution`, `--orca-space-4`, `--orca-type-detail`, `--orca-text`, `--orca-negative`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Peak–end rule: people judge an experience by its peak and its end
 
@@ -935,7 +947,7 @@ A strong mark that shows something has passed its due date, ideally saying how l
 
 **Classes:** `.orca-overdue`
 
-**Tokens:** `--orca-negative`
+**Tokens:** `--orca-negative`, `--orca-space-4`, `--orca-type-detail`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI C04: Reserve status colours for their meanings
 
@@ -992,7 +1004,7 @@ A diamond-shaped mark on a plan or timeline that shows a key point or achievemen
 
 **Classes:** `.orca-milestone`, `.orca-milestone--done`, `.orca-milestone--missed`, `.orca-milestone--upcoming`
 
-**Tokens:** `--orca-positive`, `--orca-negative`
+**Tokens:** `--orca-positive`, `--orca-negative`, `--orca-text`, `--orca-bg`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI C03: Communicate meaning beyond colour
 
@@ -1055,7 +1067,7 @@ A small grip control that lets people pick up an item and move it, often to reor
 
 **Classes:** `.orca-drag-handle`, `.orca-is-dragging`
 
-**Tokens:** `--orca-text-muted`, `--orca-shadow-dragged`
+**Tokens:** `--orca-text-muted`, `--orca-shadow-dragged`, `--orca-text`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-control-lg`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI; Fitts's law: big, close, well-spaced targets are faster and safer
 

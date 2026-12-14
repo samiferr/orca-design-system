@@ -52,7 +52,7 @@ A picture that carries content, such as a product photo or plan. It needs a text
 
 **Classes:** `.orca-img`, `.orca-img--bordered`, `.orca-img--cover`
 
-**Tokens:** `--orca-bg-alt`, `--orca-border`
+**Tokens:** `--orca-bg-alt`, `--orca-border`, `--orca-border-width`
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -110,7 +110,7 @@ A small cropped preview of an image, used to recognise an item quickly in lists,
 
 **Classes:** `.orca-thumb`, `.orca-thumb--lg`
 
-**Tokens:** `--orca-thumb`, `--orca-thumb-lg`
+**Tokens:** `--orca-thumb`, `--orca-thumb-lg`, `--orca-bg-alt`, `--orca-hairline`, `--orca-border-weak`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded
 
@@ -225,6 +225,8 @@ A box that holds a fixed shape, such as 16:9 or square, for an image, video, map
 
 **Tokens:** `--orca-bg-alt`
 
+**APIs:** `--orca-ratio` — Overrides the frame's aspect ratio as width / height; named ratio classes set preset values.
+
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **Related:** `aspect-ratio`, `snapshot-image`
@@ -291,6 +293,8 @@ A still picture taken from a video or camera, shown with where it came from and 
 
 **Classes:** `.orca-frame__caption`, `.orca-frame--removed`
 
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`, `--orca-bg-alt`, `--orca-bg-hover`
+
 **Principles applied:** Practical UI T12: Make text over photos readable; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Snapshot image
@@ -345,7 +349,7 @@ A video or stream frame that clearly shows it is being recorded or is live. It u
 
 **Classes:** `.orca-frame--recording`, `.orca-frame__flag`
 
-**Tokens:** `--orca-negative`
+**Tokens:** `--orca-negative`, `--orca-border-width`, `--orca-space-8`, `--orca-space-4`, `--orca-space-2`, `--orca-type-label`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI C03: Communicate meaning beyond colour
 
@@ -462,7 +466,9 @@ A simple drawing used to add friendliness to a page, usually for an empty, no-re
 
 **Classes:** `.orca-illustration`
 
-**Tokens:** `--orca-brand`, `--orca-accent`, `--orca-border-strong`
+**Tokens:** `--orca-brand`, `--orca-accent`, `--orca-border-strong`, `--orca-bg`, `--orca-bg-active`
+
+**APIs:** `{% orca_illustration %}` — Renders the empty, search, or error illustration as decorative SVG.
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Aesthetic–usability effect: consistent, careful visuals earn trust
 
@@ -524,6 +530,8 @@ A square barcode that a phone camera can scan to open a link or read a code. It 
 ```
 
 **Classes:** `.orca-code-frame`, `.orca-code-frame__text`
+
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-border-width`, `--orca-border`, `--orca-type-code`
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI
 

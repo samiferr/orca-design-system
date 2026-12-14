@@ -59,7 +59,9 @@ The symbol or wordmark that identifies a product or brand. It usually sits in a 
 
 **Classes:** `.orca-logo`, `.orca-logo__img`, `.orca-logo__mark`, `.orca-logo--lg`
 
-**Tokens:** `--orca-brand`
+**Tokens:** `--orca-brand`, `--orca-space-8`, `--orca-text`, `--orca-font-sans`, `--orca-bar`
+
+**APIs:** `{% orca_logo %}` — Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system
 
@@ -134,7 +136,9 @@ A small picture or set of initials that stands for a person, team or account.
 
 **Classes:** `.orca-avatar`, `.orca-avatar--xs`, `.orca-avatar--s`, `.orca-avatar--l`, `.orca-avatar--xl`, `.orca-avatar--square`, `.orca-avatar__presence`
 
-**Tokens:** `--orca-avatar-xs`, `--orca-avatar-s`, `--orca-avatar-m`, `--orca-avatar-l`, `--orca-avatar-xl`, `--orca-neutral-bg`
+**Tokens:** `--orca-avatar-xs`, `--orca-avatar-s`, `--orca-avatar-m`, `--orca-avatar-l`, `--orca-avatar-xl`, `--orca-neutral-bg`, `--orca-radius-round`, `--orca-text`, `--orca-font-sans`, `--orca-radius-none`, `--orca-bg`
+
+**APIs:** `orca_initials filter` — Returns initials from a person's name for a text avatar.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -188,6 +192,8 @@ The small icon that appears in browser tabs, bookmarks and on home screens to re
 ```
 
 **Tokens:** `--orca-brand-strong`
+
+**APIs:** `{% orca_head %}` — Emits the configured favicon link and theme color in the document head.; `{% orca_brand %}` — Reads a configured brand value used by the head metadata.
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 

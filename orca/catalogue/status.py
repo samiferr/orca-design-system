@@ -1,4 +1,4 @@
-from .registry import Element, add, category
+from .registry import ApiReference, Element, add, category
 
 C = category(
     "status", "Status marks and labels",
@@ -15,7 +15,8 @@ add(Element(
     how=["`<span class=\"orca-status\"><span class=\"orca-dot orca-dot--positive\"></span>Online</span>`.",
          "Tones: info, positive, caution, negative, neutral (default), purple, brand. Small: `.orca-dot--sm`.",
          "Live (recording, streaming): add `.orca-dot--pulse` to a negative dot; it stops for reduced motion."],
-    classes=[".orca-status", ".orca-dot", ".orca-dot--positive", ".orca-dot--negative", ".orca-dot--caution", ".orca-dot--info", ".orca-dot--pulse"],
+    classes=[".orca-status", ".orca-dot", ".orca-dot--positive", ".orca-dot--negative", ".orca-dot--caution", ".orca-dot--info",
+             ".orca-dot--purple", ".orca-dot--brand", ".orca-dot--sm", ".orca-dot--pulse"],
     tokens=["positive", "caution", "negative", "info", "neutral"],
     laws=["C03", "miller"],
     examples=[("Dots", """<div class="orca-stack">
@@ -75,6 +76,7 @@ add(Element(
     how=["`{% status_icon \"negative\" %}` with `.orca-alert-icon` when placed in a flex row.",
          "Match the glyph to the alert tone; never change a glyph's meaning."],
     classes=[".orca-alert-icon"], tokens=["negative", "caution", "positive", "info"],
+    apis=[ApiReference("{% status_icon %}", "Renders the glyph and color for the alert's status tone.", "status-icons")],
     laws=["jakob", "C03"],
     examples=[("Leading an alert", """<div class="orca-row" style="align-items: flex-start; gap: var(--orca-space-16); max-width: 30rem; padding: var(--orca-space-16); border: var(--orca-border-width) solid var(--orca-border); border-inline-start: var(--orca-bar) solid var(--orca-caution)">
   <span class="orca-alert-icon">{% status_icon "caution" %}</span>

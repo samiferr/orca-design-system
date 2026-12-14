@@ -56,9 +56,11 @@ A form field for choosing one calendar date, usually with a pop-up calendar pick
 <input class="orca-input" type="date" id="d1" value="2026-11-06" max="2026-12-31">
 ```
 
-**Classes:** `.orca-input[type=date]`
+**Classes:** `.orca-input[type=date]`, `.orca-input--sm`, `.orca-input--dense`, `.orca-input--lg`, `.orca-input--w2`, `.orca-input--w4`, `.orca-input--w8`, `.orca-input--w12`, `.orca-input--w20`, `.orca-input--w30`
 
-**Tokens:** `--orca-bg-input`
+**Tokens:** `--orca-bg-input`, `--orca-control-md`, `--orca-space-16`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-bg-alt`, `--orca-control-lg`, `--orca-control-sm`, `--orca-space-8`, `--orca-type-detail`, `--orca-control-dense`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI; Tesler's law: move unavoidable complexity from the user to the system
 
@@ -115,7 +117,11 @@ A form field for entering a time of day, in hours and minutes. Browsers show it 
 </div>
 ```
 
-**Classes:** `.orca-input[type=time]`
+**Classes:** `.orca-input[type=time]`, `.orca-input--sm`, `.orca-input--dense`, `.orca-input--lg`, `.orca-input--w2`, `.orca-input--w4`, `.orca-input--w8`, `.orca-input--w12`, `.orca-input--w20`, `.orca-input--w30`
+
+**Tokens:** `--orca-control-md`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-bg-alt`, `--orca-control-lg`, `--orca-control-sm`, `--orca-space-8`, `--orca-type-detail`, `--orca-control-dense`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Jakob's law: work the way products people already know work
 
@@ -172,7 +178,11 @@ A single form field for choosing a date and a time together. It captures one exa
 <input class="orca-input" type="datetime-local" id="dt1" value="2026-11-07T07:00">
 ```
 
-**Classes:** `.orca-input[type=datetime-local]`
+**Classes:** `.orca-input[type=datetime-local]`, `.orca-input--sm`, `.orca-input--dense`, `.orca-input--lg`, `.orca-input--w2`, `.orca-input--w4`, `.orca-input--w8`, `.orca-input--w12`, `.orca-input--w20`, `.orca-input--w30`
+
+**Tokens:** `--orca-control-md`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-bg-alt`, `--orca-control-lg`, `--orca-control-sm`, `--orca-space-8`, `--orca-type-detail`, `--orca-control-dense`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI
 
@@ -236,6 +246,10 @@ A form field for entering a length of time, such as hours and minutes. Separate 
 
 **Classes:** `.orca-duration`, `.orca-duration__part`
 
+**Tokens:** `--orca-space-8`
+
+**APIs:** `orca_duration filter` — Formats integer minutes or a timedelta as a compact duration.
+
 **Principles applied:** Practical UI R13: Steppers for small numeric changes; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Duration input
@@ -289,7 +303,11 @@ A dropdown for choosing a timezone, usually listed by region or city name. It ma
 </select>
 ```
 
-**Classes:** `.orca-select`
+**Classes:** `.orca-select`, `.orca-select--sm`, `.orca-select--dense`, `.orca-select--lg`
+
+**Tokens:** `--orca-control-md`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-icon-s`, `--orca-space-8`, `--orca-control-lg`, `--orca-control-sm`, `--orca-type-detail`, `--orca-control-dense`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.; `{% orca_timezone_options %}` — Renders the runtime's IANA timezone options and marks the selected zone.
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -386,7 +404,7 @@ A row of seven buttons for choosing days of the week. People switch each day on 
 
 **Classes:** `.orca-weekday-toggles`, `.orca-weekday`
 
-**Tokens:** `--orca-accent`, `--orca-border-strong`
+**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-space-4`, `--orca-control-md`, `--orca-border-width`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-opacity-disabled`, `--orca-control-lg`
 
 **Principles applied:** Practical UI F03: Reduce the total effort of a task; Practical UI R11: Visible choices for small sets; Practical UI C03: Communicate meaning beyond colour
 
@@ -447,7 +465,11 @@ A dropdown of common repeat patterns, like daily or weekly, with a custom option
 </select>
 ```
 
-**Classes:** `.orca-select`
+**Classes:** `.orca-select`, `.orca-select--sm`, `.orca-select--dense`, `.orca-select--lg`
+
+**Tokens:** `--orca-control-md`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-icon-s`, `--orca-space-8`, `--orca-control-lg`, `--orca-control-sm`, `--orca-type-detail`, `--orca-control-dense`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.; `Recurrence options` — Does not repeat; Daily; Every weekday; Weekly on the selected weekday; Monthly on the selected day; Yearly on the selected date; Custom…
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI S04: Reveal secondary information when needed; Tesler's law: move unavoidable complexity from the user to the system
 
@@ -507,7 +529,11 @@ A dropdown for choosing how long before an event a reminder is sent. It offers c
 </select>
 ```
 
-**Classes:** `.orca-select`
+**Classes:** `.orca-select`, `.orca-select--sm`, `.orca-select--dense`, `.orca-select--lg`
+
+**Tokens:** `--orca-control-md`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-icon-s`, `--orca-space-8`, `--orca-control-lg`, `--orca-control-sm`, `--orca-type-detail`, `--orca-control-dense`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.; `Reminder options` — No reminder; At time of event; 5, 10, 15, or 30 minutes before; 1 hour before; 1 day before; Custom…
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system
 

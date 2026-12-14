@@ -44,6 +44,8 @@ def element_markdown(el: registry.Element) -> str:
         meta.append("**Classes:** " + ", ".join(f"`{c}`" for c in el.classes))
     if el.tokens:
         meta.append("**Tokens:** " + ", ".join(f"`--orca-{t}`" for t in el.tokens))
+    if el.apis:
+        meta.append("**APIs:** " + "; ".join(f"`{api.name}` — {api.description}" for api in el.apis))
     if el.laws:
         meta.append("**Principles applied:** " + "; ".join(el.law_names()))
     if el.related:

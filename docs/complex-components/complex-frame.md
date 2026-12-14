@@ -521,7 +521,7 @@ A control to switch the look of an interface between themes such as light and da
 
 - `<fieldset class="orca-segmented" data-orca-theme-choice>` with a legend and three radio labels `.orca-segmented__item` (values auto, light, dark).
 - orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.
-- A compact top-bar alternative is the theme toggle button (`data-orca-theme-toggle`, see Themes).
+- A compact top-bar alternative is a theme toggle button (`data-orca-theme-toggle`).
 
 #### Example: Theme choice
 
@@ -546,9 +546,7 @@ A control to switch the look of an interface between themes such as light and da
 
 **Principles applied:** Practical UI R11: Visible choices for small sets; Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
-**Related:** `themes`
-
-**ORCA guide items covered:** Theme toggle
+**ORCA guide items covered:** Theme toggle; Themes (light, dark); Appearances (Lumen, Tangerine)
 
 ---
 

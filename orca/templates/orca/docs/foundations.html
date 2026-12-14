@@ -1,0 +1,52 @@
+{% extends "orca/docs/base.html" %}{% load orca %}
+{% block page_subtitle %}<p class="orca-p orca-p--lead orca-blog__intro">{{ el.summary|orca_inline_code }}</p>{% endblock %}
+{% block blog_meta %}{{ block.super }}
+<div class="orca-page-head__meta"><code class="orca-code">id: {{ el.id }}</code><a class="orca-badge orca-badge--grey" href="{{ level_url }}">{{ level_title }}</a><span class="orca-badge orca-badge--subtle orca-badge--info">Source: {{ el.source }}</span></div>{% endblock %}
+{% block page %}
+{% for ex in examples %}{% include "orca/docs/_element_example.html" with ex=ex key=forloop.counter %}{% endfor %}
+
+<section class="orca-panel" aria-labelledby="definition-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="definition-h">Definition</h2></div></div>
+  <div class="orca-panel__body orca-vstack orca-vstack--tight">
+    <p class="orca-p">{{ el.about.what }}</p>
+    <p class="orca-p">{{ el.why|orca_inline_code }}</p>
+  </div>
+</section>
+
+<section class="orca-panel" aria-labelledby="practices-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="practices-h">Best practices</h2></div></div>
+  <div class="orca-panel__body"><ul>{% for practice in el.about.practices %}<li>{{ practice }}</li>{% endfor %}</ul></div>
+</section>
+
+<section class="orca-table-card" aria-labelledby="references-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="references-h">References</h2><p class="orca-panel-header__desc">Theme-independent scales show their default and dense values; semantic colour roles show light and dark defaults. All values are fixed ORCA tokens.</p></div></div>
+  <div class="orca-accordion"><details>
+    <summary>{% if ratio_references %}View all aspect-ratio utilities{% else %}View all {{ el.name|lower }} token references{% endif %}</summary>
+    <div class="orca-accordion__panel"><div class="orca-table-wrap"><table class="orca-table">
+      {% if ratio_references %}
+      <thead><tr><th scope="col">Ratio</th><th scope="col">Media wrapper</th><th scope="col">Single element</th></tr></thead>
+      <tbody>{% for reference in ratio_references %}<tr>
+        <th scope="row">{{ reference.ratio }}</th>
+        <td><code class="orca-code">{{ reference.wrapper }}</code></td>
+        <td><code class="orca-code">{{ reference.single }}</code></td>
+      </tr>{% endfor %}</tbody>
+      {% else %}
+      <thead><tr><th scope="col">Token</th><th scope="col">Default / light theme</th><th scope="col">Dense / dark theme</th><th scope="col">Usage</th></tr></thead>
+      <tbody>{% for reference in foundation_references %}<tr>
+        <th scope="row"><code class="orca-code">{{ reference.name }}</code></th>
+        {% if reference.kind == "scale" %}
+          <td class="orca-small"><code class="orca-code">{{ reference.value }}</code></td>
+          <td class="orca-small"><code class="orca-code">{{ reference.dense }}</code></td>
+        {% else %}
+          <td class="orca-small"><code class="orca-code">{{ reference.light }}</code></td>
+          <td class="orca-small"><code class="orca-code">{{ reference.dark }}</code></td>
+        {% endif %}
+        <td>{{ reference.usage }}</td>
+      </tr>{% endfor %}</tbody>
+      {% endif %}
+    </table></div></div>
+  </details></div>
+</section>
+
+{% include "orca/docs/_primitive_pager.html" %}
+{% endblock %}

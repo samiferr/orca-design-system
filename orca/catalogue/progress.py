@@ -1,4 +1,4 @@
-from .registry import Element, add, category
+from .registry import ApiReference, Element, add, category
 
 C = category(
     "progress", "Progress",
@@ -19,7 +19,10 @@ add(Element(
          "Custom meter from parts: `<span class=\"orca-progress-track\"><span class=\"orca-progress-fill\" style=\"--orca-value: 64%\"></span></span>` with `role=\"meter\"` and aria values.",
          "Past 10 seconds, say what is happening and how long is left ('Uploading 3 of 12 files, about 2 minutes left')."],
     a11y=["Label every bar; announce completion in a `role=\"status\"` region."],
-    classes=[".orca-progress", ".orca-progress--lg", ".orca-progress-track", ".orca-progress-fill"],
+    classes=[".orca-progress", ".orca-progress--lg", ".orca-progress--positive", ".orca-progress--caution", ".orca-progress--negative",
+             ".orca-progress-track", ".orca-progress-fill", ".orca-progress-fill--positive", ".orca-progress-fill--caution",
+             ".orca-progress-fill--negative"],
+    apis=[ApiReference("--orca-value", "Sets the custom meter fill as a percentage; the native progress element uses value and max attributes.", "percentage")],
     tokens=["accent", "border", "bar", "radius-bar", "duration-brisk"],
     laws=["doherty", "peak-end"],
     examples=[("Determinate and indeterminate", """<div class="orca-stack" style="max-width: 20rem">
@@ -43,6 +46,7 @@ add(Element(
     how=["`<span class=\"orca-ring\" role=\"progressbar\" aria-valuenow=\"72\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=… style=\"--orca-value: 72\">` containing an svg with `circle.orca-ring__track` and `circle.orca-ring__indicator` (r=15.9155, pathLength 100) and `<span class=\"orca-ring__label\">72%</span>`.",
          "`.orca-ring--lg` for 64px."],
     classes=[".orca-ring", ".orca-ring__track", ".orca-ring__indicator", ".orca-ring__label", ".orca-ring--lg"],
+    apis=[ApiReference("--orca-value", "Sets the ring's numeric progress from 0 to 100.", "percentage")],
     tokens=["accent", "border"],
     laws=["doherty", "C03"],
     examples=[("Rings", """<div class="orca-row orca-row--16">

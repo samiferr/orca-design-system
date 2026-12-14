@@ -1,0 +1,13 @@
+{% extends "orca/docs/primitive-standard.html" %}{% load orca %}
+{% block practices %}
+<section class="orca-panel" aria-labelledby="practices-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="practices-h">Best practices</h2></div></div>
+  <div class="orca-panel__body"><ul>
+    <li>Use a subtitle only when the page purpose is unclear or a key fact, such as scope or time range, needs context.</li>
+    <li>Explain the page purpose or one key fact without repeating the title.</li>
+    <li>Keep it to one complete sentence under 20 words, ending with a full stop.</li>
+    <li>Keep it muted and no wider than the ORCA text measure, <code class="orca-code">--orca-measure</code> (70ch).</li>
+    <li>Put longer instructions in the relevant help text.</li>
+  </ul></div>
+</section>
+{% endblock %}

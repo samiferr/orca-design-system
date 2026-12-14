@@ -92,4 +92,5 @@
       {% if related %}<div><dt>Related</dt><dd><span class="orca-row">{% for r in related %}<a class="orca-link orca-link--plain" href="{% url 'orca:element' r.id %}">{{ r.name }}</a>{% endfor %}</span></dd></div>{% endif %}
     </dl></div>
   </section>{% endif %}
+{% include "orca/docs/_primitive_pager.html" %}
 {% endblock %}

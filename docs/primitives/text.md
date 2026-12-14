@@ -62,7 +62,7 @@ Headings are titles that label each part of a page, from the main title (h1) dow
 
 **Classes:** `.orca-h1`, `.orca-h2`, `.orca-h3`, `.orca-h4`, `.orca-h5`, `.orca-h6`, `.orca-display`
 
-**Tokens:** `--orca-type-h1`, `--orca-type-h2`, `--orca-type-h3`, `--orca-type-h4`, `--orca-type-h5`, `--orca-type-h6`, `--orca-type-display`
+**Tokens:** `--orca-type-h1`, `--orca-type-h2`, `--orca-type-h3`, `--orca-type-h4`, `--orca-type-h5`, `--orca-type-h6`, `--orca-type-display`, `--orca-text`, `--orca-font-sans`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI W02: Use sentence case; Practical UI T05: Build sizes from a type scale
 
@@ -133,7 +133,7 @@ The page title is the main heading of a page. It tells people which page or item
 
 **Classes:** `.orca-page-title`
 
-**Tokens:** `--orca-type-page-title`
+**Tokens:** `--orca-type-page-title`, `--orca-text`, `--orca-space-8`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI W04: Lead with the information people seek; Practical UI L15: Design for long and unusual content
 
@@ -194,7 +194,7 @@ A page subtitle is one short sentence under the page title. It explains what the
 
 **Classes:** `.orca-page-subtitle`
 
-**Tokens:** `--orca-text-muted`, `--orca-measure`
+**Tokens:** `--orca-space-4`, `--orca-measure`, `--orca-type-body`, `--orca-text-muted`
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI W01: Make every word useful
 
@@ -251,7 +251,7 @@ A section title heads a group of related content on a page, such as a set of pan
 
 **Classes:** `.orca-section-title`
 
-**Tokens:** `--orca-type-h3`
+**Tokens:** `--orca-type-h3`, `--orca-text`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI R17: Group fields under headings; Practical UI W08: Structure information for scanning
 
@@ -309,7 +309,7 @@ A panel title is the heading of a boxed block of content, such as a card, table 
 
 **Classes:** `.orca-panel-title`
 
-**Tokens:** `--orca-type-title`
+**Tokens:** `--orca-type-title`, `--orca-text`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L03: Establish an order of importance
 
@@ -363,7 +363,7 @@ An alert title is the bold first line of a message box. It states plainly what h
 
 **Classes:** `.orca-alert-title`
 
-**Tokens:** `--orca-type-body-strong`
+**Tokens:** `--orca-type-body-strong`, `--orca-text`
 
 **Principles applied:** Practical UI W15: Help people recover from errors; Peak–end rule: people judge an experience by its peak and its end
 
@@ -421,7 +421,7 @@ A paragraph is a block of running text. It carries explanations and descriptions
 
 **Classes:** `.orca-p`, `.orca-p--lead`
 
-**Tokens:** `--orca-type-body`, `--orca-measure`
+**Tokens:** `--orca-type-body`, `--orca-measure`, `--orca-space-16`, `--orca-text`
 
 **Principles applied:** Practical UI T07: Comfortable line spacing; Practical UI T09: Limit reading measure; Practical UI W01: Make every word useful; Practical UI W05: Order explanations as an inverted pyramid
 
@@ -488,7 +488,7 @@ A text link is clickable text that takes the reader to another page, file or pla
 
 **Classes:** `.orca-link`, `.orca-link--quiet`, `.orca-link--external`, `.orca-link--plain`
 
-**Tokens:** `--orca-accent`, `--orca-accent-hover`, `--orca-link-visited`
+**Tokens:** `--orca-accent`, `--orca-accent-hover`, `--orca-link-visited`, `--orca-radius-none`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI S03: Use link styling with context; Practical UI W14: Give links meaningful destination names; Practical UI C03: Communicate meaning beyond colour
 
@@ -710,7 +710,7 @@ A keyboard key element shows a key or key combination in a key-like shape, so re
 
 **Classes:** `.orca-kbd`
 
-**Tokens:** `--orca-font-mono`, `--orca-bg-code`
+**Tokens:** `--orca-font-mono`, `--orca-bg-code`, `--orca-space-4`, `--orca-text`, `--orca-hairline`, `--orca-border`, `--orca-radius-none`
 
 **Principles applied:** Jakob's law: work the way products people already know work
 
@@ -769,7 +769,7 @@ A stat label is the short name of a measured value, shown with the number so rea
 
 **Classes:** `.orca-stat-label`
 
-**Tokens:** `--orca-type-detail`, `--orca-text-muted`
+**Tokens:** `--orca-type-detail`, `--orca-text-muted`, `--orca-space-4`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI W04: Lead with the information people seek
 
@@ -836,7 +836,7 @@ A stat value is a large number that shows one key measurement. It is the main th
 
 **Classes:** `.orca-stat-value`, `.orca-stat-value--lg`
 
-**Tokens:** `--orca-type-stat`
+**Tokens:** `--orca-type-stat`, `--orca-text`, `--orca-type-h3`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI W11: Make numbers scannable
 
@@ -916,7 +916,7 @@ A delta shows how a value changed compared with an earlier period or a target, u
 
 **Classes:** `.orca-delta`, `.orca-delta--up`, `.orca-delta--down`, `.orca-delta--flat`
 
-**Tokens:** `--orca-positive`, `--orca-negative`, `--orca-text-muted`
+**Tokens:** `--orca-positive`, `--orca-negative`, `--orca-text-muted`, `--orca-space-2`, `--orca-type-detail`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI C04: Reserve status colours for their meanings
 
@@ -969,7 +969,7 @@ Code text shows short technical values in a monospace font, so they stand out fr
 
 **Classes:** `.orca-code`
 
-**Tokens:** `--orca-type-code`, `--orca-font-mono`, `--orca-bg-code`
+**Tokens:** `--orca-type-code`, `--orca-font-mono`, `--orca-bg-code`, `--orca-space-4`, `--orca-radius-none`
 
 **Principles applied:** Practical UI T01: One legible sans serif family; Practical UI L15: Design for long and unusual content
 
@@ -1085,7 +1085,7 @@ A card title is the name of the item a card stands for. It is the first thing pe
 
 **Classes:** `.orca-card-title`
 
-**Tokens:** `--orca-type-title`
+**Tokens:** `--orca-type-title`, `--orca-text`
 
 **Principles applied:** Practical UI L03: Establish an order of importance; Practical UI L15: Design for long and unusual content
 
@@ -1198,7 +1198,7 @@ A dialog title is the heading of a pop-up window. It says in a few words what th
 
 **Classes:** `.orca-dialog-title`
 
-**Tokens:** `--orca-type-h4`
+**Tokens:** `--orca-type-h4`, `--orca-text`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI B13: Scale friction to the consequence; Practical UI W01: Make every word useful
 
@@ -1257,7 +1257,7 @@ An empty-state title is the short heading shown when a list, table or search has
 
 **Classes:** `.orca-empty-title`
 
-**Tokens:** `--orca-type-h4`
+**Tokens:** `--orca-type-h4`, `--orca-text`
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI W15: Help people recover from errors
 
@@ -1316,7 +1316,7 @@ Empty-state text is a short sentence under the empty-state title. It explains wh
 
 **Classes:** `.orca-empty-text`
 
-**Tokens:** `--orca-text-muted`
+**Tokens:** `--orca-text-muted`, `--orca-type-body`
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Tesler's law: move unavoidable complexity from the user to the system; Practical UI W15: Help people recover from errors
 
