@@ -1,16 +1,21 @@
 {% extends "orca/layouts/app.html" %}{% load orca %}
 {% block title %}{{ title|default:model_name_plural|capfirst }}{% endblock %}
 {% block page_title %}{{ title|default:model_name_plural|capfirst }}{% endblock %}
-{% block page_actions %}{% include "orca/generic/_filter_button.html" %}{% block list_actions %}{% if create_url %}<a class="orca-button orca-button--primary orca-create" href="{{ create_url }}">{% icon "plus" %}Add {{ model_name }}</a>{% endif %}{% endblock %}{% endblock %}
-{% block content %}<div class="orca-list-layout">
-  <div class="orca-vstack">
-    <section class="orca-panel" aria-label="{{ model_name_plural|capfirst }}">
-      <div class="orca-panel-header">{% block list_header %}<div class="orca-list-header"><p class="orca-list-header__count" role="status">{% if paginator %}{{ paginator.count }}{% else %}{{ object_list|length }}{% endif %} {{ model_name_plural }}</p>
-        <form class="orca-list-header__tools" method="get" role="search"><div class="orca-search">{% icon "search" %}<input class="orca-input orca-input--dense" type="search" name="q" value="{{ request.GET.q }}" placeholder=" " aria-label="Search {{ model_name_plural }}"></div></form></div>{% endblock %}
-      </div>
-      <div class="orca-panel__body orca-panel__body--flush">{% block list %}{% if object_list %}{% include "orca/generic/_table.html" %}{% else %}{% include "orca/generic/_empty.html" %}{% endif %}{% endblock %}</div>
-      {% if page_obj.paginator %}<div class="orca-panel__foot">{% orca_pagination page_obj noun=model_name_plural %}</div>{% endif %}
-    </section>
-  </div>
+{% block page_actions %}<div class="orca-toolbar" role="toolbar" aria-label="{{ model_name_plural|capfirst }}">
+  <form class="orca-search" method="get" role="search">{% icon "search" %}<input class="orca-input orca-input--dense" type="search" name="q" value="{{ request.GET.q }}" placeholder=" " aria-label="Search {{ model_name_plural }}"><button class="orca-search__clear" type="button" aria-label="Clear search" data-orca-clear>{% icon "close" %}</button></form>
+  {% include "orca/generic/_filter_button.html" %}
+  <span class="orca-toolbar__spacer"></span>
+  {% block list_actions %}{% if create_url %}<a class="orca-button orca-button--primary orca-create" href="{{ create_url }}">{% icon "plus" %}Add {{ model_name }}</a>{% endif %}{% endblock %}
+</div>{% endblock %}
+{% block page_content %}<div class="orca-list-layout">
+  <section class="orca-panel" aria-label="{{ model_name_plural|capfirst }}">
+    <div class="orca-panel__body">
+      {% block page_head %}{{ block.super }}{% endblock %}
+      {% block list_header %}{% endblock %}
+      {% block messages %}<div class="orca-messages-region" aria-live="polite">{% orca_messages %}</div>{% endblock %}
+    </div>
+    <div class="orca-panel__body orca-panel__body--flush">{% block list %}{% if object_list %}{% include "orca/generic/_table.html" %}{% else %}{% include "orca/generic/_empty.html" %}{% endif %}{% endblock %}</div>
+    {% if page_obj.paginator %}<div class="orca-panel__foot">{% orca_pagination page_obj noun=model_name_plural %}</div>{% endif %}
+  </section>
 </div>{% endblock %}
 {% block modal %}{% block filter_panel %}{% include "orca/generic/_filter_drawer.html" %}{% endblock %}{% endblock %}

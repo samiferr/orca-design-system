@@ -804,7 +804,7 @@ A navigation list with collapsible groups, where each group opens to show its li
 
 **Classes:** `.orca-nav-tree`
 
-**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-type-body-strong`, `--orca-bg-hover`, `--orca-text-muted`, `--orca-text`, `--orca-space-40`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-bg-active`, `--orca-bar`, `--orca-accent`, `--orca-type-body`, `--orca-control-lg`
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-type-body-strong`, `--orca-bg-hover`, `--orca-text-muted`, `--orca-text`, `--orca-space-40`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-bg-active`, `--orca-bar`, `--orca-accent`, `--orca-type-body`, `--orca-control-lg`, `--orca-layer-sidebar`, `--orca-sidebar-width`, `--orca-sidebar-width-collapsed`, `--orca-shadow-dragged`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 

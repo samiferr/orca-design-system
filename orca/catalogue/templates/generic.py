@@ -23,14 +23,14 @@ def generic(eid, name, template, summary, why, when, how, laws, uses, guide, blo
 
 
 generic("generic-list", "Generic list template", "orca/generic/list.html",
-        "A ListView page: title and Add button, optional filter panel, and a records panel with a count and search header, "
-        "a table that becomes cards on phones, pagination footer and empty states.",
+        "A ListView page: a page head inside the records panel, with table search, an optional filter button and Add action, "
+        "followed by a table that becomes cards on phones, pagination footer and empty states.",
         "Most screens of a business application are lists; one template that is always right (sortable header, row actions, empty and no-match states, "
         "phone cards) removes repeated decisions and keeps every list familiar (Jakob's law, Tesler's law).",
         ["Any ListView: records people find, compare and open."],
-        [MIXIN, "Set `template_name = \"orca/generic/list.html\"`, `list_columns` and `paginate_by`; filter the queryset on `request.GET[\"q\"]` for the search box.",
+        [MIXIN, "Set `template_name = \"orca/generic/list.html\"`, `list_columns` and `paginate_by`; filter the queryset on `request.GET[\"q\"]` for the table search.",
          "Pass a `filter_form` (a GET form) for the filter panel; override `list` to replace the rows, `list_actions` to change the buttons."],
-        ["jakob", "tesler", "miller", "L14"], ["app-shell", "list-header", "data-table", "filter-drawer", "no-results", "form-field", "pagination", "vertical-stack"],
+        ["jakob", "tesler", "miller", "L14"], ["app-shell", "panel", "data-table", "filter-drawer", "no-results", "form-field", "pagination"],
         ["Generic list template", "List page"], APP_BLOCKS + ["list_actions", "filter_panel", "list_header", "list"],
         APP_CONTEXT + ["`object_list`, `page_obj`, `paginator` (from ListView).", "`columns`: `[{\"label\", \"name\", \"numeric\"}]`.", URLS,
                        "`filter_form`, `empty_title`, `empty_text`."],

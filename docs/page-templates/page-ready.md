@@ -6,11 +6,11 @@ Complete pages for Django's class-based views: list, detail, form, confirm, pare
 
 `id: generic-list` · level: page templates · source: ORCA
 
-A ListView page: title and Add button, optional filter panel, and a records panel with a count and search header, a table that becomes cards on phones, pagination footer and empty states.
+A ListView page: a page head inside the records panel, with table search, an optional filter button and Add action, followed by a table that becomes cards on phones, pagination footer and empty states.
 
-Built from: `app-shell`, `list-header`, `data-table`, `filter-drawer`, `no-results`, `form-field`, `pagination`, `vertical-stack`
+Built from: `app-shell`, `panel`, `data-table`, `filter-drawer`, `no-results`, `form-field`, `pagination`
 
-Composition: A ListView page: title and Add button, optional filter panel, and a records panel with a count and search header, a table that becomes cards on phones, pagination footer and empty states. Generic list template is a page template composed of 8 components: App shell, List header, Data table, Filter drawer, No results, Form field, Pagination and Vertical stack. Select a component to open its own composition.
+Composition: A ListView page: a page head inside the records panel, with table search, an optional filter button and Add action, followed by a table that becomes cards on phones, pagination footer and empty states. Generic list template is a page template composed of 7 components: App shell, Panel, Data table, Filter drawer, No results, Form field and Pagination. Select a component to open its own composition.
 
 ```mermaid
 classDiagram
@@ -21,7 +21,7 @@ classDiagram
   class n1["App shell"] {
     <<page template>>
   }
-  class n2["List header"] {
+  class n2["Panel"] {
     <<simple component>>
   }
   class n3["Data table"] {
@@ -39,9 +39,6 @@ classDiagram
   class n7["Pagination"] {
     <<simple component>>
   }
-  class n8["Vertical stack"] {
-    <<simple component>>
-  }
   n0 *-- "1" n1
   n0 *-- "1" n2
   n0 *-- "1" n3
@@ -49,7 +46,6 @@ classDiagram
   n0 *-- "1" n5
   n0 *-- "1" n6
   n0 *-- "1" n7
-  n0 *-- "1" n8
 ```
 
 ### General description
@@ -83,7 +79,7 @@ A list page shows many records of one kind, with a title, search or filters, sor
 
 - Extend it: `{% extends "orca/generic/list.html" %}`, then fill only the blocks you need.
 - Add `orca.mixins.OrcaPageMixin` to the view: it fills `title`, `model_name`, `model_name_plural`, `columns` (from `list_columns`), `fields` (from `detail_fields`), the URLs (from `*_url_name`), `cancel_url` and `breadcrumbs`.
-- Set `template_name = "orca/generic/list.html"`, `list_columns` and `paginate_by`; filter the queryset on `request.GET["q"]` for the search box.
+- Set `template_name = "orca/generic/list.html"`, `list_columns` and `paginate_by`; filter the queryset on `request.GET["q"]` for the table search.
 - Pass a `filter_form` (a GET form) for the filter panel; override `list` to replace the rows, `list_actions` to change the buttons.
 
 Extend: `{% extends "orca/generic/list.html" %}`

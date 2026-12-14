@@ -2834,16 +2834,27 @@ class DataTablePanelTests(SimpleTestCase):
                 html = render_to_string(template, context)
                 panel_start = html.index('<section class="orca-panel"')
                 panel_end = html.index("</section>", panel_start)
-                header = html.index('class="orca-panel-header"', panel_start, panel_end)
-                list_header = html.index('class="orca-list-header"', header, panel_end)
-                table = html.index('class="orca-table orca-table--cards"', list_header, panel_end)
+                if preview == "generic-list":
+                    page_head = html.index('<header class="orca-page-head"', panel_start, panel_end)
+                    body = html.index('class="orca-panel__body orca-panel__body--flush"', page_head, panel_end)
+                    self.assertLess(panel_start, page_head)
+                    self.assertNotIn("orca-list-header", html)
+                else:
+                    header = html.index('class="orca-panel-header"', panel_start, panel_end)
+                    list_header = html.index('class="orca-list-header"', header, panel_end)
+                    body = list_header
+                table = html.index('class="orca-table orca-table--cards"', body, panel_end)
                 footer = html.index('class="orca-panel__foot"', table, panel_end)
                 pagination = html.index('class="orca-pagination"', footer, panel_end)
                 summary = html.index('class="orca-pagination-summary"', footer, panel_end)
 
-                self.assertLess(panel_start, header)
-                self.assertLess(header, list_header)
-                self.assertLess(list_header, table)
+                if preview != "generic-list":
+                    self.assertLess(panel_start, header)
+                    self.assertLess(header, list_header)
+                    self.assertLess(list_header, table)
+                else:
+                    self.assertLess(page_head, body)
+                    self.assertLess(body, table)
                 self.assertLess(table, footer)
                 self.assertLess(footer, pagination)
                 self.assertLess(pagination, summary)
@@ -2891,19 +2902,77 @@ class DataTablePanelTests(SimpleTestCase):
 
         page = Paginator(self.records(2), 1).page(1)
         context = self.list_context(RequestFactory().get("/records/"), page.object_list, page)
+        context.update(title="Records", create_url="/records/new/")
         template = Template(
             '{% extends "orca/generic/list.html" %}'
+            '{% block list_header %}<p>Custom list heading</p>{% endblock %}'
+            '{% block list_actions %}<a class="orca-button" href="/records/export/">Export</a>{{ block.super }}{% endblock %}'
             '{% block list %}<p>Custom records</p>{% endblock %}'
         )
         html = template.render(Context(context))
         panel_start = html.index('<section class="orca-panel"')
         panel_end = html.index("</section>", panel_start)
+        page_head = html.index('<header class="orca-page-head"', panel_start, panel_end)
+        custom_header = html.index("Custom list heading", page_head, panel_end)
         body = html.index('class="orca-panel__body orca-panel__body--flush"', panel_start, panel_end)
         custom = html.index("Custom records", body, panel_end)
         footer = html.index('class="orca-panel__foot"', custom, panel_end)
+        actions_start = html.index('class="orca-page-head__actions"', page_head, panel_end)
+        actions_end = html.index("</header>", actions_start, panel_end)
+        actions = html[actions_start:actions_end]
+        self.assertIn("Export", actions)
+        self.assertIn("Add record", actions)
+        self.assertNotIn("orca-list-header", html)
+        self.assertLess(page_head, custom_header)
+        self.assertLess(custom_header, body)
         self.assertLess(body, custom)
         self.assertLess(custom, footer)
         self.assertIn('class="orca-pagination-summary"', html[footer:panel_end])
+
+    def test_generic_list_puts_search_filters_and_add_action_in_page_toolbar(self):
+        from django import forms
+        from django.template.loader import render_to_string
+        from django.test import RequestFactory
+
+        class Filters(forms.Form):
+            kind = forms.ChoiceField(choices=[("image", "Image"), ("video", "Video")], required=False)
+
+        context = self.list_context(RequestFactory().get("/records/", {"q": "door"}), self.records(1))
+        context.update(title="Records", create_url="/records/new/", filter_form=Filters(), active_filters=1)
+        html = render_to_string("orca/generic/list.html", context)
+        panel_start = html.index('<section class="orca-panel"')
+        panel_end = html.index("</section>", panel_start)
+        page_head = html.index('<header class="orca-page-head"', panel_start, panel_end)
+        actions_start = html.index('class="orca-page-head__actions"', page_head, panel_end)
+        actions_end = html.index("</header>", actions_start, panel_end)
+        actions = html[actions_start:actions_end]
+        toolbar_start = actions.index('class="orca-toolbar"')
+        search = actions.index('<form class="orca-search"', toolbar_start)
+        filters = actions.index('data-orca-dialog-open="orca-filters"', toolbar_start)
+        add = actions.index('class="orca-button orca-button--primary orca-create"', toolbar_start)
+
+        self.assertIn('role="toolbar" aria-label="Records"', actions[toolbar_start:])
+        self.assertLess(toolbar_start, search)
+        self.assertLess(search, filters)
+        self.assertLess(filters, add)
+        self.assertIn('name="q" value="door"', actions)
+        self.assertIn("1 active", actions)
+        self.assertNotIn("orca-list-header", html)
+
+    def test_generic_list_omits_optional_filter_and_add_actions(self):
+        from django.template.loader import render_to_string
+        from django.test import RequestFactory
+
+        context = self.list_context(RequestFactory().get("/records/"), self.records(1))
+        context["title"] = "Records"
+        html = render_to_string("orca/generic/list.html", context)
+        actions_start = html.index('class="orca-page-head__actions"')
+        actions_end = html.index("</header>", actions_start)
+        actions = html[actions_start:actions_end]
+
+        self.assertIn('<form class="orca-search"', actions)
+        self.assertNotIn('data-orca-dialog-open="orca-filters"', actions)
+        self.assertNotIn("orca-create", actions)
 
 
 class PageFilterTests(SimpleTestCase):
@@ -2926,8 +2995,10 @@ class PageFilterTests(SimpleTestCase):
         for name in ("orca/generic/list.html", "orca/layouts/simple_data.html", "orca/layouts/board.html"):
             with self.subTest(template=name):
                 html = render_to_string(name, ctx)
-                actions = html[html.index('class="orca-page-head__actions"'):]
-                self.assertIn('data-orca-dialog-open="orca-filters"', actions[:400])
+                actions_start = html.index('class="orca-page-head__actions"')
+                actions_end = html.index("</header>", actions_start)
+                actions = html[actions_start:actions_end]
+                self.assertIn('data-orca-dialog-open="orca-filters"', actions)
                 self.assertIn('<dialog class="orca-drawer" id="orca-filters"', html)
                 self.assertNotIn('class="orca-filter-bar" method', html)
                 self.assertNotIn('<form class="orca-filter-panel"', html)

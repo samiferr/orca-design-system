@@ -9,4 +9,5 @@
   </div>{% endif %}
   <ul class="orca-nav-tree" id="orca-docs-tree">{% for section in docs_nav %}<li><details{% if section.open %} open{% endif %}><summary>{% icon section.icon|default:"book" %}{{ section.label }}<span class="orca-chevron">{% icon "chevron-down" size="xs" %}</span></summary><ul>{% for item in section.items %}<li><a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>{% endfor %}</ul></details></li>{% endfor %}</ul>{% endblock %}
   {% block sidebar_extra %}{% endblock %}
+  <div class="orca-sidebar__foot"><button class="orca-icon-button orca-sidebar__toggle" type="button" aria-controls="orca-sidebar" aria-expanded="true" aria-label="Collapse navigation" data-orca-sidebar-toggle>{% icon "chevron-left" %}</button></div>
 </nav>{% endblock %}

@@ -10,7 +10,7 @@ Load the tags with `{% load orca %}` and put `{% orca_head %}` in `<head>`.
 
 Complete pages for Django's class-based views: list, detail, form, confirm, parent and child records, and the user profile. Point your view at the template, pass your data, and the page renders.
 
-- `generic-list` **Generic list template**: A ListView page: title and Add button, optional filter panel, and a records panel with a count and search header, a table that becomes cards on phones, pagination footer and empty states.
+- `generic-list` **Generic list template**: A ListView page: a page head inside the records panel, with table search, an optional filter button and Add action, followed by a table that becomes cards on phones, pagination footer and empty states.
 - `generic-detail` **Generic detail template**: A DetailView page in a panel: title, a back arrow, Edit and Delete actions, and the record's fields as a key–value list.
 - `profile-page` **User profile template**: A person's profile page: name and role as the title, avatar and contact details at the side, and tabs for their details and recent activity. Edit profile sits in the page actions.
 - `generic-form` **Generic form template**: A CreateView or UpdateView page in a panel: one column of ORCA fields with an error summary, Save, Cancel and a back arrow.

@@ -1167,7 +1167,7 @@ A vertical list of links down the side of an application. It shows the main sect
 
 **Classes:** `.orca-app`, `.orca-app__main`, `.orca-sidebar`, `.orca-sidebar__section`, `.orca-sidebar__label`, `.orca-sidebar__tools`, `.orca-sidebar__foot`
 
-**Tokens:** `--orca-nav-height`, `--orca-layer-drawer`, `--orca-shadow-dragged`, `--orca-space-16`, `--orca-space-24`, `--orca-space-48`, `--orca-sidebar-width`, `--orca-bg-panel`, `--orca-hairline`, `--orca-border`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-sidebar-width-collapsed`, `--orca-layer-sidebar`, `--orca-space-12`, `--orca-border-weak`, `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-layer-raised`, `--orca-space-8`
+**Tokens:** `--orca-nav-height`, `--orca-layer-drawer`, `--orca-shadow-dragged`, `--orca-space-16`, `--orca-space-24`, `--orca-space-48`, `--orca-sidebar-width`, `--orca-bg-panel`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-sidebar-width-collapsed`, `--orca-layer-sidebar`, `--orca-space-12`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-layer-raised`, `--orca-space-8`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
