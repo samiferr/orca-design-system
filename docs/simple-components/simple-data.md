@@ -143,6 +143,10 @@ ctx["hourly"] = [per_hour.get(h, 0) for h in range(8, 20)]
 
 **Classes:** `.orca-stat-card`, `.orca-stat-card__head`, `.orca-stat-card__icon`, `.orca-stat-card__foot`
 
+**Tokens:** `--orca-space-4`, `--orca-space-16`, `--orca-bg-stat`, `--orca-border-width`, `--orca-border-stat`, `--orca-type-label`, `--orca-type-figure`, `--orca-space-8`, `--orca-border-strong`, `--orca-shadow-card`, `--orca-text-muted`, `--orca-icon-s`, `--orca-type-detail`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Miller's law: chunk information so working memory is not overloaded; Practical UI W11: Make numbers scannable
 
 **ORCA guide items covered:** Stat card
@@ -248,6 +252,8 @@ A list of labelled facts about one item, with each name paired with its value. I
 
 **Classes:** `.orca-kv`, `.orca-kv--stacked`
 
+**Tokens:** `--orca-space-8`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-24`, `--orca-text-muted`, `--orca-type-detail`, `--orca-space-2`
+
 **Principles applied:** Practical UI L12: Give text a stable alignment anchor; Miller's law: chunk information so working memory is not overloaded; Practical UI L15: Design for long and unusual content
 
 **ORCA guide items covered:** Key/value list
@@ -351,6 +357,8 @@ A vertical set of related items shown as rows, each with a title and sometimes a
 ```
 
 **Classes:** `.orca-list`
+
+**Tokens:** `--orca-hairline`, `--orca-border-weak`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L01: Group related information; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -466,6 +474,10 @@ A single row in a list, usually with a small visual, a title, a short descriptio
 
 **Classes:** `.orca-list-item`, `.orca-list-item__text`, `.orca-list-item__title`, `.orca-list-item__desc`, `.orca-list-item__end`, `.orca-list-item--selected`
 
+**Tokens:** `--orca-space-16`, `--orca-space-8`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI F09: Keep visual and functional behaviour consistent; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **ORCA guide items covered:** List item
@@ -566,6 +578,8 @@ One event on a vertical timeline, shown with a marker, a title, a time and a sho
 ```
 
 **Classes:** `.orca-timeline`, `.orca-timeline__item`, `.orca-timeline__head`, `.orca-timeline__title`, `.orca-timeline__time`, `.orca-timeline__desc`
+
+**Tokens:** `--orca-space-16`, `--orca-space-24`, `--orca-border-width`, `--orca-border`, `--orca-space-4`, `--orca-type-body-strong`, `--orca-type-detail`, `--orca-text-muted`
 
 **Principles applied:** Practical UI L01: Group related information; Practical UI C03: Communicate meaning beyond colour
 
@@ -669,6 +683,10 @@ A table column heading that people can select to sort the rows by that column. A
 
 **Classes:** `.orca-sort`
 
+**Tokens:** `--orca-space-4`, `--orca-accent`, `--orca-icon-xs`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Sortable column header
@@ -744,6 +762,8 @@ A small colour swatch beside a name that explains what a colour or line in a cha
 ```
 
 **Classes:** `.orca-legend`, `.orca-legend__item`, `.orca-legend__value`, `.orca-legend--column`
+
+**Tokens:** `--orca-space-8`, `--orca-space-24`, `--orca-type-detail`, `--orca-space-16`, `--orca-text-muted`, `--orca-space-4`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Miller's law: chunk information so working memory is not overloaded
 
@@ -856,6 +876,10 @@ A row in a list of areas drawn on a video or image, showing the area's colour, n
 
 **Classes:** `.orca-zone-row`, `.orca-zone-row__name`, `.orca-zone-row__count`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-hairline`, `--orca-border-weak`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Zone row
@@ -963,6 +987,10 @@ A row that shows how many people or objects crossed a line in each direction, wi
 
 **Classes:** `.orca-line-count`, `.orca-line-count__name`, `.orca-line-count__dir`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-4`, `--orca-icon-xs`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 
 **ORCA guide items covered:** Line-count item
@@ -1046,6 +1074,8 @@ An image, avatar or icon placed beside a block of text. The picture helps people
 ```
 
 **Classes:** `.orca-media`, `.orca-media__body`, `.orca-media--center`
+
+**Tokens:** `--orca-space-16`, `--orca-space-4`
 
 **Principles applied:** Practical UI L01: Group related information; Miller's law: chunk information so working memory is not overloaded
 
@@ -1160,7 +1190,9 @@ A bordered container that groups the information and actions about one item, suc
 </ul>
 ```
 
-**Classes:** `.orca-card`, `.orca-card--elevated`, `.orca-card--filled`, `.orca-card__media`, `.orca-card__body`, `.orca-card-grid`
+**Classes:** `.orca-card`, `.orca-card--elevated`, `.orca-card--filled`, `.orca-card__media`, `.orca-card__body`, `.orca-card__footer`, `.orca-card-grid`
+
+**Tokens:** `--orca-bg-panel`, `--orca-text`, `--orca-bg-elevated`, `--orca-shadow-elevated`, `--orca-bg-alt`, `--orca-space-4`, `--orca-space-16`, `--orca-space-8`, `--orca-space-12`, `--orca-hairline`, `--orca-border-weak`
 
 **Principles applied:** Practical UI L01: Group related information; Practical UI C12: Use elevation consistently
 
@@ -1262,6 +1294,10 @@ The bottom strip of a card that holds its status and its actions. Keeping them i
 ```
 
 **Classes:** `.orca-card__footer`, `.orca-card__footer-end`
+
+**Tokens:** `--orca-space-8`, `--orca-space-12`, `--orca-space-16`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI F09: Keep visual and functional behaviour consistent; Practical UI L14: Reduce travel between related actions
 
@@ -1370,6 +1406,8 @@ A card where the whole area can be clicked to open the item it describes. It giv
 
 **Classes:** `.orca-card--link`, `.orca-card__link`
 
+**Tokens:** `--orca-focus-width`, `--orca-focus`
+
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI W14: Give links meaningful destination names
 
 **ORCA guide items covered:** Linked card
@@ -1474,6 +1512,10 @@ A stack of headings that each open and close a section of content. People see al
 
 **Classes:** `.orca-accordion`, `.orca-accordion__panel`
 
+**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-16`, `--orca-control-lg`, `--orca-space-8`, `--orca-type-body`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-bg-hover`, `--orca-space-48`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI S04: Reveal secondary information when needed; Miller's law: chunk information so working memory is not overloaded; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Accordion
@@ -1561,6 +1603,8 @@ A row or column of numbered stages that shows how far someone has got in a multi
 ```
 
 **Classes:** `.orca-steps`, `.orca-steps__item`, `.orca-steps__item--done`, `.orca-steps__title`, `.orca-steps__desc`, `.orca-steps--vertical`
+
+**Tokens:** `--orca-type-detail`, `--orca-space-8`, `--orca-space-16`, `--orca-border-width`, `--orca-border`, `--orca-text`, `--orca-accent`, `--orca-type-body`, `--orca-text-muted`, `--orca-space-24`
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Hick's law: fewer, clearer choices mean faster decisions; Practical UI R16: Break long forms into sensible steps
 
@@ -1689,6 +1733,10 @@ A hierarchy of items that people can expand and collapse, like folders within fo
 
 **Classes:** `.orca-tree`, `.orca-tree__leaf`, `.orca-tree__meta`
 
+**Tokens:** `--orca-space-24`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-8`, `--orca-space-2`, `--orca-bg-hover`, `--orca-control-lg`, `--orca-text`, `--orca-bg-active`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI S04: Reveal secondary information when needed; Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Tree
@@ -1768,6 +1816,8 @@ A cluster of overlapping profile pictures showing the people involved with somet
 ```
 
 **Classes:** `.orca-avatar-group`, `.orca-avatar-group__more`
+
+**Tokens:** `--orca-bg`, `--orca-space-8`, `--orca-neutral-bg-active`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded
 
@@ -1922,6 +1972,10 @@ A framed panel that holds a titled table together with its actions and page cont
 
 **Classes:** `.orca-table-card`
 
+**Tokens:** `--orca-bg-panel`, `--orca-space-16`, `--orca-space-8`, `--orca-hairline`, `--orca-border`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI L01: Group related information; Practical UI L14: Reduce travel between related actions; Practical UI W11: Make numbers scannable
 
 **ORCA guide items covered:** Table card
@@ -2005,6 +2059,8 @@ One line in a change history that states what happened, who did it, when, and ho
 ```
 
 **Classes:** `.orca-activity`, `.orca-activity__head`, `.orca-activity__time`, `.orca-activity__change`
+
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`, `--orca-space-2`
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI C03: Communicate meaning beyond colour
 
@@ -2103,6 +2159,8 @@ A horizontal row of items that scrolls sideways and snaps into place, with part 
 ```
 
 **Classes:** `.orca-scroller`
+
+**Tokens:** `--orca-space-16`, `--orca-space-8`, `--orca-border-strong`, `--orca-focus-width`, `--orca-focus`
 
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -2288,6 +2346,10 @@ A consistent wrapper around a chart that gives it a title, subtitle, legend, sou
 
 **Classes:** `.orca-chart-frame`, `.orca-chart-frame__head`, `.orca-chart-frame__plot`, `.orca-chart-frame__caption`
 
+**Tokens:** `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-accent`, `--orca-space-8`, `--orca-font-sans`, `--orca-text-muted`
+
+**APIs:** `--orca-ratio` — Sets the plot's aspect ratio as width / height; the CSS default applies when unset.
+
 **Principles applied:** Practical UI W04: Lead with the information people seek; Doherty threshold: respond within 400 ms; show progress for anything slower; Postel's law: accept varied input, output reliable and accessible UI; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Chart frame
@@ -2365,6 +2427,8 @@ One large figure with a short sentence and its source. It makes a single fact st
 
 **Classes:** `.orca-factoid`, `.orca-factoid__number`, `.orca-factoid__text`, `.orca-factoid__source`
 
+**Tokens:** `--orca-space-4`, `--orca-space-16`, `--orca-bar`, `--orca-brand`, `--orca-font-sans`, `--orca-type-title`, `--orca-type-detail`, `--orca-text-muted`
+
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Peak–end rule: people judge an experience by its peak and its end; Practical UI W11: Make numbers scannable
 
 **Related:** `factoid`
@@ -2438,6 +2502,8 @@ A small tile showing a count and a status, such as '3 offline'. Clicking it filt
 ```
 
 **Classes:** `.orca-summary-tile`, `.orca-summary-tile__value`, `.orca-summary-tile__label`
+
+**Tokens:** `--orca-space-2`, `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-text`, `--orca-type-detail`, `--orca-border-strong`, `--orca-bg-hover`, `--orca-bar`, `--orca-type-stat`, `--orca-space-4`, `--orca-text-muted`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI C03: Communicate meaning beyond colour
 
@@ -2518,6 +2584,8 @@ One row of a heat map, with a label and coloured cells where shade shows size. I
 
 **Classes:** `.orca-heatmap`, `.orca-heat`
 
+**Tokens:** `--orca-type-detail`, `--orca-space-4`, `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`, `--orca-bg-panel`, `--orca-space-2`, `--orca-heat-0`, `--orca-text`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
 **Related:** `capacity-heat-map`
@@ -2583,6 +2651,8 @@ The title of a column in a board of cards, with a count of items and sometimes a
 ```
 
 **Classes:** `.orca-board__head`, `.orca-board__limit`
+
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-type-body-strong`, `--orca-type-detail`, `--orca-text-muted`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 

@@ -155,6 +155,10 @@ class CalendarView(TemplateView):
 
 **Classes:** `.orca-month-view`, `.orca-cal-cell__count`
 
+**Tokens:** `--orca-radius-pill`, `--orca-neutral-bg`, `--orca-font-sans`
+
+**APIs:** `{% orca_month_calendar events=() month=None today=None selected=None day_url='' holidays=None max_per_day=3 %}` — Month view: weeks of day cells with up to max_per_day events each and '+N more'.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Fitts's law: big, close, well-spaced targets are faster and safer; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Month calendar
@@ -286,6 +290,10 @@ class CalendarView(TemplateView):
 
 **Classes:** `.orca-timegrid`, `.orca-timegrid__head`, `.orca-timegrid__allday`, `.orca-timegrid__body`, `.orca-timegrid__col`, `.orca-timegrid__event`, `.orca-timegrid__now`
 
+**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-4`, `--orca-border-width`, `--orca-gridline`, `--orca-weekend-bg`, `--orca-text-muted`
+
+**APIs:** `{% orca_week_view events=() start=None days=7 start_hour=7 end_hour=19 today=None now=None %}` — Week (days=7), multi-day (days=3) or day (days=1) view with positioned events and an all-day row.; `--orca-days` — Sets the number of day columns in the all-day lane; the default is 7.
+
 **Principles applied:** Practical UI L01: Group related information; Jakob's law: work the way products people already know work; Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Week view
@@ -412,6 +420,8 @@ class CalendarView(TemplateView):
 
 **Classes:** `.orca-timegrid--day`
 
+**APIs:** `{% orca_week_view events=() start=None days=7 start_hour=7 end_hour=19 today=None now=None %}` — Week (days=7), multi-day (days=3) or day (days=1) view with positioned events and an all-day row.
+
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Day view
@@ -536,6 +546,10 @@ class CalendarView(TemplateView):
 ```
 
 **Classes:** `.orca-agenda-view`, `.orca-agenda-view__day`
+
+**Tokens:** `--orca-space-16`, `--orca-today`
+
+**APIs:** `{% orca_agenda events=() start=None days=7 today=None %}` — Agenda view: days that have events, each with its list.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI L03: Establish an order of importance
 
@@ -681,6 +695,10 @@ class CalendarView(TemplateView):
 
 **Classes:** `.orca-year-view`
 
+**Tokens:** `--orca-space-16`
+
+**APIs:** `{% orca_year_view year=None events=() today=None url='' %}` — Year view: twelve mini calendars with event days marked.
+
 **Principles applied:** Practical UI L09: Set spacing by relationship; Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Year view
@@ -804,6 +822,10 @@ class CalendarView(TemplateView):
 ```
 
 **Classes:** `.orca-timegrid`
+
+**Tokens:** `--orca-hairline`, `--orca-border`
+
+**APIs:** `{% orca_week_view events=() start=None days=7 start_hour=7 end_hour=19 today=None now=None %}` — Week (days=7), multi-day (days=3) or day (days=1) view with positioned events and an all-day row.; `--orca-days` — Sets the number of day columns in the all-day lane; the default is 7.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Jakob's law: work the way products people already know work
 
@@ -1001,6 +1023,10 @@ class CalendarView(TemplateView):
 ```
 
 **Classes:** `.orca-cal-layout`, `.orca-cal-sidebar`
+
+**Tokens:** `--orca-space-24`, `--orca-space-16`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_agenda events=() start=None days=7 today=None %}` — Agenda view: days that have events, each with its list.; `{% orca_mini_calendar month=None selected=None today=None url='' nav_url='' events=() holidays=None week_numbers=False %}` — A month grid in the locale's first weekday. url/nav_url patterns use {date} and {month}.
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Hick's law: fewer, clearer choices mean faster decisions
 

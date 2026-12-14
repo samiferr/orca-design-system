@@ -201,7 +201,7 @@ add(Component(
     avoid=["Wrapping every section of a page in a card: use spacing and section titles."],
     how=["`<article class=\"orca-card\">` with `.orca-card__media` (image in a reserved 16:9 box), `.orca-card__body` (kicker, title, meta, text) and `.orca-card__footer`.",
          "Variants: `--elevated`, `--filled`. Lay cards out in `.orca-card-grid`."],
-    classes=[".orca-card", ".orca-card--elevated", ".orca-card--filled", ".orca-card__media", ".orca-card__body", ".orca-card-grid"],
+    classes=[".orca-card", ".orca-card--elevated", ".orca-card--filled", ".orca-card__media", ".orca-card__body", ".orca-card__footer", ".orca-card-grid"],
     laws=["L01", "C12"],
     uses=["card-kicker", "card-title", "card-meta"],
     examples=[("Variants, with and without kicker and meta", """<ul class="orca-card-grid">

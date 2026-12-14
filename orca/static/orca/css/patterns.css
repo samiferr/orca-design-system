@@ -21,7 +21,7 @@
 /* The top bar is the brand bar of wise_people_analyzer: the brand mixed with 30% black, white text (--orca-brand-bar*). */
 .orca-topbar .orca-logo, .orca-topbar .orca-icon-button, .orca-topbar .orca-user-chip, .orca-topbar .orca-topnav a { color: var(--orca-brand-bar-on); }
 .orca-topbar .orca-logo__mark { background: var(--orca-brand-bar-on); }
-.orca-topbar .orca-topnav a[aria-current="page"] { background: var(--orca-brand-bar-active); box-shadow: inset 0 calc(-1 * var(--orca-bar)) 0 var(--orca-brand-bar-on); }
+.orca-topbar .orca-topnav a[aria-current="page"] { background: var(--orca-brand-bar-active); box-shadow: none; padding-block: var(--orca-space-8); }
 .orca-topbar .orca-icon-button:hover, .orca-topbar .orca-user-chip:hover, .orca-topbar .orca-topnav a:hover { background: var(--orca-brand-bar-hover); color: var(--orca-brand-bar-on); }
 .orca-topbar .orca-user-chip__role { color: var(--orca-brand-bar-on); }
 .orca-topbar :focus-visible { outline-color: var(--orca-brand-bar-on); }

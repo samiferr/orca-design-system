@@ -133,7 +133,7 @@ add(Component(
     how=["A dialog with a question title ('Delete Entrance A?'), one sentence on the consequence, a `--danger` button repeating the verb and object, and Cancel (focused first).",
          "Shortcut: add `data-orca-confirm=\"Its zones and alert rules are deleted.\" data-orca-confirm-title=\"Delete Entrance A?\" data-orca-confirm-action=\"Delete video\"` to the form or submit button.",
          "For very serious consequences, add a required acknowledgement checkbox in `.orca-dialog__ack`."],
-    classes=[".orca-dialog", ".orca-dialog__ack"],
+    classes=[".orca-dialog", ".orca-dialog__header", ".orca-dialog__body", ".orca-dialog__footer", ".orca-dialog__ack"],
     laws=["doherty", "B13", "peak-end", "restorff"],
     uses=["dialog-title", "button", "checkbox"],
     examples=[("Shortcut attribute", """<form method="post" action="#" onsubmit="return false" data-orca-confirm="Shots already taken are kept." data-orca-confirm-title="Cancel this run?" data-orca-confirm-action="Cancel run">
@@ -182,7 +182,8 @@ add(Component(
          "Server-rendered: an `<ol class=\"orca-toast-stack\" aria-live=\"polite\">` of `.orca-toast` items (icon, `.orca-toast__text`, `.orca-toast__actions`).",
          "Auto-dismiss after 6 s, paused on hover and focus; negative toasts stay until dismissed. One sentence, no title."],
     a11y=["The stack is a polite live region; never move focus to a toast."],
-    classes=[".orca-toast-stack", ".orca-toast", ".orca-toast__text", ".orca-toast__actions", ".orca-toast-stack--static"],
+    classes=[".orca-toast-stack", ".orca-toast", ".orca-toast--positive", ".orca-toast--negative", ".orca-toast--caution", ".orca-toast--info",
+             ".orca-toast__text", ".orca-toast__actions", ".orca-toast-stack--static"],
     laws=["doherty", "peak-end"],
     uses=["button", "icon", "icon-button"],
     examples=[("Static stack and a trigger", """<ol class="orca-toast-stack orca-toast-stack--static" aria-label="Notifications">

@@ -138,6 +138,10 @@ A small group of links and buttons, usually at the far end of the header, for ac
 
 **Classes:** `.orca-utility-nav`
 
+**Tokens:** `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Miller's law: chunk information so working memory is not overloaded
 
 **Related:** `user-chip`
@@ -238,6 +242,8 @@ A row of labelled tabs that switches between related views of the same content o
 
 **Classes:** `.orca-tabs`, `.orca-tabs__list`, `.orca-tab`, `.orca-tabs__panel`, `.orca-tabs--brand`
 
+**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-8`, `--orca-tab-height`, `--orca-space-16`, `--orca-text-inactive`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-text`, `--orca-bar`, `--orca-control-lg`, `--orca-brand`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Jakob's law: work the way products people already know work
 
 **Related:** `child-tabs`
@@ -320,6 +326,10 @@ A button, usually an icon, that opens or closes a panel of display or app settin
 ```
 
 **Classes:** `.orca-icon-button`
+
+**Tokens:** `--orca-control-md`, `--orca-border-width`, `--orca-radius-none`, `--orca-icon`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-opacity-disabled`, `--orca-control-lg`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI S04: Reveal secondary information when needed
 
@@ -455,6 +465,10 @@ A small element in the top corner showing the signed-in person's avatar, name an
 
 **Classes:** `.orca-user-chip`, `.orca-user-chip__text`, `.orca-user-chip__name`, `.orca-user-chip__role`
 
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-2`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-font-sans`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Peak–end rule: people judge an experience by its peak and its end
 
 **ORCA guide items covered:** User chip
@@ -469,7 +483,7 @@ A segmented choice of Auto, Light and Dark themes, remembered per browser.
 
 Built from: `segmented-control`, `icon`, `label`
 
-Composition: A segmented choice of Auto, Light and Dark themes, remembered per browser. Theme toggle is a complex component composed of 3 primitives: Segmented control, Icon and Label. Icon comes one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-theme-choice).
+Composition: A segmented choice of Auto, Light and Dark themes, remembered per browser. Theme toggle is a complex component composed of 3 primitives: Segmented control, Icon and Label. Icon comes one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-theme-choice and data-orca-theme-toggle).
 
 ```mermaid
 classDiagram
@@ -543,6 +557,10 @@ A control to switch the look of an interface between themes such as light and da
 ```
 
 **Classes:** `.orca-segmented`, `.orca-segmented__item`
+
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-border-weak`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-bg`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI R11: Visible choices for small sets; Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -632,6 +650,8 @@ An email link paired with the visible address and a Copy button. It covers peopl
 
 **Classes:** `.orca-copy`
 
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Peak–end rule: people judge an experience by its peak and its end
 
 **ORCA guide items covered:** Email button (with fallback link)
@@ -708,6 +728,8 @@ A button that folds a panel or sidebar away and brings it back. It gives people 
 ```
 
 **Classes:** `.orca-sidebar__toggle`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI S04: Reveal secondary information when needed; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -900,7 +922,9 @@ The bar across the top of a web application. It usually holds the menu, the logo
 
 **Classes:** `.orca-topbar`, `.orca-topbar__start`, `.orca-topbar__end`
 
-**Tokens:** `--orca-brand-bar`, `--orca-brand-bar-on`, `--orca-brand-bar-hover`
+**Tokens:** `--orca-brand-bar`, `--orca-brand-bar-on`, `--orca-brand-bar-hover`, `--orca-layer-sticky`, `--orca-space-8`, `--orca-nav-height`, `--orca-space-16`, `--orca-brand-bar-active`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_logo %}` — Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI F03: Reduce the total effort of a task; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -1143,6 +1167,10 @@ A vertical list of links down the side of an application. It shows the main sect
 
 **Classes:** `.orca-app`, `.orca-app__main`, `.orca-sidebar`, `.orca-sidebar__section`, `.orca-sidebar__label`, `.orca-sidebar__tools`, `.orca-sidebar__foot`
 
+**Tokens:** `--orca-nav-height`, `--orca-layer-drawer`, `--orca-shadow-dragged`, `--orca-space-16`, `--orca-space-24`, `--orca-space-48`, `--orca-sidebar-width`, `--orca-bg-panel`, `--orca-hairline`, `--orca-border`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-sidebar-width-collapsed`, `--orca-layer-sidebar`, `--orca-space-12`, `--orca-border-weak`, `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-layer-raised`, `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Tesler's law: move unavoidable complexity from the user to the system; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Sidebar
@@ -1250,6 +1278,10 @@ A panel that slides in from the edge of the screen over the page. People can do 
 ```
 
 **Classes:** `.orca-drawer`, `.orca-drawer--left`, `.orca-drawer__header`, `.orca-drawer__body`, `.orca-drawer__footer`
+
+**Tokens:** `--orca-bg-elevated`, `--orca-text`, `--orca-shadow-dragged`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-bg-overlay`, `--orca-space-16`, `--orca-space-8`, `--orca-space-24`, `--orca-hairline`, `--orca-border`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI L14: Reduce travel between related actions; Postel's law: accept varied input, output reliable and accessible UI; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -1380,6 +1412,10 @@ A thin row at the top of a detail or form page with a back link on one side and 
 
 **Classes:** `.orca-top-actions`, `.orca-top-actions__end`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-hairline`, `--orca-border-weak`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI B09: Position multi-step navigation carefully
 
 **ORCA guide items covered:** Top actions header (back link + actions)
@@ -1486,6 +1522,10 @@ A panel where people adjust how the interface looks and behaves, such as theme, 
 ```
 
 **Classes:** `.orca-settings-panel`, `.orca-settings-panel__group`
+
+**Tokens:** `--orca-space-24`, `--orca-space-8`, `--orca-type-body-strong`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Doherty threshold: respond within 400 ms; show progress for anything slower; Practical UI R14: Checkbox or switch according to timing
 
@@ -1729,6 +1769,10 @@ class VideoList(OrcaPageMixin, ListView):
 ```
 
 **Classes:** `.orca-drawer`, `.orca-filter-panel`
+
+**Tokens:** `--orca-bg-elevated`, `--orca-text`, `--orca-shadow-dragged`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-bg-overlay`, `--orca-space-16`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI S04: Reveal secondary information when needed; Hick's law: fewer, clearer choices mean faster decisions; Jakob's law: work the way products people already know work; Doherty threshold: respond within 400 ms; show progress for anything slower
 

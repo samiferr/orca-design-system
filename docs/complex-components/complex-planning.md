@@ -260,6 +260,10 @@ def move_task(request):
 
 **Classes:** `.orca-board`, `.orca-board__col`, `.orca-board__head`, `.orca-board__limit`, `.orca-board__cards`
 
+**Tokens:** `--orca-space-16`, `--orca-space-8`, `--orca-bg-alt`, `--orca-negative`, `--orca-space-4`, `--orca-type-body-strong`, `--orca-type-detail`, `--orca-text-muted`, `--orca-accent`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI L01: Group related information; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Kanban board
@@ -405,6 +409,10 @@ class Timeline(TemplateView):
 ```
 
 **Classes:** `.orca-gantt-chart`, `.orca-gantt-chart__scale`, `.orca-gantt-chart__today`
+
+**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-today`
+
+**APIs:** `{% orca_gantt rows=() start=None days=7 today=None label='' %}` — Gantt chart with a day scale and a today line (see calendar_views.gantt_context).; `--orca-cols` — Sets the number of columns in the component's grid; the CSS default applies when unset.; `--orca-at` — Positions a timeline marker across the track as a fraction from 0 to 1.
 
 **Principles applied:** Practical UI L01: Group related information; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
@@ -602,6 +610,8 @@ def period(request):
 ```
 
 **Classes:** `.orca-filter-bar`, `.orca-presets`
+
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-12`, `--orca-bg-alt`, `--orca-type-detail`, `--orca-space-4`
 
 **Principles applied:** Practical UI S08: Simplify decisions: remove, group, stage, recommend; Hick's law: fewer, clearer choices mean faster decisions
 

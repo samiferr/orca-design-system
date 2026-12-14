@@ -141,6 +141,10 @@ A side menu for documentation that groups pages into sections and often has a se
 
 **Classes:** `.orca-nav-tree`, `.orca-search`, `.orca-docs-sidebar__tools`
 
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-type-body-strong`, `--orca-bg-hover`, `--orca-text-muted`, `--orca-text`, `--orca-space-40`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-bg-active`, `--orca-bar`, `--orca-type-body`, `--orca-control-lg`, `--orca-space-12`, `--orca-icon-s`, `--orca-control-md`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Docs navigation tree
@@ -249,6 +253,10 @@ A hero is the large opening section at the top of a landing page. It states the 
 
 **Classes:** `.orca-marketing-hero`, `.orca-marketing-hero__proof`
 
+**Tokens:** `--orca-space-64`, `--orca-space-24`, `--orca-bg-alt`, `--orca-bar`, `--orca-brand`, `--orca-grid-max-width`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Hick's law: fewer, clearer choices mean faster decisions; Peak–end rule: people judge an experience by its peak and its end
 
 **ORCA guide items covered:** Marketing hero
@@ -335,6 +343,10 @@ A feature grid is a set of small blocks, each with an icon, a short title and a 
 ```
 
 **Classes:** `.orca-feature-grid`, `.orca-feature`, `.orca-feature__title`, `.orca-feature__text`
+
+**Tokens:** `--orca-space-32`, `--orca-space-24`, `--orca-space-8`, `--orca-brand`, `--orca-type-title`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI W08: Structure information for scanning; Practical UI W04: Lead with the information people seek
 
@@ -434,6 +446,8 @@ A documentation page header sits at the top of a docs page. It gives the trail, 
 ```
 
 **Classes:** `.orca-docs-head`, `.orca-docs-head__meta`
+
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-24`, `--orca-hairline`, `--orca-border`
 
 **Principles applied:** Practical UI W05: Order explanations as an inverted pyramid; Practical UI W04: Lead with the information people seek
 
@@ -540,7 +554,9 @@ A table of contents lists the sections of a long page as links. It shows what th
 
 **Classes:** `.orca-toc`, `.orca-toc__title`, `.orca-toc__list`
 
-**Tokens:** `--orca-brand`, `--orca-text-inactive`
+**Tokens:** `--orca-brand`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`, `--orca-space-4`, `--orca-hairline`, `--orca-border`, `--orca-space-12`, `--orca-bar`, `--orca-text`, `--orca-bg-hover`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Jakob's law: work the way products people already know work
 

@@ -134,6 +134,10 @@ class PublishForm(forms.Form):
 
 **Classes:** `.orca-field`, `.orca-shortcuts`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-4`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **Related:** `mini-calendar`, `date-range-picker`
@@ -249,6 +253,8 @@ A field for choosing a time of day. It follows the person's 12 or 24 hour habit 
 
 **Classes:** `.orca-field`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`
+
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Time picker
@@ -349,7 +355,7 @@ A pair of fields for a date and a time, together describing one moment. Keeping 
 
 ### How to use
 
-- `<fieldset class="orca-inline-fields">` with a legend, a date field and a time field (`.orca-field`), and a timezone label.
+- `<fieldset class="orca-inline-fields">` with a legend, a date field and a time field (`.orca-field`), and a timezone label (`.orca-inline-fields__sep`).
 - Combine on the server in the site's timezone; store UTC.
 
 #### Example: Run start
@@ -369,7 +375,9 @@ A pair of fields for a date and a time, together describing one moment. Keeping 
 </fieldset>
 ```
 
-**Classes:** `.orca-inline-fields`
+**Classes:** `.orca-inline-fields`, `.orca-inline-fields__sep`
+
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-type-detail`, `--orca-space-4`, `--orca-control-md`, `--orca-text-muted`
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Tesler's law: move unavoidable complexity from the user to the system
 
@@ -458,6 +466,8 @@ A control for entering a length of time, such as hours and minutes. Quick choice
 ```
 
 **Classes:** `.orca-shortcuts`
+
+**Tokens:** `--orca-space-4`, `--orca-space-8`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Postel's law: accept varied input, output reliable and accessible UI; Practical UI R13: Steppers for small numeric changes
 
@@ -571,6 +581,10 @@ def chosen_month(request):
 ```
 
 **Classes:** `.orca-month-switcher`
+
+**Tokens:** `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Hick's law: fewer, clearer choices mean faster decisions
 
@@ -687,6 +701,8 @@ A weekday selector lets people pick one or more days of the week, usually with s
 
 **Classes:** `.orca-presets`
 
+**Tokens:** `--orca-space-4`
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Weekday selector
@@ -766,6 +782,8 @@ A period selector lets people choose a time range for data, such as today, this 
 
 **Classes:** `.orca-segmented`, `.orca-segmented__item`
 
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-border-weak`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-bg`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI R11: Visible choices for small sets; Practical UI S04: Reveal secondary information when needed
 
 **ORCA guide items covered:** Period selector
@@ -842,6 +860,8 @@ A granularity selector lets people choose how time-based data is grouped, such a
 ```
 
 **Classes:** `.orca-segmented`, `.orca-segmented--dense`
+
+**Tokens:** `--orca-control-dense`, `--orca-space-12`
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI L14: Reduce travel between related actions; Practical UI B07: Explain necessary disabled states
 
@@ -987,6 +1007,8 @@ Preset buttons are a row of one-tap shortcuts that fill in a more detailed contr
 
 **Classes:** `.orca-presets`
 
+**Tokens:** `--orca-space-4`
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI S08: Simplify decisions: remove, group, stage, recommend
 
 **ORCA guide items covered:** Preset buttons (Today, Weekdays, This week, Next 7 days)
@@ -1070,6 +1092,10 @@ Calendar navigation is a group of controls for moving to the previous or next pe
 ```
 
 **Classes:** `.orca-cal-nav`, `.orca-cal-nav__label`
+
+**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-type-title`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Fitts's law: big, close, well-spaced targets are faster and safer
 

@@ -75,6 +75,8 @@ An availability legend is a small key that explains the marks used in a calendar
 
 **Classes:** `.orca-legend`
 
+**Tokens:** `--orca-space-8`, `--orca-space-24`, `--orca-type-detail`
+
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Availability legend
@@ -192,6 +194,10 @@ An exception entry records a single day that differs from the usual schedule, su
 
 **Classes:** `.orca-exception`, `.orca-exception__body`, `.orca-exception__meta`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-hairline`, `--orca-border-weak`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI S06: Make essential content visible or discoverable
 
 **ORCA guide items covered:** Exception entry (date override)
@@ -287,6 +293,8 @@ A time-off entry is a row describing a person's absence: who is away, on which d
 
 **Classes:** `.orca-time-off`, `.orca-time-off__body`, `.orca-time-off__meta`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-hairline`, `--orca-border-weak`, `--orca-type-detail`, `--orca-text-muted`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Time-off entry
@@ -379,6 +387,8 @@ A booking slot is a button showing one time someone can book, with its state: fr
 
 **Classes:** `.orca-booking-slots`, `.orca-booking-slot`, `.orca-booking-slot__note`, `.orca-booking-slot--limited`
 
+**Tokens:** `--orca-space-8`, `--orca-control-lg`, `--orca-space-4`, `--orca-border-width`, `--orca-border-strong`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-text-muted`, `--orca-bg-alt`, `--orca-font-sans`
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI C03: Communicate meaning beyond colour; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **ORCA guide items covered:** Booking slot
@@ -464,6 +474,10 @@ A conflict warning is a message that tells someone their plan clashes with somet
 
 **Classes:** `.orca-callout--caution`
 
+**Tokens:** `--orca-caution-bg`, `--orca-caution`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI W15: Help people recover from errors
 
 **ORCA guide items covered:** Conflict warning
@@ -538,6 +552,8 @@ An overlap warning is a short message next to a schedule row saying its times ov
 
 **Classes:** `.orca-schedule-row__msg`
 
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI R21: Validate after leaving a field when context matters; Practical UI W15: Help people recover from errors
 
 **ORCA guide items covered:** Overlap warning
@@ -611,6 +627,8 @@ A working-hours label is a short line saying whether a place is open right now a
 ```
 
 **Classes:** `.orca-working-hours`, `.orca-working-hours__state`
+
+**Tokens:** `--orca-space-8`
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI C03: Communicate meaning beyond colour
 
@@ -763,6 +781,10 @@ A list of dates that break from the usual schedule, such as holidays, closures o
 
 **Classes:** `.orca-exception`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-hairline`, `--orca-border-weak`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI L09: Set spacing by relationship
 
 **ORCA guide items covered:** Exception and holiday editor
@@ -905,6 +927,10 @@ A table of people against days showing each person's shifts, with totals per wee
 
 **Classes:** `.orca-roster`, `.orca-shift`, `.orca-roster__total`
 
+**Tokens:** `--orca-type-detail`, `--orca-space-4`, `--orca-hairline`, `--orca-border-weak`, `--orca-type-label`, `--orca-text-muted`, `--orca-space-8`, `--orca-weekend-bg`, `--orca-border-width`, `--orca-negative`, `--orca-bar`, `--orca-accent`, `--orca-bg`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-event` — Sets an event's raw chart color; it defaults to the ORCA accent color.
+
 **Principles applied:** Practical UI L01: Group related information; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
 **ORCA guide items covered:** Shift planner (roster)
@@ -1046,6 +1072,8 @@ A way for visitors to choose a date, then pick from the free time slots on that 
 ```
 
 **Classes:** `.orca-booking`, `.orca-date-strip`, `.orca-booking__group`
+
+**Tokens:** `--orca-space-16`, `--orca-space-4`, `--orca-space-8`, `--orca-border-width`, `--orca-border-strong`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-type-title`, `--orca-accent`, `--orca-text-muted`, `--orca-type-label`
 
 **Principles applied:** Practical UI R22: Live feedback only when it helps; Practical UI L09: Set spacing by relationship; Hick's law: fewer, clearer choices mean faster decisions
 
@@ -1213,6 +1241,8 @@ A step-by-step booking flow: choose a service and person, then a date and time, 
 
 **Classes:** `.orca-booking`
 
+**Tokens:** `--orca-space-16`
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Peak–end rule: people judge an experience by its peak and its end
 
 **ORCA guide items covered:** Appointment picker
@@ -1336,6 +1366,10 @@ A view that shows two bookings that overlap, side by side, and gives clear optio
 ```
 
 **Classes:** `.orca-conflict`, `.orca-conflict__pair`, `.orca-conflict__option`
+
+**Tokens:** `--orca-space-16`, `--orca-space-8`, `--orca-border-width`, `--orca-border`, `--orca-accent`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI L09: Set spacing by relationship; Hick's law: fewer, clearer choices mean faster decisions; Peak–end rule: people judge an experience by its peak and its end
 
@@ -1462,6 +1496,10 @@ A small card that opens over the calendar when someone clicks an event. It shows
 
 **Classes:** `.orca-event-popover`, `.orca-event-popover__head`, `.orca-event-popover__title`, `.orca-event-popover__body`, `.orca-event-popover__foot`
 
+**Tokens:** `--orca-border-width`, `--orca-border`, `--orca-bg-elevated`, `--orca-text`, `--orca-shadow-dragged`, `--orca-space-8`, `--orca-space-16`, `--orca-bar`, `--orca-accent`, `--orca-type-title`, `--orca-space-12`, `--orca-type-detail`, `--orca-hairline`, `--orca-border-weak`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-event` — Sets an event's raw chart color; it defaults to the ORCA accent color.
+
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Jakob's law: work the way products people already know work; Practical UI L09: Set spacing by relationship
 
 **ORCA guide items covered:** Event detail popover
@@ -1583,6 +1621,10 @@ A panel or page that shows everything about one event: title, time, place, notes
 
 **Classes:** `.orca-event-panel`
 
+**Tokens:** `--orca-space-16`, `--orca-bg-panel`, `--orca-bar`, `--orca-accent`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-event` — Sets an event's raw chart color; it defaults to the ORCA accent color.
+
 **Principles applied:** Practical UI L01: Group related information; Practical UI F09: Keep visual and functional behaviour consistent
 
 **ORCA guide items covered:** Event detail panel
@@ -1676,6 +1718,10 @@ A single text box where someone types a sentence like 'Lunch Friday 12:00' and t
 ```
 
 **Classes:** `.orca-quick-add`, `.orca-quick-add__row`, `.orca-quick-add__preview`
+
+**Tokens:** `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI R22: Live feedback only when it helps
 
@@ -1784,6 +1830,10 @@ A list of upcoming reminders where people can snooze or mark them done, plus a p
 ```
 
 **Classes:** `.orca-plan-row`
+
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-space-8`, `--orca-hairline`, `--orca-border-weak`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI L03: Establish an order of importance
 
@@ -1898,7 +1948,11 @@ A list of people invited to an event, with their answers and a count of how many
 </div>
 ```
 
-**Classes:** `.orca-attendees`, `.orca-attendee`, `.orca-attendee__resp`, `.orca-attendees__summary`
+**Classes:** `.orca-attendees`, `.orca-attendee`, `.orca-attendee__resp`, `.orca-attendee__resp--yes`, `.orca-attendee__resp--no`, `.orca-attendee__resp--maybe`, `.orca-attendee__resp--waiting`, `.orca-attendees__summary`
+
+**Tokens:** `--orca-space-12`, `--orca-space-8`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-4`, `--orca-type-detail`, `--orca-positive`, `--orca-negative`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI W05: Order explanations as an inverted pyramid; Practical UI C03: Communicate meaning beyond colour
 
@@ -1973,6 +2027,8 @@ A bar on an invitation with buttons for answering, usually Yes, Maybe and No. It
 ```
 
 **Classes:** `.orca-rsvp`, `.orca-rsvp__question`
+
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-12`, `--orca-bg-alt`, `--orca-type-body-strong`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI B03: One primary action
 

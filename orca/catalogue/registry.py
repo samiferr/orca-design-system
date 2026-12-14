@@ -171,6 +171,23 @@ class Element:
         return out
 
 
+_CSS_API_REFERENCES = {
+    "at": ApiReference("--orca-at", "Positions a timeline marker across the track as a fraction from 0 to 1.", "fraction"),
+    "cols": ApiReference("--orca-cols", "Sets the number of columns in the component's grid; the CSS default applies when unset.", "positive-integer"),
+    "days": ApiReference("--orca-days", "Sets the number of day columns in the all-day lane; the default is 7.", "positive-integer"),
+    "done": ApiReference("--orca-done", "Sets the count of completed items shown alongside the planned total.", "positive-integer"),
+    "event": ApiReference("--orca-event", "Sets an event's raw chart color; it defaults to the ORCA accent color.", "chart-values"),
+    "planned": ApiReference("--orca-planned", "Sets the total planned item count shown alongside completed items.", "positive-integer"),
+    "progress": ApiReference("--orca-progress", "Sets the completed portion of the track as a percentage.", "percentage"),
+    "ratio": ApiReference("--orca-ratio", "Sets the plot's aspect ratio as width / height; the CSS default applies when unset.", "ratio"),
+    "span": ApiReference("--orca-span", "Sets the portion of the timeline track occupied by an item, as a percentage.", "percentage"),
+    "start": ApiReference("--orca-start", "Sets an item's offset from the start of the timeline track, as a percentage.", "percentage"),
+    "table-max": ApiReference("--orca-table-max", "Sets the scrollable data table's maximum height to a CSS length; unset means no maximum.", "css-length"),
+    "value": ApiReference("--orca-value", "Sets a progress or fill amount from 0 to 100 percent.", "percentage"),
+    "zone": ApiReference("--orca-zone", "Sets a zone's raw CSS color; the zone editor defaults to --orca-teal-400.", "palette-values"),
+}
+
+
 _CATEGORIES: list[Category] = []
 _ELEMENTS: dict[str, Element] = {}
 
@@ -228,12 +245,13 @@ def _load() -> None:
 
     levels.apply(_CATEGORIES, _ELEMENTS, _CATEGORY_LEVEL)
     server_code.attach()
+    levels.attach_component_apis(_ELEMENTS)
     _attach_about()
     _attach_css_tokens()
 
 
 def _attach_css_tokens() -> None:
-    """Add every token declared by the CSS rules owned by a primitive's catalogue classes."""
+    """Add token and custom-property references declared by each element's CSS classes."""
     package = Path(__file__).resolve().parent.parent
     css_dir = package / "static" / "orca" / "css"
     token_names = set(re.findall(r"--orca-([a-z0-9-]+)\s*:", (css_dir / "tokens.css").read_text(encoding="utf-8")))
@@ -243,18 +261,22 @@ def _attach_css_tokens() -> None:
     )
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     by_class: dict[str, list[str]] = {}
+    custom_by_class: dict[str, list[str]] = {}
     for selector_group, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
-        used = list(dict.fromkeys(re.findall(r"var\(--orca-([a-z0-9-]+)", declarations)))
-        used = [name for name in used if name in token_names]
+        references = list(dict.fromkeys(re.findall(r"var\(--orca-([a-z0-9-]+)", declarations)))
+        used = [name for name in references if name in token_names]
+        custom = [name for name in references if name not in token_names]
         for selector in selector_group.split(","):
             classes = re.findall(r"\.([a-z0-9_-]+)", selector)
             if not classes:
                 continue
             names = by_class.setdefault(classes[0], [])
             names.extend(name for name in used if name not in names)
+            custom_names = custom_by_class.setdefault(classes[0], [])
+            custom_names.extend(name for name in custom if name not in custom_names)
 
     for el in _ELEMENTS.values():
-        if el.level != "primitive" or el.category == "foundations":
+        if el.level not in {"primitive", "simple", "complex"} or (el.level == "primitive" and el.category == "foundations"):
             continue
         for class_name in el.classes:
             match = re.match(r"\.([a-z0-9_-]+)", class_name)
@@ -263,6 +285,22 @@ def _attach_css_tokens() -> None:
             for token in by_class.get(match.group(1), []):
                 if token not in el.tokens:
                     el.tokens.append(token)
+        if el.level in {"simple", "complex"}:
+            for class_name in el.classes:
+                match = re.match(r"\.([a-z0-9_-]+)", class_name)
+                if not match:
+                    continue
+                for name in custom_by_class.get(match.group(1), []):
+                    api = _CSS_API_REFERENCES.get(name)
+                    if api is None and el.level == "simple":
+                        continue
+                    api = api or ApiReference(
+                        f"--orca-{name}",
+                        "Unresolved CSS custom property used by this class; confirm its supported value and add a description.",
+                        "unresolved-css",
+                    )
+                    if not any(existing.name == api.name for existing in el.apis):
+                        el.apis.append(api)
 
 
 def _attach_about() -> None:

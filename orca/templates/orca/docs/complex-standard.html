@@ -1,0 +1,20 @@
+{% extends "orca/docs/simple-standard.html" %}{% load orca %}
+{% block definition %}
+<section class="orca-panel" aria-labelledby="definition-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="definition-h">Definition</h2></div></div>
+  <div class="orca-panel__body orca-vstack orca-vstack--tight">
+    {% if el.about %}<p class="orca-p">{{ el.about.what|orca_inline_code }}</p>{% endif %}
+    {% if el.why %}<p class="orca-p">{{ el.why|orca_inline_code }}</p>{% endif %}
+    {% if el.template or el.blocks or el.context %}<div class="orca-vstack orca-vstack--tight">
+      <h3 class="orca-h5">Template details</h3>
+      <dl class="orca-kv">
+        {% if el.template %}<div><dt>Extend</dt><dd><code class="orca-code">{{ el.template }}</code></dd></div>{% endif %}
+        {% if el.blocks %}<div><dt>Blocks</dt><dd><span class="orca-row">{% for block in el.blocks %}<code class="orca-code">{{ block }}</code>{% endfor %}</span></dd></div>{% endif %}
+        {% if el.context %}<div><dt>Context it reads</dt><dd><ul>{% for item in el.context %}<li>{{ item|orca_inline_code }}</li>{% endfor %}</ul></dd></div>{% endif %}
+      </dl>
+    </div>{% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block reference_extras %}{% endblock %}

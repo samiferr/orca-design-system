@@ -90,6 +90,8 @@ A tile in a shop or catalogue that shows a product's picture, name, price and a 
 
 **Classes:** `.orca-product`, `.orca-product__image`, `.orca-product__name`, `.orca-product__price`
 
+**Tokens:** `--orca-space-8`, `--orca-bg-alt`, `--orca-type-body`, `--orca-type-body-strong`, `--orca-text-muted`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L01: Group related information; Hick's law: fewer, clearer choices mean faster decisions; Practical UI L15: Design for long and unusual content
 
 **ORCA guide items covered:** Product item
@@ -182,6 +184,10 @@ A small block that shows a person's picture, name and role, sometimes with a way
 
 **Classes:** `.orca-person`, `.orca-person__text`, `.orca-person__name`, `.orca-person__role`
 
+**Tokens:** `--orca-space-12`, `--orca-type-body-strong`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Person block
@@ -263,6 +269,8 @@ A short teaser for an article that shows a headline, a few lines of text, detail
 ```
 
 **Classes:** `.orca-post`, `.orca-post__title`, `.orca-post__excerpt`, `.orca-post__thumb`
+
+**Tokens:** `--orca-space-16`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-4`, `--orca-type-title`, `--orca-text-muted`, `--orca-bg-alt`
 
 **Principles applied:** Practical UI W04: Lead with the information people seek; Practical UI W05: Order explanations as an inverted pyramid; Practical UI W14: Give links meaningful destination names
 
@@ -357,6 +365,8 @@ The large opening section of a landing page. It states what the product offers a
 
 **Classes:** `.orca-hero`, `.orca-hero__text`, `.orca-hero__title`, `.orca-hero__lead`, `.orca-hero__media`
 
+**Tokens:** `--orca-space-32`, `--orca-space-48`, `--orca-space-16`, `--orca-font-sans`, `--orca-bg-alt`
+
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Peak–end rule: people judge an experience by its peak and its end; Practical UI B03: One primary action
 
 **ORCA guide items covered:** Hero
@@ -442,6 +452,10 @@ A row of small buttons under a photo, such as like, comment and share, often wit
 ```
 
 **Classes:** `.orca-photo-actions`, `.orca-photo-actions__count`, `.orca-photo-actions__end`
+
+**Tokens:** `--orca-space-4`, `--orca-negative`, `--orca-type-detail`, `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -626,6 +640,10 @@ A card that shows a video's latest picture with its name, status and quick actio
 
 **Classes:** `.orca-video-card`, `.orca-video-card__flag`
 
+**Tokens:** `--orca-hairline`, `--orca-border-weak`, `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Video card
@@ -732,6 +750,10 @@ The block at the top of a page that gives its title, often with a short descript
 
 **Classes:** `.orca-page-head__text`, `.orca-page-head__meta`
 
+**Tokens:** `--orca-space-4`, `--orca-space-16`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI W04: Lead with the information people seek; Practical UI L03: Establish an order of importance
 
 **Related:** `page-head`, `docs-page-header`
@@ -803,6 +825,8 @@ A title that introduces a section of a page, sometimes with a short intro. It he
 ```
 
 **Classes:** `.orca-section-title`
+
+**Tokens:** `--orca-type-h3`, `--orca-text`
 
 **Principles applied:** Practical UI W05: Order explanations as an inverted pyramid; Practical UI L01: Group related information
 
@@ -880,6 +904,10 @@ A small block that presents one feature with an icon, a short title and a senten
 ```
 
 **Classes:** `.orca-feature`, `.orca-feature__title`, `.orca-feature__text`
+
+**Tokens:** `--orca-space-8`, `--orca-brand`, `--orca-type-title`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI W01: Make every word useful
 
@@ -963,6 +991,10 @@ An image or video shown in a fixed frame, with a caption explaining it. The fixe
 
 **Classes:** `.orca-ratio`, `.orca-frame__caption`
 
+**Tokens:** `--orca-bg-alt`, `--orca-space-8`, `--orca-space-4`, `--orca-type-detail`
+
+**APIs:** `--orca-ratio` — Sets the plot's aspect ratio as width / height; the CSS default applies when unset.
+
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Practical UI T12: Make text over photos readable
 
 **Related:** `photo-post`, `image-gallery`, `story-feature`
@@ -1043,6 +1075,8 @@ A row of small preview images that people click to choose which large image to s
 ```
 
 **Classes:** `.orca-gallery__thumbs`, `.orca-gallery__thumb`
+
+**Tokens:** `--orca-space-8`, `--orca-border-width`, `--orca-bg-alt`, `--orca-text`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
@@ -1144,6 +1178,8 @@ A player that shows a video with play, pause, volume and a progress bar. It can 
 
 **Classes:** `.orca-video`, `.orca-frame--recording`, `.orca-frame__flag`
 
+**Tokens:** `--orca-border-width`, `--orca-negative`, `--orca-space-8`, `--orca-space-4`, `--orca-space-2`, `--orca-type-label`
+
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI C03: Communicate meaning beyond colour
 
 **Related:** `recording-player`, `live-stream-panel`
@@ -1217,6 +1253,8 @@ The button or link that asks people to take the next step, such as signing up. A
 ```
 
 **Classes:** `.orca-site-header__actions`
+
+**Tokens:** `--orca-space-8`
 
 **Principles applied:** Practical UI B03: One primary action; Practical UI B05: Keep low-priority actions quieter; Hick's law: fewer, clearer choices mean faster decisions
 
@@ -1430,6 +1468,10 @@ A live stream panel shows live video next to its state and current numbers, so o
 
 **Classes:** `.orca-live-panel`, `.orca-live-panel__stats`
 
+**Tokens:** `--orca-space-8`, `--orca-space-24`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour; Peak–end rule: people judge an experience by its peak and its end
 
 **ORCA guide items covered:** Live stream panel
@@ -1544,6 +1586,10 @@ A photo post is a shared picture with the author, time, actions and caption. It 
 
 **Classes:** `.orca-photo-post`, `.orca-photo-post__head`, `.orca-photo-post__foot`, `.orca-photo-post__caption`
 
+**Tokens:** `--orca-bg-panel`, `--orca-space-12`, `--orca-space-16`, `--orca-space-8`, `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Photo post (user info + photo + actions + caption)
@@ -1627,6 +1673,8 @@ A large featured article block with a big image, headline, intro text and detail
 
 **Classes:** `.orca-story`, `.orca-story__media`, `.orca-story__title`, `.orca-story__lead`
 
+**Tokens:** `--orca-space-24`, `--orca-bg-alt`, `--orca-space-8`, `--orca-font-sans`, `--orca-space-12`, `--orca-text-muted`
+
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI W05: Order explanations as an inverted pyramid
 
 **ORCA guide items covered:** Story feature
@@ -1707,6 +1755,8 @@ A single large number or fact with a short sentence and its source. It makes one
 ```
 
 **Classes:** `.orca-factoid`, `.orca-factoid__number`, `.orca-factoid__text`, `.orca-factoid__source`
+
+**Tokens:** `--orca-space-4`, `--orca-space-16`, `--orca-bar`, `--orca-brand`, `--orca-font-sans`, `--orca-type-title`, `--orca-type-detail`, `--orca-text-muted`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Peak–end rule: people judge an experience by its peak and its end; Practical UI W11: Make numbers scannable
 

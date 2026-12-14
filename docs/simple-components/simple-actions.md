@@ -86,6 +86,10 @@ A button group is a set of related buttons placed together. Joined buttons act o
 
 **Classes:** `.orca-button-group`, `.orca-button-group--spaced`
 
+**Tokens:** `--orca-border-width`, `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI L01: Group related information; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **ORCA guide items covered:** Button group
@@ -184,6 +188,10 @@ A dropdown item is one action in a menu, shown as a row with a label and often a
 
 **Classes:** `.orca-menu__item`, `.orca-menu__item--danger`, `.orca-menu__text`, `.orca-menu__desc`
 
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-4`, `--orca-space-16`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-negative`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI W04: Lead with the information people seek; Practical UI B07: Explain necessary disabled states
 
 **ORCA guide items covered:** Dropdown item
@@ -281,6 +289,10 @@ The top row of a panel or card with its title, a short description and actions. 
 
 **Classes:** `.orca-panel-header`, `.orca-panel-header__text`, `.orca-panel-header__desc`, `.orca-panel-header__actions`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-2`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI L14: Reduce travel between related actions; Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Panel header
@@ -361,6 +373,10 @@ A toggle that pins an item so it stays easy to find, for instance at the top of 
 
 **Classes:** `.orca-pin-control`, `.orca-pin-control__state`
 
+**Tokens:** `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Pin control
@@ -435,6 +451,10 @@ A logo that links to the home page. It tells people whose site they are on and g
 ```
 
 **Classes:** `.orca-logo`
+
+**Tokens:** `--orca-space-8`, `--orca-text`, `--orca-font-sans`
+
+**APIs:** `{% orca_logo %}` — Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Fitts's law: big, close, well-spaced targets are faster and safer
 

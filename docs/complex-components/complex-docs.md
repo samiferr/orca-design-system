@@ -104,6 +104,10 @@ A panel that shows a working example of a piece of interface next to the code th
 
 **Classes:** `.orca-live-example`
 
+**Tokens:** `--orca-bg-panel`, `--orca-space-8`, `--orca-space-24`, `--orca-space-16`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Live example (preview and code tabs)
@@ -193,7 +197,9 @@ A formatted area that shows lines of code or commands in an even-width font, usu
 
 **Classes:** `.orca-code-block`, `.orca-code-block__head`, `.orca-hl-keyword`, `.orca-hl-string`, `.orca-hl-comment`
 
-**Tokens:** `--orca-font-mono`, `--orca-code-keyword`, `--orca-code-tag`, `--orca-code-attr`, `--orca-code-string`, `--orca-code-number`, `--orca-code-template`, `--orca-code-title`, `--orca-code-comment`
+**Tokens:** `--orca-font-mono`, `--orca-code-keyword`, `--orca-code-tag`, `--orca-code-attr`, `--orca-code-string`, `--orca-code-number`, `--orca-code-template`, `--orca-code-title`, `--orca-code-comment`, `--orca-space-16`, `--orca-bg-snippet`, `--orca-space-8`, `--orca-space-4`, `--orca-hairline`, `--orca-border-weak`, `--orca-type-label`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Tesler's law: move unavoidable complexity from the user to the system; Practical UI T01: One legible sans serif family
 
@@ -345,6 +351,8 @@ A design-token panel lets people change brand values such as colours and see the
 
 **Classes:** `.orca-token-panel`, `.orca-token-panel__controls`, `.orca-token-panel__preview`
 
+**Tokens:** `--orca-space-24`, `--orca-space-16`, `--orca-bg-panel`, `--orca-border-width`, `--orca-border`, `--orca-space-12`, `--orca-bg-alt`
+
 **Principles applied:** Practical UI C08: Choose and adapt the brand colour deliberately; Practical UI C09: Give each palette token a role; Doherty threshold: respond within 400 ms; show progress for anything slower
 
 **ORCA guide items covered:** Live design-token panel
@@ -461,6 +469,10 @@ A code samples block shows the same example in several languages or tools, usual
 ```
 
 **Classes:** `.orca-live-example`, `.orca-code-block`
+
+**Tokens:** `--orca-bg-panel`, `--orca-space-8`, `--orca-space-24`, `--orca-space-16`, `--orca-bg-snippet`, `--orca-font-mono`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Tesler's law: move unavoidable complexity from the user to the system
 
@@ -607,6 +619,10 @@ A docs sidebar is the navigation column of a documentation site. It lists pages 
 ```
 
 **Classes:** `.orca-docs-sidebar`, `.orca-docs-sidebar__tools`
+
+**Tokens:** `--orca-space-16`, `--orca-bg-panel`, `--orca-space-12`, `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Hick's law: fewer, clearer choices mean faster decisions
 

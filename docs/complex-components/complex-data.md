@@ -278,6 +278,10 @@ def bulk_archive(request):
 
 **Classes:** `.orca-data-table`, `.orca-table--cards`, `.orca-table__select`, `.orca-table__name`, `.orca-table__empty`
 
+**Tokens:** `--orca-space-8`, `--orca-layer-raised`, `--orca-bg-panel`, `--orca-space-12`, `--orca-border-width`, `--orca-border`, `--orca-space-16`, `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`, `--orca-type-body-strong`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-table-max` — Sets the scrollable data table's maximum height to a CSS length; unset means no maximum.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L14: Reduce travel between related actions; Practical UI W11: Make numbers scannable; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Data table
@@ -425,6 +429,10 @@ class ReportView(TemplateView):
 ```
 
 **Classes:** `.orca-panel`, `.orca-tabs`
+
+**Tokens:** `--orca-bg-panel`, `--orca-space-8`, `--orca-space-2`, `--orca-space-16`
+
+**APIs:** `{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}` — A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI S06: Make essential content visible or discoverable; Doherty threshold: respond within 400 ms; show progress for anything slower
 
@@ -601,6 +609,10 @@ A block that shows everything about a single record: its name, status, actions a
 ```
 
 **Classes:** `.orca-detail-panel`, `.orca-detail-panel__head`, `.orca-detail-panel__title`
+
+**Tokens:** `--orca-space-16`, `--orca-bg-panel`, `--orca-space-8`, `--orca-space-4`, `--orca-type-h3`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI L03: Establish an order of importance; Miller's law: chunk information so working memory is not overloaded; Practical UI B03: One primary action
 

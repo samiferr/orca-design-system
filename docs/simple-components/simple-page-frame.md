@@ -99,6 +99,10 @@ The bar at the top of a website with the logo, a few main links and one or two a
 
 **Classes:** `.orca-site-header`, `.orca-site-header__nav`, `.orca-site-header__actions`
 
+**Tokens:** `--orca-layer-sticky`, `--orca-space-8`, `--orca-space-24`, `--orca-bg`, `--orca-hairline`, `--orca-border`, `--orca-space-4`, `--orca-space-16`, `--orca-text`
+
+**APIs:** `{% orca_logo %}` — Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Hick's law: fewer, clearer choices mean faster decisions; Practical UI B03: One primary action
 
 **ORCA guide items covered:** Header
@@ -204,6 +208,10 @@ The area at the bottom of a page with links, legal text and company details. Peo
 ```
 
 **Classes:** `.orca-footer`, `.orca-footer__cols`, `.orca-footer__col`, `.orca-footer__col-title`, `.orca-footer__legal`
+
+**Tokens:** `--orca-space-24`, `--orca-space-32`, `--orca-bg-alt`, `--orca-hairline`, `--orca-border`, `--orca-type-detail`, `--orca-text-muted`, `--orca-text`, `--orca-space-4`, `--orca-type-label`
+
+**APIs:** `{% orca_logo %}` — Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Miller's law: chunk information so working memory is not overloaded
 
@@ -359,6 +367,10 @@ The top part of a page's content. It tells people where they are with a title an
 
 **Classes:** `.orca-page-head`, `.orca-page-head__text`, `.orca-page-head__meta`, `.orca-page-head__actions`
 
+**Tokens:** `--orca-space-16`, `--orca-space-24`, `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`, `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI B03: One primary action; Practical UI L03: Establish an order of importance
 
 **ORCA guide items covered:** Page head
@@ -471,6 +483,10 @@ messages.error(request, "The export failed. Try again in a few minutes.")
 ```
 
 **Classes:** `.orca-messages-region`, `.orca-messages`
+
+**Tokens:** `--orca-space-8`, `--orca-space-24`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_messages %}` — Renders Django messages as dismissible ORCA alerts, with errors announced assertively.; `{% status_icon %}` — Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI; Peak–end rule: people judge an experience by its peak and its end
 
@@ -673,6 +689,8 @@ class VideoList(OrcaPageMixin, ListView):
 
 **Classes:** `.orca-filter-panel`, `.orca-filter-panel__head`, `.orca-filter-panel__group`
 
+**Tokens:** `--orca-space-16`, `--orca-space-8`, `--orca-hairline`, `--orca-border-weak`, `--orca-type-body-strong`, `--orca-space-4`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Doherty threshold: respond within 400 ms; show progress for anything slower; Practical UI S04: Reveal secondary information when needed
 
 **ORCA guide items covered:** Filter panel
@@ -751,6 +769,8 @@ Page landmarks are the main regions every page has, such as a skip link, the mai
 ```
 
 **Classes:** `.orca-skip-link`
+
+**Tokens:** `--orca-space-8`, `--orca-layer-skip`, `--orca-space-16`, `--orca-bg-elevated`, `--orca-text`, `--orca-type-body-strong`, `--orca-shadow-elevated`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system; Practical UI F01: Design for a diverse audience
 
@@ -859,6 +879,10 @@ An error page tells people that something went wrong, such as a missing page or 
 ```
 
 **Classes:** `.orca-error-layout`, `.orca-error-layout__body`, `.orca-error-layout__code`
+
+**Tokens:** `--orca-space-48`, `--orca-space-24`, `--orca-space-16`, `--orca-type-label`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_illustration %}` — Renders the empty, search, or error illustration as decorative SVG.; `{% orca_logo %}` — Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI W15: Help people recover from errors; Jakob's law: work the way products people already know work
 

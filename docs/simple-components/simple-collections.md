@@ -90,6 +90,8 @@ A grid of product tiles, each with a picture, name and price. The number of colu
 
 **Classes:** `.orca-product-grid`
 
+**Tokens:** `--orca-space-24`, `--orca-space-16`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Product grid
@@ -238,6 +240,8 @@ A grid of video cards showing a preview image, name and status for each video or
 
 **Classes:** `.orca-video-grid`
 
+**Tokens:** `--orca-space-16`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Fitts's law: big, close, well-spaced targets are faster and safer; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
 **ORCA guide items covered:** Video grid
@@ -380,6 +384,10 @@ A row of cards showing the most important numbers, each often with a change over
 
 **Classes:** `.orca-kpi-grid`
 
+**Tokens:** `--orca-space-16`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% status_icon %}` — Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
 **ORCA guide items covered:** KPI grid
@@ -495,6 +503,8 @@ A table of shaded cells showing how busy something is across days and hours. Dar
 ```
 
 **Classes:** `.orca-heatmap`, `.orca-heatmap-legend`
+
+**Tokens:** `--orca-type-detail`, `--orca-space-4`, `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`, `--orca-bg-panel`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable; Miller's law: chunk information so working memory is not overloaded
 
@@ -616,6 +626,8 @@ A list of events in time order, grouped by day, with markers showing the sequenc
 
 **Classes:** `.orca-event-timeline`, `.orca-event-timeline__day`
 
+**Tokens:** `--orca-space-24`, `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Event timeline
@@ -732,6 +744,10 @@ A table comparing a measured value with a reference value, showing the differenc
 ```
 
 **Classes:** `.orca-accuracy`, `.orca-accuracy__bar`, `.orca-accuracy--caution`, `.orca-accuracy--negative`, `.orca-diff--up`, `.orca-diff--down`
+
+**Tokens:** `--orca-space-8`, `--orca-border`, `--orca-positive`, `--orca-caution`, `--orca-negative`
+
+**APIs:** `--orca-value` — Sets a progress or fill amount from 0 to 100 percent.
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 
@@ -913,6 +929,10 @@ class VideoList(OrcaPageMixin, ListView):
 
 **Classes:** `.orca-filter-bar`, `.orca-filter-bar__applied`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-12`, `--orca-bg-alt`, `--orca-type-detail`, `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Hick's law: fewer, clearer choices mean faster decisions; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Filter bar
@@ -1018,6 +1038,8 @@ A bordered section of a page with a header and a body, grouping related content 
 
 **Classes:** `.orca-panel`, `.orca-panel__body`, `.orca-panel__body--flush`, `.orca-panel__foot`, `.orca-panels`
 
+**Tokens:** `--orca-bg-panel`, `--orca-space-8`, `--orca-space-2`, `--orca-space-16`, `--orca-space-12`, `--orca-hairline`, `--orca-border`
+
 **Principles applied:** Practical UI L01: Group related information; Practical UI L14: Reduce travel between related actions; Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Panel
@@ -1115,6 +1137,10 @@ A vertical list where each record is a card showing its name, a few key facts an
 ```
 
 **Classes:** `.orca-card-list`, `.orca-record-card`, `.orca-record-card__title`, `.orca-record-card__meta`, `.orca-record-card__end`
+
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-space-12`, `--orca-bg-panel`, `--orca-border-strong`, `--orca-focus-width`, `--orca-focus`, `--orca-type-body-strong`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Postel's law: accept varied input, output reliable and accessible UI; Miller's law: chunk information so working memory is not overloaded
 
@@ -1270,6 +1296,10 @@ class VideoList(ListView):
 
 **Classes:** `.orca-list-header`, `.orca-list-header__title`, `.orca-list-header__count`, `.orca-list-header__tools`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-type-h3`, `--orca-type-body`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI L14: Reduce travel between related actions; Doherty threshold: respond within 400 ms; show progress for anything slower
 
 **ORCA guide items covered:** List header (search + filter + create)
@@ -1402,6 +1432,8 @@ ctx["tiles"] = [{"label": "All videos", "value": sum(counts.values()), "url": ti
 
 **Classes:** `.orca-summary-tiles`, `.orca-summary-tile`, `.orca-summary-tile__value`, `.orca-summary-tile__label`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-2`, `--orca-space-12`, `--orca-bg-panel`, `--orca-text`, `--orca-type-detail`, `--orca-border-strong`, `--orca-bg-hover`, `--orca-bar`, `--orca-type-stat`, `--orca-space-4`, `--orca-text-muted`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Fitts's law: big, close, well-spaced targets are faster and safer; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Summary tiles
@@ -1521,6 +1553,10 @@ Search results shown as you type, in a compact table with the matching text high
 ```
 
 **Classes:** `.orca-results-table`
+
+**Tokens:** `--orca-caution-bg-hover`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI R12: Autocomplete for long lists; Doherty threshold: respond within 400 ms; show progress for anything slower
 
@@ -1698,6 +1734,10 @@ A page for one record with tabs for the related records it owns, such as a proje
 
 **Classes:** `.orca-parent`, `.orca-parent__summary`
 
+**Tokens:** `--orca-space-16`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI S06: Make essential content visible or discoverable; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Parent record with child tabs
@@ -1824,6 +1864,8 @@ The content of a tab that lists records belonging to a parent. It looks and work
 </div>
 ```
 
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_illustration %}` — Renders the empty, search, or error illustration as decorative SVG.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Child list tab
@@ -1925,6 +1967,8 @@ A timeline of changes to a record, showing who did what and when. It builds trus
 
 **Classes:** `.orca-activity-feed`, `.orca-activity-feed__day`
 
+**Tokens:** `--orca-space-16`, `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`
+
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Activity feed
@@ -2025,6 +2069,10 @@ A message that explains why something cannot be deleted because other records de
 
 **Classes:** `.orca-blocked-list`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI W15: Help people recover from errors; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Delete-blocked notice (protected delete)
@@ -2123,6 +2171,8 @@ A full page that asks people to confirm a serious action. It has room to explain
 ```
 
 **Classes:** `.orca-confirm-panel`, `.orca-confirm-panel__title`, `.orca-confirm-panel--neutral`
+
+**Tokens:** `--orca-space-16`, `--orca-space-24`, `--orca-bg-panel`, `--orca-bar`, `--orca-negative`, `--orca-type-h4`, `--orca-text`
 
 **Principles applied:** Practical UI B13: Scale friction to the consequence; Doherty threshold: respond within 400 ms; show progress for anything slower; Peak–end rule: people judge an experience by its peak and its end
 
@@ -2225,6 +2275,8 @@ A card grid arranges cards in equal columns that adjust to the screen width. It 
 ```
 
 **Classes:** `.orca-card-grid`
+
+**Tokens:** `--orca-space-16`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L11: Align the layout with a responsive grid
 
@@ -2435,6 +2487,8 @@ A no-results state is what a list, table or search shows when there is nothing t
   </div>
 </div>
 ```
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_illustration %}` — Renders the empty, search, or error illustration as decorative SVG.
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI W15: Help people recover from errors; Postel's law: accept varied input, output reliable and accessible UI
 

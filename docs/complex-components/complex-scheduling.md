@@ -138,6 +138,10 @@ A schedule row is one line of a repeating timetable: a day plus a start and end 
 
 **Classes:** `.orca-schedule`, `.orca-schedule-row`, `.orca-schedule-row__sep`, `.orca-schedule-row--invalid`, `.orca-schedule-row__msg`
 
+**Tokens:** `--orca-space-8`, `--orca-text-muted`, `--orca-negative-bg`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Schedule row (day, start, end)
@@ -152,7 +156,7 @@ A ghost button that adds a row to a repeating group and focuses it.
 
 Built from: `button`, `icon`
 
-Composition: A ghost button that adds a row to a repeating group and focuses it. Add-row button is a complex component composed of 2 primitives: Button and Icon. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more) and server code.
+Composition: A ghost button that adds a row to a repeating group and focuses it. Add-row button is a complex component composed of 2 primitives: Button and Icon. It is complex rather than simple because it needs orca.js (data-orca-add-row and 3 more) and server code.
 
 ```mermaid
 classDiagram
@@ -286,6 +290,8 @@ def edit_chapters(request, pk):
 
 **Classes:** `.orca-button--ghost`
 
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI R02: Ask only for useful, necessary information; Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI B10: Name the action clearly
 
 **ORCA guide items covered:** Add-row button
@@ -360,6 +366,10 @@ A remove-row button deletes one row from a repeating group of fields. It is usua
 
 **Classes:** `.orca-icon-button`
 
+**Tokens:** `--orca-control-md`, `--orca-border-width`, `--orca-radius-none`, `--orca-icon`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-opacity-disabled`, `--orca-control-lg`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Hick's law: fewer, clearer choices mean faster decisions
 
 **ORCA guide items covered:** Remove-row button
@@ -374,7 +384,7 @@ Each weekday with an open switch and one or more time spans, to set opening hour
 
 Built from: `add-row-button`, `text-input`, `schedule-row`, `switch`
 
-Composition: Each weekday with an open switch and one or more time spans, to set opening hours or availability. Weekly availability editor is a complex component composed of 4 parts: Add-row button, Text input, Schedule row and Switch. Add-row button, Text input, Schedule row and Switch come one or more times (1..*). Add-row button is itself composed of Button and Icon. Schedule row is itself composed of Select (native), Time input, Remove-row button and Error text. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Add-row button, Schedule row and Remove-row button. Altogether it comes down to 8 distinct primitives.
+Composition: Each weekday with an open switch and one or more time spans, to set opening hours or availability. Weekly availability editor is a complex component composed of 4 parts: Add-row button, Text input, Schedule row and Switch. Add-row button, Text input, Schedule row and Switch come one or more times (1..*). Add-row button is itself composed of Button and Icon. Schedule row is itself composed of Select (native), Time input, Remove-row button and Error text. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 3 more), server code and the complex components Add-row button, Schedule row and Remove-row button. Altogether it comes down to 8 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -683,6 +693,10 @@ def edit_availabilitys(request, pk):
 
 **Classes:** `.orca-week-editor`, `.orca-week-editor__day`, `.orca-week-editor__name`, `.orca-week-editor__spans`, `.orca-week-editor__closed`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-12`, `--orca-hairline`, `--orca-border-weak`, `--orca-control-md`, `--orca-type-body-strong`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI R21: Validate after leaving a field when context matters; Practical UI L09: Set spacing by relationship
 
 **ORCA guide items covered:** Weekly availability editor
@@ -869,6 +883,8 @@ A short form for regular working hours: which days, one start and end time, an o
 
 **Classes:** `.orca-form-stack`
 
+**Tokens:** `--orca-space-24`
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Working-hours editor
@@ -1045,6 +1061,8 @@ A control for making an event, task or report repeat. People pick how often, on 
 ```
 
 **Classes:** `.orca-recurrence__custom`
+
+**Tokens:** `--orca-space-16`, `--orca-space-12`, `--orca-bg-alt`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI R22: Live feedback only when it helps; Tesler's law: move unavoidable complexity from the user to the system
 
@@ -1251,6 +1269,8 @@ def period(request):
 
 **Classes:** `.orca-time-off`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-hairline`, `--orca-border-weak`
+
 **Principles applied:** Practical UI R22: Live feedback only when it helps; Peak–end rule: people judge an experience by its peak and its end
 
 **ORCA guide items covered:** Time-off editor
@@ -1401,6 +1421,10 @@ class Scheduler(TemplateView):
 ```
 
 **Classes:** `.orca-scheduler`, `.orca-scheduler__corner`, `.orca-scheduler__scale`, `.orca-scheduler__who`, `.orca-scheduler__lane`
+
+**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-8`, `--orca-border-weak`, `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-gridline`
+
+**APIs:** `{% orca_scheduler resources=() start_hour=8 end_hour=18 %}` — Resource scheduler: resources as rows, bookings as cards placed by time (see calendar_views.scheduler_context).; `--orca-cols` — Sets the number of columns in the component's grid; the CSS default applies when unset.; `--orca-start` — Sets an item's offset from the start of the timeline track, as a percentage.; `--orca-span` — Sets the portion of the timeline track occupied by an item, as a percentage.
 
 **Principles applied:** Practical UI L01: Group related information; Practical UI L09: Set spacing by relationship
 
@@ -1612,6 +1636,10 @@ class EventForm(forms.ModelForm):
 ```
 
 **Classes:** `.orca-form-stack`
+
+**Tokens:** `--orca-space-24`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI F01: Design for a diverse audience; Practical UI F05: Build a design system with tokens and usage guidance; Tesler's law: move unavoidable complexity from the user to the system
 

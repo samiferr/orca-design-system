@@ -112,6 +112,10 @@ A set of items shown one at a time with controls to move forward and back. It fi
 
 **Classes:** `.orca-carousel`, `.orca-carousel__track`, `.orca-carousel__controls`, `.orca-carousel__dots`, `.orca-carousel__count`
 
+**Tokens:** `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Carousel
@@ -215,6 +219,10 @@ A recording player plays a saved video and shows marks on a timeline for importa
 
 **Classes:** `.orca-player`, `.orca-player__timeline`, `.orca-player__mark`, `.orca-player__events`
 
+**Tokens:** `--orca-space-8`, `--orca-bg-alt`, `--orca-hairline`, `--orca-border`, `--orca-bar`, `--orca-accent`, `--orca-space-4`, `--orca-border-weak`, `--orca-text`, `--orca-type-detail`, `--orca-bg-hover`, `--orca-text-muted`
+
+**APIs:** `--orca-at` — Positions a timeline marker across the track as a fraction from 0 to 1.; `--orca-event` — Sets an event's raw chart color; it defaults to the ORCA accent color.
+
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Fitts's law: big, close, well-spaced targets are faster and safer; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Recording player
@@ -314,6 +322,8 @@ An image gallery shows one large image with a row of small previews below. Click
 ```
 
 **Classes:** `.orca-gallery`, `.orca-gallery__thumbs`, `.orca-gallery__thumb`
+
+**Tokens:** `--orca-space-8`, `--orca-border-width`, `--orca-bg-alt`, `--orca-text`
 
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Fitts's law: big, close, well-spaced targets are faster and safer
 

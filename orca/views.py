@@ -22,7 +22,7 @@ from . import __released__, __version__, icons, javascript as js_reference, toke
 from .catalogue import registry
 from .catalogue.format import format_example
 from .catalogue.principles import PRINCIPLE_DESCRIPTIONS
-from . import composition
+from . import anatomy, composition
 from .catalogue import levels
 from .catalogue.guide import LEVELS
 from .conf import DARK_GROUNDS, LIGHT_GROUNDS, compute_brand, docs_enabled
@@ -470,7 +470,9 @@ def _foundation_token_references(el) -> list[dict]:
     return rows
 
 
-def _primitive_reference_rows(el, brand) -> list[dict]:
+def _reference_rows(
+    el, brand, *, describe_classes: bool = False, needs: dict | None = None, complex_integrations: bool = False,
+) -> list[dict]:
     scales = {scale.name: scale for scale in tokens.ALL_SCALES}
     semantic = {token.name: token for token in tokens.semantic_tokens()}
     brand_tokens = {token.key: token for token in tokens.BRAND_TOKENS}
@@ -530,8 +532,18 @@ def _primitive_reference_rows(el, brand) -> list[dict]:
             return "Positive width / height ratio; for example, 5 / 4. Presets: 1 / 1, 4 / 3, 3 / 2, 16 / 9, 21 / 9, 3 / 4.", "Not applicable"
         if source == "positive-integer":
             return "Positive integer; see the default in the description.", "Not applicable"
+        if source == "fraction":
+            return "Fraction from 0 to 1; see the description for the default.", "Not applicable"
+        if source == "css-length":
+            return "Any valid CSS length; unset means no maximum.", "Not applicable"
         if source in {"recurrence-options", "reminder-options"}:
             return api.description, "Not applicable"
+        if source.startswith("template-tag:"):
+            return "See the registered tag signature and description for supported arguments and values.", "Not theme- or density-specific."
+        if source == "unresolved-css":
+            return "Unresolved custom-property value; confirm its supported value before using it.", "Unresolved"
+        if source in {"form-errors", "messages", "pagination"}:
+            return "Not applicable", "Not applicable"
         if source.startswith("brand"):
             keys = source.partition(":")[2].split(",") if ":" in source else ["all"]
             if "all" in keys:
@@ -544,15 +556,20 @@ def _primitive_reference_rows(el, brand) -> list[dict]:
             if "color" in keys:
                 return f"{settings}; light theme --orca-brand-strong: {brand.css['light']['--orca-brand-strong']}", f"Dark theme --orca-brand-strong: {brand.css['dark']['--orca-brand-strong']}"
             return settings, "Not theme-specific"
+        if source:
+            return f"Unresolved API value source: {source}", "Unresolved"
         return "Not applicable", "Not applicable"
 
     rows = []
     for class_name in el.classes:
-        suffix = class_name.split("--", 1)[1] if "--" in class_name else ""
-        details = [item for item in el.how if class_name in item or (suffix and f"--{suffix}" in item)]
-        if not details:
-            details = el.how[:2]
-        usage = " ".join([el.summary, *details[:2]])
+        if describe_classes:
+            usage = _simple_class_usage(el, class_name)
+        else:
+            suffix = class_name.split("--", 1)[1] if "--" in class_name else ""
+            details = [item for item in el.how if class_name in item or (suffix and f"--{suffix}" in item)]
+            if not details:
+                details = el.how[:2]
+            usage = " ".join([el.summary, *details[:2]])
         rows.append({
             "name": class_name,
             "kind": "Class",
@@ -565,10 +582,13 @@ def _primitive_reference_rows(el, brand) -> list[dict]:
         token_name = f"--orca-{name}"
         if name in scales:
             scale = scales[name]
+            usage = scale.usage
+            if len(usage) <= 10:
+                usage = f"{scale.group} scale for {name.replace('-', ' ')}. {usage}"
             rows.append({
                 "name": token_name,
                 "kind": f"Scale · {scale.group}",
-                "usage": scale.usage,
+                "usage": usage,
                 "light": scale.value,
                 "dark": tokens.DENSE.get(name, scale.value),
             })
@@ -608,8 +628,154 @@ def _primitive_reference_rows(el, brand) -> list[dict]:
 
     for api in el.apis:
         light, dark = api_values(api)
-        rows.append({"name": api.name, "kind": "API", "usage": api.description, "light": light, "dark": dark})
+        kind = "API"
+        if complex_integrations and api.source.startswith("template-tag:"):
+            kind = "Template tag"
+        elif complex_integrations and api.name.startswith("--orca-"):
+            kind = "CSS custom property"
+        rows.append({"name": api.name, "kind": kind, "usage": api.description, "light": light, "dark": dark})
+    if describe_classes and needs:
+        for attr in needs["js"]:
+            hook = _javascript_hook(attr)
+            if hook:
+                description = f"{hook.on}: {hook.does}"
+                if attr in hook.extra:
+                    description += f" This hook also reads {attr}."
+                light = dark = "Not applicable"
+            else:
+                description = f"Unresolved JavaScript hook; see the ORCA JavaScript reference for {attr}."
+                light = dark = "Unresolved"
+            rows.append({"name": attr, "kind": "orca.js hook", "usage": description, "light": light, "dark": dark})
+        if needs["server"]:
+            rows.append({
+                "name": "Server code",
+                "kind": "Server integration",
+                "usage": "Copyable view, form, URL, or settings code is included in the Example section.",
+                "light": "Not applicable",
+                "dark": "Not applicable",
+            })
+    if complex_integrations and needs:
+        for function in needs["functions"]:
+            rows.append({
+                "name": function["name"],
+                "kind": "JavaScript function",
+                "usage": function["description"],
+                "light": "Not applicable",
+                "dark": "Not applicable",
+            })
+        for event in needs["events"]:
+            rows.append({
+                "name": event["name"],
+                "kind": "JavaScript event",
+                "usage": f"Fired on {event['target']}: {event['detail']}",
+                "light": "Not applicable",
+                "dark": "Not applicable",
+            })
+
+        tagged_apis = {
+            match.group(1)
+            for api in el.apis
+            if (match := re.match(r"\{%\s*([a-zA-Z_][a-zA-Z0-9_]*)", api.name))
+        }
+        for tag in needs["tags"]:
+            if tag not in tagged_apis:
+                rows.append({
+                    "name": f"{{% {tag} %}}",
+                    "kind": "Unresolved template tag",
+                    "usage": "This registered tag is used by the component but has no catalogue API description.",
+                    "light": "Unresolved",
+                    "dark": "Unresolved",
+                })
+
+        unresolved_kinds = {
+            "tags": ("Unresolved template tag", lambda name: f"{{% {name} %}}"),
+            "hooks": ("Unresolved JavaScript hook", lambda name: name),
+            "functions": ("Unresolved JavaScript function", lambda name: name),
+            "events": ("Unresolved JavaScript event", lambda name: name),
+        }
+        unresolved = needs.get("unresolved", {})
+        for key, (kind, display_name) in unresolved_kinds.items():
+            for name in unresolved.get(key, []):
+                rows.append({
+                    "name": display_name(name),
+                    "kind": kind,
+                    "usage": "No authoritative ORCA reference is registered for this name; confirm the implementation.",
+                    "light": "Unresolved",
+                    "dark": "Unresolved",
+                })
     return rows
+
+
+def _simple_class_usage(el, class_name: str) -> str:
+    suffix = class_name.split("--", 1)[1] if "--" in class_name else ""
+    details = [item for item in el.how if class_name in item or (suffix and f"--{suffix}" in item)]
+    if details:
+        return " ".join(details[:2])
+
+    name = class_name.removeprefix(".").split("[", 1)[0]
+    if "__" in name:
+        part = name.split("__", 1)[1].replace("-", " ")
+        part_descriptions = {
+            "actions": "Groups the component's available actions.",
+            "body": "Holds the component's main descriptive content.",
+            "close": "Positions the component's dismissal control.",
+            "icon": "Aligns the component's leading icon.",
+            "text": "Holds the component's primary label text.",
+            "title": "Carries the component's visible title.",
+        }
+        return part_descriptions.get(part, f"Styles the {part} subpart inside {el.name.lower()}.")
+    if suffix:
+        variant = suffix.replace("-", " ")
+        variant = {
+            "brand": "brand-colored",
+            "caution": "caution-tone",
+            "dense": "dense-size",
+            "filled": "filled-surface",
+            "info": "informational-tone",
+            "lg": "large-size",
+            "l": "large-size",
+            "maybe": "tentative response",
+            "negative": "negative-tone",
+            "neutral": "neutral-tone",
+            "no": "declined response",
+            "overdue": "overdue-state",
+            "positive": "positive-tone",
+            "primary": "primary-action",
+            "sm": "small-size",
+            "s": "small-size",
+            "soon": "due-soon state",
+            "static": "static-position",
+            "waiting": "awaiting response",
+            "yes": "accepted response",
+        }.get(variant, variant)
+        return f"Applies the {variant} variant to {el.name.lower()}."
+    return f"Base class for {el.name.lower()}; styles the root component container."
+
+
+def _primitive_reference_rows(el, brand) -> list[dict]:
+    return _reference_rows(el, brand)
+
+
+def _simple_reference_rows(el, brand, needs: dict) -> list[dict]:
+    return _reference_rows(el, brand, describe_classes=True, needs=needs)
+
+
+def _complex_reference_rows(el, brand, needs: dict) -> list[dict]:
+    return _reference_rows(el, brand, describe_classes=True, needs=needs, complex_integrations=True)
+
+
+def _javascript_hook(attr: str):
+    return next((hook for group in js_reference.GROUPS for hook in group.hooks
+                 if attr == hook.attr.split("=")[0] or attr in hook.extra), None)
+
+
+def _simple_js_references(needs: dict) -> list[dict[str, str]]:
+    references = []
+    for attr in needs["js"]:
+        hook = _javascript_hook(attr)
+        anchor = hook.attr.split("=")[0] if hook else attr
+        references.append({"attr": attr, "url": f"{reverse('orca:javascript')}#{anchor}"})
+    return references
 
 
 def _aspect_ratio_references() -> list[dict]:
@@ -623,15 +789,16 @@ def _aspect_ratio_references() -> list[dict]:
     ]
 
 
-def _primitive_neighbors(element_id: str) -> tuple[tuple[str, str], tuple[str, str] | None]:
-    primitives = [el for category in registry.categories("primitive") for el in registry.by_category(category.key)]
-    index = next(i for i, el in enumerate(primitives) if el.id == element_id)
-    previous = (reverse("orca:element", args=[primitives[index - 1].id]), primitives[index - 1].name) if index else (reverse("orca:index"), "Primitives")
-    following = (reverse("orca:element", args=[primitives[index + 1].id]), primitives[index + 1].name) if index + 1 < len(primitives) else None
+def _primitive_neighbors(element_id: str, level: str = "primitive") -> tuple[tuple[str, str], tuple[str, str] | None]:
+    elements = [el for category in registry.categories(level) for el in registry.by_category(category.key)]
+    index = next(i for i, el in enumerate(elements) if el.id == element_id)
+    first_label = registry.LEVEL_TITLES[level]
+    previous = (reverse("orca:element", args=[elements[index - 1].id]), elements[index - 1].name) if index else (reverse(LEVEL_URLS[level]), first_label)
+    following = (reverse("orca:element", args=[elements[index + 1].id]), elements[index + 1].name) if index + 1 < len(elements) else None
     return previous, following
 
 
-def _primitive_practices(el) -> list[dict[str, str]]:
+def _element_practices(el) -> list[dict[str, str]]:
     about = el.about or {}
     groups = [
         ("When to use", [*about.get("uses", []), *el.when]),
@@ -656,18 +823,59 @@ def _primitive_practices(el) -> list[dict[str, str]]:
     return practices
 
 
+def _composition_parts(element_id: str, *, deduplicate: bool = False) -> list[dict]:
+    all_parts = {part.id: part for part in composition.parts(element_id)}
+    primitive_ids = {part.id for part in composition.primitives(element_id)}
+    level_names = {"primitive": "primitive", "simple": "simple component", "complex": "complex component", "template": "page template"}
+    expanded: set[str] = set()
+
+    def build(whole_id: str, ancestors: frozenset[str]) -> list[dict]:
+        whole = registry.get(whole_id)
+        result = []
+        for part_id in whole.uses:
+            part = all_parts.get(part_id)
+            if part is None:
+                continue
+            shared = deduplicate and (part_id in expanded or part_id in ancestors)
+            if not deduplicate and part_id in ancestors:
+                continue
+            if not shared:
+                expanded.add(part_id)
+            result.append({
+                "id": part.id,
+                "name": part.name,
+                "url": reverse("orca:element", args=[part.id]),
+                "level": "primitive" if part.id in primitive_ids else level_names[part.level],
+                "multiplicity": anatomy.multiplicity(whole_id, part.id),
+                "summary": part.summary,
+                "shared": shared,
+                "children": [] if shared else build(part.id, ancestors | {part.id}),
+            })
+        return result
+
+    return build(element_id, frozenset({element_id}))
+
+
 def element(request, element_id):
     _guard()
     el = registry.get(element_id)
     if el is None:
         raise Http404(f"No ORCA element {element_id!r}")
+    raw_examples = el.example_list()
+    rendered_examples = [render_snippet(html) for _, html in raw_examples] if el.level == "complex" else []
+    element_needs = levels.needs(el, rendered_markup=" ".join(rendered_examples))
+    simple_js_references = _simple_js_references(element_needs) if el.level in {"simple", "complex"} else []
     if el.preview:
         src = reverse("orca:preview", args=[el.id])
         frame = f'<iframe class="orca-template-preview" id="preview-{el.id}" src="{src}" title="Preview: {escape(el.name)}" loading="lazy"></iframe>'
-        examples = [{"title": "Live preview", "html": el.example_list()[0][1], "rendered": mark_safe(frame), "preview_url": src,
+        examples = [{"title": "Live preview", "html": raw_examples[0][1], "rendered": mark_safe(frame), "preview_url": src,
                      "frame_id": f"preview-{el.id}"}]
     else:
-        examples = [{"title": t, "html": format_example(h), "rendered": mark_safe(render_snippet(h))} for t, h in el.examples]
+        examples = [
+            {"title": title, "html": format_example(html),
+             "rendered": mark_safe(rendered_examples[index] if rendered_examples else render_snippet(html))}
+            for index, (title, html) in enumerate(raw_examples)
+        ]
     related = [registry.get(r) for r in el.related if registry.get(r)]
     uses = [registry.get(u) for u in el.uses if registry.get(u)]
     used_by = [e for e in registry.all_elements() if el.id in e.uses]
@@ -692,7 +900,11 @@ def element(request, element_id):
         "scrollbar": "orca/docs/foundations.html",
     }.get(el.id)
     if template is None:
-        if el.level == "primitive":
+        if el.level == "simple":
+            template = "orca/docs/simple-standard.html"
+        elif el.level == "complex":
+            template = "orca/docs/complex-standard.html"
+        elif el.level == "primitive":
             template = "orca/docs/primitive.html" if el.category == "foundations" else "orca/docs/primitive-standard.html"
         else:
             template = "orca/docs/element.html"
@@ -705,7 +917,8 @@ def element(request, element_id):
         "orca/docs/foundations.html",
     } else []
     ratio_references = _aspect_ratio_references() if el.id == "aspect-ratio" else []
-    primitive_prev, primitive_next = _primitive_neighbors(el.id) if el.level == "primitive" else (None, None)
+    primitive_prev, primitive_next = _primitive_neighbors(el.id, el.level) if el.level in {"primitive", "simple", "complex"} else (None, None)
+    brand = compute_brand()
     principle_references = [
         {
             "key": key,
@@ -715,18 +928,25 @@ def element(request, element_id):
         }
         for key in el.laws
     ] if el.level == "primitive" else []
-    primitive_practices = _primitive_practices(el) if el.level == "primitive" and el.category != "foundations" else []
-    primitive_references = _primitive_reference_rows(el, compute_brand()) if el.level == "primitive" and el.category != "foundations" else []
+    element_practices = _element_practices(el) if el.level in {"simple", "complex"} or (el.level == "primitive" and el.category != "foundations") else []
+    primitive_references = _primitive_reference_rows(el, brand) if el.level == "primitive" and el.category != "foundations" else []
+    simple_references = _simple_reference_rows(el, brand, element_needs) if el.level == "simple" else []
+    complex_references = _complex_reference_rows(el, brand, element_needs) if el.level == "complex" else []
     return render(request, template, _ctx(
-        el.id, el=el, examples=examples, related=related, uses=uses, used_by=used_by, title=el.name, needs=levels.needs(el),
+        el.id, el=el, examples=examples, related=related, uses=uses, used_by=used_by, title=el.name, needs=element_needs,
         composition=composition.svg(el.id), composition_text=composition.explain(el.id), composition_primitives=composition.primitives(el.id) if el.level != "primitive" else [],
         level_title=registry.LEVEL_TITLES[el.level], level_url=level_url,
+        composition_parts=_composition_parts(el.id, deduplicate=el.level == "complex") if el.level in {"simple", "complex"} else [],
+        atomic_component=el.id in levels.ATOMIC,
         palette_references=palette_references, semantic_references=semantic_references,
         brand_references=brand_references, accent_references=accent_references,
         typography_references=typography_references, foundation_references=foundation_references,
         primitive_references=primitive_references, ratio_references=ratio_references,
-        principle_references=principle_references, primitive_practices=primitive_practices,
+        simple_references=simple_references, simple_js_references=simple_js_references,
+        complex_references=complex_references, element_references=complex_references or simple_references or primitive_references,
+        principle_references=principle_references, element_practices=element_practices,
         prev=primitive_prev, next=primitive_next,
+        pager_label={"primitive": "Primitive pages", "simple": "Simple component pages", "complex": "Complex component pages"}.get(el.level, "Element pages"),
         kicker=f"{registry.LEVEL_TITLES[el.level]} · {category.title}",
         breadcrumbs=[(registry.LEVEL_TITLES[el.level], level_url), (category.title, f"{level_url}#cat-{category.key}")],
     ))

@@ -1,0 +1,9 @@
+{% load orca %}{% for part in parts %}
+<li>
+  <a class="orca-link" href="{{ part.url }}">{{ part.name }}</a>
+  <span class="orca-small">({{ part.level }}; multiplicity {{ part.multiplicity }} in examples)</span>
+  <p class="orca-p">{{ part.summary|orca_inline_code }}</p>
+  {% if part.shared %}<p class="orca-small">This shared part's nested details are listed at its first occurrence.</p>{% endif %}
+  {% if part.children %}<ul class="orca-vstack orca-vstack--tight">{% include "orca/docs/_composition_parts.html" with parts=part.children only %}</ul>{% endif %}
+</li>
+{% endfor %}

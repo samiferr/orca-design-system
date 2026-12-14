@@ -117,6 +117,10 @@ def send_offline_alert(video, recipients):
 
 **Classes:** `.orca-email-preview`
 
+**Tokens:** `--orca-border-width`, `--orca-border`
+
+**APIs:** `{% orca_email_colors %}` — Hex colours and font for HTML emails (email clients cannot read CSS variables).; `{% orca_email_preview template='orca/email/base.html' title='' **context %}` — Render an email template into a sandboxed iframe, for documentation and previews.
+
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Peak–end rule: people judge an experience by its peak and its end; Practical UI W15: Help people recover from errors
 
 **ORCA guide items covered:** Email frame

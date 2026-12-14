@@ -111,7 +111,9 @@ A control to choose a start and end date. Presets like Last 7 days make common p
 </fieldset>
 ```
 
-**Classes:** `.orca-inline-fields`, `.orca-inline-fields__note`
+**Classes:** `.orca-inline-fields`, `.orca-inline-fields__sep`, `.orca-inline-fields__note`
+
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-type-detail`, `--orca-space-4`, `--orca-control-md`, `--orca-text-muted`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Postel's law: accept varied input, output reliable and accessible UI; Doherty threshold: respond within 400 ms; show progress for anything slower
 
@@ -231,7 +233,9 @@ Two time fields for a start and an end, usually with the resulting length. It he
 </fieldset>
 ```
 
-**Classes:** `.orca-inline-fields`
+**Classes:** `.orca-inline-fields`, `.orca-inline-fields__sep`, `.orca-inline-fields__note`
+
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-type-detail`, `--orca-space-4`, `--orca-control-md`, `--orca-text-muted`
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -247,7 +251,7 @@ A timezone select with a 'Use my timezone' button and the current offset.
 
 Built from: `form-field`, `timezone-select`, `button`
 
-Composition: A timezone select with a 'Use my timezone' button and the current offset. Timezone selector is a complex component composed of 3 parts: Form field, Timezone select and Button. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is complex rather than simple because it needs orca.js (data-orca-detect-tz), the orca_timezone_options template tag to draw it from your data and server code. Altogether it comes down to 10 distinct primitives.
+Composition: A timezone select with a 'Use my timezone' button and the current offset. Timezone selector is a complex component composed of 3 parts: Form field, Timezone select and Button. Form field is itself composed of Label, Required marker, Help text, Error text, Text input and 3 more. It is complex rather than simple because it needs orca.js (data-orca-detect-tz), the orca_field and orca_timezone_options template tags to draw it from your data and server code. Altogether it comes down to 10 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -385,6 +389,10 @@ class TimezoneMiddleware:
 
 **Classes:** `.orca-field`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.; `{% orca_timezone_options selected='' %}` — <option> elements for every IANA timezone, grouped by region, the selected one marked.
+
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Timezone selector
@@ -518,6 +526,10 @@ ctx.update(
 ```
 
 **Classes:** `.orca-mini-calendar`, `.orca-mini-calendar__head`, `.orca-calendar`, `.orca-calendar__week`
+
+**Tokens:** `--orca-space-8`, `--orca-space-12`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`
+
+**APIs:** `{% orca_mini_calendar month=None selected=None today=None url='' nav_url='' events=() holidays=None week_numbers=False %}` — A month grid in the locale's first weekday. url/nav_url patterns use {date} and {month}.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system; Practical UI C03: Communicate meaning beyond colour
 
@@ -718,6 +730,8 @@ A recurrence selector lets people set how an event repeats, with common choices 
 
 **Classes:** `.orca-recurrence__custom`
 
+**Tokens:** `--orca-space-16`, `--orca-space-12`, `--orca-bg-alt`
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI S04: Reveal secondary information when needed; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Recurrence selector
@@ -732,7 +746,7 @@ One or more reminder offsets, each removable, with an Add reminder button.
 
 Built from: `reminder-select`, `add-row-button`, `remove-row-button`
 
-Composition: One or more reminder offsets, each removable, with an Add reminder button. Reminder selector is a complex component composed of 3 parts: Reminder select, Add-row button and Remove-row button. Add-row button is itself composed of Button and Icon. Remove-row button is itself composed of Icon button and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Add-row button and Remove-row button. Altogether it comes down to 4 distinct primitives.
+Composition: One or more reminder offsets, each removable, with an Add reminder button. Reminder selector is a complex component composed of 3 parts: Reminder select, Add-row button and Remove-row button. Add-row button is itself composed of Button and Icon. Remove-row button is itself composed of Icon button and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 3 more), server code and the complex components Add-row button and Remove-row button. Altogether it comes down to 4 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -871,6 +885,10 @@ def edit_reminders(request, pk):
 ```
 
 **Classes:** `.orca-reminders`
+
+**Tokens:** `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Jakob's law: work the way products people already know work; Tesler's law: move unavoidable complexity from the user to the system
 

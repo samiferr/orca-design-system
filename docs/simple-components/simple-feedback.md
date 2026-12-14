@@ -104,6 +104,10 @@ A message that tells people something happened and needs their attention, such a
 
 **Classes:** `.orca-alert`, `.orca-alert--positive`, `.orca-alert--caution`, `.orca-alert--negative`, `.orca-alert--neutral`, `.orca-alert__title`, `.orca-alert__body`, `.orca-alert__actions`, `.orca-alert__close`
 
+**Tokens:** `--orca-space-4`, `--orca-space-16`, `--orca-space-12`, `--orca-bg`, `--orca-text`, `--orca-border-width`, `--orca-border`, `--orca-bar`, `--orca-info`, `--orca-positive`, `--orca-caution`, `--orca-negative`, `--orca-neutral`, `--orca-type-body-strong`, `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% status_icon %}` — Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.
+
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI W15: Help people recover from errors; Peak–end rule: people judge an experience by its peak and its end; Practical UI C03: Communicate meaning beyond colour
 
 **Related:** `callout`, `toast`, `flash-message`
@@ -198,6 +202,10 @@ A highlighted box that draws attention to a note, tip, warning or limit within t
 ```
 
 **Classes:** `.orca-callout`, `.orca-callout--positive`, `.orca-callout--caution`, `.orca-callout--negative`, `.orca-callout__title`, `.orca-callout__body`
+
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-space-16`, `--orca-info-bg`, `--orca-text`, `--orca-info`, `--orca-positive-bg`, `--orca-positive`, `--orca-caution-bg`, `--orca-caution`, `--orca-negative-bg`, `--orca-negative`, `--orca-type-body-strong`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI C04: Reserve status colours for their meanings; Practical UI B13: Scale friction to the consequence
 
@@ -306,6 +314,10 @@ What people see when a page or list has nothing to show yet, such as a new accou
 
 **Classes:** `.orca-empty`, `.orca-empty__actions`
 
+**Tokens:** `--orca-space-8`, `--orca-space-32`, `--orca-space-16`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_illustration %}` — Renders the empty, search, or error illustration as decorative SVG.
+
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Empty state
@@ -375,6 +387,8 @@ A short message in a chart, table or tile that has nothing to show, saying there
 ```
 
 **Classes:** `.orca-no-data`
+
+**Tokens:** `--orca-space-4`, `--orca-space-16`, `--orca-bg-alt`, `--orca-text-muted`, `--orca-type-detail`, `--orca-type-body-strong`, `--orca-text`
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Doherty threshold: respond within 400 ms; show progress for anything slower
 
@@ -450,6 +464,8 @@ A small coloured dot with a word showing whether something is working, such as o
 ```
 
 **Classes:** `.orca-status`, `.orca-status__meta`
+
+**Tokens:** `--orca-space-8`, `--orca-type-body`, `--orca-text`, `--orca-type-detail`, `--orca-text-muted`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Miller's law: chunk information so working memory is not overloaded
 
@@ -559,6 +575,10 @@ A progress bar with a label and numbers saying how much is done, how much remain
 ```
 
 **Classes:** `.orca-progress-counts`, `.orca-progress-counts__head`, `.orca-progress-counts__value`, `.orca-progress-counts__meta`
+
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-text-muted`, `--orca-type-detail`
+
+**APIs:** `{% status_icon %}` — Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Peak–end rule: people judge an experience by its peak and its end
 
@@ -672,6 +692,10 @@ def publish(request, pk):
 
 **Classes:** `.orca-messages`, `.orca-alert`
 
+**Tokens:** `--orca-space-8`, `--orca-space-24`, `--orca-space-4`, `--orca-space-16`, `--orca-space-12`, `--orca-bg`, `--orca-text`, `--orca-border-width`, `--orca-border`, `--orca-bar`, `--orca-info`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_messages %}` — Renders Django messages as dismissible ORCA alerts, with errors announced assertively.; `{% status_icon %}` — Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.
+
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Flash message
@@ -756,6 +780,10 @@ A small label that appears when someone hovers over or focuses on an item, to na
 
 **Classes:** `.orca-tooltip-wrap`, `.orca-tooltip`, `.orca-tooltip--below`
 
+**Tokens:** `--orca-layer-tooltip`, `--orca-space-8`, `--orca-space-4`, `--orca-gray-900`, `--orca-type-detail`, `--orca-duration-fast`, `--orca-ease-out`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI B07: Explain necessary disabled states; Practical UI R08: Put essential help before the input
 
 **ORCA guide items covered:** Tooltip
@@ -839,6 +867,8 @@ A grey outline shaped like a card, shown while the real card is loading. It tell
 ```
 
 **Classes:** `.orca-skeleton`, `.orca-skeleton--title`, `.orca-skeleton--text`
+
+**Tokens:** `--orca-bg-hover`, `--orca-bg-active`, `--orca-radius-none`
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower
 
@@ -996,6 +1026,8 @@ A view of a long-running job, such as an export, that shows overall progress, th
 ```
 
 **Classes:** `.orca-run-progress`, `.orca-run-progress__cams`
+
+**Tokens:** `--orca-space-16`, `--orca-space-8`, `--orca-space-12`, `--orca-bg-alt`, `--orca-type-detail`
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Peak–end rule: people judge an experience by its peak and its end; Miller's law: chunk information so working memory is not overloaded
 

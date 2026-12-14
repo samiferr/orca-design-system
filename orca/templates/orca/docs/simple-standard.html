@@ -1,0 +1,44 @@
+{% extends "orca/docs/primitive-standard.html" %}{% load orca %}
+{% block example %}
+<section class="orca-vstack orca-vstack--tight" aria-labelledby="example-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="example-h">Example</h2></div></div>
+  {% for ex in examples %}{% include "orca/docs/_element_example.html" with ex=ex key=forloop.counter nested_heading="nested" %}{% endfor %}
+  {% if el.server %}<div class="orca-vstack orca-vstack--tight" aria-labelledby="server-h">
+    <h3 class="orca-panel-title" id="server-h">Server code</h3>
+    <p class="orca-p orca-muted">What your views, forms, URLs or settings provide for this element. The examples above show the template side.</p>
+    {% for title, code in el.server %}<div class="orca-code-block"><div class="orca-code-block__head"><span>{{ title }}</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="server-{{ forloop.counter }}">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre class="orca-scroll"><code id="server-{{ forloop.counter }}" data-orca-highlight="python">{{ code }}</code></pre></div>{% endfor %}
+  </div>{% endif %}
+</section>
+{% endblock %}
+
+{% block composition %}
+<section class="orca-panel" aria-labelledby="composition-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="composition-h">Composition</h2>
+    <p class="orca-panel-header__desc">The linked diagram shows the parts this component is built from. Part counts describe the examples, not universal constraints.</p></div></div>
+  <div class="orca-panel__body orca-vstack orca-vstack--tight">
+    {% if composition_text %}<p class="orca-p">{{ composition_text }}</p>{% endif %}
+    <div class="orca-vstack orca-vstack--tight" aria-labelledby="composition-parts-h">
+      <h3 class="orca-h5" id="composition-parts-h">Direct and nested parts</h3>
+      {% if composition_parts %}<ul class="orca-vstack orca-vstack--tight">{% include "orca/docs/_composition_parts.html" with parts=composition_parts only %}</ul>
+      {% elif atomic_component %}<p class="orca-p">This is an atomic component with no ORCA parts.</p>
+      {% else %}<p class="orca-p">No composition parts are listed for this component.</p>{% endif %}
+    </div>
+    {% if composition %}<div class="orca-scroll" tabindex="0" role="region" aria-label="Composition diagram of {{ el.name }}">{{ composition }}</div>
+    {% elif atomic_component %}<p class="orca-p">No diagram is drawn because this component has no parts.</p>
+    {% else %}<p class="orca-p">No composition diagram is available for this component.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block reference_extras %}
+  {% if needs.js or needs.tags or needs.server %}<div class="orca-panel__body orca-vstack orca-vstack--tight" aria-labelledby="integration-h">
+    <h3 class="orca-h5" id="integration-h">Applicable integrations</h3>
+    <dl class="orca-kv orca-kv--stacked">
+      {% if needs.js %}<div><dt>orca.js hooks</dt><dd><span class="orca-row">{% for hook in simple_js_references %}<a class="orca-link orca-link--plain" href="{{ hook.url }}"><code class="orca-code">{{ hook.attr }}</code></a>{% endfor %}</span></dd></div>{% endif %}
+      {% if needs.tags %}<div><dt>Template tags</dt><dd><span class="orca-row">{% for tag in needs.tags %}<code class="orca-code">{{ tag }}</code>{% endfor %}</span></dd></div>{% endif %}
+      {% if needs.server %}<div><dt>Server code</dt><dd><a class="orca-link orca-link--plain" href="#server-h">Views, forms and URLs, ready to copy</a></dd></div>{% endif %}
+    </dl>
+  </div>{% endif %}
+{% endblock %}
+
+{% block pager %}{% include "orca/docs/_primitive_pager.html" %}{% endblock %}

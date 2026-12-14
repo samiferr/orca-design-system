@@ -96,6 +96,10 @@ One link in a vertical navigation list at the side of a page, usually with an ic
 
 **Classes:** `.orca-side-nav`, `.orca-side-link`, `.orca-side-link__label`, `.orca-side-link--l2`
 
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-text-inactive`, `--orca-bg-hover`, `--orca-text`, `--orca-bg-active`, `--orca-bar`, `--orca-control-lg`, `--orca-space-40`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI C03: Communicate meaning beyond colour; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Sidebar link
@@ -179,6 +183,8 @@ A trail of links showing where the current page sits in the site, from the top l
 ```
 
 **Classes:** `.orca-breadcrumbs`
+
+**Tokens:** `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`, `--orca-accent`, `--orca-text`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -312,6 +318,10 @@ class VideoList(ListView):
 
 **Classes:** `.orca-pagination`, `.orca-page-link`
 
+**Tokens:** `--orca-space-4`, `--orca-control-md`, `--orca-space-12`, `--orca-border-width`, `--orca-border-strong`, `--orca-neutral-bg`, `--orca-text`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-accent`, `--orca-bg`, `--orca-opacity-disabled`, `--orca-control-lg`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_pagination %}` — Renders page links and a range summary while preserving the other query parameters.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Hick's law: fewer, clearer choices mean faster decisions; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **Related:** `pagination-summary`, `table-pager`
@@ -380,6 +390,8 @@ A line of text that tells people which part of a list they are viewing and how m
 ```
 
 **Classes:** `.orca-pagination-summary`
+
+**Tokens:** `--orca-type-detail`, `--orca-text-muted`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI W11: Make numbers scannable
 
@@ -491,6 +503,10 @@ A compact set of controls beneath a data table that lets people choose how many 
 
 **Classes:** `.orca-table-pager`, `.orca-table-pager__nav`
 
+**Tokens:** `--orca-space-8`, `--orca-space-24`, `--orca-space-16`, `--orca-type-detail`, `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI L14: Reduce travel between related actions; Tesler's law: move unavoidable complexity from the user to the system; Doherty threshold: respond within 400 ms; show progress for anything slower
 
 **ORCA guide items covered:** Table pager
@@ -562,6 +578,8 @@ Tabs on the page of a parent record, each leading to one kind of related item an
 ```
 
 **Classes:** `.orca-tabs__list`, `.orca-tab`
+
+**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-8`, `--orca-tab-height`, `--orca-space-16`, `--orca-text-inactive`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-text`, `--orca-bar`, `--orca-control-lg`
 
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Miller's law: chunk information so working memory is not overloaded
 
@@ -658,6 +676,10 @@ A bar fixed to the bottom of a phone screen with three to five main destinations
 ```
 
 **Classes:** `.orca-bottom-nav`, `.orca-bottom-nav--static`
+
+**Tokens:** `--orca-layer-sticky`, `--orca-bg`, `--orca-hairline`, `--orca-border`, `--orca-space-2`, `--orca-space-4`, `--orca-text-inactive`, `--orca-font-sans`, `--orca-icon-m`, `--orca-text`, `--orca-bar`, `--orca-brand`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Jakob's law: work the way products people already know work; Hick's law: fewer, clearer choices mean faster decisions
 
@@ -782,6 +804,10 @@ A navigation list with collapsible groups, where each group opens to show its li
 
 **Classes:** `.orca-nav-tree`
 
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-space-16`, `--orca-type-body-strong`, `--orca-bg-hover`, `--orca-text-muted`, `--orca-text`, `--orca-space-40`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-bg-active`, `--orca-bar`, `--orca-type-body`, `--orca-control-lg`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI S04: Reveal secondary information when needed
 
 **ORCA guide items covered:** Nav tree (collapsible sections); Tree leaf
@@ -851,6 +877,10 @@ A link that takes people to the previous level or page, usually placed above the
 ```
 
 **Classes:** `.orca-back-link`
+
+**Tokens:** `--orca-space-4`, `--orca-type-detail`, `--orca-accent`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI B09: Position multi-step navigation carefully; Practical UI W14: Give links meaningful destination names
 
@@ -933,6 +963,10 @@ A small control that lets people switch how the same collection is shown, for ex
 
 **Classes:** `.orca-segmented`, `.orca-segmented__item`, `.orca-segmented--dense`
 
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-border-weak`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-bg`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`, `--orca-control-dense`, `--orca-space-12`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI R11: Visible choices for small sets
 
 **ORCA guide items covered:** View toggle (cards, table)
@@ -994,7 +1028,7 @@ The main button for adding a new item, such as a new record or document. It sits
 ### How to use
 
 - `<a class="orca-button orca-button--primary orca-create" href=…>{% icon "plus" %}Add video</a>` in the page head.
-- Below 620px it floats at the bottom right (respecting safe areas). Add 5rem of bottom padding so it never covers the last row.
+- Below 620px it floats at the bottom right (respecting safe areas); `.orca-create--static` keeps examples in normal flow. Add 5rem of bottom padding so it never covers the last row.
 
 #### Example: Create button
 
@@ -1005,7 +1039,11 @@ The main button for adding a new item, such as a new record or document. It sits
 </a>
 ```
 
-**Classes:** `.orca-create`
+**Classes:** `.orca-create`, `.orca-create--static`
+
+**Tokens:** `--orca-layer-sticky`, `--orca-space-16`, `--orca-space-24`, `--orca-shadow-dragged`, `--orca-shadow-elevated`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI B03: One primary action
 
@@ -1081,6 +1119,8 @@ A link at the very top of a page that jumps straight to the main content. Keyboa
 ```
 
 **Classes:** `.orca-skip-link`
+
+**Tokens:** `--orca-space-8`, `--orca-layer-skip`, `--orca-space-16`, `--orca-bg-elevated`, `--orca-text`, `--orca-type-body-strong`, `--orca-shadow-elevated`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI F01: Design for a diverse audience
 
@@ -1160,6 +1200,8 @@ A short heading with a list of related links beneath it. Several columns side by
 ```
 
 **Classes:** `.orca-footer__col`, `.orca-footer__col-title`
+
+**Tokens:** `--orca-space-4`, `--orca-type-label`, `--orca-text`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L01: Group related information; Practical UI W14: Give links meaningful destination names
 

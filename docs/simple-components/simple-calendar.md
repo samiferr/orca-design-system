@@ -121,6 +121,8 @@ One day in a month calendar. It shows the date number and a few events for that 
 
 **Classes:** `.orca-cal-cell`, `.orca-cal-cell__inner`, `.orca-cal-cell__day`, `.orca-cal-cell--today`, `.orca-cal-cell--outside`, `.orca-cal-cell--weekend`, `.orca-cal-cell--holiday`, `.orca-cal-cell--selected`, `.orca-cal-cell--closed`
 
+**Tokens:** `--orca-space-4`, `--orca-hairline`, `--orca-border-weak`, `--orca-radius-round`, `--orca-text`, `--orca-type-detail`, `--orca-bg-hover`, `--orca-today`, `--orca-text-muted`, `--orca-weekend-bg`, `--orca-holiday-bg`, `--orca-border-width`, `--orca-accent`, `--orca-bg-alt`, `--orca-bg`
+
 **Principles applied:** Jakob's law: work the way products people already know work; Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Day cell
@@ -193,6 +195,8 @@ A heading for a week view that shows the week number and the dates it covers.
 ```
 
 **Classes:** `.orca-week-header`, `.orca-week-header__range`
+
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-type-body-strong`
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Miller's law: chunk information so working memory is not overloaded
 
@@ -285,6 +289,8 @@ The row of day names, such as Mon to Sun, above the columns of a calendar grid.
 ```
 
 **Classes:** `.orca-cal-weekdays`
+
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-hairline`, `--orca-border`, `--orca-weekend-bg`
 
 **Principles applied:** Practical UI W07: Reserve uppercase for short labels; Jakob's law: work the way products people already know work
 
@@ -412,6 +418,8 @@ One row of a month calendar covering seven days, often with its week number at t
 
 **Classes:** `.orca-cal-week`, `.orca-cal-month`
 
+**Tokens:** `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Week row
@@ -504,6 +512,8 @@ One hour of a day or week schedule, with a time label and space for events.
 
 **Classes:** `.orca-hour-row`, `.orca-hour-row__label`, `.orca-hour-row__slots`
 
+**Tokens:** `--orca-hairline`, `--orca-gridline`, `--orca-space-2`, `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`, `--orca-bg`
+
 **Principles applied:** Practical UI S02: Remove styles that compete without communicating; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Hour row
@@ -574,6 +584,10 @@ A strip at the top of a day or week calendar for events that last all day or spa
 ```
 
 **Classes:** `.orca-allday-row`, `.orca-allday-row__label`, `.orca-allday-row__lane`
+
+**Tokens:** `--orca-space-4`, `--orca-border-width`, `--orca-border`, `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`
+
+**APIs:** `--orca-days` — Sets the number of day columns in the all-day lane; the default is 7.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L01: Group related information
 
@@ -656,6 +670,8 @@ A small one-line label for an event, usually with a colour dot, a time and a tit
 ```
 
 **Classes:** `.orca-event-chip`, `.orca-event-chip__time`, `.orca-event-chip__title`, `.orca-event-chip--cancelled`
+
+**Tokens:** `--orca-space-4`, `--orca-text`, `--orca-font-sans`, `--orca-bg-hover`, `--orca-text-muted`
 
 **Principles applied:** Practical UI W04: Lead with the information people seek; Practical UI C03: Communicate meaning beyond colour
 
@@ -741,6 +757,10 @@ A block that represents an event in a day or week calendar, showing its title, t
 ```
 
 **Classes:** `.orca-event-card`, `.orca-event-card__title`, `.orca-event-card__meta`, `.orca-event-card--tentative`
+
+**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-bar`, `--orca-accent`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-event` — Sets an event's raw chart color; it defaults to the ORCA accent color.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI C01: Check contrast for meaningful content; Practical UI C03: Communicate meaning beyond colour
 
@@ -829,6 +849,8 @@ One entry in a list of events, usually with the time on the left and the title a
 
 **Classes:** `.orca-agenda`, `.orca-agenda-item`, `.orca-agenda-item__when`, `.orca-agenda-item__body`, `.orca-agenda-item__title`, `.orca-agenda-item__meta`
 
+**Tokens:** `--orca-space-16`, `--orca-space-12`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-2`, `--orca-type-detail`, `--orca-space-8`, `--orca-type-body-strong`, `--orca-text-muted`
+
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Agenda item
@@ -902,6 +924,8 @@ A small box that looks like a calendar page, showing the month, day number and w
 ```
 
 **Classes:** `.orca-date-badge`, `.orca-date-badge__month`, `.orca-date-badge__day`, `.orca-date-badge__weekday`
+
+**Tokens:** `--orca-space-2`, `--orca-space-4`, `--orca-border-width`, `--orca-border`, `--orca-bg`, `--orca-type-label`, `--orca-today`, `--orca-font-sans`, `--orca-text-muted`
 
 **Principles applied:** Jakob's law: work the way products people already know work
 
@@ -1003,6 +1027,10 @@ The top bar of a calendar with the current month or period, arrows to move, and 
 ```
 
 **Classes:** `.orca-cal-header`, `.orca-cal-header__title`, `.orca-cal-header__end`
+
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-type-h4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI L14: Reduce travel between related actions
 
@@ -1128,6 +1156,10 @@ The control bar above a calendar, used to move between periods, switch views and
 
 **Classes:** `.orca-cal-header`, `.orca-cal-header__title`, `.orca-cal-header__end`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-type-h4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **ORCA guide items covered:** Calendar toolbar
@@ -1200,6 +1232,10 @@ A list of the calendars or event types on view, each with its colour, that lets 
 ```
 
 **Classes:** `.orca-cal-legend`
+
+**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-type-body-strong`
+
+**APIs:** `--orca-event` — Sets an event's raw chart color; it defaults to the ORCA accent color.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Hick's law: fewer, clearer choices mean faster decisions
 

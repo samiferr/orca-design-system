@@ -101,7 +101,8 @@ add(Pattern(
     when=["Event editor and event detail panel."],
     how=["`<p class=\"orca-attendees__summary\">` then `<ul class=\"orca-attendees\">` of `.orca-attendee`: avatar, name (and role 'Organiser'), and `.orca-attendee__resp--yes|no|maybe|waiting` with icon and text.",
          "In the editor, add people with a multi picker and remove with an icon button per row."],
-    classes=[".orca-attendees", ".orca-attendee", ".orca-attendee__resp", ".orca-attendees__summary"],
+    classes=[".orca-attendees", ".orca-attendee", ".orca-attendee__resp", ".orca-attendee__resp--yes", ".orca-attendee__resp--no",
+             ".orca-attendee__resp--maybe", ".orca-attendee__resp--waiting", ".orca-attendees__summary"],
     laws=["W05", "C03"],
     uses=["muted-text", "small-text", "icon", "avatar"],
     examples=[("Attendees", """<div style="max-width: 26rem"><p class="orca-attendees__summary">2 going, 1 maybe, 1 waiting</p><ul class="orca-attendees">

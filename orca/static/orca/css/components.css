@@ -59,6 +59,7 @@
 .orca-popover--end { inset-inline-start: auto; inset-inline-end: 0; }
 .orca-popover--up { top: auto; bottom: calc(100% + var(--orca-space-2)); }
 .orca-popover[hidden] { display: none; }
+.orca-popover:popover-open { z-index: var(--orca-layer-dropdown); }
 .orca-option, .orca-menu__item {
   display: flex; align-items: center; gap: var(--orca-space-8); width: 100%; min-height: var(--orca-control-md); margin: 0;
   padding: var(--orca-space-4) var(--orca-space-16); border: 0; background: transparent; color: var(--orca-text);
@@ -260,7 +261,7 @@
 .orca-tab { position: relative; display: inline-flex; align-items: center; gap: var(--orca-space-8); flex: none; min-height: var(--orca-tab-height); margin: 0; padding: 0 var(--orca-space-16); border: 0; background: transparent; color: var(--orca-text-inactive); font: var(--orca-type-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--orca-duration-snap) var(--orca-ease-in); }
 .orca-tab:hover { background: var(--orca-bg-hover); color: var(--orca-text); }
 .orca-tab[aria-selected="true"], .orca-tab[aria-current="page"] { color: var(--orca-text); }
-.orca-tab[aria-selected="true"]::after, .orca-tab[aria-current="page"]::after { content: ""; position: absolute; inset: auto 0 0; height: var(--orca-bar); background: var(--orca-text); }
+.orca-tab[aria-selected="true"]::after, .orca-tab[aria-current="page"]::after { content: ""; position: absolute; inset: auto 0 0; height: var(--orca-bar); background: var(--orca-accent); }
 .orca-tab:focus-visible { z-index: 1; }
 .orca-tab .orca-count { font-weight: 550; }
 .orca-tabs__panel { padding-top: var(--orca-space-16); }
@@ -286,7 +287,7 @@
 .orca-nav-tree details[open] > summary > .orca-icon:first-child { color: var(--orca-text); }
 .orca-nav-tree a { display: block; padding: var(--orca-space-4) var(--orca-space-16) var(--orca-space-4) var(--orca-space-40); color: var(--orca-text-inactive); text-decoration: none; font: var(--orca-type-detail); }
 .orca-nav-tree a:hover { background: var(--orca-bg-hover); color: var(--orca-text); }
-.orca-nav-tree a[aria-current="page"] { background: var(--orca-bg-active); color: var(--orca-text); box-shadow: inset var(--orca-bar) 0 0 var(--orca-text); }
+.orca-nav-tree a[aria-current="page"] { background: var(--orca-bg-active); color: var(--orca-text); box-shadow: inset var(--orca-bar) 0 0 var(--orca-accent); }
 .orca-nav-tree details details summary { padding-inline-start: var(--orca-space-40); font: var(--orca-type-body); }
 .orca-nav-tree details details a { padding-inline-start: 4rem; }
 /* Table of contents ("On this page"): section links with the section being read marked. Open on wide screens, a disclosure on narrow ones. */

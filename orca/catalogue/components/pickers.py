@@ -48,9 +48,9 @@ add(Component(
     "A date field and a time field in one group, with the timezone.",
     why="Two separate native fields are easier to fill and correct than one combined control, and they work the same in every browser (Postel's law).",
     when=["A single moment, such as when a run starts or access expires."],
-    how=["`<fieldset class=\"orca-inline-fields\">` with a legend, a date field and a time field (`.orca-field`), and a timezone label.",
+    how=["`<fieldset class=\"orca-inline-fields\">` with a legend, a date field and a time field (`.orca-field`), and a timezone label (`.orca-inline-fields__sep`).",
          "Combine on the server in the site's timezone; store UTC."],
-    classes=[".orca-inline-fields"],
+    classes=[".orca-inline-fields", ".orca-inline-fields__sep"],
     laws=["postel", "tesler"],
     uses=["date-input", "time-input", "timezone-label", "form-field"],
     examples=[("Run start", """<fieldset class="orca-inline-fields"><legend class="orca-label">Start the run</legend>
@@ -69,7 +69,7 @@ add(Component(
     how=["`<fieldset class=\"orca-inline-fields\" data-orca-range>` with a legend, a From date field, a To date field and `<p class=\"orca-inline-fields__note\" data-orca-range-output aria-live=\"polite\">`.",
          "Presets go in a row above it (Today, This week, Last 7 days, This month).",
          "orca.js sets the end field's `min` to the start and moves the end when needed."],
-    classes=[".orca-inline-fields", ".orca-inline-fields__note"],
+    classes=[".orca-inline-fields", ".orca-inline-fields__sep", ".orca-inline-fields__note"],
     laws=["hick", "postel", "doherty"],
     uses=["date-input", "form-field"],
     examples=[("Report period", """<fieldset class="orca-inline-fields" data-orca-range><legend class="orca-label">Report period</legend>
@@ -88,7 +88,7 @@ add(Component(
     when=["Opening hours, shifts, booking windows."],
     how=["`<fieldset class=\"orca-inline-fields\" data-orca-range>` with Start and End time fields and an `orca-inline-fields__note` output.",
          "Also validate on the server; decide whether overnight ranges are allowed and say so."],
-    classes=[".orca-inline-fields"],
+    classes=[".orca-inline-fields", ".orca-inline-fields__sep", ".orca-inline-fields__note"],
     laws=["doherty", "postel"],
     uses=["time-input", "duration-label", "form-field"],
     examples=[("Shift", """<fieldset class="orca-inline-fields" data-orca-range><legend class="orca-label">Shift</legend>

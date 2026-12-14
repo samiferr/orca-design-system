@@ -18,8 +18,9 @@ A11Y = ["Colour is never the only key: series have a legend, lines vary in dash 
 
 
 def chart(eid, name, kind, summary, why, when, avoid, how, data, guide, extra="", laws=("C03", "W11")):
-    add(Pattern(eid, name, C, summary, why=why, when=when, avoid=avoid, how=list(how) + COMMON, a11y=A11Y,
-                classes=[".orca-chart", ".orca-chart-frame"], laws=list(laws), uses=["chart-frame"],
+    chart_how = list(how) + [f"The rendered frame uses `.orca-chart-frame--{kind}` for this chart kind."] + COMMON
+    add(Pattern(eid, name, C, summary, why=why, when=when, avoid=avoid, how=chart_how, a11y=A11Y,
+                classes=[".orca-chart", ".orca-chart-frame", f".orca-chart-frame--{kind}"], laws=list(laws), uses=["chart-frame"],
                 examples=[(name, f'{{% orca_chart "{kind}" {data} {extra}%}}')], guide=[guide]))
 
 

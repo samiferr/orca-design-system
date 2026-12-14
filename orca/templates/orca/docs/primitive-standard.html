@@ -10,7 +10,7 @@
 <section class="orca-panel" aria-labelledby="practices-h">
   <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="practices-h">Best practices</h2></div></div>
   <div class="orca-panel__body"><ul>
-    {% for practice in primitive_practices %}<li><strong>{{ practice.label }}:</strong> {{ practice.text|orca_inline_code }}</li>{% endfor %}
+    {% for practice in element_practices %}<li><strong>{{ practice.label }}:</strong> {{ practice.text|orca_inline_code }}</li>{% endfor %}
   </ul></div>
 </section>
 {% endblock %}
@@ -23,7 +23,7 @@
     <div class="orca-accordion__panel"><div class="orca-table-wrap"><table class="orca-table">
       <caption class="orca-sr-only">{{ el.name }} classes, token values, and API references</caption>
       <thead><tr><th scope="col">Reference</th><th scope="col">Kind</th><th scope="col">Usage and description</th><th scope="col">Light / comfortable</th><th scope="col">Dark / dense</th></tr></thead>
-      <tbody>{% for reference in primitive_references %}<tr>
+      <tbody>{% for reference in element_references %}<tr>
         <th scope="row"><code class="orca-code">{{ reference.name }}</code></th>
         <td>{{ reference.kind }}</td>
         <td>{{ reference.usage|orca_inline_code }}</td>
@@ -32,5 +32,6 @@
       </tr>{% endfor %}</tbody>
     </table></div></div>
   </details></div>
+  {% block reference_extras %}{% endblock %}
 </section>
 {% endblock %}

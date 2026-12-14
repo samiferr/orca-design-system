@@ -99,6 +99,8 @@ A layout that places sections one under another with even gaps between them.
 
 **Classes:** `.orca-vstack`, `.orca-vstack--tight`, `.orca-vstack--loose`
 
+**Tokens:** `--orca-space-24`, `--orca-space-12`, `--orca-space-40`
+
 **Principles applied:** Practical UI L09: Set spacing by relationship; Practical UI L08: Define a limited spacing scale
 
 **ORCA guide items covered:** Vertical stack
@@ -208,6 +210,10 @@ A grid of small cards each showing one key number, arranged in equal columns tha
 ```
 
 **Classes:** `.orca-stat-grid`
+
+**Tokens:** `--orca-space-16`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI L11: Align the layout with a responsive grid
 
@@ -320,6 +326,8 @@ A layout that arranges cards in as many equal columns as fit the screen, from on
 
 **Classes:** `.orca-card-grid`
 
+**Tokens:** `--orca-space-16`
+
 **Principles applied:** Practical UI L11: Align the layout with a responsive grid; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Card grid
@@ -422,6 +430,8 @@ A layout with two equal columns that stack into one on narrow screens.
 ```
 
 **Classes:** `.orca-two-col`
+
+**Tokens:** `--orca-space-24`
 
 **Principles applied:** Practical UI L01: Group related information; Practical UI L11: Align the layout with a responsive grid
 
@@ -527,6 +537,8 @@ A page layout with a wide main column and a narrower side column beside it. The 
 ```
 
 **Classes:** `.orca-split`, `.orca-split--aside-start`, `.orca-split--wide-aside`
+
+**Tokens:** `--orca-space-32`
 
 **Principles applied:** Practical UI L03: Establish an order of importance; Practical UI L01: Group related information
 
@@ -639,6 +651,8 @@ A layout that shows a large picture or video beside its details and controls. Th
 ```
 
 **Classes:** `.orca-media-split`, `.orca-media-split__media`, `.orca-media-split__side`
+
+**Tokens:** `--orca-space-24`, `--orca-nav-height`, `--orca-space-16`
 
 **Principles applied:** Practical UI L14: Reduce travel between related actions; Practical UI L01: Group related information
 
@@ -754,6 +768,8 @@ A form layout that puts short related fields side by side and lets long fields u
 ```
 
 **Classes:** `.orca-form-grid`, `.orca-form-grid__full`
+
+**Tokens:** `--orca-space-24`
 
 **Principles applied:** Practical UI L01: Group related information; Practical UI R01: Keep the main form flow in one column; Practical UI R06: Match input width to the expected answer
 

@@ -146,6 +146,10 @@ A single to-do entry in a list, with a way to mark it done and a short descripti
 
 **Classes:** `.orca-task`, `.orca-task__title`, `.orca-task__meta`, `.orca-task__end`, `.orca-task--done`
 
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-space-8`, `--orca-hairline`, `--orca-border-weak`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Miller's law: chunk information so working memory is not overloaded; Doherty threshold: respond within 400 ms; show progress for anything slower
 
 **ORCA guide items covered:** Task item
@@ -284,6 +288,8 @@ A smaller step that belongs to a larger task. It is usually shown indented benea
 
 **Classes:** `.orca-task--sub`
 
+**Tokens:** `--orca-space-24`, `--orca-space-16`, `--orca-hairline`, `--orca-border`, `--orca-type-detail`
+
 **Principles applied:** Practical UI L01: Group related information; Miller's law: chunk information so working memory is not overloaded
 
 **ORCA guide items covered:** Subtask item
@@ -381,6 +387,8 @@ A marker for an important point in a plan, such as a launch or approval, shown w
 
 **Classes:** `.orca-plan-row`, `.orca-plan-row__body`, `.orca-plan-row__meta`
 
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-space-8`, `--orca-hairline`, `--orca-border-weak`, `--orca-type-detail`, `--orca-text-muted`
+
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Milestone item
@@ -453,7 +461,7 @@ An entry for a date by which something must be done, showing what is due and how
 
 ### How to use
 
-- `.orca-plan-row` with the deadline marker icon, the body (name + due date) and a due-date chip (`--soon`) or an overdue marker.
+- `.orca-plan-row` with the deadline marker icon, `.orca-plan-row__body` (name + due date) and `.orca-plan-row__meta` (the quieter date), then a due-date chip (`--soon`) or an overdue marker.
 
 #### Example: Deadlines
 
@@ -484,7 +492,11 @@ An entry for a date by which something must be done, showing what is due and how
 </div>
 ```
 
-**Classes:** `.orca-plan-row`
+**Classes:** `.orca-plan-row`, `.orca-plan-row__body`, `.orca-plan-row__meta`
+
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-space-8`, `--orca-hairline`, `--orca-border-weak`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Peak–end rule: people judge an experience by its peak and its end; Practical UI C03: Communicate meaning beyond colour
 
@@ -550,7 +562,7 @@ A prompt that reminds someone about something at a set time, with quick ways to 
 
 ### How to use
 
-- `.orca-plan-row` with the bell icon, the body (text + time) and two small buttons: Snooze (menu of times) and Done.
+- `.orca-plan-row` with the bell icon, `.orca-plan-row__body` (reminder text + time) and `.orca-plan-row__meta` (the quieter time), then two small buttons: Snooze (menu of times) and Done.
 
 #### Example: Reminder
 
@@ -570,7 +582,11 @@ A prompt that reminds someone about something at a set time, with quick ways to 
 </div>
 ```
 
-**Classes:** `.orca-plan-row`
+**Classes:** `.orca-plan-row`, `.orca-plan-row__body`, `.orca-plan-row__meta`
+
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-space-8`, `--orca-hairline`, `--orca-border-weak`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -654,6 +670,10 @@ A small tag showing who is responsible for an item, usually a picture or initial
 ```
 
 **Classes:** `.orca-chip`, `.orca-chip__text`
+
+**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-hairline`, `--orca-border`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-icon-xs`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI S06: Make essential content visible or discoverable
 
@@ -743,6 +763,10 @@ A small tag that shows the date something is due, and changes its look as the da
 
 **Classes:** `.orca-chip`, `.orca-chip--soon`, `.orca-chip--overdue`
 
+**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-hairline`, `--orca-border`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-icon-xs`, `--orca-caution`, `--orca-negative`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Peak–end rule: people judge an experience by its peak and its end; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Due-date chip
@@ -814,6 +838,8 @@ A small tag that says what state an item is in, such as planned, in progress, do
 ```
 
 **Classes:** `.orca-chip--planned`, `.orca-chip--progress`, `.orca-chip--done`, `.orca-chip--blocked`, `.orca-chip--overdue`
+
+**Tokens:** `--orca-radius-round`, `--orca-neutral`, `--orca-info`, `--orca-positive`, `--orca-caution`, `--orca-negative`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W10: Use one term for one concept
 
@@ -892,6 +918,8 @@ A small tag that shows how important or urgent an item is, such as low, medium, 
 
 **Classes:** `.orca-chip`
 
+**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-hairline`, `--orca-border`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-icon-xs`
+
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI F09: Keep visual and functional behaviour consistent; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
 **ORCA guide items covered:** Priority chip
@@ -957,6 +985,10 @@ A small tag showing how much of an item is finished, with a tiny bar and a count
 ```
 
 **Classes:** `.orca-chip`, `.orca-chip__bar`
+
+**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-hairline`, `--orca-border`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-icon-xs`, `--orca-accent`
+
+**APIs:** `--orca-value` — Sets a progress or fill amount from 0 to 100 percent.
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Practical UI W11: Make numbers scannable
 
@@ -1046,6 +1078,10 @@ A horizontal bar on a calendar-like grid, showing when a task starts and ends, a
 ```
 
 **Classes:** `.orca-gantt`, `.orca-gantt-row`, `.orca-gantt-row__label`, `.orca-gantt-row__lane`, `.orca-gantt-bar`, `.orca-gantt-bar--done`, `.orca-gantt-bar--late`
+
+**Tokens:** `--orca-space-8`, `--orca-hairline`, `--orca-border-weak`, `--orca-gridline`, `--orca-accent`, `--orca-bg`, `--orca-bar`, `--orca-text`, `--orca-font-sans`, `--orca-positive-bg-hover`, `--orca-positive`, `--orca-negative`
+
+**APIs:** `--orca-cols` — Sets the number of columns in the component's grid; the CSS default applies when unset.; `--orca-start` — Sets an item's offset from the start of the timeline track, as a percentage.; `--orca-span` — Sets the portion of the timeline track occupied by an item, as a percentage.; `--orca-event` — Sets an event's raw chart color; it defaults to the ORCA accent color.; `--orca-progress` — Sets the completed portion of the track as a percentage.
 
 **Principles applied:** Practical UI L03: Establish an order of importance; Practical UI C03: Communicate meaning beyond colour
 
@@ -1154,6 +1190,8 @@ A card that summarises one plan or project: its name, time period, how far along
 ```
 
 **Classes:** `.orca-card`, `.orca-card--link`
+
+**Tokens:** `--orca-bg-panel`, `--orca-text`, `--orca-focus-width`, `--orca-focus`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Peak–end rule: people judge an experience by its peak and its end
 
@@ -1266,6 +1304,10 @@ A small card for one piece of work on a board of columns, such as a kanban board
 
 **Classes:** `.orca-board-card`, `.orca-board-card__head`, `.orca-board-card__title`, `.orca-board-card__foot`
 
+**Tokens:** `--orca-space-8`, `--orca-space-12`, `--orca-bg-elevated`, `--orca-space-4`, `--orca-type-body`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Postel's law: accept varied input, output reliable and accessible UI; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **ORCA guide items covered:** Board card
@@ -1373,6 +1415,10 @@ A row for one person, team or piece of equipment, showing how busy they are acro
 ```
 
 **Classes:** `.orca-resource-row`, `.orca-resource-row__who`, `.orca-resource-row__load`, `.orca-resource-row__slots`
+
+**Tokens:** `--orca-hairline`, `--orca-border-weak`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`, `--orca-space-4`, `--orca-font-sans`
+
+**APIs:** `--orca-cols` — Sets the number of columns in the component's grid; the CSS default applies when unset.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
@@ -1526,6 +1572,10 @@ A list of things to do, each with a checkbox so people can tick them off. Tasks 
 
 **Classes:** `.orca-task-list`, `.orca-task-list__group`, `.orca-task-list__add`
 
+**Tokens:** `--orca-space-16`, `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`, `--orca-hairline`, `--orca-border-weak`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Peak–end rule: people judge an experience by its peak and its end; Practical UI L09: Set spacing by relationship
 
 **ORCA guide items covered:** Task list
@@ -1619,6 +1669,10 @@ A line of key dates that marks important points in a project, showing which are 
 ```
 
 **Classes:** `.orca-milestones`, `.orca-milestones__name`
+
+**Tokens:** `--orca-space-16`, `--orca-space-24`, `--orca-border`, `--orca-space-4`, `--orca-type-detail`, `--orca-space-8`, `--orca-type-body-strong`
+
+**APIs:** `--orca-cols` — Sets the number of columns in the component's grid; the CSS default applies when unset.
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Peak–end rule: people judge an experience by its peak and its end
 
@@ -1764,6 +1818,10 @@ A summary page for a sprint, month or other period. It shows the dates, the goal
 
 **Classes:** `.orca-period-overview`
 
+**Tokens:** `--orca-space-16`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
 **ORCA guide items covered:** Sprint or period overview
@@ -1883,6 +1941,10 @@ A grid of people against days that shows how many hours each person is booked co
 ```
 
 **Classes:** `.orca-capacity`, `.orca-capacity__scale`, `.orca-capacity__total`
+
+**Tokens:** `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-space-8`, `--orca-type-detail`, `--orca-negative`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-cols` — Sets the number of columns in the component's grid; the CSS default applies when unset.
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI L01: Group related information
 
@@ -2007,6 +2069,10 @@ A list of upcoming due dates, usually grouped as overdue, this week and later. I
 
 **Classes:** `.orca-deadline-list`, `.orca-deadline-list__group`, `.orca-deadline-list__group--overdue`
 
+**Tokens:** `--orca-space-16`, `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-negative`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI L03: Establish an order of importance; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
 **ORCA guide items covered:** Deadline list
@@ -2097,6 +2163,10 @@ A summary that compares what was planned with what was done, usually as paired b
 ```
 
 **Classes:** `.orca-plan-summary`, `.orca-plan-summary__row`, `.orca-plan-summary__bar`, `.orca-plan-summary__planned`, `.orca-plan-summary__done`, `.orca-plan-summary__value`
+
+**Tokens:** `--orca-space-12`, `--orca-type-detail`, `--orca-border-weak`, `--orca-border-width`, `--orca-border-strong`, `--orca-accent`
+
+**APIs:** `--orca-planned` — Sets the total planned item count shown alongside completed items.; `--orca-done` — Sets the count of completed items shown alongside the planned total.
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI C03: Communicate meaning beyond colour
 
@@ -2222,6 +2292,10 @@ A bar above a plan that shows the period being viewed and the filters applied, w
 ```
 
 **Classes:** `.orca-filter-bar`, `.orca-filter-bar__applied`
+
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-12`, `--orca-bg-alt`, `--orca-type-detail`, `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI S08: Simplify decisions: remove, group, stage, recommend
 

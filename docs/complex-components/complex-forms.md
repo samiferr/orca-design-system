@@ -92,6 +92,7 @@ A dropdown that lets people filter a long list and tick several items. The chose
 - `<details class="orca-multipicker">` with `<summary class="orca-picker-btn">` (value text + chevron) and a panel `.orca-popover.orca-multipicker__panel`.
 - Inside the panel: a filter input with `data-orca-filter-list`, a `.orca-multipicker__list` of checkboxes, and `.orca-multipicker__foot` with Clear and Done.
 - Below: `.orca-multipicker__tags` with a removable tag per chosen value. Summary text: '3 videos', not a long list.
+- Use `.orca-picker-btn__value--placeholder` until a value is selected.
 
 #### Example: Multi-picker
 
@@ -142,7 +143,11 @@ A dropdown that lets people filter a long list and tick several items. The chose
 </div>
 ```
 
-**Classes:** `.orca-multipicker`, `.orca-multipicker__panel`, `.orca-multipicker__list`, `.orca-multipicker__foot`, `.orca-multipicker__tags`, `.orca-picker-btn`
+**Classes:** `.orca-multipicker`, `.orca-multipicker__panel`, `.orca-multipicker__list`, `.orca-multipicker__foot`, `.orca-multipicker__tags`, `.orca-picker-btn`, `.orca-picker-btn__value`, `.orca-picker-btn__value--placeholder`
+
+**Tokens:** `--orca-space-8`, `--orca-space-4`, `--orca-bg-hover`, `--orca-hairline`, `--orca-border-weak`, `--orca-control-md`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-bg-active`, `--orca-negative-bg`, `--orca-control-lg`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI R12: Autocomplete for long lists; Practical UI S06: Make essential content visible or discoverable; Hick's law: fewer, clearer choices mean faster decisions
 
@@ -266,6 +271,10 @@ LANGUAGES = [("en", "English"), ("fr", "Français"), ("de", "Deutsch")]
 
 **Classes:** `.orca-row`
 
+**Tokens:** `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Language switcher
@@ -354,6 +363,10 @@ A button that opens a panel of filters and shows how many are active. It keeps t
 ```
 
 **Classes:** `.orca-button`, `.orca-count--accent`
+
+**Tokens:** `--orca-control-md`, `--orca-space-8`, `--orca-border-width`, `--orca-space-16`, `--orca-border-strong`, `--orca-radius-none`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-opacity-disabled`, `--orca-space-4`, `--orca-control-lg`, `--orca-accent`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI S04: Reveal secondary information when needed; Hick's law: fewer, clearer choices mean faster decisions; Practical UI S06: Make essential content visible or discoverable
 
@@ -459,7 +472,11 @@ A button that opens a list of options, where each option can include a short des
 </div>
 ```
 
-**Classes:** `.orca-picker-btn`, `.orca-picker-btn__value`, `.orca-popover`, `.orca-option`, `.orca-option__text`, `.orca-option__desc`, `.orca-anchor`
+**Classes:** `.orca-picker-btn`, `.orca-picker-btn__value`, `.orca-picker-btn__value--placeholder`, `.orca-popover`, `.orca-option`, `.orca-option__text`, `.orca-option__desc`, `.orca-anchor`
+
+**Tokens:** `--orca-control-md`, `--orca-space-8`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-negative-bg`, `--orca-control-lg`, `--orca-text-muted`, `--orca-layer-dropdown`, `--orca-space-2`, `--orca-space-4`, `--orca-bg-elevated`, `--orca-shadow-elevated`, `--orca-focus-width`, `--orca-focus`, `--orca-accent`, `--orca-opacity-disabled`, `--orca-type-detail`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI R12: Autocomplete for long lists; Hick's law: fewer, clearer choices mean faster decisions
 
@@ -595,6 +612,8 @@ A text box that suggests matching options as people type. The final value must b
 
 **Classes:** `.orca-combobox`, `.orca-popover`, `.orca-option`, `.orca-popover__empty`
 
+**Tokens:** `--orca-layer-dropdown`, `--orca-space-2`, `--orca-space-4`, `--orca-bg-elevated`, `--orca-text`, `--orca-shadow-elevated`, `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-type-body`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-accent`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-type-detail`, `--orca-text-muted`
+
 **Principles applied:** Practical UI R12: Autocomplete for long lists; Hick's law: fewer, clearer choices mean faster decisions; Doherty threshold: respond within 400 ms; show progress for anything slower
 
 **Related:** `auto-suggest`
@@ -702,6 +721,8 @@ A set of boxes for typing a one-time code, such as a six-digit number sent by te
 
 **Classes:** `.orca-choice-group`, `.orca-row`
 
+**Tokens:** `--orca-space-8`, `--orca-negative`
+
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** OTP input
@@ -716,7 +737,7 @@ An editable key and value pair with a remove button, repeated to edit free-form 
 
 Built from: `text-input`, `icon-button`, `label`, `icon`
 
-Composition: An editable key and value pair with a remove button, repeated to edit free-form properties. Property row is a complex component composed of 4 primitives: Text input, Icon button, Label and Icon. Text input and Label come one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more) and server code.
+Composition: An editable key and value pair with a remove button, repeated to edit free-form properties. Property row is a complex component composed of 4 primitives: Text input, Icon button, Label and Icon. Text input and Label come one or more times (1..*); every other part is there exactly once (1). It is complex rather than simple because it needs orca.js (data-orca-add-row and 3 more) and server code.
 
 ```mermaid
 classDiagram
@@ -851,6 +872,10 @@ def edit_chapters(request, pk):
 
 **Classes:** `.orca-property-row`, `.orca-property-rows`
 
+**Tokens:** `--orca-space-8`, `--orca-type-detail`, `--orca-space-4`, `--orca-space-12`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Property row (key, value, remove)
@@ -865,7 +890,7 @@ A weekly schedule of rows (day, start, end) with presets, add and remove, and ov
 
 Built from: `add-row-button`, `preset-buttons`, `text-input`, `schedule-row`
 
-Composition: A weekly schedule of rows (day, start, end) with presets, add and remove, and overlap checks. Schedule editor is a complex component composed of 4 parts: Add-row button, Preset buttons, Text input and Schedule row. Text input comes one or more times (1..*); every other part is there exactly once (1). Add-row button is itself composed of Button and Icon. Preset buttons is itself composed of Tag. Schedule row is itself composed of Select (native), Time input, Remove-row button and Error text. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Add-row button, Schedule row and Remove-row button. Altogether it comes down to 8 distinct primitives.
+Composition: A weekly schedule of rows (day, start, end) with presets, add and remove, and overlap checks. Schedule editor is a complex component composed of 4 parts: Add-row button, Preset buttons, Text input and Schedule row. Text input comes one or more times (1..*); every other part is there exactly once (1). Add-row button is itself composed of Button and Icon. Preset buttons is itself composed of Tag. Schedule row is itself composed of Select (native), Time input, Remove-row button and Error text. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 3 more), server code and the complex components Add-row button, Schedule row and Remove-row button. Altogether it comes down to 8 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -1053,6 +1078,10 @@ def edit_hourss(request, pk):
 
 **Classes:** `.orca-schedule`
 
+**Tokens:** `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Peak–end rule: people judge an experience by its peak and its end; Practical UI R21: Validate after leaving a field when context matters
 
 **ORCA guide items covered:** Schedule editor
@@ -1216,6 +1245,10 @@ class RegionForm(forms.Form):
 
 **Classes:** `.orca-zone-editor`, `.orca-zone-editor__stage`, `.orca-zone-editor__toolbar`, `.orca-zone-editor__hint`
 
+**Tokens:** `--orca-space-16`, `--orca-gray-900`, `--orca-teal-400`, `--orca-focus-width`, `--orca-focus`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-zone` — Sets a zone's raw CSS color; the zone editor defaults to --orca-teal-400.
+
 **Principles applied:** Practical UI F03: Reduce the total effort of a task; Postel's law: accept varied input, output reliable and accessible UI; Peak–end rule: people judge an experience by its peak and its end
 
 **ORCA guide items covered:** Zone/line editor
@@ -1230,7 +1263,7 @@ A list of key and value rows with add and remove, for free-form metadata.
 
 Built from: `property-row`, `add-row-button`
 
-Composition: A list of key and value rows with add and remove, for free-form metadata. Properties editor is a complex component composed of 2 complex components: Property row and Add-row button. Property row is itself composed of Text input, Icon button, Label and Icon. Add-row button is itself composed of Button and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 2 more), server code and the complex components Property row and Add-row button. Altogether it comes down to 5 distinct primitives.
+Composition: A list of key and value rows with add and remove, for free-form metadata. Properties editor is a complex component composed of 2 complex components: Property row and Add-row button. Property row is itself composed of Text input, Icon button, Label and Icon. Add-row button is itself composed of Button and Icon. Icon is used by more than one part, so it is drawn once, with a composition from each part that owns it. It is complex rather than simple because it needs orca.js (data-orca-add-row and 3 more), server code and the complex components Property row and Add-row button. Altogether it comes down to 5 distinct primitives.
 
 ```mermaid
 classDiagram
@@ -1383,6 +1416,10 @@ def edit_propertys(request, pk):
 ```
 
 **Classes:** `.orca-property-rows`
+
+**Tokens:** `--orca-space-12`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -1549,6 +1586,10 @@ class DescriptionForm(forms.Form):
 ```
 
 **Classes:** `.orca-richtext`, `.orca-richtext__toolbar`, `.orca-richtext__area`
+
+**Tokens:** `--orca-border-width`, `--orca-border-strong`, `--orca-bg-input`, `--orca-space-4`, `--orca-hairline`, `--orca-border-weak`, `--orca-bg-alt`, `--orca-bg-active`, `--orca-space-12`, `--orca-space-16`, `--orca-type-body`, `--orca-focus-width`, `--orca-focus`, `--orca-space-8`, `--orca-accent`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI
 

@@ -74,21 +74,158 @@
 
   /* ---------------------------------------------------------------- popovers (menu, listbox) */
   var openPopover = null;
+  var topLayerPopovers = [];
+  var popoverStyleProperties = ["position", "inset", "top", "right", "bottom", "left", "min-width", "width"];
+  function tokenPixels(name, element) {
+    var root = getComputedStyle(doc.documentElement);
+    var value = root.getPropertyValue(name).trim();
+    var amount = parseFloat(value);
+    if (!isFinite(amount)) return 0;
+    var rootFontSize = parseFloat(root.fontSize) || 0;
+    if (value.indexOf("rem") !== -1) amount *= rootFontSize;
+    else if (value.indexOf("em") !== -1) amount *= parseFloat(getComputedStyle(element).fontSize) || rootFontSize;
+    return amount;
+  }
+  function savePopoverStyles(list) {
+    var styles = {};
+    popoverStyleProperties.forEach(function (property) {
+      styles[property] = { value: list.style.getPropertyValue(property), priority: list.style.getPropertyPriority(property) };
+    });
+    return styles;
+  }
+  function restorePopoverStyles(list, styles) {
+    popoverStyleProperties.forEach(function (property) {
+      var saved = styles[property];
+      if (saved.value) list.style.setProperty(property, saved.value, saved.priority);
+      else list.style.removeProperty(property);
+    });
+  }
+  function setPopoverStyle(list, property, value) { list.style.setProperty(property, value, "important"); }
+  function positionTopLayerPopover(state) {
+    var trigger = state.trigger, list = state.list;
+    if (!doc.documentElement.contains(trigger) || !doc.documentElement.contains(list)) return;
+    var rect = trigger.getBoundingClientRect();
+    var viewportWidth = doc.documentElement.clientWidth || window.innerWidth;
+    var viewportHeight = doc.documentElement.clientHeight || window.innerHeight;
+    var safe = Math.min(tokenPixels("--orca-space-16", trigger), viewportWidth / 2);
+    setPopoverStyle(list, "position", "fixed");
+    setPopoverStyle(list, "inset", "auto");
+    setPopoverStyle(list, "min-width", Math.min(state.minWidth, Math.max(0, viewportWidth - safe * 2)) + "px");
+    if (state.width !== null) setPopoverStyle(list, "width", Math.min(state.width, Math.max(0, viewportWidth - safe * 2)) + "px");
+    var width = list.getBoundingClientRect().width;
+    var minX = Math.min(safe, Math.max(0, viewportWidth - width));
+    var maxX = Math.max(minX, viewportWidth - safe - width);
+    var rtl = getComputedStyle(trigger).direction === "rtl";
+    var alignEnd = list.classList.contains("orca-popover--end");
+    var alignRight = rtl !== alignEnd;
+    var left = alignRight ? rect.right - width : rect.left;
+    left = Math.max(minX, Math.min(maxX, left));
+    var up = list.classList.contains("orca-popover--up");
+    var gap = state.gap;
+    setPopoverStyle(list, "left", left + "px");
+    setPopoverStyle(list, "right", "auto");
+    if (up) {
+      setPopoverStyle(list, "top", "auto");
+      setPopoverStyle(list, "bottom", (viewportHeight - rect.top + gap) + "px");
+    } else {
+      setPopoverStyle(list, "top", (rect.bottom + gap) + "px");
+      setPopoverStyle(list, "bottom", "auto");
+    }
+  }
+  function showPopoverSurface(list, trigger, kind) {
+    if (!list || !trigger) return false;
+    list.hidden = false;
+    if (!list || typeof list.showPopover !== "function" || typeof list.hidePopover !== "function") return false;
+    if (list._orcaPopoverState) {
+      positionTopLayerPopover(list._orcaPopoverState);
+      return true;
+    }
+    var triggerRect = trigger.getBoundingClientRect();
+    var listRect = list.getBoundingClientRect();
+    var computed = getComputedStyle(list);
+    var up = list.classList.contains("orca-popover--up");
+    var gap = up ? triggerRect.top - listRect.bottom : listRect.top - triggerRect.bottom;
+    var state = {
+      list: list,
+      trigger: trigger,
+      kind: kind,
+      styles: savePopoverStyles(list),
+      popoverValue: list.hasAttribute("popover") ? list.getAttribute("popover") : null,
+      minWidth: Math.max(triggerRect.width, parseFloat(computed.minWidth) || 0),
+      width: list.classList.contains("orca-multipicker__panel") ? listRect.width : null,
+      gap: Math.max(0, isFinite(gap) ? gap : tokenPixels("--orca-space-2", list))
+    };
+    list.setAttribute("popover", "manual");
+    try { list.showPopover(); }
+    catch (error) {
+      if (state.popoverValue === null) list.removeAttribute("popover");
+      else list.setAttribute("popover", state.popoverValue);
+      return false;
+    }
+    list._orcaPopoverState = state;
+    topLayerPopovers.push(state);
+    positionTopLayerPopover(state);
+    return true;
+  }
+  function hidePopoverSurface(list) {
+    var state = list && list._orcaPopoverState;
+    if (!state) return;
+    try { if (list.matches(":popover-open")) list.hidePopover(); } catch (error) { /* unavailable */ }
+    restorePopoverStyles(list, state.styles);
+    if (state.popoverValue === null) list.removeAttribute("popover");
+    else list.setAttribute("popover", state.popoverValue);
+    delete list._orcaPopoverState;
+    var index = topLayerPopovers.indexOf(state);
+    if (index !== -1) topLayerPopovers.splice(index, 1);
+  }
+  function repositionTopLayerPopovers() {
+    topLayerPopovers.slice().forEach(positionTopLayerPopover);
+  }
+  window.addEventListener("scroll", repositionTopLayerPopovers, true);
+  window.addEventListener("resize", repositionTopLayerPopovers);
   function closePopover(focusTrigger) {
     if (!openPopover) return;
-    openPopover.list.hidden = true;
-    openPopover.trigger.setAttribute("aria-expanded", "false");
-    if (focusTrigger) openPopover.trigger.focus();
+    var current = openPopover;
     openPopover = null;
+    hidePopoverSurface(current.list);
+    current.list.hidden = true;
+    current.trigger.setAttribute("aria-expanded", "false");
+    if (focusTrigger) current.trigger.focus();
+  }
+  function closeTopLayerPopovers() {
+    var states = topLayerPopovers.slice();
+    closePopover(false);
+    states.forEach(function (state) {
+      if (state.list._orcaPopoverState !== state) return;
+      if (state.kind === "combobox") {
+        state.list.hidden = true;
+        state.trigger.setAttribute("aria-expanded", "false");
+        state.trigger.removeAttribute("aria-activedescendant");
+      } else if (state.kind === "details") {
+        var details = closest(state.trigger, "details.orca-multipicker");
+        if (details) details.open = false;
+      } else state.list.hidden = true;
+      hidePopoverSurface(state.list);
+    });
   }
   function openList(trigger, list, focusFirst) {
     closePopover(false);
     list.hidden = false; trigger.setAttribute("aria-expanded", "true");
     openPopover = { trigger: trigger, list: list };
+    showPopoverSurface(list, trigger, "menu");
     var items = items_(list);
     var target = list.querySelector('[aria-selected="true"]') || (focusFirst === "last" ? items[items.length - 1] : items[0]);
     if (target) focusItem(list, target);
   }
+  doc.addEventListener("toggle", function (event) {
+    var details = event.target;
+    if (!details.matches || !details.matches("details.orca-multipicker")) return;
+    var panel = details.querySelector(".orca-multipicker__panel");
+    var trigger = details.querySelector("summary");
+    if (!panel || !trigger) return;
+    if (details.open) showPopoverSurface(panel, trigger, "details");
+    else hidePopoverSurface(panel);
+  }, true);
   function items_(list) {
     return Array.prototype.filter.call(list.querySelectorAll('[role=menuitem],[role=option],[role=menuitemradio],[role=menuitemcheckbox]'),
       function (i) { return !i.hidden && i.getAttribute("aria-disabled") !== "true" && !i.disabled && !closest(i, "[hidden]"); });
@@ -115,6 +252,7 @@
   /* ---------------------------------------------------------------- dialogs */
   function openDialog(dialog, opener) {
     if (!dialog || dialog.open) return;
+    closeTopLayerPopovers();
     dialog._orcaOpener = opener || doc.activeElement;
     if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
   }
@@ -424,6 +562,7 @@
   function comboList(input) { return controlled(input); }
   function comboFilter(input) {
     var list = comboList(input); if (!list) return;
+    closePopover(false);
     var q = input.value.trim().toLowerCase(); var shown = 0;
     list.querySelectorAll("[role=option]").forEach(function (o) {
       var label = (o.getAttribute("data-label") || o.textContent).trim();
@@ -441,6 +580,7 @@
     });
     var empty = list.querySelector(".orca-popover__empty"); if (empty) empty.hidden = shown > 0;
     list.hidden = false; input.setAttribute("aria-expanded", "true");
+    showPopoverSurface(list, input, "combobox");
     var status = byId(input.getAttribute("data-orca-status"));
     if (status) status.textContent = shown ? shown + " suggestion" + (shown === 1 ? "" : "s") : "No matches";
   }
@@ -458,7 +598,7 @@
     var input = wrap.querySelector("[data-orca-combobox]");
     input.value = option.getAttribute("data-label") || option.textContent.trim();
     var hidden = wrap.querySelector("input[type=hidden]"); if (hidden) { hidden.value = option.getAttribute("data-value") || input.value; fire(hidden, "change"); }
-    var list = comboList(input); list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant");
+    var list = comboList(input); hidePopoverSurface(list); list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant");
     input.focus();
   }
   function comboKey(input, e) {
@@ -466,7 +606,7 @@
     if (e.key === "ArrowDown") { if (list.hidden) comboFilter(input); comboMove(input, 1); e.preventDefault(); }
     else if (e.key === "ArrowUp") { comboMove(input, -1); e.preventDefault(); }
     else if (e.key === "Enter" && !list.hidden) { var a = list.querySelector(".is-active"); if (a) { pickCombo(closest(input, "[data-orca-combobox-wrap]"), a); e.preventDefault(); } }
-    else if (e.key === "Escape") { if (!list.hidden) { list.hidden = true; input.setAttribute("aria-expanded", "false"); } else { input.value = ""; } e.preventDefault(); }
+    else if (e.key === "Escape") { if (!list.hidden) { hidePopoverSurface(list); list.hidden = true; input.setAttribute("aria-expanded", "false"); } else { input.value = ""; } e.preventDefault(); }
   }
   doc.addEventListener("focusout", function (e) {
     var wrap = closest(e.target, "[data-orca-combobox-wrap]");
@@ -474,7 +614,7 @@
     setTimeout(function () {
       if (!wrap.contains(doc.activeElement)) {
         var input = wrap.querySelector("[data-orca-combobox]"); var list = input && comboList(input);
-        if (list) { list.hidden = true; input.setAttribute("aria-expanded", "false"); }
+        if (list) { hidePopoverSurface(list); list.hidden = true; input.setAttribute("aria-expanded", "false"); }
       }
     }, 120);
   });

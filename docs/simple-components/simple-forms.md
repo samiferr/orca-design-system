@@ -182,6 +182,10 @@ def edit_video(request, pk):
 
 **Classes:** `.orca-field`, `.orca-fields`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-24`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
+
 **Principles applied:** Practical UI R08: Put essential help before the input; Practical UI R09: Persistent labels, not placeholders; Practical UI R10: Keep labels close to their inputs; Practical UI R20: Submit-time validation with an error summary; Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
 **Related:** `toggle-field`, `choice-group`, `form-actions`
@@ -315,6 +319,10 @@ class NotificationForm(forms.Form):
 
 **Classes:** `.orca-field`
 
+**Tokens:** `--orca-space-8`, `--orca-space-16`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
+
 **Principles applied:** Practical UI R14: Checkbox or switch according to timing; Practical UI R15: Phrase binary labels positively; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **Related:** `form-field`
@@ -444,6 +452,10 @@ class ExportForm(forms.Form):
 
 **Classes:** `.orca-choice-group`, `.orca-choice-group__items`, `.orca-choice-group--horizontal`
 
+**Tokens:** `--orca-space-8`, `--orca-negative`, `--orca-space-24`
+
+**APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
+
 **Principles applied:** Practical UI R11: Visible choices for small sets; Practical UI R01: Keep the main form flow in one column; Hick's law: fewer, clearer choices mean faster decisions; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Form field (radio group); Form field (checkbox group)
@@ -548,6 +560,10 @@ A text box for typing a few words to narrow down what is already on the page, wi
 
 **Classes:** `.orca-search-field`, `.orca-search-field__count`
 
+**Tokens:** `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI
 
 **Related:** `search-bar`
@@ -647,6 +663,10 @@ A search form with a text box and a button, sometimes with a menu to limit the s
 ```
 
 **Classes:** `.orca-search-bar`
+
+**Tokens:** `--orca-space-8`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Hick's law: fewer, clearer choices mean faster decisions; Jakob's law: work the way products people already know work
 
@@ -770,6 +790,10 @@ A row of controls above a table or list that holds search, filters, view options
 
 **Classes:** `.orca-toolbar`, `.orca-toolbar__spacer`, `.orca-toolbar__selection`
 
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-4`, `--orca-info-bg`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Practical UI L14: Reduce travel between related actions; Miller's law: chunk information so working memory is not overloaded; Hick's law: fewer, clearer choices mean faster decisions
 
 **Related:** `filter-button`
@@ -864,6 +888,8 @@ A text input joined to a fixed piece of text or a button, such as a unit, a curr
 
 **Classes:** `.orca-input-group`, `.orca-addon`
 
+**Tokens:** `--orca-border-width`, `--orca-control-md`, `--orca-space-4`, `--orca-space-12`, `--orca-bg-alt`, `--orca-text-muted`, `--orca-type-body`, `--orca-control-lg`
+
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Practical UI L14: Reduce travel between related actions
 
 **ORCA guide items covered:** Input group (addon + input)
@@ -943,6 +969,8 @@ A free text box that offers common answers from a list while still allowing anyt
 ```
 
 **Classes:** `.orca-input`
+
+**Tokens:** `--orca-control-md`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-bg-alt`, `--orca-control-lg`
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -1037,6 +1065,10 @@ A row of stars people select to give a score, usually from 1 to 5. It is a quick
 ```
 
 **Classes:** `.orca-rating`, `.orca-rating-wrap`, `.orca-rating__value`
+
+**Tokens:** `--orca-control-md`, `--orca-border-strong`, `--orca-icon-l`, `--orca-caution`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`, `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI C03: Communicate meaning beyond colour
 
@@ -1134,6 +1166,8 @@ Three separate boxes for day, month and year. People type a date they already kn
 ```
 
 **Classes:** `.orca-split-date`, `.orca-split-date__parts`, `.orca-split-date__part`, `.orca-split-date__part--year`
+
+**Tokens:** `--orca-space-16`, `--orca-type-detail`, `--orca-space-4`
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Practical UI R06: Match input width to the expected answer
 
@@ -1246,6 +1280,10 @@ def upload(request):
 
 **Classes:** `.orca-dropzone`, `.orca-dropzone__title`, `.orca-dropzone__hint`, `.orca-file-list`
 
+**Tokens:** `--orca-space-8`, `--orca-space-24`, `--orca-space-16`, `--orca-border-width`, `--orca-border-strong`, `--orca-bg-alt`, `--orca-info-bg`, `--orca-accent`, `--orca-focus-width`, `--orca-focus`, `--orca-type-body-strong`, `--orca-type-detail`, `--orca-text-muted`, `--orca-space-4`, `--orca-hairline`, `--orca-border-weak`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Peak–end rule: people judge an experience by its peak and its end; Practical UI R08: Put essential help before the input
 
 **ORCA guide items covered:** File input field
@@ -1345,6 +1383,10 @@ class ShareForm(forms.Form):
 
 **Classes:** `.orca-callout`, `.orca-callout--negative`
 
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-space-16`, `--orca-info-bg`, `--orca-text`, `--orca-info`, `--orca-negative-bg`, `--orca-negative`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_form_errors %}` — Renders non-field errors and, when needed, a linked summary of invalid form fields.
+
 **Principles applied:** Practical UI W15: Help people recover from errors; Peak–end rule: people judge an experience by its peak and its end; Practical UI R20: Submit-time validation with an error summary
 
 **ORCA guide items covered:** Form alert (non-field errors)
@@ -1433,6 +1475,8 @@ The row of buttons at the end of a form, with the main action first and others s
 ```
 
 **Classes:** `.orca-form-actions`, `.orca-form-actions__end`, `.orca-form-actions--sticky`
+
+**Tokens:** `--orca-space-8`, `--orca-layer-sticky`, `--orca-space-12`, `--orca-bg`, `--orca-hairline`, `--orca-border`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI B03: One primary action; Practical UI B08: Keep action order predictable; Practical UI B13: Scale friction to the consequence
 
@@ -1617,6 +1661,10 @@ A row of small buttons for formatting text, such as bold, italic, lists and link
 
 **Classes:** `.orca-richtext__toolbar`
 
+**Tokens:** `--orca-space-4`, `--orca-hairline`, `--orca-border-weak`, `--orca-bg-alt`, `--orca-bg-active`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI F10: Specify every interaction state
 
 **Related:** `rich-text-editor`
@@ -1716,6 +1764,10 @@ A row showing which filters are currently active, each as a tag that can be remo
 ```
 
 **Classes:** `.orca-filter-bar__applied`
+
+**Tokens:** `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Postel's law: accept varied input, output reliable and accessible UI; Doherty threshold: respond within 400 ms; show progress for anything slower
 
@@ -1850,6 +1902,8 @@ A group of related fields under a heading, with a short note about what the grou
 
 **Classes:** `.orca-form-section`, `.orca-form-section__intro`, `.orca-form-section__fields`
 
+**Tokens:** `--orca-space-16`, `--orca-space-40`, `--orca-space-24`, `--orca-hairline`, `--orca-border`, `--orca-space-4`, `--orca-type-title`, `--orca-type-detail`, `--orca-text-muted`
+
 **Principles applied:** Practical UI R17: Group fields under headings; Miller's law: chunk information so working memory is not overloaded; Tesler's law: move unavoidable complexity from the user to the system
 
 **ORCA guide items covered:** Form section
@@ -1975,6 +2029,8 @@ A layout that arranges form fields in one column, or in two columns when fields 
 ```
 
 **Classes:** `.orca-form-stack`, `.orca-form-stack--two`, `.orca-span-2`
+
+**Tokens:** `--orca-space-24`, `--orca-space-16`
 
 **Principles applied:** Practical UI R01: Keep the main form flow in one column; Practical UI R10: Keep labels close to their inputs; Miller's law: chunk information so working memory is not overloaded
 
@@ -2136,6 +2192,10 @@ The sign-in form: a small panel with logo, email, password, a remember option, a
 ```
 
 **Classes:** `.orca-login`, `.orca-login__head`, `.orca-login__title`, `.orca-login__row`, `.orca-login__foot`
+
+**Tokens:** `--orca-space-16`, `--orca-space-32`, `--orca-space-24`, `--orca-bg-panel`, `--orca-space-8`, `--orca-type-h3`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_logo %}` — Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.
 
 **Principles applied:** Jakob's law: work the way products people already know work; Postel's law: accept varied input, output reliable and accessible UI; Practical UI W15: Help people recover from errors
 

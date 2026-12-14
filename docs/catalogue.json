@@ -12337,7 +12337,11 @@
    "a11y": [
     "List the error id first in `aria-describedby` so it is read before the hint."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-24"
+   ],
    "classes": [
     ".orca-field",
     ".orca-fields"
@@ -12414,6 +12418,18 @@
      "Use the right input type so phones show a suitable keyboard."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI R08: Put essential help before the input",
     "Practical UI R09: Persistent labels, not placeholders",
@@ -12442,7 +12458,10 @@
     "A switch inside a form that has a Save button."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16"
+   ],
    "classes": [
     ".orca-field"
    ],
@@ -12501,6 +12520,13 @@
      "Show an error next to the control if a required box is left unticked."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI R14: Checkbox or switch according to timing",
     "Practical UI R15: Phrase binary labels positively",
@@ -12527,7 +12553,11 @@
    "a11y": [
     "Put `aria-describedby` and `aria-invalid` on the fieldset."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "negative",
+    "space-24"
+   ],
    "classes": [
     ".orca-choice-group",
     ".orca-choice-group__items",
@@ -12587,6 +12617,13 @@
      "Show an error message for the whole group, not each option."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Practical UI R11: Visible choices for small sets",
     "Practical UI R01: Keep the main form flow in one column",
@@ -12611,7 +12648,11 @@
     "Searching the whole application: use the search bar."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-search-field",
     ".orca-search-field__count"
@@ -12664,6 +12705,13 @@
      "Show a helpful message when nothing matches."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Jakob's law: work the way products people already know work",
@@ -12684,7 +12732,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8"
+   ],
    "classes": [
     ".orca-search-bar"
    ],
@@ -12737,6 +12787,13 @@
      "Offer help when there are no results, such as spelling tips."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Postel's law: accept varied input, output reliable and accessible UI",
     "Hick's law: fewer, clearer choices mean faster decisions",
@@ -12758,7 +12815,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "control-md",
+    "space-4",
+    "info-bg"
+   ],
    "classes": [
     ".orca-toolbar",
     ".orca-toolbar__spacer",
@@ -12818,6 +12880,13 @@
      "Give the toolbar a label so screen readers can announce it."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L14: Reduce travel between related actions",
     "Miller's law: chunk information so working memory is not overloaded",
@@ -12835,20 +12904,41 @@
    "how": [
     "`<details class=\"orca-multipicker\">` with `<summary class=\"orca-picker-btn\">` (value text + chevron) and a panel `.orca-popover.orca-multipicker__panel`.",
     "Inside the panel: a filter input with `data-orca-filter-list`, a `.orca-multipicker__list` of checkboxes, and `.orca-multipicker__foot` with Clear and Done.",
-    "Below: `.orca-multipicker__tags` with a removable tag per chosen value. Summary text: '3 videos', not a long list."
+    "Below: `.orca-multipicker__tags` with a removable tag per chosen value. Summary text: '3 videos', not a long list.",
+    "Use `.orca-picker-btn__value--placeholder` until a value is selected."
    ],
    "avoid": [
     "A short list that fits on screen: use a checkbox group."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "bg-hover",
+    "hairline",
+    "border-weak",
+    "control-md",
+    "space-16",
+    "bg-input",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "bg-active",
+    "negative-bg",
+    "control-lg",
+    "text-muted"
+   ],
    "classes": [
     ".orca-multipicker",
     ".orca-multipicker__panel",
     ".orca-multipicker__list",
     ".orca-multipicker__foot",
     ".orca-multipicker__tags",
-    ".orca-picker-btn"
+    ".orca-picker-btn",
+    ".orca-picker-btn__value",
+    ".orca-picker-btn__value--placeholder"
    ],
    "laws": [
     "R12",
@@ -12902,6 +12992,13 @@
      "Make every option reachable and selectable by keyboard."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI R12: Autocomplete for long lists",
     "Practical UI S06: Make essential content visible or discoverable",
@@ -12923,7 +13020,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8"
+   ],
    "classes": [
     ".orca-row"
    ],
@@ -12979,6 +13078,13 @@
      "Mark each option with its language code so screen readers read it correctly."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -12998,7 +13104,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "border-width",
+    "control-md",
+    "space-4",
+    "space-12",
+    "bg-alt",
+    "text-muted",
+    "type-body",
+    "control-lg"
+   ],
    "classes": [
     ".orca-input-group",
     ".orca-addon"
@@ -13068,7 +13183,28 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "space-8",
+    "border-width",
+    "space-16",
+    "border-strong",
+    "radius-none",
+    "bg",
+    "text",
+    "type-body",
+    "duration-snap",
+    "ease-in",
+    "bg-hover",
+    "bg-active",
+    "neutral-bg",
+    "neutral-bg-hover",
+    "neutral-bg-active",
+    "opacity-disabled",
+    "space-4",
+    "control-lg",
+    "accent"
+   ],
    "classes": [
     ".orca-button",
     ".orca-count--accent"
@@ -13122,6 +13258,13 @@
      "Announce the open or closed state to assistive technology."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI S04: Reveal secondary information when needed",
     "Hick's law: fewer, clearer choices mean faster decisions",
@@ -13148,10 +13291,36 @@
    "a11y": [
     "Name the button by its visible label and value: `aria-labelledby=\"label-id value-id\"`."
    ],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "space-8",
+    "space-16",
+    "bg-input",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "bg-hover",
+    "bg-active",
+    "negative-bg",
+    "control-lg",
+    "text-muted",
+    "layer-dropdown",
+    "space-2",
+    "space-4",
+    "bg-elevated",
+    "shadow-elevated",
+    "focus-width",
+    "focus",
+    "accent",
+    "opacity-disabled",
+    "type-detail"
+   ],
    "classes": [
     ".orca-picker-btn",
     ".orca-picker-btn__value",
+    ".orca-picker-btn__value--placeholder",
     ".orca-popover",
     ".orca-option",
     ".orca-option__text",
@@ -13204,6 +13373,13 @@
      "Keep descriptions short and written in plain words."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI R12: Autocomplete for long lists",
@@ -13231,7 +13407,26 @@
    "a11y": [
     "Keyboard: Down opens and moves, Enter picks, Escape closes then clears; focus stays in the input (`aria-activedescendant`)."
    ],
-   "tokens": [],
+   "tokens": [
+    "layer-dropdown",
+    "space-2",
+    "space-4",
+    "bg-elevated",
+    "text",
+    "shadow-elevated",
+    "space-8",
+    "control-md",
+    "space-16",
+    "type-body",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "accent",
+    "opacity-disabled",
+    "control-lg",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-combobox",
     ".orca-popover",
@@ -13309,7 +13504,26 @@
     "Answers that must match a list: use the combobox."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "space-16",
+    "bg-input",
+    "text",
+    "radius-none",
+    "type-body",
+    "duration-fast",
+    "ease-out",
+    "text-muted",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "negative-bg",
+    "negative-bg-hover",
+    "negative",
+    "opacity-disabled",
+    "bg-alt",
+    "control-lg"
+   ],
    "classes": [
     ".orca-input"
    ],
@@ -13375,7 +13589,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "negative"
+   ],
    "classes": [
     ".orca-choice-group",
     ".orca-row"
@@ -13451,7 +13668,18 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "border-strong",
+    "icon-l",
+    "caution",
+    "focus-width",
+    "focus",
+    "control-lg",
+    "space-4",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-rating",
     ".orca-rating-wrap",
@@ -13502,6 +13730,13 @@
      "Make clear what the lowest and highest ratings mean."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -13523,7 +13758,11 @@
     "Dates chosen relative to today: use the date picker."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "type-detail",
+    "space-4"
+   ],
    "classes": [
     ".orca-split-date",
     ".orca-split-date__parts",
@@ -13595,7 +13834,24 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-24",
+    "space-16",
+    "border-width",
+    "border-strong",
+    "bg-alt",
+    "info-bg",
+    "accent",
+    "focus-width",
+    "focus",
+    "type-body-strong",
+    "type-detail",
+    "text-muted",
+    "space-4",
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-dropzone",
     ".orca-dropzone__title",
@@ -13652,6 +13908,13 @@
      "Check file type and size again on the server."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Peak–end rule: people judge an experience by its peak and its end",
@@ -13672,7 +13935,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-12",
+    "space-16",
+    "info-bg",
+    "text",
+    "info",
+    "negative-bg",
+    "negative"
+   ],
    "classes": [
     ".orca-callout",
     ".orca-callout--negative"
@@ -13726,6 +13998,18 @@
      "Add a summary with links when several fields are invalid."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_form_errors %}",
+     "description": "Renders non-field errors and, when needed, a linked summary of invalid form fields.",
+     "source": "form-errors"
+    }
+   ],
    "law_names": [
     "Practical UI W15: Help people recover from errors",
     "Peak–end rule: people judge an experience by its peak and its end",
@@ -13747,7 +14031,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "layer-sticky",
+    "space-12",
+    "bg",
+    "hairline",
+    "border"
+   ],
    "classes": [
     ".orca-form-actions",
     ".orca-form-actions__end",
@@ -13819,7 +14110,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4"
+   ],
    "classes": [
     ".orca-utility-nav"
    ],
@@ -13869,6 +14162,13 @@
      "Show a count only when something needs attention."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Miller's law: chunk information so working memory is not overloaded"
@@ -13889,7 +14189,18 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "space-16",
+    "text-inactive",
+    "bg-hover",
+    "text",
+    "bg-active",
+    "bar",
+    "control-lg",
+    "space-40"
+   ],
    "classes": [
     ".orca-side-nav",
     ".orca-side-link",
@@ -13940,6 +14251,13 @@
      "Keep icons consistent and always paired with a label."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Practical UI C03: Communicate meaning beyond colour",
@@ -13963,7 +14281,13 @@
     "Flat products, or instead of a back link in a linear flow."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "type-detail",
+    "text-muted",
+    "accent",
+    "text"
+   ],
    "classes": [
     ".orca-breadcrumbs"
    ],
@@ -14031,7 +14355,21 @@
     "Feeds people read continuously: use 'Load more'."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "control-md",
+    "space-12",
+    "border-width",
+    "border-strong",
+    "neutral-bg",
+    "text",
+    "neutral-bg-hover",
+    "neutral-bg-active",
+    "accent",
+    "bg",
+    "opacity-disabled",
+    "control-lg"
+   ],
    "classes": [
     ".orca-pagination",
     ".orca-page-link"
@@ -14089,6 +14427,18 @@
      "Use previous and next links as well as numbers."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_pagination %}",
+     "description": "Renders page links and a range summary while preserving the other query parameters.",
+     "source": "pagination"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Hick's law: fewer, clearer choices mean faster decisions",
@@ -14109,7 +14459,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-pagination-summary"
    ],
@@ -14174,7 +14527,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-24",
+    "space-16",
+    "type-detail",
+    "space-4"
+   ],
    "classes": [
     ".orca-table-pager",
     ".orca-table-pager__nav"
@@ -14229,6 +14588,13 @@
      "Remember the chosen page size between visits."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L14: Reduce travel between related actions",
     "Tesler's law: move unavoidable complexity from the user to the system",
@@ -14253,7 +14619,22 @@
     "Unrelated destinations: use navigation."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border",
+    "space-8",
+    "tab-height",
+    "space-16",
+    "text-inactive",
+    "type-body",
+    "duration-snap",
+    "ease-in",
+    "bg-hover",
+    "text",
+    "bar",
+    "control-lg",
+    "brand"
+   ],
    "classes": [
     ".orca-tabs",
     ".orca-tabs__list",
@@ -14328,7 +14709,21 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border",
+    "space-8",
+    "tab-height",
+    "space-16",
+    "text-inactive",
+    "type-body",
+    "duration-snap",
+    "ease-in",
+    "bg-hover",
+    "text",
+    "bar",
+    "control-lg"
+   ],
    "classes": [
     ".orca-tabs__list",
     ".orca-tab"
@@ -14399,7 +14794,20 @@
     "Desktop, or more than 5 sections."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "layer-sticky",
+    "bg",
+    "hairline",
+    "border",
+    "space-2",
+    "space-4",
+    "text-inactive",
+    "font-sans",
+    "icon-m",
+    "text",
+    "bar",
+    "brand"
+   ],
    "classes": [
     ".orca-bottom-nav",
     ".orca-bottom-nav--static"
@@ -14448,6 +14856,13 @@
      "Leave space for the bar so it does not cover content."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Jakob's law: work the way products people already know work",
@@ -14470,7 +14885,22 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "space-16",
+    "type-body-strong",
+    "bg-hover",
+    "text-muted",
+    "text",
+    "space-40",
+    "text-inactive",
+    "type-detail",
+    "bg-active",
+    "bar",
+    "type-body",
+    "control-lg"
+   ],
    "classes": [
     ".orca-nav-tree"
    ],
@@ -14519,6 +14949,13 @@
      "Make groups work with the keyboard."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI S04: Reveal secondary information when needed"
@@ -14538,7 +14975,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "type-detail",
+    "accent"
+   ],
    "classes": [
     ".orca-back-link"
    ],
@@ -14585,6 +15026,13 @@
      "Include a visible arrow as a hint."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI B09: Position multi-step navigation carefully",
@@ -14606,7 +15054,23 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "control-md",
+    "space-16",
+    "border-width",
+    "border-weak",
+    "text",
+    "type-body",
+    "bg-hover",
+    "accent",
+    "bg",
+    "focus-width",
+    "focus",
+    "control-lg",
+    "control-dense",
+    "space-12"
+   ],
    "classes": [
     ".orca-segmented",
     ".orca-segmented__item",
@@ -14655,6 +15119,13 @@
      "Keep filters and sorting when the view changes."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Practical UI R11: Visible choices for small sets"
@@ -14674,7 +15145,18 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "border-width",
+    "radius-none",
+    "icon",
+    "duration-snap",
+    "ease-in",
+    "bg-hover",
+    "bg-active",
+    "opacity-disabled",
+    "control-lg"
+   ],
    "classes": [
     ".orca-icon-button"
    ],
@@ -14723,6 +15205,13 @@
      "Save changes right away and show the result."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Practical UI S04: Reveal secondary information when needed"
@@ -14738,13 +15227,20 @@
    ],
    "how": [
     "`<a class=\"orca-button orca-button--primary orca-create\" href=…>{% icon \"plus\" %}Add video</a>` in the page head.",
-    "Below 620px it floats at the bottom right (respecting safe areas). Add 5rem of bottom padding so it never covers the last row."
+    "Below 620px it floats at the bottom right (respecting safe areas); `.orca-create--static` keeps examples in normal flow. Add 5rem of bottom padding so it never covers the last row."
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "layer-sticky",
+    "space-16",
+    "space-24",
+    "shadow-dragged",
+    "shadow-elevated"
+   ],
    "classes": [
-    ".orca-create"
+    ".orca-create",
+    ".orca-create--static"
    ],
    "laws": [
     "fitts",
@@ -14790,6 +15286,13 @@
      "Use an icon only to support the text."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
@@ -14815,7 +15318,23 @@
     "Short success confirmations: use a toast."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-16",
+    "space-12",
+    "bg",
+    "text",
+    "border-width",
+    "border",
+    "bar",
+    "info",
+    "positive",
+    "caution",
+    "negative",
+    "neutral",
+    "type-body-strong",
+    "space-8"
+   ],
    "classes": [
     ".orca-alert",
     ".orca-alert--positive",
@@ -14878,6 +15397,18 @@
      "Do not show more than one or two at a time."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% status_icon %}",
+     "description": "Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.",
+     "source": "status-icons"
+    }
+   ],
    "law_names": [
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
     "Practical UI W15: Help people recover from errors",
@@ -14903,7 +15434,21 @@
     "More than one callout per section (banner blindness)."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-12",
+    "space-16",
+    "info-bg",
+    "text",
+    "info",
+    "positive-bg",
+    "positive",
+    "caution-bg",
+    "caution",
+    "negative-bg",
+    "negative",
+    "type-body-strong"
+   ],
    "classes": [
     ".orca-callout",
     ".orca-callout--positive",
@@ -14955,6 +15500,13 @@
      "Use few callouts per page or they get ignored."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
     "Practical UI C04: Reserve status colours for their meanings",
@@ -14977,7 +15529,11 @@
     "Small regions like a chart or a table cell: use the no-data state."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-32",
+    "space-16"
+   ],
    "classes": [
     ".orca-empty",
     ".orca-empty__actions"
@@ -15028,6 +15584,18 @@
      "Suggest how to change the search when nothing matches."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_illustration %}",
+     "description": "Renders the empty, search, or error illustration as decorative SVG.",
+     "source": "illustrations"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Tesler's law: move unavoidable complexity from the user to the system"
@@ -15047,7 +15615,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-16",
+    "bg-alt",
+    "text-muted",
+    "type-detail",
+    "type-body-strong",
+    "text"
+   ],
    "classes": [
     ".orca-no-data"
    ],
@@ -15112,7 +15688,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "type-body",
+    "text",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-status",
     ".orca-status__meta"
@@ -15184,7 +15766,22 @@
    "a11y": [
     "Focus moves into the dialog and returns to the opener when it closes."
    ],
-   "tokens": [],
+   "tokens": [
+    "border-width",
+    "border",
+    "radius-none",
+    "bg-elevated",
+    "text",
+    "shadow-dragged",
+    "bg-overlay",
+    "duration-brisk",
+    "ease-out",
+    "space-16",
+    "space-24",
+    "space-8",
+    "space-4",
+    "space-12"
+   ],
    "classes": [
     ".orca-dialog",
     ".orca-dialog__header",
@@ -15241,6 +15838,13 @@
      "Put the main action first and label it with a verb."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -15264,9 +15868,27 @@
     "Reversible actions: do them and offer Undo in a toast."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "border-width",
+    "border",
+    "radius-none",
+    "bg-elevated",
+    "text",
+    "shadow-dragged",
+    "bg-overlay",
+    "duration-brisk",
+    "ease-out",
+    "space-16",
+    "space-24",
+    "space-8",
+    "space-4",
+    "space-12"
+   ],
    "classes": [
     ".orca-dialog",
+    ".orca-dialog__header",
+    ".orca-dialog__body",
+    ".orca-dialog__footer",
     ".orca-dialog__ack"
    ],
    "laws": [
@@ -15345,7 +15967,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "space-16",
+    "text-muted",
+    "type-detail"
+   ],
    "classes": [
     ".orca-progress-counts",
     ".orca-progress-counts__head",
@@ -15401,6 +16029,13 @@
      "Announce when it finishes."
     ]
    },
+   "apis": [
+    {
+     "name": "{% status_icon %}",
+     "description": "Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.",
+     "source": "status-icons"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Peak–end rule: people judge an experience by its peak and its end"
@@ -15426,10 +16061,25 @@
    "a11y": [
     "The stack is a polite live region; never move focus to a toast."
    ],
-   "tokens": [],
+   "tokens": [
+    "layer-toast",
+    "space-16",
+    "space-8",
+    "space-12",
+    "gray-900",
+    "shadow-dragged",
+    "duration-brisk",
+    "ease-out",
+    "control-dense",
+    "space-4"
+   ],
    "classes": [
     ".orca-toast-stack",
     ".orca-toast",
+    ".orca-toast--positive",
+    ".orca-toast--negative",
+    ".orca-toast--caution",
+    ".orca-toast--info",
     ".orca-toast__text",
     ".orca-toast__actions",
     ".orca-toast-stack--static"
@@ -15479,6 +16129,13 @@
      "Never move keyboard focus to it."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Peak–end rule: people judge an experience by its peak and its end"
@@ -15499,7 +16156,19 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-24",
+    "space-4",
+    "space-16",
+    "space-12",
+    "bg",
+    "text",
+    "border-width",
+    "border",
+    "bar",
+    "info"
+   ],
    "classes": [
     ".orca-messages",
     ".orca-alert"
@@ -15551,6 +16220,23 @@
      "Use the right tone for success, warning and error."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_messages %}",
+     "description": "Renders Django messages as dismissible ORCA alerts, with errors announced assertively.",
+     "source": "messages"
+    },
+    {
+     "name": "{% status_icon %}",
+     "description": "Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.",
+     "source": "status-icons"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Tesler's law: move unavoidable complexity from the user to the system"
@@ -15574,7 +16260,15 @@
     "Touch-first screens: show the label instead."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "layer-tooltip",
+    "space-8",
+    "space-4",
+    "gray-900",
+    "type-detail",
+    "duration-fast",
+    "ease-out"
+   ],
    "classes": [
     ".orca-tooltip-wrap",
     ".orca-tooltip",
@@ -15624,6 +16318,13 @@
      "Let Escape close it."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Practical UI B07: Explain necessary disabled states",
@@ -15647,7 +16348,10 @@
     "Choosing a mode: use a segmented control or toggle buttons with aria-pressed."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "border-width",
+    "space-8"
+   ],
    "classes": [
     ".orca-button-group",
     ".orca-button-group--spaced"
@@ -15695,6 +16399,13 @@
      "Keep a group to a few buttons."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L01: Group related information",
     "Fitts's law: big, close, well-spaced targets are faster and safer"
@@ -15720,7 +16431,20 @@
    "a11y": [
     "orca.js: Enter/Space/Down open on the first item, Up on the last; arrows move; Escape closes and returns focus."
    ],
-   "tokens": [],
+   "tokens": [
+    "layer-dropdown",
+    "space-2",
+    "space-4",
+    "bg-elevated",
+    "text",
+    "shadow-elevated",
+    "hairline",
+    "border-weak",
+    "space-8",
+    "space-16",
+    "type-label",
+    "text-muted"
+   ],
    "classes": [
     ".orca-anchor",
     ".orca-popover",
@@ -15774,6 +16498,13 @@
      "Close on Escape and return focus."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Practical UI S04: Reveal secondary information when needed",
@@ -15795,7 +16526,22 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "control-md",
+    "space-4",
+    "space-16",
+    "text",
+    "type-body",
+    "bg-hover",
+    "focus-width",
+    "focus",
+    "opacity-disabled",
+    "control-lg",
+    "negative",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-menu__item",
     ".orca-menu__item--danger",
@@ -15846,6 +16592,13 @@
      "Say why an item is disabled."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI W04: Lead with the information people seek",
@@ -15866,7 +16619,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "bg-code",
+    "hairline",
+    "border",
+    "type-code",
+    "positive"
+   ],
    "classes": [
     ".orca-copy",
     ".orca-copy__value",
@@ -15915,6 +16675,13 @@
      "Keep the label clear."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Tesler's law: move unavoidable complexity from the user to the system"
@@ -15934,7 +16701,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4"
+   ],
    "classes": [
     ".orca-record-actions"
    ],
@@ -15982,6 +16751,13 @@
      "Ask before destructive actions."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Practical UI B03: One primary action",
@@ -16002,7 +16778,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4"
+   ],
    "classes": [
     ".orca-row-actions"
    ],
@@ -16054,6 +16832,13 @@
      "Use a quiet button style."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L14: Reduce travel between related actions",
     "Practical UI B05: Keep low-priority actions quieter",
@@ -16077,7 +16862,21 @@
     "More than about six cards in a row: group them or keep the important ones."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-16",
+    "bg-stat",
+    "border-width",
+    "border-stat",
+    "type-label",
+    "type-figure",
+    "space-8",
+    "border-strong",
+    "shadow-card",
+    "text-muted",
+    "icon-s",
+    "type-detail"
+   ],
    "classes": [
     ".orca-stat-card",
     ".orca-stat-card__head",
@@ -16135,6 +16934,13 @@
      "Limit a row to a handful of cards so each one stands out."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
     "Miller's law: chunk information so working memory is not overloaded",
@@ -16155,7 +16961,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "hairline",
+    "border-weak",
+    "space-24",
+    "text-muted",
+    "type-detail",
+    "space-2"
+   ],
    "classes": [
     ".orca-kv",
     ".orca-kv--stacked"
@@ -16230,7 +17044,10 @@
     "Comparing several attributes: use a table."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-list"
    ],
@@ -16297,7 +17114,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-8",
+    "text",
+    "type-body",
+    "bg-hover",
+    "bg-active",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-list-item",
     ".orca-list-item__text",
@@ -16350,6 +17176,13 @@
      "Place the same kind of information in the same spot on every row."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI F09: Keep visual and functional behaviour consistent",
     "Fitts's law: big, close, well-spaced targets are faster and safer"
@@ -16369,7 +17202,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-24",
+    "border-width",
+    "border",
+    "space-4",
+    "type-body-strong",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-timeline",
     ".orca-timeline__item",
@@ -16440,7 +17282,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "accent",
+    "icon-xs"
+   ],
    "classes": [
     ".orca-sort"
    ],
@@ -16486,6 +17332,13 @@
      "Keep filters and page position when the sort changes."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -16505,7 +17358,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-24",
+    "type-detail",
+    "space-16",
+    "text-muted",
+    "space-4"
+   ],
    "classes": [
     ".orca-legend",
     ".orca-legend__item",
@@ -16573,7 +17433,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-zone-row",
     ".orca-zone-row__name",
@@ -16626,6 +17491,13 @@
      "Give each action a clear accessible name that includes the area."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -16644,7 +17516,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "hairline",
+    "border-weak",
+    "space-4",
+    "icon-xs",
+    "text-muted"
+   ],
    "classes": [
     ".orca-line-count",
     ".orca-line-count__name",
@@ -16695,6 +17575,13 @@
      "Keep the same order of in and out on every row."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Practical UI W11: Make numbers scannable"
@@ -16714,7 +17601,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-4"
+   ],
    "classes": [
     ".orca-media",
     ".orca-media__body",
@@ -16785,13 +17675,26 @@
     "Wrapping every section of a page in a card: use spacing and section titles."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-panel",
+    "text",
+    "bg-elevated",
+    "shadow-elevated",
+    "bg-alt",
+    "space-4",
+    "space-16",
+    "space-8",
+    "space-12",
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-card",
     ".orca-card--elevated",
     ".orca-card--filled",
     ".orca-card__media",
     ".orca-card__body",
+    ".orca-card__footer",
     ".orca-card-grid"
    ],
    "laws": [
@@ -16861,7 +17764,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-12",
+    "space-16",
+    "hairline",
+    "border-weak",
+    "space-4"
+   ],
    "classes": [
     ".orca-card__footer",
     ".orca-card__footer-end"
@@ -16912,6 +17822,13 @@
      "Keep the footer in the same position on all cards."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI F09: Keep visual and functional behaviour consistent",
     "Practical UI L14: Reduce travel between related actions"
@@ -16931,7 +17848,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "focus-width",
+    "focus"
+   ],
    "classes": [
     ".orca-card--link",
     ".orca-card__link"
@@ -17000,7 +17920,18 @@
     "Steps of a process: use steps."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border",
+    "space-16",
+    "control-lg",
+    "space-8",
+    "type-body",
+    "duration-brisk",
+    "ease-out",
+    "bg-hover",
+    "space-48"
+   ],
    "classes": [
     ".orca-accordion",
     ".orca-accordion__panel"
@@ -17051,6 +17982,13 @@
      "Keep panel content short and focused."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI S04: Reveal secondary information when needed",
     "Miller's law: chunk information so working memory is not overloaded",
@@ -17071,7 +18009,18 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "type-detail",
+    "space-8",
+    "space-16",
+    "border-width",
+    "border",
+    "text",
+    "accent",
+    "type-body",
+    "text-muted",
+    "space-24"
+   ],
    "classes": [
     ".orca-steps",
     ".orca-steps__item",
@@ -17146,7 +18095,19 @@
     "Navigation between pages: use the nav tree."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "hairline",
+    "border-weak",
+    "space-8",
+    "space-2",
+    "bg-hover",
+    "control-lg",
+    "text",
+    "bg-active",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-tree",
     ".orca-tree__leaf",
@@ -17195,6 +18156,13 @@
      "Mark the current item and keep it visible."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI S04: Reveal secondary information when needed",
     "Miller's law: chunk information so working memory is not overloaded"
@@ -17214,7 +18182,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg",
+    "space-8",
+    "neutral-bg-active"
+   ],
    "classes": [
     ".orca-avatar-group",
     ".orca-avatar-group__more"
@@ -17278,7 +18250,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-panel",
+    "space-16",
+    "space-8",
+    "hairline",
+    "border"
+   ],
    "classes": [
     ".orca-table-card"
    ],
@@ -17327,6 +18305,13 @@
      "Show a helpful message when there is no data."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L01: Group related information",
     "Practical UI L14: Reduce travel between related actions",
@@ -17348,7 +18333,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "type-detail",
+    "space-4",
+    "space-12"
+   ],
    "classes": [
     ".orca-property-row",
     ".orca-property-rows"
@@ -17403,6 +18393,13 @@
      "Check for empty or duplicate names before saving."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -17422,7 +18419,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-12",
+    "hairline",
+    "border-weak",
+    "space-8",
+    "type-detail",
+    "text-muted",
+    "space-2"
+   ],
    "classes": [
     ".orca-activity",
     ".orca-activity__head",
@@ -17495,7 +18501,11 @@
     "Auto-advancing slides."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-carousel",
     ".orca-carousel__track",
@@ -17548,6 +18558,13 @@
      "Support swiping on touch and arrow keys on keyboards."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI S06: Make essential content visible or discoverable",
     "Jakob's law: work the way products people already know work"
@@ -17567,7 +18584,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-8",
+    "border-strong",
+    "focus-width",
+    "focus"
+   ],
    "classes": [
     ".orca-scroller"
    ],
@@ -17683,6 +18706,13 @@
      "Keep the scale and time span the same across a set of rows."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_sparkline values label='' %}",
+     "description": "Inline trend line (Chart.js) from a list or a comma-separated string of numbers.",
+     "source": "template-tag:orca_sparkline"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -17704,7 +18734,12 @@
     "More than 5 parts or comparing similar shares: use a bar chart."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "type-stat",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-donut",
     ".orca-donut__chart",
@@ -17758,6 +18793,13 @@
      "Show the total in the centre."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_donut segments total_label='Total' %}",
+     "description": "Donut chart with legend from [(label, value), …] or [{\"label\", \"value\"}, …].",
+     "source": "template-tag:orca_donut"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Miller's law: chunk information so working memory is not overloaded"
@@ -17777,7 +18819,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "type-detail",
+    "accent",
+    "space-8",
+    "font-sans",
+    "text-muted"
+   ],
    "classes": [
     ".orca-chart-frame",
     ".orca-chart-frame__head",
@@ -17838,6 +18889,13 @@
      "Offer the data as a table for those who cannot read the chart."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-ratio",
+     "description": "Sets the plot's aspect ratio as width / height; the CSS default applies when unset.",
+     "source": "ratio"
+    }
+   ],
    "law_names": [
     "Practical UI W04: Lead with the information people seek",
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
@@ -17859,7 +18917,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "bg-alt",
+    "type-body",
+    "type-body-strong",
+    "text-muted"
+   ],
    "classes": [
     ".orca-product",
     ".orca-product__image",
@@ -17934,7 +18998,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "type-body-strong",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-person",
     ".orca-person__text",
@@ -17986,6 +19055,13 @@
      "Keep the layout consistent wherever people appear."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -18005,7 +19081,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "hairline",
+    "border-weak",
+    "space-4",
+    "type-title",
+    "text-muted",
+    "bg-alt"
+   ],
    "classes": [
     ".orca-post",
     ".orca-post__title",
@@ -18079,7 +19163,13 @@
     "Application screens."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-32",
+    "space-48",
+    "space-16",
+    "font-sans",
+    "bg-alt"
+   ],
    "classes": [
     ".orca-hero",
     ".orca-hero__text",
@@ -18152,7 +19242,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "negative",
+    "type-detail",
+    "space-8"
+   ],
    "classes": [
     ".orca-photo-actions",
     ".orca-photo-actions__count",
@@ -18202,6 +19297,13 @@
      "Make buttons big enough to tap."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Fitts's law: big, close, well-spaced targets are faster and safer"
@@ -18221,7 +19323,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border-weak",
+    "space-8"
+   ],
    "classes": [
     ".orca-video-card",
     ".orca-video-card__flag"
@@ -18280,6 +19386,13 @@
      "Show a clear placeholder when no image is available."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
@@ -18300,7 +19413,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "control-md",
+    "space-2",
+    "text",
+    "type-body",
+    "bg-hover",
+    "font-sans",
+    "text-muted"
+   ],
    "classes": [
     ".orca-user-chip",
     ".orca-user-chip__text",
@@ -18354,6 +19476,13 @@
      "Let it shrink to just the avatar on small screens."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Peak–end rule: people judge an experience by its peak and its end"
@@ -18373,7 +19502,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-2",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-panel-header",
     ".orca-panel-header__text",
@@ -18428,6 +19563,13 @@
      "Let actions wrap on narrow screens."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L14: Reduce travel between related actions",
     "Miller's law: chunk information so working memory is not overloaded"
@@ -18447,7 +19589,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-pin-control",
     ".orca-pin-control__state"
@@ -18496,6 +19642,13 @@
      "Name the item being pinned in the label."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -18516,7 +19669,21 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "control-md",
+    "space-16",
+    "border-width",
+    "border-weak",
+    "text",
+    "type-body",
+    "bg-hover",
+    "accent",
+    "bg",
+    "focus-width",
+    "focus",
+    "control-lg"
+   ],
    "classes": [
     ".orca-segmented",
     ".orca-segmented__item"
@@ -18568,6 +19735,13 @@
      "Apply it before the page appears to avoid flashes."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI R11: Visible choices for small sets",
     "Tesler's law: move unavoidable complexity from the user to the system",
@@ -18635,6 +19809,13 @@
      "Keep personal data out of the link."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Postel's law: accept varied input, output reliable and accessible UI",
     "Peak–end rule: people judge an experience by its peak and its end"
@@ -18657,7 +19838,11 @@
     "Distant past dates people know by heart: use the split date input."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-4"
+   ],
    "classes": [
     ".orca-field",
     ".orca-shortcuts"
@@ -18716,6 +19901,13 @@
      "Show the date format people should use."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Tesler's law: move unavoidable complexity from the user to the system",
@@ -18736,7 +19928,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16"
+   ],
    "classes": [
     ".orca-field"
    ],
@@ -18798,14 +19993,22 @@
     "A single moment, such as when a run starts or access expires."
    ],
    "how": [
-    "`<fieldset class=\"orca-inline-fields\">` with a legend, a date field and a time field (`.orca-field`), and a timezone label.",
+    "`<fieldset class=\"orca-inline-fields\">` with a legend, a date field and a time field (`.orca-field`), and a timezone label (`.orca-inline-fields__sep`).",
     "Combine on the server in the site's timezone; store UTC."
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "type-detail",
+    "space-4",
+    "control-md",
+    "text-muted"
+   ],
    "classes": [
-    ".orca-inline-fields"
+    ".orca-inline-fields",
+    ".orca-inline-fields__sep"
    ],
    "laws": [
     "postel",
@@ -18872,9 +20075,17 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "type-detail",
+    "space-4",
+    "control-md",
+    "text-muted"
+   ],
    "classes": [
     ".orca-inline-fields",
+    ".orca-inline-fields__sep",
     ".orca-inline-fields__note"
    ],
    "laws": [
@@ -18942,9 +20153,18 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "type-detail",
+    "space-4",
+    "control-md",
+    "text-muted"
+   ],
    "classes": [
-    ".orca-inline-fields"
+    ".orca-inline-fields",
+    ".orca-inline-fields__sep",
+    ".orca-inline-fields__note"
    ],
    "laws": [
     "doherty",
@@ -19010,7 +20230,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-8"
+   ],
    "classes": [
     ".orca-shortcuts"
    ],
@@ -19078,7 +20301,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16"
+   ],
    "classes": [
     ".orca-field"
    ],
@@ -19131,6 +20357,18 @@
      "Store the zone by its standard name."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_field %}",
+     "description": "Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.",
+     "source": ""
+    },
+    {
+     "name": "{% orca_timezone_options selected='' %}",
+     "description": "<option> elements for every IANA timezone, grouped by region, the selected one marked.",
+     "source": "template-tag:orca_timezone_options"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -19150,7 +20388,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4"
+   ],
    "classes": [
     ".orca-month-switcher"
    ],
@@ -19203,6 +20443,13 @@
      "Let people return to today quickly."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Hick's law: fewer, clearer choices mean faster decisions"
@@ -19225,7 +20472,15 @@
     "Picking one date in a form: use the simpler native date input."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-12",
+    "bg-panel",
+    "type-detail",
+    "space-4",
+    "type-label",
+    "text-muted"
+   ],
    "classes": [
     ".orca-mini-calendar",
     ".orca-mini-calendar__head",
@@ -19293,6 +20548,13 @@
      "Make day cells large enough to tap."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_mini_calendar month=None selected=None today=None url='' nav_url='' events=() holidays=None week_numbers=False %}",
+     "description": "A month grid in the locale's first weekday. url/nav_url patterns use {date} and {month}.",
+     "source": "template-tag:orca_mini_calendar"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Tesler's law: move unavoidable complexity from the user to the system",
@@ -19313,7 +20575,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4"
+   ],
    "classes": [
     ".orca-presets"
    ],
@@ -19379,7 +20643,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-12",
+    "bg-alt"
+   ],
    "classes": [
     ".orca-recurrence__custom"
    ],
@@ -19452,7 +20720,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8"
+   ],
    "classes": [
     ".orca-reminders"
    ],
@@ -19506,6 +20776,13 @@
      "Cap the number of reminders."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Jakob's law: work the way products people already know work",
@@ -19526,7 +20803,21 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "control-md",
+    "space-16",
+    "border-width",
+    "border-weak",
+    "text",
+    "type-body",
+    "bg-hover",
+    "accent",
+    "bg",
+    "focus-width",
+    "focus",
+    "control-lg"
+   ],
    "classes": [
     ".orca-segmented",
     ".orca-segmented__item"
@@ -19595,7 +20886,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-dense",
+    "space-12"
+   ],
    "classes": [
     ".orca-segmented",
     ".orca-segmented--dense"
@@ -19729,7 +21023,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4"
+   ],
    "classes": [
     ".orca-presets"
    ],
@@ -19794,7 +21090,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-8",
+    "type-title"
+   ],
    "classes": [
     ".orca-cal-nav",
     ".orca-cal-nav__label"
@@ -19843,6 +21143,13 @@
      "Announce label changes politely to screen readers."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Fitts's law: big, close, well-spaced targets are faster and safer"
@@ -19863,7 +21170,23 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "hairline",
+    "border-weak",
+    "radius-round",
+    "text",
+    "type-detail",
+    "bg-hover",
+    "today",
+    "text-muted",
+    "weekend-bg",
+    "holiday-bg",
+    "border-width",
+    "accent",
+    "bg-alt",
+    "bg"
+   ],
    "classes": [
     ".orca-cal-cell",
     ".orca-cal-cell__inner",
@@ -19940,7 +21263,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "type-body-strong"
+   ],
    "classes": [
     ".orca-week-header",
     ".orca-week-header__range"
@@ -20007,7 +21334,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "type-label",
+    "text-muted",
+    "hairline",
+    "border",
+    "weekend-bg"
+   ],
    "classes": [
     ".orca-cal-weekdays"
    ],
@@ -20070,7 +21405,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "type-label",
+    "text-muted"
+   ],
    "classes": [
     ".orca-cal-week",
     ".orca-cal-month"
@@ -20138,7 +21477,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "gridline",
+    "space-2",
+    "space-8",
+    "type-label",
+    "text-muted",
+    "bg"
+   ],
    "classes": [
     ".orca-hour-row",
     ".orca-hour-row__label",
@@ -20205,7 +21552,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "border-width",
+    "border",
+    "space-8",
+    "type-label",
+    "text-muted"
+   ],
    "classes": [
     ".orca-allday-row",
     ".orca-allday-row__label",
@@ -20252,6 +21606,13 @@
      "Label the row clearly, for example 'All day'."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-days",
+     "description": "Sets the number of day columns in the all-day lane; the default is 7.",
+     "source": "positive-integer"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI L01: Group related information"
@@ -20271,7 +21632,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "text",
+    "font-sans",
+    "bg-hover",
+    "text-muted"
+   ],
    "classes": [
     ".orca-event-chip",
     ".orca-event-chip__time",
@@ -20340,7 +21707,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-8",
+    "bar",
+    "accent",
+    "bg",
+    "text",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-event-card",
     ".orca-event-card__title",
@@ -20392,6 +21768,18 @@
      "Let overlapping events share the width."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "--orca-event",
+     "description": "Sets an event's raw chart color; it defaults to the ORCA accent color.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI C01: Check contrast for meaningful content",
@@ -20412,7 +21800,17 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-12",
+    "hairline",
+    "border-weak",
+    "space-2",
+    "type-detail",
+    "space-8",
+    "type-body-strong",
+    "text-muted"
+   ],
    "classes": [
     ".orca-agenda",
     ".orca-agenda-item",
@@ -20481,7 +21879,17 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-2",
+    "space-4",
+    "border-width",
+    "border",
+    "bg",
+    "type-label",
+    "today",
+    "font-sans",
+    "text-muted"
+   ],
    "classes": [
     ".orca-date-badge",
     ".orca-date-badge__month",
@@ -20547,7 +21955,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "type-h4"
+   ],
    "classes": [
     ".orca-cal-header",
     ".orca-cal-header__title",
@@ -20595,6 +22007,13 @@
      "Keep the controls in the same place in every view."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI L14: Reduce travel between related actions"
@@ -20615,7 +22034,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "text-muted",
+    "negative-bg"
+   ],
    "classes": [
     ".orca-schedule",
     ".orca-schedule-row",
@@ -20673,6 +22096,13 @@
      "Label each field for screen readers."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Jakob's law: work the way products people already know work",
@@ -20746,6 +22176,13 @@
      "Hide or disable it at the limit and say why."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI R02: Ask only for useful, necessary information",
     "Fitts's law: big, close, well-spaced targets are faster and safer",
@@ -20767,7 +22204,18 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "control-md",
+    "border-width",
+    "radius-none",
+    "icon",
+    "duration-snap",
+    "ease-in",
+    "bg-hover",
+    "bg-active",
+    "opacity-disabled",
+    "control-lg"
+   ],
    "classes": [
     ".orca-icon-button"
    ],
@@ -20814,6 +22262,13 @@
      "Make it big enough to tap."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Hick's law: fewer, clearer choices mean faster decisions"
@@ -20832,7 +22287,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-24",
+    "type-detail"
+   ],
    "classes": [
     ".orca-legend"
    ],
@@ -20894,7 +22353,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "hairline",
+    "border-weak",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-exception",
     ".orca-exception__body",
@@ -20945,6 +22411,13 @@
      "Let people edit or remove an entry."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Practical UI S06: Make essential content visible or discoverable"
@@ -20963,7 +22436,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "hairline",
+    "border-weak",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-time-off",
     ".orca-time-off__body",
@@ -21032,7 +22512,21 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "control-lg",
+    "space-4",
+    "border-width",
+    "border-strong",
+    "bg",
+    "text",
+    "type-body",
+    "bg-hover",
+    "accent",
+    "text-muted",
+    "bg-alt",
+    "font-sans"
+   ],
    "classes": [
     ".orca-booking-slots",
     ".orca-booking-slot",
@@ -21102,7 +22596,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "caution-bg",
+    "caution"
+   ],
    "classes": [
     ".orca-callout--caution"
    ],
@@ -21149,6 +22646,13 @@
      "Allow saving anyway only when it is safe."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Practical UI W15: Help people recover from errors"
@@ -21215,6 +22719,13 @@
      "Connect it to the fields for screen readers."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI R21: Validate after leaving a field when context matters",
     "Practical UI W15: Help people recover from errors"
@@ -21234,7 +22745,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8"
+   ],
    "classes": [
     ".orca-working-hours",
     ".orca-working-hours__state"
@@ -21301,7 +22814,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-12",
+    "space-8",
+    "hairline",
+    "border-weak",
+    "text-muted"
+   ],
    "classes": [
     ".orca-task",
     ".orca-task__title",
@@ -21355,6 +22875,13 @@
      "Keep titles short enough to fit on one line."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Miller's law: chunk information so working memory is not overloaded",
@@ -21374,7 +22901,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "space-16",
+    "hairline",
+    "border",
+    "type-detail"
+   ],
    "classes": [
     ".orca-task--sub"
    ],
@@ -21439,7 +22972,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-12",
+    "space-8",
+    "hairline",
+    "border-weak",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-plan-row",
     ".orca-plan-row__body",
@@ -21503,13 +23044,23 @@
     "Deadline lists, compliance dates, renewals."
    ],
    "how": [
-    "`.orca-plan-row` with the deadline marker icon, the body (name + due date) and a due-date chip (`--soon`) or an overdue marker."
+    "`.orca-plan-row` with the deadline marker icon, `.orca-plan-row__body` (name + due date) and `.orca-plan-row__meta` (the quieter date), then a due-date chip (`--soon`) or an overdue marker."
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-12",
+    "space-8",
+    "hairline",
+    "border-weak",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
-    ".orca-plan-row"
+    ".orca-plan-row",
+    ".orca-plan-row__body",
+    ".orca-plan-row__meta"
    ],
    "laws": [
     "tesler",
@@ -21555,6 +23106,13 @@
      "Tell people what is due, not only that something is."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Peak–end rule: people judge an experience by its peak and its end",
@@ -21570,13 +23128,23 @@
     "Notification lists, task sidebars."
    ],
    "how": [
-    "`.orca-plan-row` with the bell icon, the body (text + time) and two small buttons: Snooze (menu of times) and Done."
+    "`.orca-plan-row` with the bell icon, `.orca-plan-row__body` (reminder text + time) and `.orca-plan-row__meta` (the quieter time), then two small buttons: Snooze (menu of times) and Done."
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-12",
+    "space-8",
+    "hairline",
+    "border-weak",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
-    ".orca-plan-row"
+    ".orca-plan-row",
+    ".orca-plan-row__body",
+    ".orca-plan-row__meta"
    ],
    "laws": [
     "fitts",
@@ -21622,6 +23190,13 @@
      "Let people choose how long to snooze."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -21640,7 +23215,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-8",
+    "hairline",
+    "border",
+    "bg",
+    "text",
+    "type-detail",
+    "icon-xs"
+   ],
    "classes": [
     ".orca-chip",
     ".orca-chip__text"
@@ -21689,6 +23273,13 @@
      "Make it clickable only if it does something useful."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI S06: Make essential content visible or discoverable"
@@ -21707,7 +23298,18 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-8",
+    "hairline",
+    "border",
+    "bg",
+    "text",
+    "type-detail",
+    "icon-xs",
+    "caution",
+    "negative"
+   ],
    "classes": [
     ".orca-chip",
     ".orca-chip--soon",
@@ -21758,6 +23360,13 @@
      "Use the same date format everywhere."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Peak–end rule: people judge an experience by its peak and its end",
@@ -21777,7 +23386,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "radius-round",
+    "neutral",
+    "info",
+    "positive",
+    "caution",
+    "negative"
+   ],
    "classes": [
     ".orca-chip--planned",
     ".orca-chip--progress",
@@ -21845,7 +23461,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-8",
+    "hairline",
+    "border",
+    "bg",
+    "text",
+    "type-detail",
+    "icon-xs"
+   ],
    "classes": [
     ".orca-chip"
    ],
@@ -21912,7 +23537,17 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-8",
+    "hairline",
+    "border",
+    "bg",
+    "text",
+    "type-detail",
+    "icon-xs",
+    "accent"
+   ],
    "classes": [
     ".orca-chip",
     ".orca-chip__bar"
@@ -21959,6 +23594,13 @@
      "Update it as soon as a step is done."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-value",
+     "description": "Sets a progress or fill amount from 0 to 100 percent.",
+     "source": "percentage"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Practical UI W11: Make numbers scannable"
@@ -21978,7 +23620,20 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "hairline",
+    "border-weak",
+    "gridline",
+    "accent",
+    "bg",
+    "bar",
+    "text",
+    "font-sans",
+    "positive-bg-hover",
+    "positive",
+    "negative"
+   ],
    "classes": [
     ".orca-gantt",
     ".orca-gantt-row",
@@ -22030,6 +23685,33 @@
      "Let the grid scroll sideways on small screens."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-cols",
+     "description": "Sets the number of columns in the component's grid; the CSS default applies when unset.",
+     "source": "positive-integer"
+    },
+    {
+     "name": "--orca-start",
+     "description": "Sets an item's offset from the start of the timeline track, as a percentage.",
+     "source": "percentage"
+    },
+    {
+     "name": "--orca-span",
+     "description": "Sets the portion of the timeline track occupied by an item, as a percentage.",
+     "source": "percentage"
+    },
+    {
+     "name": "--orca-event",
+     "description": "Sets an event's raw chart color; it defaults to the ORCA accent color.",
+     "source": "chart-values"
+    },
+    {
+     "name": "--orca-progress",
+     "description": "Sets the completed portion of the track as a percentage.",
+     "source": "percentage"
+    }
+   ],
    "law_names": [
     "Practical UI L03: Establish an order of importance",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -22048,7 +23730,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-panel",
+    "text",
+    "focus-width",
+    "focus"
+   ],
    "classes": [
     ".orca-card",
     ".orca-card--link"
@@ -22116,7 +23803,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-12",
+    "bg-elevated",
+    "space-4",
+    "type-body"
+   ],
    "classes": [
     ".orca-board-card",
     ".orca-board-card__head",
@@ -22169,6 +23862,13 @@
      "Make the title a link to the full item."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -22189,7 +23889,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border-weak",
+    "space-8",
+    "type-detail",
+    "text-muted",
+    "space-4",
+    "font-sans"
+   ],
    "classes": [
     ".orca-resource-row",
     ".orca-resource-row__who",
@@ -22240,6 +23948,13 @@
      "Show total load beside the name."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-cols",
+     "description": "Sets the number of columns in the component's grid; the CSS default applies when unset.",
+     "source": "positive-integer"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -22259,7 +23974,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-panel",
+    "space-8",
+    "space-24",
+    "space-16"
+   ],
    "classes": [
     ".orca-live-example"
    ],
@@ -22306,6 +24026,13 @@
      "Keep each example small and focused."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Tesler's law: move unavoidable complexity from the user to the system"
@@ -22336,7 +24063,15 @@
     "code-number",
     "code-template",
     "code-title",
-    "code-comment"
+    "code-comment",
+    "space-16",
+    "bg-snippet",
+    "space-8",
+    "space-4",
+    "hairline",
+    "border-weak",
+    "type-label",
+    "text-muted"
    ],
    "classes": [
     ".orca-code-block",
@@ -22389,6 +24124,13 @@
      "Scroll sideways instead of wrapping lines."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Tesler's law: move unavoidable complexity from the user to the system",
@@ -22411,7 +24153,25 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "space-16",
+    "type-body-strong",
+    "bg-hover",
+    "text-muted",
+    "text",
+    "space-40",
+    "text-inactive",
+    "type-detail",
+    "bg-active",
+    "bar",
+    "type-body",
+    "control-lg",
+    "space-12",
+    "icon-s",
+    "control-md"
+   ],
    "classes": [
     ".orca-nav-tree",
     ".orca-search",
@@ -22462,6 +24222,13 @@
      "Keep section names short."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Miller's law: chunk information so working memory is not overloaded"
@@ -22485,7 +24252,11 @@
    "a11y": [
     "The link is named after the product, from `settings.ORCA[\"BRAND\"][\"name\"]`."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "text",
+    "font-sans"
+   ],
    "classes": [
     ".orca-logo"
    ],
@@ -22533,6 +24304,13 @@
      "Link to the home page, and skip the link when already on it."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_logo %}",
+     "description": "Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.",
+     "source": "brand:logo,name"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Fitts's law: big, close, well-spaced targets are faster and safer"
@@ -22601,6 +24379,13 @@
      "Keep the button in the same spot in both states."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI S04: Reveal secondary information when needed",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -22622,7 +24407,15 @@
    "a11y": [
     "It is the first focusable element and appears on focus."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "layer-skip",
+    "space-16",
+    "bg-elevated",
+    "text",
+    "type-body-strong",
+    "shadow-elevated"
+   ],
    "classes": [
     ".orca-skip-link"
    ],
@@ -22690,7 +24483,11 @@
     "More than about eight links: split the column by topic."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "type-label",
+    "text"
+   ],
    "classes": [
     ".orca-footer__col",
     ".orca-footer__col-title"
@@ -22759,7 +24556,12 @@
    "a11y": [
     "The title is the page's only `<h1>`."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-16",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-page-head__text",
     ".orca-page-head__meta"
@@ -22817,6 +24619,13 @@
      "Place it in the same spot on every page."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI W04: Lead with the information people seek",
@@ -22837,7 +24646,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "type-h3",
+    "text"
+   ],
    "classes": [
     ".orca-section-title"
    ],
@@ -22905,7 +24717,12 @@
    "a11y": [
     "The icon is decorative; the title carries the meaning."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "brand",
+    "type-title",
+    "text-muted"
+   ],
    "classes": [
     ".orca-feature",
     ".orca-feature__title",
@@ -22953,6 +24770,13 @@
      "Use the same layout for every item in a group."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI W01: Make every word useful"
@@ -22974,7 +24798,12 @@
    "a11y": [
     "Alt text says what matters in the image; the caption shows source and time to everyone."
    ],
-   "tokens": [],
+   "tokens": [
+    "bg-alt",
+    "space-8",
+    "space-4",
+    "type-detail"
+   ],
    "classes": [
     ".orca-ratio",
     ".orca-frame__caption"
@@ -23025,6 +24854,13 @@
      "Add source and date when they help."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-ratio",
+     "description": "Sets the plot's aspect ratio as width / height; the CSS default applies when unset.",
+     "source": "ratio"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Practical UI T12: Make text over photos readable"
@@ -23045,7 +24881,12 @@
    "a11y": [
     "Each button is named after its image; `aria-current` marks the one shown."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "border-width",
+    "bg-alt",
+    "text"
+   ],
    "classes": [
     ".orca-gallery__thumbs",
     ".orca-gallery__thumb"
@@ -23114,7 +24955,14 @@
    "a11y": [
     "Add captions for speech; name the video with `aria-label` when no visible title is nearby."
    ],
-   "tokens": [],
+   "tokens": [
+    "border-width",
+    "negative",
+    "space-8",
+    "space-4",
+    "space-2",
+    "type-label"
+   ],
    "classes": [
     ".orca-video",
     ".orca-frame--recording",
@@ -23197,7 +25045,9 @@
     "Three or more actions: keep one and move the rest to a menu or link."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8"
+   ],
    "classes": [
     ".orca-site-header__actions"
    ],
@@ -23333,7 +25183,16 @@
     "Several big numbers side by side: use stat cards in a KPI grid."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-16",
+    "bar",
+    "brand",
+    "font-sans",
+    "type-title",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-factoid",
     ".orca-factoid__number",
@@ -23403,7 +25262,20 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-2",
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "text",
+    "type-detail",
+    "border-strong",
+    "bg-hover",
+    "bar",
+    "type-stat",
+    "space-4",
+    "text-muted"
+   ],
    "classes": [
     ".orca-summary-tile",
     ".orca-summary-tile__value",
@@ -23474,7 +25346,17 @@
    "a11y": [
     "The row header names the row; the column headers name the hours."
    ],
-   "tokens": [],
+   "tokens": [
+    "type-detail",
+    "space-4",
+    "space-8",
+    "type-label",
+    "text-muted",
+    "bg-panel",
+    "space-2",
+    "heat-0",
+    "text"
+   ],
    "classes": [
     ".orca-heatmap",
     ".orca-heat"
@@ -23539,7 +25421,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "type-body-strong",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-board__head",
     ".orca-board__limit"
@@ -23676,7 +25564,13 @@
    "a11y": [
     "Arrow keys move between buttons; each has an accessible name."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "hairline",
+    "border-weak",
+    "bg-alt",
+    "bg-active"
+   ],
    "classes": [
     ".orca-richtext__toolbar"
    ],
@@ -23724,6 +25618,13 @@
      "Group related buttons and keep the set small."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI F10: Specify every interaction state"
@@ -23744,7 +25645,9 @@
    "a11y": [
     "Each remove button names the filter it removes."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-4"
+   ],
    "classes": [
     ".orca-filter-bar__applied"
    ],
@@ -23797,6 +25700,13 @@
      "Show the result count and update it right away."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI S06: Make essential content visible or discoverable",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -23820,7 +25730,11 @@
    "a11y": [
     "Placeholders are hidden from assistive technology; the region's label says what is loading."
    ],
-   "tokens": [],
+   "tokens": [
+    "bg-hover",
+    "bg-active",
+    "radius-none"
+   ],
    "classes": [
     ".orca-skeleton",
     ".orca-skeleton--title",
@@ -23889,7 +25803,17 @@
     "Inside the application: use the top bar."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "layer-sticky",
+    "space-8",
+    "space-24",
+    "bg",
+    "hairline",
+    "border",
+    "space-4",
+    "space-16",
+    "text"
+   ],
    "classes": [
     ".orca-site-header",
     ".orca-site-header__nav",
@@ -23940,6 +25864,13 @@
      "Let links wrap or collapse on small screens."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_logo %}",
+     "description": "Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.",
+     "source": "brand:logo,name"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Hick's law: fewer, clearer choices mean faster decisions",
@@ -23964,7 +25895,12 @@
    "tokens": [
     "brand-bar",
     "brand-bar-on",
-    "brand-bar-hover"
+    "brand-bar-hover",
+    "layer-sticky",
+    "space-8",
+    "nav-height",
+    "space-16",
+    "brand-bar-active"
    ],
    "classes": [
     ".orca-topbar",
@@ -24019,6 +25955,18 @@
      "Make sure text stays readable against the bar colour."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_logo %}",
+     "description": "Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.",
+     "source": "brand:logo,name"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI F03: Reduce the total effort of a task",
@@ -24044,7 +25992,29 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "nav-height",
+    "layer-drawer",
+    "shadow-dragged",
+    "space-16",
+    "space-24",
+    "space-48",
+    "sidebar-width",
+    "bg-panel",
+    "hairline",
+    "border",
+    "duration-fast",
+    "ease-out",
+    "sidebar-width-collapsed",
+    "layer-sidebar",
+    "space-12",
+    "border-weak",
+    "space-4",
+    "type-label",
+    "text-muted",
+    "layer-raised",
+    "space-8"
+   ],
    "classes": [
     ".orca-app",
     ".orca-app__main",
@@ -24106,6 +26076,13 @@
      "Keep the order stable between visits."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Tesler's law: move unavoidable complexity from the user to the system",
@@ -24125,7 +26102,18 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "space-32",
+    "bg-alt",
+    "hairline",
+    "border",
+    "type-detail",
+    "text-muted",
+    "text",
+    "space-4",
+    "type-label"
+   ],
    "classes": [
     ".orca-footer",
     ".orca-footer__cols",
@@ -24177,6 +26165,13 @@
      "Make links big enough to tap."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_logo %}",
+     "description": "Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.",
+     "source": "brand:logo,name"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Miller's law: chunk information so working memory is not overloaded"
@@ -24196,7 +26191,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-24",
+    "space-4",
+    "type-detail",
+    "text-muted",
+    "space-8"
+   ],
    "classes": [
     ".orca-page-head",
     ".orca-page-head__text",
@@ -24253,6 +26255,13 @@
      "Put the main action in the same place on every page."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI B03: One primary action",
@@ -24273,7 +26282,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-24"
+   ],
    "classes": [
     ".orca-messages-region",
     ".orca-messages"
@@ -24327,6 +26339,23 @@
      "Do not rely on colour alone."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_messages %}",
+     "description": "Renders Django messages as dismissible ORCA alerts, with errors announced assertively.",
+     "source": "messages"
+    },
+    {
+     "name": "{% status_icon %}",
+     "description": "Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.",
+     "source": "status-icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -24349,7 +26378,19 @@
     "Long forms: use a page."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-elevated",
+    "text",
+    "shadow-dragged",
+    "duration-brisk",
+    "ease-out",
+    "bg-overlay",
+    "space-16",
+    "space-8",
+    "space-24",
+    "hairline",
+    "border"
+   ],
    "classes": [
     ".orca-drawer",
     ".orca-drawer--left",
@@ -24404,6 +26445,13 @@
      "Keep its content short."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L14: Reduce travel between related actions",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -24423,7 +26471,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-top-actions",
     ".orca-top-actions__end"
@@ -24471,6 +26524,13 @@
      "Label icon-only buttons."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Practical UI B09: Position multi-step navigation carefully"
@@ -24490,7 +26550,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "space-8",
+    "type-body-strong"
+   ],
    "classes": [
     ".orca-settings-panel",
     ".orca-settings-panel__group"
@@ -24540,6 +26604,13 @@
      "Use plain labels for each option."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
@@ -24563,7 +26634,14 @@
     "A side column of filters beside the list: page filters always open in the right drawer."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-8",
+    "hairline",
+    "border-weak",
+    "type-body-strong",
+    "space-4"
+   ],
    "classes": [
     ".orca-filter-panel",
     ".orca-filter-panel__head",
@@ -24651,7 +26729,15 @@
     "The Filters button in the list header or toolbar: it belongs to the page actions."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-elevated",
+    "text",
+    "shadow-dragged",
+    "duration-brisk",
+    "ease-out",
+    "bg-overlay",
+    "space-16"
+   ],
    "classes": [
     ".orca-drawer",
     ".orca-filter-panel"
@@ -24708,6 +26794,13 @@
      "Open it from the same place on every page."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI S04: Reveal secondary information when needed",
     "Hick's law: fewer, clearer choices mean faster decisions",
@@ -24729,7 +26822,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "space-16"
+   ],
    "classes": [
     ".orca-product-grid"
    ],
@@ -24795,7 +26891,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16"
+   ],
    "classes": [
     ".orca-video-grid"
    ],
@@ -24863,7 +26961,9 @@
     "More than about six cards: choose the ones people act on."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16"
+   ],
    "classes": [
     ".orca-kpi-grid"
    ],
@@ -24910,6 +27010,18 @@
      "Link each card to its source."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% status_icon %}",
+     "description": "Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.",
+     "source": "status-icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly"
@@ -24929,7 +27041,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "type-detail",
+    "space-4",
+    "space-8",
+    "type-label",
+    "text-muted",
+    "bg-panel"
+   ],
    "classes": [
     ".orca-heatmap",
     ".orca-heatmap-legend"
@@ -24997,7 +27116,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "space-8",
+    "type-label",
+    "text-muted"
+   ],
    "classes": [
     ".orca-event-timeline",
     ".orca-event-timeline__day"
@@ -25069,7 +27193,19 @@
     "Browsing items mostly by image: use a card grid."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "layer-raised",
+    "bg-panel",
+    "space-12",
+    "border-width",
+    "border",
+    "space-16",
+    "space-4",
+    "type-detail",
+    "text-muted",
+    "type-body-strong"
+   ],
    "classes": [
     ".orca-data-table",
     ".orca-table--cards",
@@ -25134,6 +27270,18 @@
      "Keep search, bulk actions and paging close to the table."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "--orca-table-max",
+     "description": "Sets the scrollable data table's maximum height to a CSS length; unset means no maximum.",
+     "source": "css-length"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI L14: Reduce travel between related actions",
@@ -25155,7 +27303,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "border",
+    "positive",
+    "caution",
+    "negative"
+   ],
    "classes": [
     ".orca-accuracy",
     ".orca-accuracy__bar",
@@ -25209,6 +27363,13 @@
      "Right-align the numbers so they compare easily."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-value",
+     "description": "Sets a progress or fill amount from 0 to 100 percent.",
+     "source": "percentage"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Practical UI C03: Communicate meaning beyond colour",
@@ -25232,7 +27393,14 @@
     "Filter fields in a row above the results: use the filter drawer, opened from the page actions."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-12",
+    "bg-alt",
+    "type-detail",
+    "space-4"
+   ],
    "classes": [
     ".orca-filter-bar",
     ".orca-filter-bar__applied"
@@ -25289,6 +27457,13 @@
      "Announce the new result count to screen readers."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI S06: Make essential content visible or discoverable",
     "Hick's law: fewer, clearer choices mean faster decisions",
@@ -25309,7 +27484,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-panel",
+    "space-8",
+    "space-2",
+    "space-16",
+    "space-12",
+    "hairline",
+    "border"
+   ],
    "classes": [
     ".orca-panel",
     ".orca-panel__body",
@@ -25380,7 +27563,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-panel",
+    "space-8",
+    "space-2",
+    "space-16"
+   ],
    "classes": [
     ".orca-panel",
     ".orca-tabs"
@@ -25434,6 +27622,13 @@
      "Limit tabs to a handful."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}",
+     "description": "A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.",
+     "source": "template-tag:orca_chart"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI S06: Make essential content visible or discoverable",
@@ -25454,7 +27649,19 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-4",
+    "space-16",
+    "space-12",
+    "bg-panel",
+    "border-strong",
+    "focus-width",
+    "focus",
+    "type-body-strong",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-card-list",
     ".orca-record-card",
@@ -25508,6 +27715,13 @@
      "Keep actions few and clearly labelled."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -25529,7 +27743,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "type-h3",
+    "type-body",
+    "text-muted"
+   ],
    "classes": [
     ".orca-list-header",
     ".orca-list-header__title",
@@ -25591,6 +27811,13 @@
      "Stack the tools below the title on small screens."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI L14: Reduce travel between related actions",
@@ -25611,7 +27838,21 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-2",
+    "space-12",
+    "bg-panel",
+    "text",
+    "type-detail",
+    "border-strong",
+    "bg-hover",
+    "bar",
+    "type-stat",
+    "space-4",
+    "text-muted"
+   ],
    "classes": [
     ".orca-summary-tiles",
     ".orca-summary-tile",
@@ -25686,7 +27927,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "caution-bg-hover"
+   ],
    "classes": [
     ".orca-results-table"
    ],
@@ -25735,6 +27978,13 @@
      "Announce the result count to screen readers."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI R12: Autocomplete for long lists",
@@ -25755,7 +28005,17 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-40",
+    "space-24",
+    "hairline",
+    "border",
+    "space-4",
+    "type-title",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-form-section",
     ".orca-form-section__intro",
@@ -25829,7 +28089,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "space-16"
+   ],
    "classes": [
     ".orca-form-stack",
     ".orca-form-stack--two",
@@ -25900,7 +28163,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8"
+   ],
    "classes": [
     ".orca-schedule"
    ],
@@ -25956,6 +28221,13 @@
      "Make each row's remove button describe which row it removes."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Peak–end rule: people judge an experience by its peak and its end",
@@ -25978,7 +28250,16 @@
    "a11y": [
     "Drawing needs a pointer; provide numeric corner fields for keyboard and screen-reader users."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "gray-900",
+    "teal-400",
+    "focus-width",
+    "focus",
+    "space-8",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-zone-editor",
     ".orca-zone-editor__stage",
@@ -26037,6 +28318,18 @@
      "Store the shapes as simple data the server can check."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "--orca-zone",
+     "description": "Sets a zone's raw CSS color; the zone editor defaults to --orca-teal-400.",
+     "source": "palette-values"
+    }
+   ],
    "law_names": [
     "Practical UI F03: Reduce the total effort of a task",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -26057,7 +28350,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-32",
+    "space-24",
+    "bg-panel",
+    "space-8",
+    "type-h3",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-login",
     ".orca-login__head",
@@ -26116,6 +28418,18 @@
      "Let people show the password they typed."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_logo %}",
+     "description": "Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.",
+     "source": "brand:logo,name"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Postel's law: accept varied input, output reliable and accessible UI",
@@ -26136,7 +28450,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-12"
+   ],
    "classes": [
     ".orca-property-rows"
    ],
@@ -26189,6 +28505,13 @@
      "Keep focus on the new row after adding it."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Postel's law: accept varied input, output reliable and accessible UI"
@@ -26212,7 +28535,24 @@
    "a11y": [
     "The toolbar is a `role=\"toolbar\"` with a label; buttons have names and pressed states."
    ],
-   "tokens": [],
+   "tokens": [
+    "border-width",
+    "border-strong",
+    "bg-input",
+    "space-4",
+    "hairline",
+    "border-weak",
+    "bg-alt",
+    "bg-active",
+    "space-12",
+    "space-16",
+    "type-body",
+    "focus-width",
+    "focus",
+    "space-8",
+    "accent",
+    "text-muted"
+   ],
    "classes": [
     ".orca-richtext",
     ".orca-richtext__toolbar",
@@ -26268,6 +28608,13 @@
      "Keep a plain text fallback when scripts do not run."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Jakob's law: work the way products people already know work",
@@ -26288,7 +28635,20 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "bg-alt",
+    "hairline",
+    "border",
+    "bar",
+    "accent",
+    "space-4",
+    "border-weak",
+    "text",
+    "type-detail",
+    "bg-hover",
+    "text-muted"
+   ],
    "classes": [
     ".orca-player",
     ".orca-player__timeline",
@@ -26338,6 +28698,18 @@
      "Show a loading message while it prepares."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-at",
+     "description": "Positions a timeline marker across the track as a fraction from 0 to 1.",
+     "source": "fraction"
+    },
+    {
+     "name": "--orca-event",
+     "description": "Sets an event's raw chart color; it defaults to the ORCA accent color.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Fitts's law: big, close, well-spaced targets are faster and safer",
@@ -26358,7 +28730,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-24"
+   ],
    "classes": [
     ".orca-live-panel",
     ".orca-live-panel__stats"
@@ -26413,6 +28788,13 @@
      "Offer pause and full-screen controls."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI C03: Communicate meaning beyond colour",
@@ -26432,7 +28814,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-panel",
+    "space-12",
+    "space-16",
+    "space-8",
+    "space-4"
+   ],
    "classes": [
     ".orca-photo-post",
     ".orca-photo-post__head",
@@ -26482,6 +28870,13 @@
      "Make like and comment buttons easy to tap."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work"
    ]
@@ -26500,7 +28895,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "border-width",
+    "bg-alt",
+    "text"
+   ],
    "classes": [
     ".orca-gallery",
     ".orca-gallery__thumbs",
@@ -26569,7 +28969,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "bg-panel",
+    "space-8",
+    "space-4",
+    "type-h3"
+   ],
    "classes": [
     ".orca-detail-panel",
     ".orca-detail-panel__head",
@@ -26622,6 +29028,13 @@
      "Show only the most useful facts and link to the rest."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L03: Establish an order of importance",
     "Miller's law: chunk information so working memory is not overloaded",
@@ -26642,7 +29055,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16"
+   ],
    "classes": [
     ".orca-parent",
     ".orca-parent__summary"
@@ -26692,6 +29107,13 @@
      "Name tabs after the kind of child records."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI S06: Make essential content visible or discoverable",
@@ -26756,6 +29178,18 @@
      "Show the count in the header."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_illustration %}",
+     "description": "Renders the empty, search, or error illustration as decorative SVG.",
+     "source": "illustrations"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Tesler's law: move unavoidable complexity from the user to the system"
@@ -26774,7 +29208,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-4",
+    "type-label",
+    "text-muted"
+   ],
    "classes": [
     ".orca-activity-feed",
     ".orca-activity-feed__day"
@@ -26842,7 +29281,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16"
+   ],
    "classes": [
     ".orca-blocked-list"
    ],
@@ -26893,6 +29335,13 @@
      "Show counts so the size of the problem is clear."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Practical UI W15: Help people recover from errors",
@@ -26913,7 +29362,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-24",
+    "bg-panel",
+    "bar",
+    "negative",
+    "type-h4",
+    "text"
+   ],
    "classes": [
     ".orca-confirm-panel",
     ".orca-confirm-panel__title",
@@ -26982,6 +29439,7 @@
    "how": [
     "`stacked=True` stacks series; `horizontal=True` for long category names or many categories.",
     "Start the value axis at zero; sort categories by value unless they have a natural order (days, hours).",
+    "The rendered frame uses `.orca-chart-frame--bar` for this chart kind.",
     "Every chart: `{% orca_chart kind data title=\"…\" subtitle=\"unit and period\" caption=\"source\" unit=\"%\" %}`.",
     "`data` is a dict `{\"labels\": […], \"series\": [{\"name\", \"values\"}]}` or a string `\"labels=Mon,Tue | Entrance A=120,180\"`.",
     "The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.",
@@ -26995,10 +29453,17 @@
    "a11y": [
     "Colour is never the only key: series have a legend, lines vary in dash and scatter series vary in shape."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "type-detail",
+    "accent"
+   ],
    "classes": [
     ".orca-chart",
-    ".orca-chart-frame"
+    ".orca-chart-frame",
+    ".orca-chart-frame--bar"
    ],
    "laws": [
     "C03",
@@ -27047,6 +29512,13 @@
      "Label bars or provide a data table."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}",
+     "description": "A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.",
+     "source": "template-tag:orca_chart"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Practical UI W11: Make numbers scannable"
@@ -27063,6 +29535,7 @@
    "how": [
     "Use `\"area\"` as the kind for one series when volume matters.",
     "The second series is dashed so it differs without colour; label the reference ('Last Friday').",
+    "The rendered frame uses `.orca-chart-frame--line` for this chart kind.",
     "Every chart: `{% orca_chart kind data title=\"…\" subtitle=\"unit and period\" caption=\"source\" unit=\"%\" %}`.",
     "`data` is a dict `{\"labels\": […], \"series\": [{\"name\", \"values\"}]}` or a string `\"labels=Mon,Tue | Entrance A=120,180\"`.",
     "The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.",
@@ -27076,10 +29549,17 @@
    "a11y": [
     "Colour is never the only key: series have a legend, lines vary in dash and scatter series vary in shape."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "type-detail",
+    "accent"
+   ],
    "classes": [
     ".orca-chart",
-    ".orca-chart-frame"
+    ".orca-chart-frame",
+    ".orca-chart-frame--line"
    ],
    "laws": [
     "C03",
@@ -27128,6 +29608,13 @@
      "Label the lines directly or in a legend."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}",
+     "description": "A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.",
+     "source": "template-tag:orca_chart"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Practical UI W11: Make numbers scannable"
@@ -27143,6 +29630,7 @@
    ],
    "how": [
     "Order slices from largest, clockwise from 12 o'clock; group small ones into 'Other'.",
+    "The rendered frame uses `.orca-chart-frame--pie` for this chart kind.",
     "Every chart: `{% orca_chart kind data title=\"…\" subtitle=\"unit and period\" caption=\"source\" unit=\"%\" %}`.",
     "`data` is a dict `{\"labels\": […], \"series\": [{\"name\", \"values\"}]}` or a string `\"labels=Mon,Tue | Entrance A=120,180\"`.",
     "The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.",
@@ -27155,10 +29643,17 @@
    "a11y": [
     "Colour is never the only key: series have a legend, lines vary in dash and scatter series vary in shape."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "type-detail",
+    "accent"
+   ],
    "classes": [
     ".orca-chart",
-    ".orca-chart-frame"
+    ".orca-chart-frame",
+    ".orca-chart-frame--pie"
    ],
    "laws": [
     "C03",
@@ -27207,6 +29702,13 @@
      "Group small slices as 'Other'."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}",
+     "description": "A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.",
+     "source": "template-tag:orca_chart"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Practical UI W11: Make numbers scannable"
@@ -27222,6 +29724,7 @@
    ],
    "how": [
     "Same rules as the pie chart; the centre shows the total.",
+    "The rendered frame uses `.orca-chart-frame--doughnut` for this chart kind.",
     "Every chart: `{% orca_chart kind data title=\"…\" subtitle=\"unit and period\" caption=\"source\" unit=\"%\" %}`.",
     "`data` is a dict `{\"labels\": […], \"series\": [{\"name\", \"values\"}]}` or a string `\"labels=Mon,Tue | Entrance A=120,180\"`.",
     "The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.",
@@ -27234,10 +29737,17 @@
    "a11y": [
     "Colour is never the only key: series have a legend, lines vary in dash and scatter series vary in shape."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "type-detail",
+    "accent"
+   ],
    "classes": [
     ".orca-chart",
-    ".orca-chart-frame"
+    ".orca-chart-frame",
+    ".orca-chart-frame--doughnut"
    ],
    "laws": [
     "C03",
@@ -27286,6 +29796,13 @@
      "Order slices by size."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}",
+     "description": "A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.",
+     "source": "template-tag:orca_chart"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Practical UI W11: Make numbers scannable"
@@ -27301,6 +29818,7 @@
    ],
    "how": [
     "Each series gets its own marker shape; name both axes in the subtitle with their units.",
+    "The rendered frame uses `.orca-chart-frame--scatter` for this chart kind.",
     "Every chart: `{% orca_chart kind data title=\"…\" subtitle=\"unit and period\" caption=\"source\" unit=\"%\" %}`.",
     "`data` is a dict `{\"labels\": […], \"series\": [{\"name\", \"values\"}]}` or a string `\"labels=Mon,Tue | Entrance A=120,180\"`.",
     "The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.",
@@ -27313,10 +29831,17 @@
    "a11y": [
     "Colour is never the only key: series have a legend, lines vary in dash and scatter series vary in shape."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "type-detail",
+    "accent"
+   ],
    "classes": [
     ".orca-chart",
-    ".orca-chart-frame"
+    ".orca-chart-frame",
+    ".orca-chart-frame--scatter"
    ],
    "laws": [
     "C03",
@@ -27365,6 +29890,13 @@
      "Mention any pattern in text."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}",
+     "description": "A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.",
+     "source": "template-tag:orca_chart"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Practical UI W11: Make numbers scannable"
@@ -27380,6 +29912,7 @@
    ],
    "how": [
     "Values are `x:y:size`; size scales by area, not radius.",
+    "The rendered frame uses `.orca-chart-frame--bubble` for this chart kind.",
     "Every chart: `{% orca_chart kind data title=\"…\" subtitle=\"unit and period\" caption=\"source\" unit=\"%\" %}`.",
     "`data` is a dict `{\"labels\": […], \"series\": [{\"name\", \"values\"}]}` or a string `\"labels=Mon,Tue | Entrance A=120,180\"`.",
     "The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.",
@@ -27392,10 +29925,17 @@
    "a11y": [
     "Colour is never the only key: series have a legend, lines vary in dash and scatter series vary in shape."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "type-detail",
+    "accent"
+   ],
    "classes": [
     ".orca-chart",
-    ".orca-chart-frame"
+    ".orca-chart-frame",
+    ".orca-chart-frame--bubble"
    ],
    "laws": [
     "C03",
@@ -27444,6 +29984,13 @@
      "Provide a table with exact values."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}",
+     "description": "A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.",
+     "source": "template-tag:orca_chart"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Practical UI W11: Make numbers scannable"
@@ -27459,6 +30006,7 @@
    ],
    "how": [
     "All axes must share the same scale (for example 0–100).",
+    "The rendered frame uses `.orca-chart-frame--radar` for this chart kind.",
     "Every chart: `{% orca_chart kind data title=\"…\" subtitle=\"unit and period\" caption=\"source\" unit=\"%\" %}`.",
     "`data` is a dict `{\"labels\": […], \"series\": [{\"name\", \"values\"}]}` or a string `\"labels=Mon,Tue | Entrance A=120,180\"`.",
     "The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.",
@@ -27471,10 +30019,17 @@
    "a11y": [
     "Colour is never the only key: series have a legend, lines vary in dash and scatter series vary in shape."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "type-detail",
+    "accent"
+   ],
    "classes": [
     ".orca-chart",
-    ".orca-chart-frame"
+    ".orca-chart-frame",
+    ".orca-chart-frame--radar"
    ],
    "laws": [
     "C03",
@@ -27523,6 +30078,13 @@
      "Provide a table for exact values."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}",
+     "description": "A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.",
+     "source": "template-tag:orca_chart"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly"
@@ -27538,6 +30100,7 @@
    ],
    "how": [
     "Order segments meaningfully (by time or by size).",
+    "The rendered frame uses `.orca-chart-frame--polar` for this chart kind.",
     "Every chart: `{% orca_chart kind data title=\"…\" subtitle=\"unit and period\" caption=\"source\" unit=\"%\" %}`.",
     "`data` is a dict `{\"labels\": […], \"series\": [{\"name\", \"values\"}]}` or a string `\"labels=Mon,Tue | Entrance A=120,180\"`.",
     "The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.",
@@ -27550,10 +30113,17 @@
    "a11y": [
     "Colour is never the only key: series have a legend, lines vary in dash and scatter series vary in shape."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-16",
+    "bg-panel",
+    "type-detail",
+    "accent"
+   ],
    "classes": [
     ".orca-chart",
-    ".orca-chart-frame"
+    ".orca-chart-frame",
+    ".orca-chart-frame--polar"
    ],
    "laws": [
     "C03",
@@ -27602,6 +30172,13 @@
      "Provide a table with exact values."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}",
+     "description": "A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.",
+     "source": "template-tag:orca_chart"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Practical UI W11: Make numbers scannable"
@@ -27621,7 +30198,17 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-64",
+    "space-24",
+    "bg-alt",
+    "bar",
+    "brand",
+    "grid-max-width",
+    "space-8",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-marketing-hero",
     ".orca-marketing-hero__proof"
@@ -27670,6 +30257,13 @@
      "Use an image that shows the product."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
     "Hick's law: fewer, clearer choices mean faster decisions",
@@ -27690,7 +30284,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-32",
+    "space-24",
+    "space-8",
+    "brand",
+    "type-title",
+    "text-muted"
+   ],
    "classes": [
     ".orca-feature-grid",
     ".orca-feature",
@@ -27740,6 +30341,13 @@
      "Use icons that match the meaning."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI W08: Structure information for scanning",
@@ -27760,7 +30368,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "space-16",
+    "bg-panel",
+    "border-width",
+    "border",
+    "space-12",
+    "bg-alt"
+   ],
    "classes": [
     ".orca-token-panel",
     ".orca-token-panel__controls",
@@ -27834,7 +30450,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "bg-panel",
+    "space-8",
+    "space-24",
+    "space-16",
+    "bg-snippet",
+    "font-mono"
+   ],
    "classes": [
     ".orca-live-example",
     ".orca-code-block"
@@ -27882,6 +30505,13 @@
      "Keep samples short and runnable."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Tesler's law: move unavoidable complexity from the user to the system"
@@ -27900,7 +30530,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-24",
+    "hairline",
+    "border"
+   ],
    "classes": [
     ".orca-docs-head",
     ".orca-docs-head__meta"
@@ -27968,7 +30604,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "bg-panel",
+    "space-12",
+    "space-8"
+   ],
    "classes": [
     ".orca-docs-sidebar",
     ".orca-docs-sidebar__tools"
@@ -28015,6 +30656,13 @@
      "Turn it into a drawer on phones."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Hick's law: fewer, clearer choices mean faster decisions"
@@ -28043,7 +30691,18 @@
    ],
    "tokens": [
     "brand",
-    "text-inactive"
+    "text-inactive",
+    "type-detail",
+    "space-8",
+    "type-label",
+    "text-muted",
+    "space-4",
+    "hairline",
+    "border",
+    "space-12",
+    "bar",
+    "text",
+    "bg-hover"
    ],
    "classes": [
     ".orca-toc",
@@ -28093,6 +30752,13 @@
      "List top-level headings only."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Jakob's law: work the way products people already know work"
@@ -28113,7 +30779,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-8",
+    "space-12",
+    "bg-alt",
+    "type-detail"
+   ],
    "classes": [
     ".orca-run-progress",
     ".orca-run-progress__cams"
@@ -28184,7 +30856,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "bg-alt",
+    "space-8",
+    "font-sans",
+    "space-12",
+    "text-muted"
+   ],
    "classes": [
     ".orca-story",
     ".orca-story__media",
@@ -28255,7 +30934,16 @@
     "Several factoids in a row: use a KPI grid or summary tiles."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-16",
+    "bar",
+    "brand",
+    "font-sans",
+    "type-title",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-factoid",
     ".orca-factoid__number",
@@ -28329,7 +31017,10 @@
     "Marketing newsletters with many sections: use a dedicated email tool."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "border-width",
+    "border"
+   ],
    "classes": [
     ".orca-email-preview"
    ],
@@ -28383,6 +31074,18 @@
      "Say the event in the subject line."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_email_colors %}",
+     "description": "Hex colours and font for HTML emails (email clients cannot read CSS variables).",
+     "source": "template-tag:orca_email_colors"
+    },
+    {
+     "name": "{% orca_email_preview template='orca/email/base.html' title='' **context %}",
+     "description": "Render an email template into a sandboxed iframe, for documentation and previews.",
+     "source": "template-tag:orca_email_preview"
+    }
+   ],
    "law_names": [
     "Postel's law: accept varied input, output reliable and accessible UI",
     "Peak–end rule: people judge an experience by its peak and its end",
@@ -28410,7 +31113,11 @@
    "a11y": [
     "Each day is a link or cell labelled with its full date and event count; weekday column headers label the table."
    ],
-   "tokens": [],
+   "tokens": [
+    "radius-pill",
+    "neutral-bg",
+    "font-sans"
+   ],
    "classes": [
     ".orca-month-view",
     ".orca-cal-cell__count"
@@ -28465,6 +31172,13 @@
      "Make each day open its detail."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_month_calendar events=() month=None today=None selected=None day_url='' holidays=None max_per_day=3 %}",
+     "description": "Month view: weeks of day cells with up to max_per_day events each and '+N more'.",
+     "source": "template-tag:orca_month_calendar"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Fitts's law: big, close, well-spaced targets are faster and safer",
@@ -28490,7 +31204,15 @@
    "a11y": [
     "Every event is a link or button whose text gives title, day and times; the now-line is decorative."
    ],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border",
+    "space-4",
+    "border-width",
+    "gridline",
+    "weekend-bg",
+    "text-muted"
+   ],
    "classes": [
     ".orca-timegrid",
     ".orca-timegrid__head",
@@ -28550,6 +31272,18 @@
      "Scroll to the start of the working day."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_week_view events=() start=None days=7 start_hour=7 end_hour=19 today=None now=None %}",
+     "description": "Week (days=7), multi-day (days=3) or day (days=1) view with positioned events and an all-day row.",
+     "source": "template-tag:orca_week_view"
+    },
+    {
+     "name": "--orca-days",
+     "description": "Sets the number of day columns in the all-day lane; the default is 7.",
+     "source": "positive-integer"
+    }
+   ],
    "law_names": [
     "Practical UI L01: Group related information",
     "Jakob's law: work the way products people already know work",
@@ -28625,6 +31359,13 @@
      "Show the current time."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_week_view events=() start=None days=7 start_hour=7 end_hour=19 today=None now=None %}",
+     "description": "Week (days=7), multi-day (days=3) or day (days=1) view with positioned events and an all-day row.",
+     "source": "template-tag:orca_week_view"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Jakob's law: work the way products people already know work"
@@ -28645,7 +31386,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "today"
+   ],
    "classes": [
     ".orca-agenda-view",
     ".orca-agenda-view__day"
@@ -28698,6 +31442,13 @@
      "Show a friendly message when nothing is planned."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_agenda events=() start=None days=7 today=None %}",
+     "description": "Agenda view: days that have events, each with its list.",
+     "source": "template-tag:orca_agenda"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Practical UI L03: Establish an order of importance"
@@ -28717,7 +31468,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16"
+   ],
    "classes": [
     ".orca-year-view"
    ],
@@ -28768,6 +31521,13 @@
      "Keep month labels clear and consistent."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_year_view year=None events=() today=None url='' %}",
+     "description": "Year view: twelve mini calendars with event days marked.",
+     "source": "template-tag:orca_year_view"
+    }
+   ],
    "law_names": [
     "Practical UI L09: Set spacing by relationship",
     "Miller's law: chunk information so working memory is not overloaded"
@@ -28787,7 +31547,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border"
+   ],
    "classes": [
     ".orca-timegrid"
    ],
@@ -28840,6 +31603,18 @@
      "Let people move forward and back."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_week_view events=() start=None days=7 start_hour=7 end_hour=19 today=None now=None %}",
+     "description": "Week (days=7), multi-day (days=3) or day (days=1) view with positioned events and an all-day row.",
+     "source": "template-tag:orca_week_view"
+    },
+    {
+     "name": "--orca-days",
+     "description": "Sets the number of day columns in the all-day lane; the default is 7.",
+     "source": "positive-integer"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Jakob's law: work the way products people already know work"
@@ -28860,7 +31635,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "type-h4"
+   ],
    "classes": [
     ".orca-cal-header",
     ".orca-cal-header__title",
@@ -28909,6 +31688,13 @@
      "Put the create button last."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Fitts's law: big, close, well-spaced targets are faster and safer"
@@ -28928,7 +31714,10 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "space-16"
+   ],
    "classes": [
     ".orca-cal-layout",
     ".orca-cal-sidebar"
@@ -28983,6 +31772,23 @@
      "Move the panel below the calendar on small screens."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_agenda events=() start=None days=7 today=None %}",
+     "description": "Agenda view: days that have events, each with its list.",
+     "source": "template-tag:orca_agenda"
+    },
+    {
+     "name": "{% orca_mini_calendar month=None selected=None today=None url='' nav_url='' events=() holidays=None week_numbers=False %}",
+     "description": "A month grid in the locale's first weekday. url/nav_url patterns use {date} and {month}.",
+     "source": "template-tag:orca_mini_calendar"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Hick's law: fewer, clearer choices mean faster decisions"
@@ -29002,7 +31808,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-8",
+    "type-body-strong"
+   ],
    "classes": [
     ".orca-cal-legend"
    ],
@@ -29048,6 +31858,13 @@
      "Keep the list short."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-event",
+     "description": "Sets an event's raw chart color; it defaults to the ORCA accent color.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Practical UI C03: Communicate meaning beyond colour",
     "Hick's law: fewer, clearer choices mean faster decisions"
@@ -29070,7 +31887,16 @@
     "One-off dates: use the exception and holiday editor."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-12",
+    "hairline",
+    "border-weak",
+    "control-md",
+    "type-body-strong",
+    "text-muted"
+   ],
    "classes": [
     ".orca-week-editor",
     ".orca-week-editor__day",
@@ -29130,6 +31956,13 @@
      "Offer a shortcut to copy one day's hours to others."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Practical UI R21: Validate after leaving a field when context matters",
@@ -29152,7 +31985,9 @@
     "Hours that differ by day: use the weekly availability editor."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24"
+   ],
    "classes": [
     ".orca-form-stack"
    ],
@@ -29224,7 +32059,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-12",
+    "bg-alt"
+   ],
    "classes": [
     ".orca-recurrence__custom"
    ],
@@ -29292,7 +32131,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-exception"
    ],
@@ -29339,6 +32183,13 @@
      "Let people edit or remove an entry in one step."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Practical UI L09: Set spacing by relationship"
@@ -29358,7 +32209,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-time-off"
    ],
@@ -29431,7 +32287,16 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border",
+    "space-8",
+    "border-weak",
+    "space-4",
+    "type-label",
+    "text-muted",
+    "gridline"
+   ],
    "classes": [
     ".orca-scheduler",
     ".orca-scheduler__corner",
@@ -29487,6 +32352,28 @@
      "Allow horizontal scrolling on small screens rather than squeezing the grid."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_scheduler resources=() start_hour=8 end_hour=18 %}",
+     "description": "Resource scheduler: resources as rows, bookings as cards placed by time (see calendar_views.scheduler_context).",
+     "source": "template-tag:orca_scheduler"
+    },
+    {
+     "name": "--orca-cols",
+     "description": "Sets the number of columns in the component's grid; the CSS default applies when unset.",
+     "source": "positive-integer"
+    },
+    {
+     "name": "--orca-start",
+     "description": "Sets an item's offset from the start of the timeline track, as a percentage.",
+     "source": "percentage"
+    },
+    {
+     "name": "--orca-span",
+     "description": "Sets the portion of the timeline track occupied by an item, as a percentage.",
+     "source": "percentage"
+    }
+   ],
    "law_names": [
     "Practical UI L01: Group related information",
     "Practical UI L09: Set spacing by relationship"
@@ -29506,7 +32393,21 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "type-detail",
+    "space-4",
+    "hairline",
+    "border-weak",
+    "type-label",
+    "text-muted",
+    "space-8",
+    "weekend-bg",
+    "border-width",
+    "negative",
+    "bar",
+    "accent",
+    "bg"
+   ],
    "classes": [
     ".orca-roster",
     ".orca-shift",
@@ -29557,6 +32458,18 @@
      "Confirm before publishing the roster to staff."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "--orca-event",
+     "description": "Sets an event's raw chart color; it defaults to the ORCA accent color.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Practical UI L01: Group related information",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly"
@@ -29576,7 +32489,20 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-4",
+    "space-8",
+    "border-width",
+    "border-strong",
+    "bg",
+    "text",
+    "type-detail",
+    "type-title",
+    "accent",
+    "text-muted",
+    "type-label"
+   ],
    "classes": [
     ".orca-booking",
     ".orca-date-strip",
@@ -29650,7 +32576,9 @@
     "Single service, single person: the booking slot picker alone is enough."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16"
+   ],
    "classes": [
     ".orca-booking"
    ],
@@ -29718,7 +32646,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-8",
+    "border-width",
+    "border",
+    "accent"
+   ],
    "classes": [
     ".orca-conflict",
     ".orca-conflict__pair",
@@ -29770,6 +32704,13 @@
      "Say what will change before the person confirms."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L09: Set spacing by relationship",
     "Hick's law: fewer, clearer choices mean faster decisions",
@@ -29790,7 +32731,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24"
+   ],
    "classes": [
     ".orca-form-stack"
    ],
@@ -29847,6 +32790,13 @@
      "Label every field."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI F01: Design for a diverse audience",
     "Practical UI F05: Build a design system with tokens and usage guidance",
@@ -29869,7 +32819,22 @@
     "Phones: open the event detail panel as a page or bottom drawer instead."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "border-width",
+    "border",
+    "bg-elevated",
+    "text",
+    "shadow-dragged",
+    "space-8",
+    "space-16",
+    "bar",
+    "accent",
+    "type-title",
+    "space-12",
+    "type-detail",
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-event-popover",
     ".orca-event-popover__head",
@@ -29924,6 +32889,18 @@
      "Make sure keyboard users can open and close it."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "--orca-event",
+     "description": "Sets an event's raw chart color; it defaults to the ORCA accent color.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Doherty threshold: respond within 400 ms; show progress for anything slower",
     "Jakob's law: work the way products people already know work",
@@ -29943,7 +32920,12 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "bg-panel",
+    "bar",
+    "accent"
+   ],
    "classes": [
     ".orca-event-panel"
    ],
@@ -29994,6 +32976,18 @@
      "Show the response bar if the person is invited."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "--orca-event",
+     "description": "Sets an event's raw chart color; it defaults to the ORCA accent color.",
+     "source": "chart-values"
+    }
+   ],
    "law_names": [
     "Practical UI L01: Group related information",
     "Practical UI F09: Keep visual and functional behaviour consistent"
@@ -30013,7 +33007,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "type-detail",
+    "text-muted"
+   ],
    "classes": [
     ".orca-quick-add",
     ".orca-quick-add__row",
@@ -30065,6 +33063,13 @@
      "Give an example in the field."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Tesler's law: move unavoidable complexity from the user to the system",
     "Practical UI R22: Live feedback only when it helps"
@@ -30084,7 +33089,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "space-12",
+    "space-8",
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-plan-row"
    ],
@@ -30131,6 +33142,13 @@
      "Show what each reminder is for and when."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Fitts's law: big, close, well-spaced targets are faster and safer",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
@@ -30151,11 +33169,25 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "space-8",
+    "hairline",
+    "border-weak",
+    "space-4",
+    "type-detail",
+    "positive",
+    "negative",
+    "text-muted"
+   ],
    "classes": [
     ".orca-attendees",
     ".orca-attendee",
     ".orca-attendee__resp",
+    ".orca-attendee__resp--yes",
+    ".orca-attendee__resp--no",
+    ".orca-attendee__resp--maybe",
+    ".orca-attendee__resp--waiting",
     ".orca-attendees__summary"
    ],
    "laws": [
@@ -30203,6 +33235,13 @@
      "Let organisers add and remove guests easily."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI W05: Order explanations as an inverted pyramid",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -30222,7 +33261,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-12",
+    "bg-alt",
+    "type-body-strong"
+   ],
    "classes": [
     ".orca-rsvp",
     ".orca-rsvp__question"
@@ -30288,7 +33333,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-8",
+    "type-label",
+    "text-muted",
+    "hairline",
+    "border-weak"
+   ],
    "classes": [
     ".orca-task-list",
     ".orca-task-list__group",
@@ -30342,6 +33394,13 @@
      "Put overdue tasks first."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Jakob's law: work the way products people already know work",
     "Peak–end rule: people judge an experience by its peak and its end",
@@ -30367,7 +33426,17 @@
    "a11y": [
     "Drag and drop is never the only way: each card has a 'Move to' menu; moves are announced."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-8",
+    "bg-alt",
+    "negative",
+    "space-4",
+    "type-body-strong",
+    "type-detail",
+    "text-muted",
+    "accent"
+   ],
    "classes": [
     ".orca-board",
     ".orca-board__col",
@@ -30425,6 +33494,13 @@
      "Show a count at the top of each column."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L01: Group related information",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
@@ -30448,7 +33524,14 @@
     "Undated work: use a board or task list."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "hairline",
+    "border",
+    "space-4",
+    "type-label",
+    "text-muted",
+    "today"
+   ],
    "classes": [
     ".orca-gantt-chart",
     ".orca-gantt-chart__scale",
@@ -30502,6 +33585,23 @@
      "Keep the time scale short enough to read without scrolling."
     ]
    },
+   "apis": [
+    {
+     "name": "{% orca_gantt rows=() start=None days=7 today=None label='' %}",
+     "description": "Gantt chart with a day scale and a today line (see calendar_views.gantt_context).",
+     "source": "template-tag:orca_gantt"
+    },
+    {
+     "name": "--orca-cols",
+     "description": "Sets the number of columns in the component's grid; the CSS default applies when unset.",
+     "source": "positive-integer"
+    },
+    {
+     "name": "--orca-at",
+     "description": "Positions a timeline marker across the track as a fraction from 0 to 1.",
+     "source": "fraction"
+    }
+   ],
    "law_names": [
     "Practical UI L01: Group related information",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly"
@@ -30521,7 +33621,15 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-24",
+    "border",
+    "space-4",
+    "type-detail",
+    "space-8",
+    "type-body-strong"
+   ],
    "classes": [
     ".orca-milestones",
     ".orca-milestones__name"
@@ -30569,6 +33677,13 @@
      "Point out the next milestone and how soon it is."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-cols",
+     "description": "Sets the number of columns in the component's grid; the CSS default applies when unset.",
+     "source": "positive-integer"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Peak–end rule: people judge an experience by its peak and its end"
@@ -30587,7 +33702,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16"
+   ],
    "classes": [
     ".orca-period-overview"
    ],
@@ -30640,6 +33757,13 @@
      "Link each number to the tasks behind it."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly"
@@ -30658,7 +33782,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-4",
+    "type-label",
+    "text-muted",
+    "space-8",
+    "type-detail",
+    "negative"
+   ],
    "classes": [
     ".orca-capacity",
     ".orca-capacity__scale",
@@ -30707,6 +33838,18 @@
      "Include each person's role for context."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "--orca-cols",
+     "description": "Sets the number of columns in the component's grid; the CSS default applies when unset.",
+     "source": "positive-integer"
+    }
+   ],
    "law_names": [
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly",
     "Practical UI L01: Group related information"
@@ -30725,7 +33868,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16",
+    "space-4",
+    "type-label",
+    "text-muted",
+    "negative"
+   ],
    "classes": [
     ".orca-deadline-list",
     ".orca-deadline-list__group",
@@ -30773,6 +33922,13 @@
      "Keep each row to a name, a date and a state."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Practical UI L03: Establish an order of importance",
     "Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly"
@@ -30791,7 +33947,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-12",
+    "type-detail",
+    "border-weak",
+    "border-width",
+    "border-strong",
+    "accent"
+   ],
    "classes": [
     ".orca-plan-summary",
     ".orca-plan-summary__row",
@@ -30842,6 +34005,18 @@
      "Label each bar with a name."
     ]
    },
+   "apis": [
+    {
+     "name": "--orca-planned",
+     "description": "Sets the total planned item count shown alongside completed items.",
+     "source": "positive-integer"
+    },
+    {
+     "name": "--orca-done",
+     "description": "Sets the count of completed items shown alongside the planned total.",
+     "source": "positive-integer"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Practical UI C03: Communicate meaning beyond colour"
@@ -30861,7 +34036,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-12",
+    "bg-alt",
+    "type-detail",
+    "space-4"
+   ],
    "classes": [
     ".orca-filter-bar",
     ".orca-filter-bar__applied"
@@ -30909,6 +34091,13 @@
      "Keep the period control always visible."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Hick's law: fewer, clearer choices mean faster decisions",
     "Practical UI S08: Simplify decisions: remove, group, stage, recommend"
@@ -30928,7 +34117,14 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "space-16",
+    "space-12",
+    "bg-alt",
+    "type-detail",
+    "space-4"
+   ],
    "classes": [
     ".orca-filter-bar",
     ".orca-presets"
@@ -31002,7 +34198,15 @@
    "a11y": [
     "One `<main>` per page; dialogs outside it are opened with `showModal()` so the page behind is inert."
    ],
-   "tokens": [],
+   "tokens": [
+    "space-8",
+    "layer-skip",
+    "space-16",
+    "bg-elevated",
+    "text",
+    "type-body-strong",
+    "shadow-elevated"
+   ],
    "classes": [
     ".orca-skip-link"
    ],
@@ -31069,7 +34273,13 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-48",
+    "space-24",
+    "space-16",
+    "type-label",
+    "text-muted"
+   ],
    "classes": [
     ".orca-error-layout",
     ".orca-error-layout__body",
@@ -31123,6 +34333,23 @@
      "Never show technical traces."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_illustration %}",
+     "description": "Renders the empty, search, or error illustration as decorative SVG.",
+     "source": "illustrations"
+    },
+    {
+     "name": "{% orca_logo %}",
+     "description": "Renders the configured brand logo or wordmark; href and size control link behavior and large presentation.",
+     "source": "brand:logo,name"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Practical UI W15: Help people recover from errors",
@@ -31145,7 +34372,9 @@
     "Records people compare field by field: use a data table."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16"
+   ],
    "classes": [
     ".orca-card-grid"
    ],
@@ -31322,6 +34551,18 @@
      "Keep the tone calm."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    },
+    {
+     "name": "{% orca_illustration %}",
+     "description": "Renders the empty, search, or error illustration as decorative SVG.",
+     "source": "illustrations"
+    }
+   ],
    "law_names": [
     "Peak–end rule: people judge an experience by its peak and its end",
     "Practical UI W15: Help people recover from errors",
@@ -34871,7 +38112,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "space-12",
+    "space-40"
+   ],
    "classes": [
     ".orca-vstack",
     ".orca-vstack--tight",
@@ -34936,7 +38181,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16"
+   ],
    "classes": [
     ".orca-stat-grid"
    ],
@@ -34982,6 +38229,13 @@
      "Label every number clearly with its unit."
     ]
    },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
    "law_names": [
     "Miller's law: chunk information so working memory is not overloaded",
     "Practical UI L11: Align the layout with a responsive grid"
@@ -35002,7 +38256,9 @@
     "Items compared on several attributes: use a table."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-16"
+   ],
    "classes": [
     ".orca-card-grid"
    ],
@@ -35066,7 +38322,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24"
+   ],
    "classes": [
     ".orca-two-col"
    ],
@@ -35130,7 +38388,9 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-32"
+   ],
    "classes": [
     ".orca-split",
     ".orca-split--aside-start",
@@ -35196,7 +38456,11 @@
    ],
    "avoid": [],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24",
+    "nav-height",
+    "space-16"
+   ],
    "classes": [
     ".orca-media-split",
     ".orca-media-split__media",
@@ -35265,7 +38529,9 @@
     "Ordinary forms: use one column (narrow form)."
    ],
    "a11y": [],
-   "tokens": [],
+   "tokens": [
+    "space-24"
+   ],
    "classes": [
     ".orca-form-grid",
     ".orca-form-grid__full"

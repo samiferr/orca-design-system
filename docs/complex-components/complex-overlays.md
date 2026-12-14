@@ -108,6 +108,10 @@ A window that opens on top of the page and asks people to finish a short task or
 
 **Classes:** `.orca-dialog`, `.orca-dialog__header`, `.orca-dialog__body`, `.orca-dialog__footer`, `.orca-dialog--lg`
 
+**Tokens:** `--orca-border-width`, `--orca-border`, `--orca-radius-none`, `--orca-bg-elevated`, `--orca-text`, `--orca-shadow-dragged`, `--orca-bg-overlay`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-space-16`, `--orca-space-24`, `--orca-space-8`, `--orca-space-4`, `--orca-space-12`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Postel's law: accept varied input, output reliable and accessible UI; Practical UI B08: Keep action order predictable
 
 **Related:** `confirm-dialog`
@@ -234,7 +238,9 @@ def delete_video(request, pk):
     return redirect("video-list")
 ```
 
-**Classes:** `.orca-dialog`, `.orca-dialog__ack`
+**Classes:** `.orca-dialog`, `.orca-dialog__header`, `.orca-dialog__body`, `.orca-dialog__footer`, `.orca-dialog__ack`
+
+**Tokens:** `--orca-border-width`, `--orca-border`, `--orca-radius-none`, `--orca-bg-elevated`, `--orca-text`, `--orca-shadow-dragged`, `--orca-bg-overlay`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-space-16`, `--orca-space-24`, `--orca-space-8`, `--orca-space-4`, `--orca-space-12`
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Practical UI B13: Scale friction to the consequence; Peak–end rule: people judge an experience by its peak and its end; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
@@ -340,7 +346,11 @@ A small message that appears briefly, usually at the edge of the screen, to conf
 <button class="orca-button" type="button" data-orca-toast="Report sent" data-orca-toast-tone="positive" style="margin-top: var(--orca-space-16)">Show a toast</button>
 ```
 
-**Classes:** `.orca-toast-stack`, `.orca-toast`, `.orca-toast__text`, `.orca-toast__actions`, `.orca-toast-stack--static`
+**Classes:** `.orca-toast-stack`, `.orca-toast`, `.orca-toast--positive`, `.orca-toast--negative`, `.orca-toast--caution`, `.orca-toast--info`, `.orca-toast__text`, `.orca-toast__actions`, `.orca-toast-stack--static`
+
+**Tokens:** `--orca-layer-toast`, `--orca-space-16`, `--orca-space-8`, `--orca-space-12`, `--orca-gray-900`, `--orca-shadow-dragged`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-control-dense`, `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Peak–end rule: people judge an experience by its peak and its end
 

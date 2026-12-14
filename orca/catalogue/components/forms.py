@@ -184,8 +184,9 @@ add(Component(
     avoid=["A short list that fits on screen: use a checkbox group."],
     how=["`<details class=\"orca-multipicker\">` with `<summary class=\"orca-picker-btn\">` (value text + chevron) and a panel `.orca-popover.orca-multipicker__panel`.",
          "Inside the panel: a filter input with `data-orca-filter-list`, a `.orca-multipicker__list` of checkboxes, and `.orca-multipicker__foot` with Clear and Done.",
-         "Below: `.orca-multipicker__tags` with a removable tag per chosen value. Summary text: '3 videos', not a long list."],
-    classes=[".orca-multipicker", ".orca-multipicker__panel", ".orca-multipicker__list", ".orca-multipicker__foot", ".orca-multipicker__tags", ".orca-picker-btn"],
+         "Below: `.orca-multipicker__tags` with a removable tag per chosen value. Summary text: '3 videos', not a long list.",
+         "Use `.orca-picker-btn__value--placeholder` until a value is selected."],
+    classes=[".orca-multipicker", ".orca-multipicker__panel", ".orca-multipicker__list", ".orca-multipicker__foot", ".orca-multipicker__tags", ".orca-picker-btn", ".orca-picker-btn__value", ".orca-picker-btn__value--placeholder"],
     laws=["R12", "S06", "hick"],
     uses=["checkbox", "search-input", "tag", "icon", "button", "text-input", "button-size", "link-action", "popover"],
     examples=[("Multi-picker", """<div style="max-width: 20rem">
@@ -274,7 +275,7 @@ add(Component(
          "List: `<ul class=\"orca-popover\" role=\"listbox\" hidden>` with `<li class=\"orca-option\" role=\"option\" tabindex=\"-1\" data-value=…>`.",
          "orca.js handles click, arrow keys, Home/End, Enter, Escape and returning focus."],
     a11y=["Name the button by its visible label and value: `aria-labelledby=\"label-id value-id\"`."],
-    classes=[".orca-picker-btn", ".orca-picker-btn__value", ".orca-popover", ".orca-option", ".orca-option__text", ".orca-option__desc", ".orca-anchor"],
+    classes=[".orca-picker-btn", ".orca-picker-btn__value", ".orca-picker-btn__value--placeholder", ".orca-popover", ".orca-option", ".orca-option__text", ".orca-option__desc", ".orca-anchor"],
     laws=["jakob", "R12", "hick"],
     uses=["popover", "icon", "label"],
     examples=[("Role picker", """<div class="orca-anchor orca-anchor--block" data-orca-listbox-wrap style="max-width: 20rem">

@@ -70,6 +70,8 @@ ctx["trend"] = [row["n"] for row in daily]   # {% orca_sparkline trend "Views pe
 
 **Classes:** `.orca-sparkline`
 
+**APIs:** `{% orca_sparkline values label='' %}` — Inline trend line (Chart.js) from a list or a comma-separated string of numbers.
+
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
 **ORCA guide items covered:** Sparkline
@@ -163,6 +165,10 @@ ctx["by_album"] = list(Video.objects.values_list("album__title").annotate(n=Coun
 ```
 
 **Classes:** `.orca-donut`, `.orca-donut__chart`, `.orca-donut__total`
+
+**Tokens:** `--orca-space-24`, `--orca-type-stat`, `--orca-type-detail`, `--orca-text-muted`
+
+**APIs:** `{% orca_donut segments total_label='Total' %}` — Donut chart with legend from [(label, value), …] or [{"label", "value"}, …].
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Miller's law: chunk information so working memory is not overloaded
 
@@ -267,6 +273,7 @@ A chart that compares values across categories using bars of different lengths. 
 
 - `stacked=True` stacks series; `horizontal=True` for long category names or many categories.
 - Start the value axis at zero; sort categories by value unless they have a natural order (days, hours).
+- The rendered frame uses `.orca-chart-frame--bar` for this chart kind.
 - Every chart: `{% orca_chart kind data title="…" subtitle="unit and period" caption="source" unit="%" %}`.
 - `data` is a dict `{"labels": […], "series": [{"name", "values"}]}` or a string `"labels=Mon,Tue | Entrance A=120,180"`.
 - The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.
@@ -320,7 +327,11 @@ class ReportView(TemplateView):
         return ctx
 ```
 
-**Classes:** `.orca-chart`, `.orca-chart-frame`
+**Classes:** `.orca-chart`, `.orca-chart-frame`, `.orca-chart-frame--bar`
+
+**Tokens:** `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-accent`
+
+**APIs:** `{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}` — A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 
@@ -425,6 +436,7 @@ A chart that connects points with lines to show how a value changes over time.
 
 - Use `"area"` as the kind for one series when volume matters.
 - The second series is dashed so it differs without colour; label the reference ('Last Friday').
+- The rendered frame uses `.orca-chart-frame--line` for this chart kind.
 - Every chart: `{% orca_chart kind data title="…" subtitle="unit and period" caption="source" unit="%" %}`.
 - `data` is a dict `{"labels": […], "series": [{"name", "values"}]}` or a string `"labels=Mon,Tue | Entrance A=120,180"`.
 - The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.
@@ -481,7 +493,11 @@ class ReportView(TemplateView):
         return ctx
 ```
 
-**Classes:** `.orca-chart`, `.orca-chart-frame`
+**Classes:** `.orca-chart`, `.orca-chart-frame`, `.orca-chart-frame--line`
+
+**Tokens:** `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-accent`
+
+**APIs:** `{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}` — A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 
@@ -584,6 +600,7 @@ A circle divided into slices that show how a total splits into parts.
 ### How to use
 
 - Order slices from largest, clockwise from 12 o'clock; group small ones into 'Other'.
+- The rendered frame uses `.orca-chart-frame--pie` for this chart kind.
 - Every chart: `{% orca_chart kind data title="…" subtitle="unit and period" caption="source" unit="%" %}`.
 - `data` is a dict `{"labels": […], "series": [{"name", "values"}]}` or a string `"labels=Mon,Tue | Entrance A=120,180"`.
 - The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.
@@ -632,7 +649,11 @@ class ReportView(TemplateView):
         return ctx
 ```
 
-**Classes:** `.orca-chart`, `.orca-chart-frame`
+**Classes:** `.orca-chart`, `.orca-chart-frame`, `.orca-chart-frame--pie`
+
+**Tokens:** `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-accent`
+
+**APIs:** `{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}` — A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 
@@ -735,6 +756,7 @@ A pie chart with a hole in the middle, where the total or a key figure can be sh
 ### How to use
 
 - Same rules as the pie chart; the centre shows the total.
+- The rendered frame uses `.orca-chart-frame--doughnut` for this chart kind.
 - Every chart: `{% orca_chart kind data title="…" subtitle="unit and period" caption="source" unit="%" %}`.
 - `data` is a dict `{"labels": […], "series": [{"name", "values"}]}` or a string `"labels=Mon,Tue | Entrance A=120,180"`.
 - The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.
@@ -783,7 +805,11 @@ class ReportView(TemplateView):
         return ctx
 ```
 
-**Classes:** `.orca-chart`, `.orca-chart-frame`
+**Classes:** `.orca-chart`, `.orca-chart-frame`, `.orca-chart-frame--doughnut`
+
+**Tokens:** `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-accent`
+
+**APIs:** `{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}` — A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 
@@ -886,6 +912,7 @@ A chart that places points by two number values to show whether and how they are
 ### How to use
 
 - Each series gets its own marker shape; name both axes in the subtitle with their units.
+- The rendered frame uses `.orca-chart-frame--scatter` for this chart kind.
 - Every chart: `{% orca_chart kind data title="…" subtitle="unit and period" caption="source" unit="%" %}`.
 - `data` is a dict `{"labels": […], "series": [{"name", "values"}]}` or a string `"labels=Mon,Tue | Entrance A=120,180"`.
 - The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.
@@ -937,7 +964,11 @@ class ReportView(TemplateView):
         return ctx
 ```
 
-**Classes:** `.orca-chart`, `.orca-chart-frame`
+**Classes:** `.orca-chart`, `.orca-chart-frame`, `.orca-chart-frame--scatter`
+
+**Tokens:** `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-accent`
+
+**APIs:** `{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}` — A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 
@@ -1040,6 +1071,7 @@ A scatter chart where the size of each point shows a third value.
 ### How to use
 
 - Values are `x:y:size`; size scales by area, not radius.
+- The rendered frame uses `.orca-chart-frame--bubble` for this chart kind.
 - Every chart: `{% orca_chart kind data title="…" subtitle="unit and period" caption="source" unit="%" %}`.
 - `data` is a dict `{"labels": […], "series": [{"name", "values"}]}` or a string `"labels=Mon,Tue | Entrance A=120,180"`.
 - The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.
@@ -1091,7 +1123,11 @@ class ReportView(TemplateView):
         return ctx
 ```
 
-**Classes:** `.orca-chart`, `.orca-chart-frame`
+**Classes:** `.orca-chart`, `.orca-chart-frame`, `.orca-chart-frame--bubble`
+
+**Tokens:** `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-accent`
+
+**APIs:** `{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}` — A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 
@@ -1194,6 +1230,7 @@ A chart that shows scores on several axes as a polygon, so the shape reveals str
 ### How to use
 
 - All axes must share the same scale (for example 0–100).
+- The rendered frame uses `.orca-chart-frame--radar` for this chart kind.
 - Every chart: `{% orca_chart kind data title="…" subtitle="unit and period" caption="source" unit="%" %}`.
 - `data` is a dict `{"labels": […], "series": [{"name", "values"}]}` or a string `"labels=Mon,Tue | Entrance A=120,180"`.
 - The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.
@@ -1243,7 +1280,11 @@ class ReportView(TemplateView):
         return ctx
 ```
 
-**Classes:** `.orca-chart`, `.orca-chart-frame`
+**Classes:** `.orca-chart`, `.orca-chart-frame`, `.orca-chart-frame--radar`
+
+**Tokens:** `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-accent`
+
+**APIs:** `{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}` — A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
@@ -1346,6 +1387,7 @@ A round chart with equal-angle segments, where each segment's distance from the 
 ### How to use
 
 - Order segments meaningfully (by time or by size).
+- The rendered frame uses `.orca-chart-frame--polar` for this chart kind.
 - Every chart: `{% orca_chart kind data title="…" subtitle="unit and period" caption="source" unit="%" %}`.
 - `data` is a dict `{"labels": […], "series": [{"name", "values"}]}` or a string `"labels=Mon,Tue | Entrance A=120,180"`.
 - The tag writes a `<canvas>` with the chart spec. `orca.js` loads the vendored Chart.js only on pages with charts, draws it in the `--orca-chart-*` colours and redraws on theme change.
@@ -1394,7 +1436,11 @@ class ReportView(TemplateView):
         return ctx
 ```
 
-**Classes:** `.orca-chart`, `.orca-chart-frame`
+**Classes:** `.orca-chart`, `.orca-chart-frame`, `.orca-chart-frame--polar`
+
+**Tokens:** `--orca-space-12`, `--orca-space-16`, `--orca-bg-panel`, `--orca-type-detail`, `--orca-accent`
+
+**APIs:** `{% orca_chart kind data title='' subtitle='' caption='' unit='' stacked=False horizontal=False %}` — A chart pattern: chart frame, Chart.js canvas, legend and data table. kind: bar, line, area, pie, doughnut, scatter, bubble, radar, polar.
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W11: Make numbers scannable
 

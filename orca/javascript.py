@@ -113,11 +113,21 @@ API: tuple[tuple[str, str], ...] = (
     ("ORCA.drawCharts()", "Draws every chart canvas on the page again. Call it after you insert a chart without a page load."),
 )
 
+API_HOOKS = {
+    "ORCA.toast": ("data-orca-toast",),
+    "ORCA.confirm": ("data-orca-confirm",),
+    "ORCA.drawCharts": ("data-orca-chart",),
+}
+
 # Events orca.js dispatches: (event, fired on, detail)
 EVENTS: tuple[tuple[str, str, str], ...] = (
     ("orca:moved", "The column a board card was dropped in", "{id, from, to}: the card's id and the data-orca-column values of the two columns."),
     ("change", "Hidden inputs of dropdown selects and comboboxes, stepped number inputs, dates set by shortcuts", "Fired so your own listeners and data-orca-autosubmit react as if the person had typed."),
 )
+
+EVENT_HOOKS = {
+    "change": ("data-orca-listbox", "data-orca-combobox", "data-orca-step", "data-orca-set-date"),
+}
 
 
 def attributes() -> set[str]:

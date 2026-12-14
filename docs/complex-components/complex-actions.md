@@ -121,6 +121,10 @@ A dropdown menu is a button that opens a list of actions. It hides less common a
 
 **Classes:** `.orca-anchor`, `.orca-popover`, `.orca-popover--end`, `.orca-popover--up`, `.orca-menu__separator`, `.orca-menu__group`
 
+**Tokens:** `--orca-layer-dropdown`, `--orca-space-2`, `--orca-space-4`, `--orca-bg-elevated`, `--orca-text`, `--orca-shadow-elevated`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-8`, `--orca-space-16`, `--orca-type-label`, `--orca-text-muted`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI S04: Reveal secondary information when needed; Jakob's law: work the way products people already know work
 
 **ORCA guide items covered:** Dropdown menu
@@ -194,6 +198,10 @@ A copy button copies a value to the clipboard in one click and confirms that it 
 ```
 
 **Classes:** `.orca-copy`, `.orca-copy__value`, `.orca-icon--copy`, `.orca-icon--copied`
+
+**Tokens:** `--orca-space-12`, `--orca-bg-code`, `--orca-hairline`, `--orca-border`, `--orca-type-code`, `--orca-positive`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Doherty threshold: respond within 400 ms; show progress for anything slower; Tesler's law: move unavoidable complexity from the user to the system
 
@@ -314,6 +322,10 @@ Record actions put the main action of a record in view and tuck the others into 
 ```
 
 **Classes:** `.orca-record-actions`
+
+**Tokens:** `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI B03: One primary action; Practical UI B13: Scale friction to the consequence
 
@@ -454,6 +466,10 @@ Row actions are small buttons at the end of a table row that act on that row, wi
 ```
 
 **Classes:** `.orca-row-actions`
+
+**Tokens:** `--orca-space-4`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI L14: Reduce travel between related actions; Practical UI B05: Keep low-priority actions quieter; Fitts's law: big, close, well-spaced targets are faster and safer
 
