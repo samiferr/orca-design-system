@@ -1280,7 +1280,7 @@ A person or resource with their workload and a row of day cells showing availabi
 
 Built from: `avatar`, `availability-color`, `small-text`
 
-Composition: A person or resource with their workload and a row of day cells showing availability. Resource row is a simple component composed of 3 primitives: Avatar, Availability colour (free, busy, tentative) and Small text. Availability colour (free, busy, tentative) is optional (0..1); Small text can appear any number of times, or not at all (0..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+Composition: A person or resource with their workload and a row of day cells showing availability. Resource row is a simple component composed of 3 primitives: Avatar, Availability colour (free, busy, tentative) and Small text. Availability colour (free, busy, tentative) comes one or more times (1..*); Small text can appear any number of times, or not at all (0..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1298,7 +1298,7 @@ classDiagram
     <<primitive>>
   }
   n0 *-- "1" n1
-  n0 *-- "0..1" n2
+  n0 *-- "1..*" n2
   n0 *-- "0..*" n3
 ```
 
@@ -1803,7 +1803,7 @@ classDiagram
   }
   n0 *-- "1..*" n1
   n1 *-- "1" n2
-  n1 *-- "0..1" n3
+  n1 *-- "1..*" n3
   n1 *-- "0..*" n4
   n0 *-- "1" n5
 ```
