@@ -123,6 +123,7 @@ label.orca-label { cursor: pointer; }
 .orca-button--primary:hover, .orca-button-submit:hover { background: var(--orca-primary-hover); border-color: var(--orca-primary-hover); }
 .orca-button--primary:active, .orca-button-submit:active { background: var(--orca-primary-active); border-color: var(--orca-primary-active); }
 .orca-button--primary:focus-visible, .orca-button-submit:focus-visible { outline-color: var(--orca-primary-on); }
+.orca-button--primary:focus-visible { outline-color: var(--orca-primary-on); }
 .orca-button-submit { padding-inline: var(--orca-space-32); }
 .orca-button--brand { background: var(--orca-brand-strong); border-color: var(--orca-brand-strong); color: var(--orca-brand-on); }
 .orca-button--brand:hover { background: var(--orca-brand-strong-hover); border-color: var(--orca-brand-strong-hover); }

@@ -168,7 +168,7 @@ add(Element(
        ("Record link in a table", """<div class="orca-table-wrap">
   <table class="orca-table">
     <caption class="orca-sr-only">Recorded events, newest first</caption>
-    <thead><tr><th scope="col">Recording</th><th scope="col">Camera</th><th scope="col" class="is-num">Duration</th></tr></thead>
+    <thead><tr><th scope="col">Recording</th><th scope="col">Location</th><th scope="col" class="is-num">Duration</th></tr></thead>
     <tbody>
       <tr><td><a class="orca-link orca-link--quiet" href="#">Entrance A at 14:02</a></td><td>North door</td><td class="is-num">42 s</td></tr>
       <tr><td><a class="orca-link orca-link--quiet" href="#">Entrance B at 13:58</a></td><td>Garage</td><td class="is-num">18 s</td></tr>

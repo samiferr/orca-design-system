@@ -529,7 +529,7 @@ A text link is clickable text that takes the reader to another page, file or pla
     <thead>
       <tr>
         <th scope="col">Recording</th>
-        <th scope="col">Camera</th>
+        <th scope="col">Location</th>
         <th scope="col" class="is-num">Duration</th>
       </tr>
     </thead>

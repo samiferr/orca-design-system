@@ -382,14 +382,17 @@ MOTION = [
     S("opacity-disabled", "0.33", "Disabled controls keep their colours and drop to 33%.", "States"),
 ]
 
-TYPE = [
-    S("type-display", "400 5.25rem/6rem var(--orca-font-sans)", "Marketing display line.", "Type"),
+TYPE_SIZES = [
     S("type-size-h1", "clamp(2rem, calc(4vw + 1rem), 3.25rem)", "Fluid size for heading 1.", "Type"),
     S("type-size-h2", "clamp(1.5rem, calc(2.5vw + 1rem), 2.25rem)", "Fluid size for heading 2.", "Type"),
     S("type-size-h3", "clamp(1.25rem, calc(1.5vw + 0.875rem), 1.625rem)", "Fluid size for heading 3.", "Type"),
     S("type-size-h4", "1.125rem", "Size for heading 4.", "Type"),
     S("type-size-h5", "1rem", "Size for heading 5.", "Type"),
     S("type-size-h6", "1rem", "Size for heading 6.", "Type"),
+]
+
+TYPE = [
+    S("type-display", "400 5.25rem/6rem var(--orca-font-sans)", "Marketing display line.", "Type"),
     S("type-h1", "600 2.625rem/3rem var(--orca-font-sans)", "Heading 1 from 1036px; 2rem/2.5rem below.", "Type"),
     S("type-h2", "400 2.625rem/3rem var(--orca-font-sans)", "Heading 2 from 1036px; 2rem/2.5rem below.", "Type"),
     S("type-h3", "600 1.5rem/2rem var(--orca-font-sans)", "Heading 3.", "Type"),
@@ -413,7 +416,7 @@ TYPE = [
     S("tracking-snug", "-0.01em", "Subheadings and page titles.", "Type"),
 ]
 
-ALL_SCALES = SPACE + RADII + BORDERS + SHADOWS + LAYERS + SIZES + MOTION + TYPE
+ALL_SCALES = SPACE + RADII + BORDERS + SHADOWS + LAYERS + SIZES + MOTION + TYPE + TYPE_SIZES
 
 # Density. "comfortable" is the default scale above. "dense" (data-density="dense" on <html> or on any region)
 # tightens type, control heights and the larger spacing steps for data-heavy screens: dashboards, admin tools,

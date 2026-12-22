@@ -2230,7 +2230,7 @@
     },
     {
      "title": "Record link in a table",
-     "html": "<div class=\"orca-table-wrap\">\n  <table class=\"orca-table\">\n    <caption class=\"orca-sr-only\">Recorded events, newest first</caption>\n    <thead>\n      <tr>\n        <th scope=\"col\">Recording</th>\n        <th scope=\"col\">Camera</th>\n        <th scope=\"col\" class=\"is-num\">Duration</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>\n          <a class=\"orca-link orca-link--quiet\" href=\"#\">Entrance A at 14:02</a>\n        </td>\n        <td>North door</td>\n        <td class=\"is-num\">42 s</td>\n      </tr>\n      <tr>\n        <td>\n          <a class=\"orca-link orca-link--quiet\" href=\"#\">Entrance B at 13:58</a>\n        </td>\n        <td>Garage</td>\n        <td class=\"is-num\">18 s</td>\n      </tr>\n    </tbody>\n  </table>\n</div>"
+     "html": "<div class=\"orca-table-wrap\">\n  <table class=\"orca-table\">\n    <caption class=\"orca-sr-only\">Recorded events, newest first</caption>\n    <thead>\n      <tr>\n        <th scope=\"col\">Recording</th>\n        <th scope=\"col\">Location</th>\n        <th scope=\"col\" class=\"is-num\">Duration</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>\n          <a class=\"orca-link orca-link--quiet\" href=\"#\">Entrance A at 14:02</a>\n        </td>\n        <td>North door</td>\n        <td class=\"is-num\">42 s</td>\n      </tr>\n      <tr>\n        <td>\n          <a class=\"orca-link orca-link--quiet\" href=\"#\">Entrance B at 13:58</a>\n        </td>\n        <td>Garage</td>\n        <td class=\"is-num\">18 s</td>\n      </tr>\n    </tbody>\n  </table>\n</div>"
     }
    ],
    "guide": [

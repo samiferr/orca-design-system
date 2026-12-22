@@ -33,7 +33,7 @@ _FONT_STACK = re.compile(r'^[\w\s",\-.]+$')
 LIGHT_GROUNDS = ("#ffffff", "#f7f7f7")
 DARK_GROUNDS = ("#262626", "#202020", "#2c2c2c")
 # Stat cards: a very pale brand tint that keeps muted text at 4.5:1.
-STAT_TINT = 0.09
+STAT_TINT = 0.10
 
 
 @dataclass
