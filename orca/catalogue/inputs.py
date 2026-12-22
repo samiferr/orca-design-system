@@ -17,11 +17,11 @@ add(Element(
          "Set `type` (email, tel, url, number, password, search), `inputmode`, and `autocomplete` (name, email, one-time-code…).",
          "Space fields 24px apart and put each label 8px above its field, so it never looks like the previous field's caption (R10).",
          "Match width to the answer with `--w4`, `--w8`, `--w12`, `--w20`, `--w30` (R06); default is full width.",
-         "Sizes: `--sm`, `--dense`, `--lg`; all reach 44px on touch.",
+         "Use `--dense` to keep the standard input height, or `--lg` for a larger field; both reach 44px on touch.",
          "States: hover fill, inside focus ring, `aria-invalid=\"true\"` (red tint), `disabled`, `readonly` (muted fill).",
          "Accept loose input and clean it on the server: trim spaces, ignore case, strip separators (Postel's law)."],
     a11y=["Field text is 16px on touch so iOS does not zoom.", "Never put essential instructions in `placeholder`."],
-    classes=[".orca-input", ".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4",
+    classes=[".orca-input", ".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4",
              ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"],
     apis=[FORM_FIELD_API],
     tokens=["bg-input", "focus", "negative-bg", "control-md"],
@@ -36,12 +36,11 @@ add(Element(
     <input class="orca-input orca-input--w8" id="ti-3" inputmode="numeric" value="554" disabled></div>
 </div>"""),
         ("Sizes", """<div class="orca-stack" style="max-width: 24rem">
-  <input class="orca-input orca-input--sm" aria-label="Small input" placeholder="Small">
   <input class="orca-input orca-input--dense" aria-label="Dense input" placeholder="Dense">
   <input class="orca-input orca-input--lg" aria-label="Large input" placeholder="Large">
 </div>"""),
     ],
-    guide=["Text input", "Dense text input", "Small input", "Large input"],
+    guide=["Text input", "Dense text input", "Large input"],
     related=["label", "help-text", "error-text"],
 ))
 
@@ -97,7 +96,7 @@ add(Element(
     classes=[".orca-listbox"], tokens=["bg-input", "bg-active"], apis=[FORM_FIELD_API],
     laws=["miller", "postel"],
     examples=[("Listbox", """<label class="orca-label" for="lb-1">Albums</label>
-<p class="orca-help" id="lb-1-help">Hold Ctrl (Cmd on Mac) to choose more than one.</p>
+<div class="orca-help" id="lb-1-help">Hold Ctrl (Cmd on Mac) to choose more than one.</div>
 <select class="orca-select orca-listbox" id="lb-1" multiple size="4" aria-describedby="lb-1-help" style="max-width: 20rem">
   <option selected>Entrance A</option><option>Entrance B</option><option selected>Loading dock</option><option>Car park</option>
 </select>""")],
@@ -199,15 +198,16 @@ add(Element(
     when=["Small counts and limits: capacity, retries, minutes between shots."],
     avoid=["Large changes or identifiers (phone, card, postcode): use a text input with `inputmode=\"numeric\"`."],
     how=["`<div class=\"orca-number\">` with a minus `orca-icon-button` (`data-orca-step=\"-1\"`), the `<input type=\"number\" class=\"orca-input\" min max step>`, and a plus button (`data-orca-step=\"1\"`).",
+         "Use `orca-icon-button--outlined` on both buttons.",
          "Show the unit in the label or an addon ('Minutes')."],
     a11y=["Buttons need `aria-label` naming the field ('Decrease capacity'); the input keeps its own label."],
     classes=[".orca-number"], tokens=["control-md"], apis=[FORM_FIELD_API],
     laws=["R13", "postel", "fitts"],
     examples=[("Stepper", """<label class="orca-label" for="cap">Zone capacity</label>
 <div class="orca-number">
-  <button class="orca-icon-button" type="button" aria-label="Decrease zone capacity" data-orca-step="-1">{% icon "minus" %}</button>
+  <button class="orca-icon-button orca-icon-button--outlined" type="button" aria-label="Decrease zone capacity" data-orca-step="-1">{% icon "minus" %}</button>
   <input class="orca-input" id="cap" type="number" min="0" max="999" step="1" value="40">
-  <button class="orca-icon-button" type="button" aria-label="Increase zone capacity" data-orca-step="1">{% icon "plus" %}</button>
+  <button class="orca-icon-button orca-icon-button--outlined" type="button" aria-label="Increase zone capacity" data-orca-step="1">{% icon "plus" %}</button>
 </div>""")],
     guide=["Number input"],
 ))
@@ -241,7 +241,7 @@ add(Element(
     classes=[".orca-file"], tokens=["border-strong"], apis=[FORM_FIELD_API],
     laws=["postel", "R08"],
     examples=[("File", """<label class="orca-label" for="fi">Floor plan</label>
-<p class="orca-help" id="fi-help">PNG or JPG, up to 10 MB.</p>
+<div class="orca-help" id="fi-help">PNG or JPG, up to 10 MB.</div>
 <input class="orca-file" type="file" id="fi" accept="image/png,image/jpeg" aria-describedby="fi-help">""")],
     guide=["File input"],
 ))

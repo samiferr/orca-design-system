@@ -6,7 +6,7 @@ Every element below has a general description, **when**, **when not**, **how**, 
 classes it uses, the UX principles it applies, and a copy-ready Django template example.
 Load the tags with `{% load orca %}` and put `{% orca_head %}` in `<head>`.
 
-## [Page frame and navigation](complex-frame.md) (13)
+## [Page frame and navigation](complex-frame.md) (12)
 
 A sidebar that collapses and opens on phones, drawers, tab bars, the account menu and the theme settings.
 
@@ -15,7 +15,6 @@ A sidebar that collapses and opens on phones, drawers, tab bars, the account men
 - `settings-toggle` **Settings toggle**: An icon button that opens the display settings panel (theme, density).
 - `user-chip` **User chip**: Avatar, name and role of the signed-in person; opens the account menu.
 - `theme-toggle` **Theme toggle**: A segmented choice of Auto, Light and Dark themes, remembered per browser.
-- `email-fallback` **Email button (with fallback link)**: An email button with the address shown and a Copy button, for when no mail app opens.
 - `collapse-toggle` **Collapse toggle**: An icon button that collapses or expands a region and remembers the choice. Its label says what a press will do.
 - `top-bar` **Top bar**: The application's top bar: menu button, logo, main sections, search and user tools.
 - `sidebar` **Sidebar**: Side navigation for an application: grouped section links that collapse to an icon rail, remembered per person.

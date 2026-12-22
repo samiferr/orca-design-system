@@ -144,21 +144,22 @@
   ]
  },
  "shadows": {
-  "what": "Shadows suggest depth by making an element look lifted above the page. They help show what floats, such as menus, or what can be moved.",
+  "what": "Shadows suggest depth and relative height. ORCA provides six Material Design–inspired levels with separate key and ambient layers, from flat to the highest lift.",
   "uses": [
    "Lifting menus, dropdowns, popovers and toasts above content.",
-   "Showing a dragged item or a dialog.",
-   "Giving a card a hover lift."
+   "Showing a dragged item, dialog or other floating surface.",
+   "Giving an interactive card a restrained hover lift."
   ],
   "avoid": [
    "Putting shadows on every card and panel; use a border or background tint.",
-   "Using heavy shadows for decoration; they add noise."
+   "Using heavy shadows for decoration; they add noise.",
+   "Treating shadow elevation as a replacement for the page's z-index stacking order."
   ],
   "practices": [
-   "Reserve shadows for things that float.",
-   "Use a few fixed levels, not custom blurs.",
-   "In dark themes, lighten the surface as well.",
-   "Keep shadows soft and subtle."
+   "Reserve levels 1–5 for raised surfaces; use level 0 for resting content.",
+   "Use the fixed two-layer key and ambient shadows instead of custom blurs.",
+   "In dark themes, pair a shadow with the lighter elevated surface.",
+   "Keep visual elevation separate from z-index stacking order."
   ]
  },
  "layers": {

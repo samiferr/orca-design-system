@@ -72,7 +72,8 @@ BRAND_TOKENS = [
         "The brand colour. Decorative brand marks and 3px bars use it unchanged. For fills with text, ORCA derives "
         "--orca-brand-strong, adjusting it darker or lighter as needed so --orca-brand-on has at least 4.5:1 contrast; "
         "hover and pressed fills are derived from that. The top bar uses --orca-brand-bar, based on the brand colour "
-        "mixed with 30% black and darkened further if needed for white text; ORCA also derives its hover and pressed colours.",
+        "mixed with 30% black and darkened further if needed for white text; ORCA also derives its hover and pressed colours. "
+        "Stat cards use --orca-bg-stat, a very pale brand tint with no border that keeps text readable in both themes.",
     ),
     BrandToken(
         "on_color", ["--orca-brand-on"], "",
@@ -97,11 +98,12 @@ BRAND_TOKENS = [
     ),
     BrandToken(
         "font_sans", ["--orca-font-sans"],
-        '"Ubuntu Sans", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-        "Font stack for all interface text. ORCA self-hosts Ubuntu Sans (variable, 100–800). "
-        "To use a custom font, first place its files in Django's static directory and define it with @font-face in a "
-        "stylesheet loaded by each page, then reference the family here. It must provide regular (400) and semibold "
-        "(550 or 600) weights; see the example below.",
+        '"Google Sans Flex", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+        "Font stack for all interface text. ORCA self-hosts Google Sans Flex (variable, opsz 1–144 and wght 1–1000, Latin and Latin "
+        "Extended). To use a custom font, first place its files in Django's static directory and define it with "
+        "@font-face in a stylesheet loaded by each page, then reference the family here. ORCA uses weights from "
+        "400 to 700; a custom font should provide regular (400) and semibold (600), and ORCA disables synthetic "
+        "bold and italic styles; see the example below.",
     ),
     BrandToken(
         "font_mono", ["--orca-font-mono"],
@@ -160,6 +162,7 @@ T = Token
 SEMANTIC = [
     # Text
     T("text", "#000000", "#ffffff", group="Text", usage="All body text, labels and headings. 21:1 on --orca-bg."),
+    T("text-readonly", "#464646", "#ffffff", group="Text", usage="Text in read-only inputs and textareas."),
     T("text-muted", "rgba(0,0,0,0.6)", "rgba(255,255,255,0.6)", group="Text",
       usage="Secondary text: help text, meta, timestamps, placeholders. Holds 4.5:1 on --orca-bg, --orca-bg-alt and --orca-bg-input."),
     T("text-inactive", "rgba(0,0,0,0.75)", "rgba(255,255,255,0.75)", group="Text",
@@ -174,8 +177,9 @@ SEMANTIC = [
     T("bg-panel", "#ffffff", "#262626", group="Grounds",
       usage="ORCA: panels, cards, side navigation and drawers' content set on the page ground (wise_people_analyzer surface-panel). "
             "White in light, the raised grey in dark."),
-    T("bg-stat", "#fff8d6", "#3a3318", group="Grounds",
-      usage="ORCA: the pale yellow of stat cards (wise_people_analyzer surface-stat); a muted amber tint in dark. Pair with --orca-border-stat."),
+    T("bg-stat", "#e7f4f6", "#243132", group="Grounds",
+      usage="ORCA: a pale brand tint for borderless stat cards (wise_people_analyzer surface-stat), extracted from --orca-brand. "
+            "Light mixes the brand with white and dark with #262626 so text stays readable."),
     T("bg-alt", "#f7f7f7", "#202020", group="Grounds", usage="A region set apart from the page: a side panel, a card preview, an image well."),
     T("bg-input", "#f5f5f5", "#2f2f2f", group="Grounds", usage="Fill of text fields, selects and dropdown buttons."),
     T("bg-hover", "#f2f2f2", "#313131", group="Grounds", usage="Hover fill of anything interactive that has no fill of its own."),
@@ -201,7 +205,6 @@ SEMANTIC = [
     T("border-strong", "#707070", "#939393", group="Lines",
       usage="Control boundaries that must be seen: button outlines, the field bottom border, tick boxes. 3:1 or more on every ground."),
     T("border-weak", "rgba(0,0,0,0.1)", "rgba(255,255,255,0.1)", group="Lines", usage="Row separators in tables and lists."),
-    T("border-stat", "#ecd97a", "#6b5d22", group="Lines", usage="ORCA: the outline of a stat card on --orca-bg-stat."),
     # Interaction
     T("focus", "#0f6dcc", "#99ccff", group="Interaction",
       usage="ORCA: the 3px keyboard focus outline. Light uses #0f6dcc instead of Vanilla's #2e96ff so the ring holds 3:1 on every ground."),
@@ -280,11 +283,11 @@ def chart_tokens() -> list[Token]:
 S = Scale
 SPACE = [
     S("space-2", "0.125rem", "Hairline gaps: a tag's inner icon nudge, stacked meta lines.", "Spacing"),
-    S("space-4", "0.25rem", "Vertical padding of menu items and navigation rows; gap inside a text stack.", "Spacing"),
-    S("space-8", "0.5rem", "The unit. Icon to label, related controls, label to field.", "Spacing"),
-    S("space-12", "0.75rem", "Field to its help text; inside tabs.", "Spacing"),
-    S("space-16", "1rem", "Side padding of buttons and inputs; card padding; between form fields.", "Spacing"),
-    S("space-24", "1.5rem", "Between sections inside a panel.", "Spacing"),
+    S("space-4", "0.25rem", "Vertical padding of menu items and navigation rows; gap inside a text stack, between label, help text and field.", "Spacing"),
+    S("space-8", "0.5rem", "The unit. Icon to label, related controls, between options in a group.", "Spacing"),
+    S("space-12", "0.75rem", "Inside tabs and small control padding.", "Spacing"),
+    S("space-16", "1rem", "Side padding of inputs and small controls; card padding; between form fields.", "Spacing"),
+    S("space-24", "1.5rem", "Side padding of buttons and large controls; between sections inside a panel.", "Spacing"),
     S("space-32", "2rem", "Between page regions.", "Spacing"),
     S("space-40", "2.5rem", "Large section padding.", "Spacing"),
     S("space-48", "3rem", "Text inset of alerts and accordions; empty-state padding.", "Spacing"),
@@ -301,18 +304,29 @@ RADII = [
 
 BORDERS = [
     S("hairline", "1px", "Rules, tab base line, table header line, row separators.", "Lines"),
-    S("border-width", "1.5px", "Every outline: buttons, cards, alerts, tick boxes, the field bottom border.", "Lines"),
-    S("bar", "0.1875rem", "3px emphasis: selected tab, alert side bar, focus outline, highlight rule.", "Lines"),
+    S("border-width", "1.5px", "Every outline: buttons, cards, tick boxes, the field bottom border.", "Lines"),
+    S("bar", "0.1875rem", "3px emphasis: selected tab, focus outline, highlight rule.", "Lines"),
     S("focus-width", "0.1875rem", "Width of the focus outline (3px).", "Lines"),
 ]
 
 SHADOWS = [
-    S("shadow-card", "0 1px 1px 0 rgba(0,0,0,0.15), 0 2px 2px -1px rgba(0,0,0,0.15), 0 0 3px 0 rgba(0,0,0,0.2)",
+    S("shadow-0", "none", "Flat surfaces: no shadow.", "Elevation"),
+    S("shadow-1", "0 1px 2px 0 rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15)",
+      "Lowest raised surface: subtle hover lift for an interactive card.", "Elevation"),
+    S("shadow-2", "0 1px 2px 0 rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15)",
+      "Floating surfaces such as menus and popovers.", "Elevation"),
+    S("shadow-3", "0 1px 3px 0 rgba(0,0,0,0.3), 0 4px 8px 3px rgba(0,0,0,0.15)",
+      "More prominent floating surfaces such as drawers and dialogs.", "Elevation"),
+    S("shadow-4", "0 2px 3px 0 rgba(0,0,0,0.3), 0 6px 10px 4px rgba(0,0,0,0.15)",
+      "High floating surfaces that must stand above other overlays.", "Elevation"),
+    S("shadow-5", "0 4px 4px 0 rgba(0,0,0,0.3), 0 8px 12px 6px rgba(0,0,0,0.15)",
+      "Highest lift: a dragged item or floating action button.", "Elevation"),
+    S("shadow-card", "var(--orca-shadow-1)",
       "Hover lift of interactive cards. Cards at rest have no shadow.", "Elevation"),
-    S("shadow-elevated", "0 1px 1px 0 rgba(0,0,0,0.15), 0 2px 2px -1px rgba(0,0,0,0.15), 0 0 3px 0 rgba(0,0,0,0.2)",
+    S("shadow-elevated", "var(--orca-shadow-2)",
       "Floating surfaces: menus, dropdown lists, popovers, toasts, drawers.", "Elevation"),
-    S("shadow-dragged", "0 0 2rem 0 rgba(0,0,0,0.2)",
-      "Something lifted over the page: a dragged item, a collapsed sidebar opened over content.", "Elevation"),
+    S("shadow-dragged", "var(--orca-shadow-5)",
+      "Something lifted over the page: a dragged item or a collapsed sidebar opened over content.", "Elevation"),
 ]
 
 LAYERS = [
@@ -330,8 +344,8 @@ LAYERS = [
 
 SIZES = [
     S("control-sm", "1.405rem", "Small controls (22.5px), 14/20 text. Toolbars inside tables.", "Control heights"),
-    S("control-dense", "1.82rem", "Dense controls (29px): top bar, filter bars.", "Control heights"),
-    S("control-md", "2.32rem", "The default height (37px) of buttons, fields, selects.", "Control heights"),
+    S("control-dense", "2.32rem", "Dense controls (37px): top bar, filter bars.", "Control heights"),
+    S("control-md", "2.5rem", "The default height (40px) of buttons, fields, selects.", "Control heights"),
     S("control-lg", "2.75rem", "44px: the touch minimum. Every control grows to it on coarse pointers.", "Control heights"),
     S("control-xl", "3rem", "48px: phone primary actions and the FAB.", "Control heights"),
     S("tab-height", "3rem", "Tabs.", "Control heights"),
@@ -369,24 +383,34 @@ MOTION = [
 ]
 
 TYPE = [
-    S("type-display", "100 5.25rem/6rem var(--orca-font-sans)", "Marketing display line.", "Type"),
-    S("type-h1", "550 2.625rem/3rem var(--orca-font-sans)", "Heading 1 from 1036px; 2rem/2.5rem below.", "Type"),
-    S("type-h2", "180 2.625rem/3rem var(--orca-font-sans)", "Heading 2: the thin Ubuntu signature; 2rem/2.5rem below 1036px.", "Type"),
-    S("type-h3", "550 1.5rem/2rem var(--orca-font-sans)", "Heading 3.", "Type"),
-    S("type-h4", "275 1.5rem/2rem var(--orca-font-sans)", "Heading 4: dialog, drawer and empty-state titles.", "Type"),
-    S("type-h5", "550 1rem/1.5rem var(--orca-font-sans)", "Heading 5: bold body size.", "Type"),
+    S("type-display", "400 5.25rem/6rem var(--orca-font-sans)", "Marketing display line.", "Type"),
+    S("type-size-h1", "clamp(2rem, calc(4vw + 1rem), 3.25rem)", "Fluid size for heading 1.", "Type"),
+    S("type-size-h2", "clamp(1.5rem, calc(2.5vw + 1rem), 2.25rem)", "Fluid size for heading 2.", "Type"),
+    S("type-size-h3", "clamp(1.25rem, calc(1.5vw + 0.875rem), 1.625rem)", "Fluid size for heading 3.", "Type"),
+    S("type-size-h4", "1.125rem", "Size for heading 4.", "Type"),
+    S("type-size-h5", "1rem", "Size for heading 5.", "Type"),
+    S("type-size-h6", "1rem", "Size for heading 6.", "Type"),
+    S("type-h1", "600 2.625rem/3rem var(--orca-font-sans)", "Heading 1 from 1036px; 2rem/2.5rem below.", "Type"),
+    S("type-h2", "400 2.625rem/3rem var(--orca-font-sans)", "Heading 2 from 1036px; 2rem/2.5rem below.", "Type"),
+    S("type-h3", "600 1.5rem/2rem var(--orca-font-sans)", "Heading 3.", "Type"),
+    S("type-h4", "400 1.5rem/2rem var(--orca-font-sans)", "Heading 4: dialog, drawer and empty-state titles.", "Type"),
+    S("type-h5", "600 1rem/1.5rem var(--orca-font-sans)", "Heading 5: bold body size.", "Type"),
     S("type-h6", "italic 400 1rem/1.5rem var(--orca-font-sans)", "Heading 6.", "Type"),
     S("type-page-title", "700 1.75rem/2.25rem var(--orca-font-sans)", "The one page title (wise_people_analyzer's dense title).", "Type"),
-    S("type-title", "550 1.125rem/1.5rem var(--orca-font-sans)", "Panel and card titles.", "Type"),
+    S("type-title", "600 1.125rem/1.5rem var(--orca-font-sans)", "Panel and card titles.", "Type"),
     S("type-body", "400 1rem/1.5rem var(--orca-font-sans)", "Everything by default: body, labels, controls.", "Type"),
-    S("type-body-strong", "550 1rem/1.5rem var(--orca-font-sans)", "Bold body. Vanilla's bold is 550, not 700.", "Type"),
-    S("type-detail", "400 0.875rem/1.25rem var(--orca-font-sans)", "Help text, validation messages, meta, timestamps.", "Type"),
-    S("type-label", "550 0.75rem/1rem var(--orca-font-sans)", "Table headers, badges, kickers, stat labels (uppercase allowed).", "Type"),
-    S("type-stat", "550 1.25rem/1.75rem var(--orca-font-sans)", "Stat values.", "Type"),
-    S("type-figure", "550 1.75rem/2.25rem var(--orca-font-sans)", "ORCA: the number of a stat card, larger than its label so it is read first.", "Type"),
+    S("type-body-strong", "600 1rem/1.5rem var(--orca-font-sans)", "Strong body text.", "Type"),
+    S("type-detail", "400 0.875rem/1.25rem var(--orca-font-sans)", "Validation messages, meta, timestamps.", "Type"),
+    S("type-help", "400 0.8125rem/1.125rem var(--orca-font-sans)", "Form input help text.", "Type"),
+    S("type-label", "600 0.75rem/1rem var(--orca-font-sans)", "Table headers, badges, kickers, stat labels (uppercase allowed).", "Type"),
+    S("type-stat", "600 1.25rem/1.75rem var(--orca-font-sans)", "Stat values.", "Type"),
+    S("type-figure", "600 1.75rem/2.25rem var(--orca-font-sans)", "ORCA: the number of a stat card, larger than its label so it is read first.", "Type"),
     S("type-code", "400 0.9375rem/1.5rem var(--orca-font-mono)", "Code and keyboard keys.", "Type"),
     S("weight-regular", "400", "Body text.", "Type"),
-    S("weight-strong", "550", "Bold text and headings.", "Type"),
+    S("weight-medium", "500", "UI actions and controls.", "Type"),
+    S("weight-strong", "600", "Strong text and subheadings.", "Type"),
+    S("tracking-tight", "-0.02em", "Display and large headings.", "Type"),
+    S("tracking-snug", "-0.01em", "Subheadings and page titles.", "Type"),
 ]
 
 ALL_SCALES = SPACE + RADII + BORDERS + SHADOWS + LAYERS + SIZES + MOTION + TYPE
@@ -399,22 +423,22 @@ DENSITIES = ("comfortable", "dense")
 DENSE = {
     "space-16": "0.75rem", "space-24": "1rem", "space-32": "1.5rem", "space-40": "2rem", "space-48": "2rem",
     "space-64": "3rem", "space-96": "4rem",
-    "control-sm": "1.25rem", "control-dense": "1.625rem", "control-md": "2rem", "tab-height": "2.5rem",
+    "control-sm": "1.25rem", "control-dense": "2rem", "control-md": "2.2rem", "tab-height": "2.5rem",
     "nav-height": "3rem", "grid-gutter": "1.5rem", "grid-gutter-small": "1rem", "grid-margin": "1rem",
-    "type-display": "100 3.5rem/4rem var(--orca-font-sans)",
-    "type-h1": "550 2rem/2.5rem var(--orca-font-sans)",
-    "type-h2": "180 2rem/2.5rem var(--orca-font-sans)",
-    "type-h3": "550 1.25rem/1.75rem var(--orca-font-sans)",
-    "type-h4": "275 1.25rem/1.75rem var(--orca-font-sans)",
-    "type-h5": "550 0.875rem/1.25rem var(--orca-font-sans)",
+    "type-display": "400 3.5rem/4rem var(--orca-font-sans)",
+    "type-h1": "600 2rem/2.5rem var(--orca-font-sans)",
+    "type-h2": "400 2rem/2.5rem var(--orca-font-sans)",
+    "type-h3": "600 1.25rem/1.75rem var(--orca-font-sans)",
+    "type-h4": "400 1.25rem/1.75rem var(--orca-font-sans)",
+    "type-h5": "600 0.875rem/1.25rem var(--orca-font-sans)",
     "type-h6": "italic 400 0.875rem/1.25rem var(--orca-font-sans)",
     "type-page-title": "700 1.5rem/2rem var(--orca-font-sans)",
-    "type-title": "550 1rem/1.5rem var(--orca-font-sans)",
+    "type-title": "600 1rem/1.5rem var(--orca-font-sans)",
     "type-body": "400 0.875rem/1.25rem var(--orca-font-sans)",
-    "type-body-strong": "550 0.875rem/1.25rem var(--orca-font-sans)",
+    "type-body-strong": "600 0.875rem/1.25rem var(--orca-font-sans)",
     "type-detail": "400 0.8125rem/1.125rem var(--orca-font-sans)",
-    "type-stat": "550 1.125rem/1.5rem var(--orca-font-sans)",
-    "type-figure": "550 1.5rem/2rem var(--orca-font-sans)",
+    "type-stat": "600 1.125rem/1.5rem var(--orca-font-sans)",
+    "type-figure": "600 1.5rem/2rem var(--orca-font-sans)",
     "type-code": "400 0.8125rem/1.25rem var(--orca-font-mono)",
 }
 

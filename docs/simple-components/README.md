@@ -49,11 +49,11 @@ Links that move between pages and views: primary and utility navigation, breadcr
 - `skip-navigation` **Skip navigation**: A skip link and the focusable main area it jumps to.
 - `link-column` **Link column**: A titled list of links, as in a footer or a site map.
 
-## [Forms](simple-forms.md) (19)
+## [Forms](simple-forms.md) (20)
 
 Fields with their labels, help and errors, groups of choices, form sections, the sign-in card and form actions. They post as plain HTML forms; {% orca_field %} writes them from a Django form.
 
-- `form-field` **Form field**: One control with its label, optional marker, help and error, linked together. For text inputs and selects.
+- `form-field` **Form field**: One control with its label, requirement marker, help and error, linked together. For text inputs and selects.
 - `toggle-field` **Toggle field**: One checkbox or switch with its label, description and error.
 - `choice-group` **Choice group**: Radios (one answer) or checkboxes (several answers) in a fieldset with a legend, hint and error.
 - `search-field` **Search field**: A labelled search input with magnifier, clear button and a live result count.
@@ -65,6 +65,7 @@ Fields with their labels, help and errors, groups of choices, form sections, the
 - `split-date` **Split date input**: Day, month and year as three labelled numeric fields.
 - `file-field` **File input field**: A labelled drop zone around a native file input that lists chosen files.
 - `form-alert` **Form alert**: A message at the top of a form for errors that belong to no single field.
+- `error-list` **Error list**: An error summary at the top of a form, linking to each invalid field.
 - `form-actions` **Form actions**: The row of buttons that ends a form: the primary action first, then the alternatives.
 - `row-select` **Row selection**: A checkbox per table row and a select-all checkbox in the header.
 - `formatting-toolbar` **Formatting toolbar**: A row of toggle icon buttons for bold, italic, lists and links above a text area.
@@ -103,7 +104,7 @@ Groups of buttons, menu items, panel headers, the logo link and the pin control.
 
 Messages that stay on the page: alerts, callouts, empty and no-data states, status lights, progress with counts and tooltips.
 
-- `alert` **Alert**: A message about an event, in a box with a coloured side bar, icon, title, text and optional actions.
+- `alert` **Alert**: A message about an event, in a tinted box with a large status icon, title, text and optional actions.
 - `callout` **Callout (info, success, warning, danger)**: A tinted box of guidance that belongs to the page, not to an event.
 - `empty-state` **Empty state**: An illustration, title, explanation and next action shown where a list or page is empty.
 - `no-data-state` **No-data state**: A compact message in a chart, table or tile with no data for the chosen period.

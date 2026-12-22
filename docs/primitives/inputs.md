@@ -46,7 +46,7 @@ A single-line box where people type short text such as a name, email address or 
 - Set `type` (email, tel, url, number, password, search), `inputmode`, and `autocomplete` (name, email, one-time-code…).
 - Space fields 24px apart and put each label 8px above its field, so it never looks like the previous field's caption (R10).
 - Match width to the answer with `--w4`, `--w8`, `--w12`, `--w20`, `--w30` (R06); default is full width.
-- Sizes: `--sm`, `--dense`, `--lg`; all reach 44px on touch.
+- Use `--dense` to keep the standard input height, or `--lg` for a larger field; both reach 44px on touch.
 - States: hover fill, inside focus ring, `aria-invalid="true"` (red tint), `disabled`, `readonly` (muted fill).
 - Accept loose input and clean it on the server: trim spaces, ignore case, strip separators (Postel's law).
 
@@ -78,15 +78,14 @@ A single-line box where people type short text such as a name, email address or 
 
 ```django
 <div class="orca-stack" style="max-width: 24rem">
-  <input class="orca-input orca-input--sm" aria-label="Small input" placeholder="Small">
   <input class="orca-input orca-input--dense" aria-label="Dense input" placeholder="Dense">
   <input class="orca-input orca-input--lg" aria-label="Large input" placeholder="Large">
 </div>
 ```
 
-**Classes:** `.orca-input`, `.orca-input--sm`, `.orca-input--dense`, `.orca-input--lg`, `.orca-input--w2`, `.orca-input--w4`, `.orca-input--w8`, `.orca-input--w12`, `.orca-input--w20`, `.orca-input--w30`
+**Classes:** `.orca-input`, `.orca-input--dense`, `.orca-input--lg`, `.orca-input--w2`, `.orca-input--w4`, `.orca-input--w8`, `.orca-input--w12`, `.orca-input--w20`, `.orca-input--w30`
 
-**Tokens:** `--orca-bg-input`, `--orca-focus`, `--orca-negative-bg`, `--orca-control-md`, `--orca-space-16`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-bg-alt`, `--orca-control-lg`, `--orca-control-sm`, `--orca-space-8`, `--orca-type-detail`, `--orca-control-dense`
+**Tokens:** `--orca-bg-input`, `--orca-focus`, `--orca-negative-bg`, `--orca-control-md`, `--orca-space-16`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-text-readonly`, `--orca-hairline`, `--orca-border`, `--orca-control-lg`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
@@ -94,7 +93,7 @@ A single-line box where people type short text such as a name, email address or 
 
 **Related:** `label`, `help-text`, `error-text`
 
-**ORCA guide items covered:** Text input; Dense text input; Small input; Large input
+**ORCA guide items covered:** Text input; Dense text input; Large input
 
 ---
 
@@ -163,7 +162,7 @@ class NoteForm(forms.Form):
 
 **Classes:** `.orca-textarea`, `.orca-textarea--fixed`
 
-**Tokens:** `--orca-bg-input`, `--orca-control-md`, `--orca-space-16`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-bg-alt`, `--orca-space-8`
+**Tokens:** `--orca-bg-input`, `--orca-control-md`, `--orca-space-16`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-text-readonly`, `--orca-hairline`, `--orca-border`, `--orca-space-8`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
@@ -287,7 +286,7 @@ A list that shows several options at once and lets people select one or more. It
 
 ```django
 <label class="orca-label" for="lb-1">Albums</label>
-<p class="orca-help" id="lb-1-help">Hold Ctrl (Cmd on Mac) to choose more than one.</p>
+<div class="orca-help" id="lb-1-help">Hold Ctrl (Cmd on Mac) to choose more than one.</div>
 <select class="orca-select orca-listbox" id="lb-1" multiple size="4" aria-describedby="lb-1-help" style="max-width: 20rem">
   <option selected>Entrance A</option>
   <option>Entrance B</option>
@@ -298,7 +297,7 @@ A list that shows several options at once and lets people select one or more. It
 
 **Classes:** `.orca-listbox`
 
-**Tokens:** `--orca-bg-input`, `--orca-bg-active`, `--orca-control-md`, `--orca-space-4`, `--orca-space-16`, `--orca-text`
+**Tokens:** `--orca-bg-input`, `--orca-bg-active`, `--orca-control-md`, `--orca-space-4`, `--orca-space-16`, `--orca-text`, `--orca-weight-strong`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
@@ -438,7 +437,7 @@ A small box that people tick or untick. It records a yes or no, or lets people p
 
 **Classes:** `.orca-check`, `.orca-check__box`, `.orca-check__text`, `.orca-check__desc`
 
-**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-focus`, `--orca-space-16`, `--orca-type-body`, `--orca-text`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-border-width`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-bg`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-radius-none`, `--orca-type-detail`, `--orca-text-muted`
+**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-focus`, `--orca-space-16`, `--orca-type-body`, `--orca-text`, `--orca-bg-hover`, `--orca-space-8`, `--orca-hairline`, `--orca-bg`, `--orca-focus-width`, `--orca-border-width`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-radius-none`, `--orca-space-4`, `--orca-space-2`, `--orca-type-help`, `--orca-text-muted`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
@@ -509,7 +508,7 @@ A round button used in a group where only one option can be chosen at a time.
 
 **Classes:** `.orca-radio`, `.orca-radio__dot`
 
-**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-space-16`, `--orca-type-body`, `--orca-text`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-border-width`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-bg`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-radius-round`
+**Tokens:** `--orca-accent`, `--orca-border-strong`, `--orca-space-16`, `--orca-type-body`, `--orca-text`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-border-width`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-bg`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-radius-round`, `--orca-space-8`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
@@ -638,6 +637,7 @@ A field for entering a number, often with plus and minus buttons for small chang
 ### How to use
 
 - `<div class="orca-number">` with a minus `orca-icon-button` (`data-orca-step="-1"`), the `<input type="number" class="orca-input" min max step>`, and a plus button (`data-orca-step="1"`).
+- Use `orca-icon-button--outlined` on both buttons.
 - Show the unit in the label or an addon ('Minutes').
 
 ### Accessibility
@@ -649,11 +649,11 @@ A field for entering a number, often with plus and minus buttons for small chang
 ```django
 <label class="orca-label" for="cap">Zone capacity</label>
 <div class="orca-number">
-  <button class="orca-icon-button" type="button" aria-label="Decrease zone capacity" data-orca-step="-1">
+  <button class="orca-icon-button orca-icon-button--outlined" type="button" aria-label="Decrease zone capacity" data-orca-step="-1">
     {% icon "minus" %}
   </button>
   <input class="orca-input" id="cap" type="number" min="0" max="999" step="1" value="40">
-  <button class="orca-icon-button" type="button" aria-label="Increase zone capacity" data-orca-step="1">
+  <button class="orca-icon-button orca-icon-button--outlined" type="button" aria-label="Increase zone capacity" data-orca-step="1">
     {% icon "plus" %}
   </button>
 </div>
@@ -721,7 +721,7 @@ A control for picking a colour, usually a swatch that opens a picker plus a text
 
 **Classes:** `.orca-color`
 
-**Tokens:** `--orca-border-strong`, `--orca-space-8`, `--orca-control-md`, `--orca-space-4`, `--orca-border-width`, `--orca-radius-none`, `--orca-bg`, `--orca-font-mono`
+**Tokens:** `--orca-border-strong`, `--orca-space-8`, `--orca-control-md`, `--orca-space-4`, `--orca-hairline`, `--orca-radius-none`, `--orca-bg`, `--orca-font-mono`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.; `orca.color.normalize` — Normalizes the submitted hex value to the supported color format.; `orca.color.contrast` — Checks whether a chosen color maintains readable text contrast.
 
@@ -773,13 +773,13 @@ A control that lets people choose a file from their device to upload, such as a 
 
 ```django
 <label class="orca-label" for="fi">Floor plan</label>
-<p class="orca-help" id="fi-help">PNG or JPG, up to 10 MB.</p>
+<div class="orca-help" id="fi-help">PNG or JPG, up to 10 MB.</div>
 <input class="orca-file" type="file" id="fi" accept="image/png,image/jpeg" aria-describedby="fi-help">
 ```
 
 **Classes:** `.orca-file`
 
-**Tokens:** `--orca-border-strong`, `--orca-type-body`, `--orca-text`, `--orca-space-12`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-radius-none`, `--orca-bg`, `--orca-bg-hover`, `--orca-control-lg`
+**Tokens:** `--orca-border-strong`, `--orca-type-body`, `--orca-accent`, `--orca-space-12`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-radius-none`, `--orca-bg`, `--orca-text`, `--orca-bg-hover`, `--orca-control-lg`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 

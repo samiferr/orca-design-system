@@ -278,7 +278,7 @@ def bulk_archive(request):
 
 **Classes:** `.orca-data-table`, `.orca-table--cards`, `.orca-table__select`, `.orca-table__name`, `.orca-table__empty`
 
-**Tokens:** `--orca-space-8`, `--orca-layer-raised`, `--orca-bg-panel`, `--orca-space-12`, `--orca-border-width`, `--orca-border`, `--orca-space-16`, `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`, `--orca-type-body-strong`
+**Tokens:** `--orca-space-8`, `--orca-layer-raised`, `--orca-bg-panel`, `--orca-space-12`, `--orca-border-width`, `--orca-border`, `--orca-space-16`, `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`, `--orca-type-body-strong`, `--orca-weight-strong`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-table-max` — Sets the scrollable data table's maximum height to a CSS length; unset means no maximum.
 

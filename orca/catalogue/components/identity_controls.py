@@ -67,7 +67,7 @@ add(Component(
     when=["Settings panels and account settings."],
     how=["`<fieldset class=\"orca-segmented\" data-orca-theme-choice>` with a legend and three radio labels `.orca-segmented__item` (values auto, light, dark).",
          "orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.",
-         "A compact top-bar alternative is a theme toggle button (`data-orca-theme-toggle`)."],
+         "A compact top-bar alternative uses the theme preference control (`data-orca-theme-toggle`)."],
     classes=[".orca-segmented", ".orca-segmented__item"],
     laws=["R11", "tesler", "postel"],
     uses=["segmented-control", "icon", "label"],
@@ -77,21 +77,4 @@ add(Component(
   <label class="orca-segmented__item"><input type="radio" name="tt-theme" value="dark">{% icon "moon" %}Dark</label>
 </fieldset>""")],
     guide=["Theme toggle", "Themes (light, dark)", "Appearances (Lumen, Tangerine)"], source="Tangerine",
-))
-
-add(Component(
-    "email-fallback", "Email button (with fallback link)", C,
-    "An email button with the address shown and a Copy button, for when no mail app opens.",
-    why="mailto links fail silently on many setups; showing the address with a Copy button guarantees a way through (Postel's law, Peak–end rule).",
-    when=["Contact and support actions, sharing a report by email."],
-    how=["`<div class=\"orca-stack\">` with the mailto button, then a copy button component holding the address.",
-         "Prefill the subject with `?subject=` (URL-encoded); never put personal data in the URL."],
-    classes=[".orca-copy"],
-    laws=["postel", "peak-end"],
-    uses=["copy-button", "icon"],
-    examples=[("Email support", """<div class="orca-stack" style="align-items: flex-start">
-  <a class="orca-button" href="mailto:support@example.com?subject=Video%20offline">{% icon "mail" %}Email support</a>
-  <div class="orca-copy"><code class="orca-copy__value" id="ef-addr">support@example.com</code><button class="orca-button orca-button--dense" type="button" data-orca-copy="ef-addr">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy address</span></button></div>
-</div>""")],
-    guide=["Email button (with fallback link)"], source="Tangerine",
 ))

@@ -6,11 +6,11 @@ Messages that stay on the page: alerts, callouts, empty and no-data states, stat
 
 `id: alert` · level: simple components · source: Tangerine
 
-A message about an event, in a box with a coloured side bar, icon, title, text and optional actions.
+A message about an event, in a tinted box with a large status icon, title, text and optional actions.
 
 Built from: `button`, `icon`, `icon-button`, `status-icon`
 
-Composition: A message about an event, in a box with a coloured side bar, icon, title, text and optional actions. Alert is a simple component composed of 4 primitives: Button, Icon, Icon button and Status icon. Button and Icon button are optional (0..1); Icon comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+Composition: A message about an event, in a tinted box with a large status icon, title, text and optional actions. Alert is a simple component composed of 4 primitives: Button, Icon, Icon button and Status icon. Button and Icon button are optional (0..1); Icon comes one or more times (1..*); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -104,7 +104,7 @@ A message that tells people something happened and needs their attention, such a
 
 **Classes:** `.orca-alert`, `.orca-alert--positive`, `.orca-alert--caution`, `.orca-alert--negative`, `.orca-alert--neutral`, `.orca-alert__title`, `.orca-alert__body`, `.orca-alert__actions`, `.orca-alert__close`
 
-**Tokens:** `--orca-space-4`, `--orca-space-16`, `--orca-space-12`, `--orca-bg`, `--orca-text`, `--orca-border-width`, `--orca-border`, `--orca-bar`, `--orca-info`, `--orca-positive`, `--orca-caution`, `--orca-negative`, `--orca-neutral`, `--orca-type-body-strong`, `--orca-space-8`
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-measure`, `--orca-space-16`, `--orca-info-bg`, `--orca-text`, `--orca-icon-l`, `--orca-info`, `--orca-positive-bg`, `--orca-positive`, `--orca-caution-bg`, `--orca-caution`, `--orca-negative-bg`, `--orca-negative`, `--orca-neutral-bg`, `--orca-neutral`, `--orca-type-body-strong`, `--orca-space-8`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% status_icon %}` — Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.
 
@@ -692,7 +692,7 @@ def publish(request, pk):
 
 **Classes:** `.orca-messages`, `.orca-alert`
 
-**Tokens:** `--orca-space-8`, `--orca-space-24`, `--orca-space-4`, `--orca-space-16`, `--orca-space-12`, `--orca-bg`, `--orca-text`, `--orca-border-width`, `--orca-border`, `--orca-bar`, `--orca-info`
+**Tokens:** `--orca-space-8`, `--orca-space-24`, `--orca-space-4`, `--orca-space-12`, `--orca-measure`, `--orca-space-16`, `--orca-info-bg`, `--orca-text`, `--orca-icon-l`, `--orca-info`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_messages %}` — Renders Django messages as dismissible ORCA alerts, with errors announced assertively.; `{% status_icon %}` — Maps positive, caution, negative, info, and neutral tones to the corresponding status glyph.
 

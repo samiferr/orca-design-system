@@ -307,7 +307,7 @@ The accent color is the single color that signals something is interactive or se
 
 `id: typography` · level: primitives · source: Tangerine
 
-Ubuntu Sans (variable) for everything, JetBrains Mono for code, on a fixed type scale.
+Google Sans Flex (variable) for interface text, JetBrains Mono for code, on a fixed type scale.
 
 ### General description
 
@@ -333,21 +333,23 @@ Typography is the choice and arrangement of fonts, sizes and weights so text is 
 
 ### When to use
 
-- Every piece of text; pick the style by role: heading, title, body, detail, label or code.
+- Every piece of text; pick the style by role: heading, title, body, detail, help, label or code.
 
 ### When not to use
 
 - New sizes or weights in page CSS.
-- Weights other than 400 and 550 for interface text (thin 180/275 only for the large h2/h4 styles).
+- Weights outside 400–700 or faux bold and italic styles.
 - All caps for anything longer than a short label (W07).
 
 ### How to use
 
 - Heading: `--orca-type-h1`…`h6`, `--orca-type-page-title`, `--orca-type-display`.
-- Title: `--orca-type-title` (panel and card titles, 18/24 550).
-- Body: `--orca-type-body` (16/24) and `--orca-type-body-strong` (550). Bold is 550, not 700.
-- Detail: `--orca-type-detail` (14/20) for help, meta and timestamps; `--orca-type-label` (12/16 550) for table headers, badges, kickers and stat card labels.
-- Figure: `--orca-type-figure` (28/36 550) for a stat card's number.
+- Use 400 for body and detail, 500 for buttons, 600 for labels and subheadings, and 700 for page titles.
+- Title: `--orca-type-title` (panel and card titles, 18/24 600); body: `--orca-type-body` (16/24) and `--orca-type-body-strong` (600).
+- Detail: `--orca-type-detail` (14/20) for meta, validation messages and timestamps; help text: `--orca-type-help` (13/18) for form hints; `--orca-type-label` (12/16 600) for table headers, badges, kickers and stat card labels.
+- Figure: `--orca-type-figure` (28/36 600) for a stat card's number.
+- Google Sans Flex uses optical sizing automatically: body and UI text get text proportions, while display text gets display proportions. Keep `font-optical-sizing: auto` enabled.
+- Use `--orca-tracking-tight` for display and large headings and `--orca-tracking-snug` for subheadings and page titles.
 - Code: `--orca-type-code` with `--orca-font-mono` (JetBrains Mono, self-hosted; it keeps 0/O and 1/l/I distinct). Code blocks use the `--orca-code-*` tokens.
 - Numbers in tables and stats get `font-variant-numeric: tabular-nums` (`.orca-num`).
 - Apply as `font: var(--orca-type-body)`. Brand tokens `font_sans` / `font_mono` swap the families.
@@ -361,11 +363,11 @@ Typography is the choice and arrangement of fonts, sizes and weights so text is 
 
 ```django
 <div class="orca-stack">
-  <p class="orca-h3">Heading 3 · 24/32 550</p>
-  <p class="orca-panel-title">Title · 18/24 550</p>
+  <p class="orca-h3">Heading 3 · 24/32 600</p>
+  <p class="orca-panel-title">Title · 18/24 600</p>
   <p class="orca-p">Body · 16/24 400</p>
   <p class="orca-small orca-muted">Detail · 14/20 400</p>
-  <p class="orca-card-kicker">Label · 12/16 550</p>
+  <p class="orca-card-kicker">Label · 12/16 600</p>
   <code class="orca-code">Code · JetBrains Mono</code>
 </div>
 ```
@@ -374,7 +376,7 @@ Typography is the choice and arrangement of fonts, sizes and weights so text is 
 
 ```django
 <div class="orca-stack">
-  <p class="orca-p">Interface text · Ubuntu Sans</p>
+  <p class="orca-p">Interface text · Google Sans Flex</p>
   <code class="orca-code">const index = 0; // 0/O and 1/l/I</code>
 </div>
 ```
@@ -388,7 +390,7 @@ Typography is the choice and arrangement of fonts, sizes and weights so text is 
 </div>
 ```
 
-**Tokens:** `--orca-type-h1`, `--orca-type-title`, `--orca-type-body`, `--orca-type-detail`, `--orca-type-label`, `--orca-type-code`, `--orca-font-sans`, `--orca-font-mono`
+**Tokens:** `--orca-type-h1`, `--orca-type-title`, `--orca-type-body`, `--orca-type-detail`, `--orca-type-help`, `--orca-type-label`, `--orca-type-code`, `--orca-weight-regular`, `--orca-weight-medium`, `--orca-weight-strong`, `--orca-tracking-tight`, `--orca-tracking-snug`, `--orca-font-sans`, `--orca-font-mono`
 
 **Principles applied:** Practical UI T01: One legible sans serif family; Practical UI T04: Limit the working set of weights; Practical UI T05: Build sizes from a type scale; Practical UI T07: Comfortable line spacing; Practical UI T09: Limit reading measure; Aesthetic–usability effect: consistent, careful visuals earn trust
 
@@ -437,7 +439,7 @@ Spacing is the empty room around and between elements. A fixed scale of steps ma
 
 ### How to use
 
-- `--orca-space-4` menu rows · `-8` icon to label, related controls, label to field · `-12` field to help text · `-16` button and input side padding, card padding, between fields · `-24` between sections · `-32` between page regions · `-48` alert text inset.
+- `--orca-space-2` label to field · `--orca-space-4` menu rows and help text · `-8` icon to label, related controls, between options · `-12` inside tabs and small control padding · `-16` button and input side padding, card padding, between fields · `-24` between sections · `-32` between page regions · `-48` alert text inset.
 - Work from the inside out: the innermost gap is smallest.
 - For a tighter interface, use `ORCA['DENSITY'] = 'dense'` or `data-density="dense"` on a region instead of inventing smaller spacing values.
 - Utilities: `.orca-stack` (column, 8px), `.orca-row` (wrapping row, 8px; `.orca-row--16`).
@@ -524,8 +526,8 @@ Borders are lines drawn around or between elements to outline them and separate 
 ### When to use
 
 - Hairline: rules, table header line, row separators.
-- 1.5px: outlines of buttons, cards, alerts and tick boxes.
-- 3px: the selected tab, an alert's side bar, the focus ring, a highlight rule.
+- 1.5px: outlines of buttons, cards and tick boxes.
+- 3px: the selected tab, the focus ring, a highlight rule.
 
 ### When not to use
 
@@ -666,44 +668,53 @@ Corner radii set how rounded the corners of elements are. A consistent corner st
 
 `id: shadows` · level: primitives · source: Tangerine
 
-Three shadows (card, elevated, dragged) and elevation utilities. Only floating things cast a shadow.
+Six Material Design–inspired shadow levels (0–5), with semantic aliases for cards, floating surfaces and dragged items.
 
 ### General description
 
-Shadows suggest depth by making an element look lifted above the page. They help show what floats, such as menus, or what can be moved.
+Shadows suggest depth and relative height. ORCA provides six Material Design–inspired levels with separate key and ambient layers, from flat to the highest lift.
 
 #### Use cases
 
 - Lifting menus, dropdowns, popovers and toasts above content.
-- Showing a dragged item or a dialog.
-- Giving a card a hover lift.
+- Showing a dragged item, dialog or other floating surface.
+- Giving an interactive card a restrained hover lift.
 
 #### When not to use it
 
 - Putting shadows on every card and panel; use a border or background tint.
 - Using heavy shadows for decoration; they add noise.
+- Treating shadow elevation as a replacement for the page's z-index stacking order.
 
 #### Best practices
 
-- Reserve shadows for things that float.
-- Use a few fixed levels, not custom blurs.
-- In dark themes, lighten the surface as well.
-- Keep shadows soft and subtle.
+- Reserve levels 1–5 for raised surfaces; use level 0 for resting content.
+- Use the fixed two-layer key and ambient shadows instead of custom blurs.
+- In dark themes, pair a shadow with the lighter elevated surface.
+- Keep visual elevation separate from z-index stacking order.
 
 ### When to use
 
-- `shadow-card`: the hover lift of an interactive card.
-- `shadow-elevated`: menus, dropdown lists, popovers, toasts, drawers.
-- `shadow-dragged`: a dragged item, a dialog, a sidebar opened over content.
+- `shadow-0`: resting cards, panels and page sections.
+- `shadow-1` / `shadow-card`: the subtle hover lift of an interactive card.
+- `shadow-2` / `shadow-elevated`: menus, dropdown lists and popovers.
+- `shadow-3` and `shadow-4`: intermediate levels for floating surfaces that need more separation.
+- `shadow-5` / `shadow-dragged`: dragged items, floating action buttons and prominent overlays such as dialogs, drawers and toasts.
 
 ### When not to use
 
 - Shadows on resting cards, panels or page sections: use a border or `bg-alt`.
+- Using a shadow as a substitute for the named `z-index` layers; stacking order and visual elevation are separate.
 
 ### How to use
 
-- Utilities: `.orca-elevation-0` … `.orca-elevation-3` (2 and 3 also set `--orca-bg-elevated`).
-- In dark themes elevation also comes from the lighter `--orca-bg-elevated` surface.
+- Use the fixed `.orca-elevation-0` … `.orca-elevation-5` utilities instead of custom shadow values.
+- Utilities 2–5 also set `--orca-bg-elevated`; this surface contrast helps elevation remain visible in dark themes.
+- Semantic aliases keep component intent clear: `shadow-card` is level 1, `shadow-elevated` is level 2, and `shadow-dragged` is level 5.
+
+### Accessibility
+
+- Do not rely on shadow alone to communicate state or focus; retain visible labels, focus indicators and surface contrast.
 
 #### Example: Resting and interactive cards
 
@@ -731,7 +742,7 @@ Shadows suggest depth by making an element look lifted above the page. They help
 ```django
 <div class="orca-row orca-row--16">
   <div class="orca-elevation-2" style="padding: var(--orca-space-16)">Menu or popover</div>
-  <div class="orca-elevation-3" style="padding: var(--orca-space-16)">Dragged item</div>
+  <div class="orca-elevation-5" style="padding: var(--orca-space-16)">Dragged item</div>
 </div>
 ```
 
@@ -741,14 +752,16 @@ Shadows suggest depth by making an element look lifted above the page. They help
 <div class="orca-row orca-row--16">
   <div class="orca-elevation-0" style="padding: var(--orca-space-8)">0 · flat</div>
   <div class="orca-elevation-1" style="padding: var(--orca-space-8)">1 · card hover</div>
-  <div class="orca-elevation-2" style="padding: var(--orca-space-8)">2 · floating</div>
-  <div class="orca-elevation-3" style="padding: var(--orca-space-8)">3 · lifted</div>
+  <div class="orca-elevation-2" style="padding: var(--orca-space-8)">2 · menu</div>
+  <div class="orca-elevation-3" style="padding: var(--orca-space-8)">3 · raised surface</div>
+  <div class="orca-elevation-4" style="padding: var(--orca-space-8)">4 · higher surface</div>
+  <div class="orca-elevation-5" style="padding: var(--orca-space-8)">5 · prominent overlay</div>
 </div>
 ```
 
-**Classes:** `.orca-elevation-0`, `.orca-elevation-1`, `.orca-elevation-2`, `.orca-elevation-3`
+**Classes:** `.orca-elevation-0`, `.orca-elevation-1`, `.orca-elevation-2`, `.orca-elevation-3`, `.orca-elevation-4`, `.orca-elevation-5`
 
-**Tokens:** `--orca-shadow-card`, `--orca-shadow-elevated`, `--orca-shadow-dragged`, `--orca-bg-elevated`
+**Tokens:** `--orca-shadow-0`, `--orca-shadow-1`, `--orca-shadow-2`, `--orca-shadow-3`, `--orca-shadow-4`, `--orca-shadow-5`, `--orca-shadow-card`, `--orca-shadow-elevated`, `--orca-shadow-dragged`, `--orca-bg-elevated`
 
 **Principles applied:** Practical UI C12: Use elevation consistently; Practical UI L05: Use depth to support navigation and priority
 
@@ -795,25 +808,74 @@ Layers define the stacking order of elements that overlap, such as sticky header
 ### How to use
 
 - Order: `layer-base` 0 < `raised` 1 < `sticky` 10 < `sidebar` 20 < `dropdown` 100 < `drawer` 150 < `dialog` 200 < `toast` 300 < `tooltip` 400 < `skip` 1000.
-- Use `z-index: var(--orca-layer-dropdown)`.
+- Use the matching `z-index: var(--orca-layer-…)` token; ORCA's toast stack already uses `--orca-layer-toast`.
+- A toast that must appear above a native modal dialog must be inside that dialog; a z-index cannot move an element out of the browser top layer.
 
-#### Example: Dropdown above page content
+#### Example: Dialog layer
 
 ```django
-<div style="position: relative; min-height: var(--orca-space-64); background: var(--orca-bg-alt)">
-  <p class="orca-p" style="padding: var(--orca-space-16)">Page content · layer-base</p>
-  <div class="orca-elevation-2" style="position: absolute; z-index: var(--orca-layer-dropdown); inset-block-start: var(--orca-space-8); inset-inline-start: var(--orca-space-8); padding: var(--orca-space-8)">Dropdown · layer-dropdown</div>
+<button class="orca-button" type="button" data-orca-dialog-open="layers-dialog">Open dialog</button>
+<dialog class="orca-dialog" id="layers-dialog" aria-labelledby="layers-dialog-title" style="z-index: var(--orca-layer-dialog)">
+  <form method="dialog">
+    <div class="orca-dialog__header">
+      <h2 class="orca-dialog-title" id="layers-dialog-title">Save settings</h2>
+      <button class="orca-icon-button" type="button" aria-label="Close" data-orca-dialog-close>
+        {% icon "close" %}
+      </button>
+    </div>
+    <div class="orca-dialog__body">
+      <p class="orca-p">Choose Save settings to apply your changes.</p>
+    </div>
+    <div class="orca-dialog__footer">
+      <button class="orca-button orca-button--primary" type="submit" value="save">Save settings</button>
+      <button class="orca-button" type="submit" value="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+```
+
+#### Example: Toast layer
+
+```django
+<div class="orca-stack">
+  <button class="orca-button" type="button" data-orca-toast="Settings saved" data-orca-toast-tone="positive">Show toast</button>
+  <p class="orca-small orca-muted">ORCA positions its toast stack with <code class="orca-code">--orca-layer-toast</code>.</p>
 </div>
 ```
 
-#### Example: System layers
+#### Example: Dropdown layer
 
 ```django
-<ul class="orca-stack">
-  <li>Dialog · <code class="orca-code">--orca-layer-dialog</code></li>
-  <li>Toast · <code class="orca-code">--orca-layer-toast</code> (above dialogs)</li>
-  <li>Skip link · <code class="orca-code">--orca-layer-skip</code> (visible on focus)</li>
-</ul>
+<div class="orca-anchor">
+  <button class="orca-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="layers-menu" data-orca-menu>
+    Actions
+    {% icon "chevron-down" %}
+  </button>
+  <ul class="orca-popover" role="menu" id="layers-menu" hidden style="z-index: var(--orca-layer-dropdown)">
+    <li role="none">
+      <button class="orca-menu__item" role="menuitem" type="button">
+        {% icon "edit" %}
+        Rename
+      </button>
+    </li>
+    <li role="none">
+      <button class="orca-menu__item" role="menuitem" type="button">
+        {% icon "copy" %}
+        Duplicate
+      </button>
+    </li>
+  </ul>
+</div>
+```
+
+#### Example: Skip link visible on focus
+
+```django
+<div style="position: relative; min-height: var(--orca-space-64); overflow: hidden">
+  <a class="orca-skip-link" href="#layers-main" style="z-index: var(--orca-layer-skip)">Skip to main content</a>
+  <p class="orca-p">Tab into this example to reveal the skip link.</p>
+  <div id="layers-main" tabindex="-1" class="orca-p">Main content starts here.</div>
+</div>
 ```
 
 **Tokens:** `--orca-layer-base`, `--orca-layer-raised`, `--orca-layer-sticky`, `--orca-layer-sidebar`, `--orca-layer-dropdown`, `--orca-layer-drawer`, `--orca-layer-dialog`, `--orca-layer-toast`, `--orca-layer-tooltip`, `--orca-layer-skip`
@@ -854,7 +916,7 @@ Control heights are the standard sizes shared by buttons, fields and selects, so
 
 ### When to use
 
-- md (37px) by default; dense (29px) in top bars and filter bars; sm (22.5px) inside table rows; lg (44px) for touch-first screens; xl (48px) for phone primary actions.
+- md (40px) by default; dense (37px) in top bars and filter bars; sm (22.5px) inside table rows; lg (44px) for touch-first screens; xl (48px) for phone primary actions.
 
 ### When not to use
 
@@ -883,7 +945,7 @@ Control heights are the standard sizes shared by buttons, fields and selects, so
 #### Example: Aligned fields and actions
 
 ```django
-<div class="orca-row">
+<div class="orca-row" style="align-items: flex-end">
   <div class="orca-field">
     <label class="orca-label" for="height-search">Search</label>
     <input class="orca-input" id="height-search" type="search" value="Invoices">
@@ -979,7 +1041,15 @@ Motion is movement and transition in an interface, such as fades and slides, use
 ```django
 <div class="orca-accordion">
   <details>
-    <summary>Why did this report change?</summary>
+    <summary>
+      <span class="orca-accordion__marker orca-accordion__marker--plus">
+        {% icon "plus" size="xs" %}
+      </span>
+      <span class="orca-accordion__marker orca-accordion__marker--minus">
+        {% icon "minus" size="xs" %}
+      </span>
+      Why did this report change?
+    </summary>
     <div class="orca-accordion__panel">
       <p class="orca-p">The content follows the disclosure control; motion stays attached to the user's action.</p>
     </div>
@@ -1035,15 +1105,16 @@ An aspect ratio is the proportion of an element's width to its height. Setting i
 
 ### How to use
 
-- Wrapper: `.orca-ratio.orca-ratio--16x9` (also 1x1, 4x3, 3x2, 21x9, 3x4) with the media inside.
-- Single element: `.orca-aspect-16x9` etc. Custom ratio: `style="--orca-ratio: 5 / 4"` on `.orca-ratio`.
+- Wrapper: put `.orca-ratio orca-ratio--16x9` around the media. The wrapper reserves the space, clips overflow, paints `--orca-bg-alt` while loading and crops direct `img`, `video`, `iframe` and `canvas` children with `object-fit: cover`. Modifiers: 1x1, 4x3, 3x2, 16x9, 21x9 and 3x4; add `.orca-ratio--contain` to letterbox instead of crop.
+- Single element: add `.orca-aspect-16x9` (also 1x1, 4x3, 3x2, 21x9) directly to the media when no wrapper is wanted. It only sets `aspect-ratio`, so give the element a width and `object-fit: cover` yourself.
+- Custom ratio: keep the `.orca-ratio` wrapper and set `style="--orca-ratio: 5 / 4"`. The custom property overrides its default 16 / 9 without needing a modifier class.
 
 #### Example: Landscape image · 16:9
 
 ```django
 <figure class="orca-vstack orca-vstack--tight">
-  <div class="orca-ratio orca-ratio--16x9" style="max-width: var(--orca-space-96)">
-    <img src="{% static "orca/img/sample-street.svg" %}" alt="City street at dusk" loading="lazy">
+  <div class="orca-ratio orca-ratio--16x9" style="max-width: 40rem">
+    <img src="{% static "orca/img/sample-aspect-landscape.jpg" %}" alt="City street with yellow taxis between tall buildings" loading="lazy">
   </div>
   <figcaption class="orca-small orca-muted">The frame reserves its space before the image loads.</figcaption>
 </figure>
@@ -1052,25 +1123,33 @@ An aspect ratio is the proportion of an element's width to its height. Setting i
 #### Example: Portrait media · 3:4
 
 ```django
-<div class="orca-ratio orca-ratio--3x4" style="max-width: var(--orca-space-48)">
-  <img src="{% static "orca/img/sample-street.svg" %}" alt="City street at dusk, cropped to a portrait frame" loading="lazy">
+<div class="orca-ratio orca-ratio--3x4" style="max-width: 20rem">
+  <img src="{% static "orca/img/sample-aspect-portrait.jpg" %}" alt="Smiling woman in a red top" loading="lazy">
 </div>
 ```
 
 #### Example: Square avatar crop
 
 ```django
-<div class="orca-ratio orca-ratio--1x1" style="max-width: var(--orca-space-48)">
-  <img src="{% static "orca/img/sample-street.svg" %}" alt="City street thumbnail" loading="lazy">
+<div class="orca-ratio orca-ratio--1x1" style="max-width: 12rem">
+  <img src="{% static "orca/img/sample-aspect-square.jpg" %}" alt="Headshot of a smiling man" loading="lazy">
 </div>
 ```
 
 #### Example: Single element and custom ratio
 
 ```django
-<div class="orca-stack">
-  <div class="orca-aspect-16x9" style="max-width: var(--orca-space-96); background: var(--orca-bg-alt)" role="img" aria-label="Reserved landscape video preview"></div>
-  <div class="orca-ratio" style="--orca-ratio: 5 / 4; max-width: var(--orca-space-64); background: var(--orca-bg-alt)" role="img" aria-label="Custom 5:4 preview frame"></div>
+<div class="orca-row orca-row--16" style="align-items: flex-start">
+  <figure class="orca-vstack orca-vstack--tight" style="flex: 1 1 14rem; max-width: 20rem; margin: 0">
+    <img class="orca-aspect-4x3" src="{% static "orca/img/sample-aspect-landscape.jpg" %}" alt="City street with yellow taxis between tall buildings" loading="lazy" style="width: 100%; object-fit: cover">
+    <figcaption class="orca-small orca-muted"><strong>Single element:</strong> <code class="orca-code">.orca-aspect-4x3</code> on the image itself, with a width and <code class="orca-code">object-fit: cover</code>.</figcaption>
+  </figure>
+  <figure class="orca-vstack orca-vstack--tight" style="flex: 1 1 14rem; max-width: 20rem; margin: 0">
+    <div class="orca-ratio" style="--orca-ratio: 5 / 4">
+      <img src="{% static "orca/img/sample-aspect-square.jpg" %}" alt="Headshot of a smiling man" loading="lazy">
+    </div>
+    <figcaption class="orca-small orca-muted"><strong>Custom ratio:</strong> a <code class="orca-code">.orca-ratio</code> wrapper with <code class="orca-code">--orca-ratio: 5 / 4</code> instead of a modifier class.</figcaption>
+  </figure>
 </div>
 ```
 
@@ -1126,25 +1205,34 @@ A scrollbar shows that content continues beyond the visible area and lets people
 - Add `.orca-scroll` to the element that owns overflow; it sets `overflow: auto` and a thin themed scrollbar.
 - Give a region a meaningful accessible name and `tabindex="0"` when keyboard users need to focus and scroll it.
 - Use a token-based max size to bound a panel; let its content determine the scrolling direction when possible.
+- Pair keyboard-focusable regions with visible scroll instructions linked through `aria-describedby`.
 - Scrollbar colours follow `--orca-border-strong`; the transparent track keeps the surface visible.
 
 ### Accessibility
 
 - Keep the scrollbar visible as a cue that more content is available.
 - Make independently scrollable regions reachable by keyboard and give each region an accessible name.
+- Name the arrow keys in visible instructions and associate them with the region using `aria-describedby`.
 - Do not rely on a scrollbar alone to expose essential content; provide visible labels and natural page structure.
 
 #### Example: Scrollable list
 
 ```django
-<div class="orca-scroll" role="region" aria-label="Recent activity" tabindex="0" style="max-block-size: var(--orca-space-64); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border)">
+<p class="orca-small orca-muted" id="recent-activity-scroll-help">Focus the list and press the Down Arrow to read older activity.</p>
+<div class="orca-scroll" role="region" aria-label="Recent activity" aria-describedby="recent-activity-scroll-help" tabindex="0" style="max-block-size: calc(var(--orca-space-96) + var(--orca-space-64)); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border)">
   <ul class="orca-stack">
-    <li>Report created</li>
-    <li>Owner changed</li>
-    <li>Comment added</li>
-    <li>Review requested</li>
-    <li>Report updated</li>
-    <li>Review completed</li>
+    <li>Quarterly report created</li>
+    <li>Owner changed to Priya Shah</li>
+    <li>3 new comments added</li>
+    <li>Review requested from Alex Chen</li>
+    <li>Revenue forecast updated</li>
+    <li>Finance team mentioned you</li>
+    <li>Attachment added to project</li>
+    <li>Review completed by Alex Chen</li>
+    <li>Due date moved to 18 December</li>
+    <li>Quarterly report shared with the team</li>
+    <li>Budget assumptions updated</li>
+    <li>Report approved by Priya Shah</li>
   </ul>
 </div>
 ```
@@ -1152,18 +1240,26 @@ A scrollbar shows that content continues beyond the visible area and lets people
 #### Example: Scrollable code sample
 
 ```django
-<pre class="orca-scroll" role="region" aria-label="Long configuration example" tabindex="0"><code>ORCA = {
-    "BRAND": {"name": "Northstar"},
+<p class="orca-small orca-muted" id="orca-config-scroll-help">Focus the configuration and use the arrow keys to inspect every line.</p>
+<pre class="orca-scroll" role="region" aria-label="Long configuration example" aria-describedby="orca-config-scroll-help" tabindex="0" style="max-block-size: calc(var(--orca-space-96) + var(--orca-space-64)); max-inline-size: var(--orca-measure); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border)"><code>ORCA = {
+    "BRAND": {
+        "name": "Northstar",
+        "logo": "brand/logo.svg",
+        "font_sans": '"Inter", "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif',
+        "font_mono": '"JetBrains Mono", "SFMono-Regular", Consolas, monospace',
+    },
     "DENSITY": "dense",
     "THEME": "auto",
+    "DOCS_ENABLED": True,
 }</code></pre>
 ```
 
 #### Example: Horizontal overflow
 
 ```django
-<div class="orca-scroll" role="region" aria-label="Monthly report periods" tabindex="0" style="max-width: var(--orca-space-96); white-space: nowrap; padding-block-end: var(--orca-space-8)">
-  <span>January · February · March · April · May · June · July · August · September · October · November · December</span>
+<p class="orca-small orca-muted" id="report-period-scroll-help">Focus the report and use the Left and Right Arrow keys to see every month.</p>
+<div class="orca-scroll" role="region" aria-label="Monthly report periods" aria-describedby="report-period-scroll-help" tabindex="0" style="max-inline-size: var(--orca-measure); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border); white-space: nowrap">
+  <span>January 2026 · February 2026 · March 2026 · April 2026 · May 2026 · June 2026 · July 2026 · August 2026 · September 2026 · October 2026 · November 2026 · December 2026</span>
 </div>
 ```
 

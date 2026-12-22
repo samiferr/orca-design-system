@@ -364,7 +364,7 @@ A button that opens a panel of filters and shows how many are active. It keeps t
 
 **Classes:** `.orca-button`, `.orca-count--accent`
 
-**Tokens:** `--orca-control-md`, `--orca-space-8`, `--orca-border-width`, `--orca-space-16`, `--orca-border-strong`, `--orca-radius-none`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-opacity-disabled`, `--orca-space-4`, `--orca-control-lg`, `--orca-accent`
+**Tokens:** `--orca-control-md`, `--orca-border-width`, `--orca-space-8`, `--orca-space-24`, `--orca-border-strong`, `--orca-radius-none`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-weight-medium`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-opacity-disabled`, `--orca-space-4`, `--orca-control-lg`, `--orca-accent`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
@@ -474,7 +474,7 @@ A button that opens a list of options, where each option can include a short des
 
 **Classes:** `.orca-picker-btn`, `.orca-picker-btn__value`, `.orca-picker-btn__value--placeholder`, `.orca-popover`, `.orca-option`, `.orca-option__text`, `.orca-option__desc`, `.orca-anchor`
 
-**Tokens:** `--orca-control-md`, `--orca-space-8`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-negative-bg`, `--orca-control-lg`, `--orca-text-muted`, `--orca-layer-dropdown`, `--orca-space-2`, `--orca-space-4`, `--orca-bg-elevated`, `--orca-shadow-elevated`, `--orca-focus-width`, `--orca-focus`, `--orca-accent`, `--orca-opacity-disabled`, `--orca-type-detail`
+**Tokens:** `--orca-control-md`, `--orca-space-8`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-negative-bg`, `--orca-control-lg`, `--orca-text-muted`, `--orca-layer-dropdown`, `--orca-space-2`, `--orca-space-4`, `--orca-bg-elevated`, `--orca-shadow-elevated`, `--orca-focus-width`, `--orca-focus`, `--orca-weight-strong`, `--orca-accent`, `--orca-opacity-disabled`, `--orca-type-detail`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
@@ -612,7 +612,7 @@ A text box that suggests matching options as people type. The final value must b
 
 **Classes:** `.orca-combobox`, `.orca-popover`, `.orca-option`, `.orca-popover__empty`
 
-**Tokens:** `--orca-layer-dropdown`, `--orca-space-2`, `--orca-space-4`, `--orca-bg-elevated`, `--orca-text`, `--orca-shadow-elevated`, `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-type-body`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-accent`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-type-detail`, `--orca-text-muted`
+**Tokens:** `--orca-layer-dropdown`, `--orca-space-2`, `--orca-space-4`, `--orca-bg-elevated`, `--orca-text`, `--orca-shadow-elevated`, `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-type-body`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-weight-strong`, `--orca-accent`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-type-detail`, `--orca-text-muted`
 
 **Principles applied:** Practical UI R12: Autocomplete for long lists; Hick's law: fewer, clearer choices mean faster decisions; Doherty threshold: respond within 400 ms; show progress for anything slower
 
@@ -709,7 +709,7 @@ A set of boxes for typing a one-time code, such as a six-digit number sent by te
 ```django
 <fieldset class="orca-choice-group" aria-describedby="otp-help">
   <legend class="orca-label">Verification code</legend>
-  <p class="orca-help" id="otp-help">We sent a 6-digit code to a••••@acme.com. It expires in <span class="orca-countdown" role="timer">9:41</span>.</p>
+  <div class="orca-help" id="otp-help">We sent a 6-digit code to a••••@acme.com. It expires in <span class="orca-countdown" role="timer">9:41</span>.</div>
   <div class="orca-row" data-orca-otp>
     {% for i in "123456" %}
       <input class="orca-input orca-otp-digit" inputmode="numeric" maxlength="1" aria-label="Digit {{ i }} of 6"{% if forloop.first %} autocomplete="one-time-code"{% endif %}>
@@ -1339,7 +1339,7 @@ A list of key and value rows where people add their own details. It suits free-f
 ```django
 <fieldset class="orca-choice-group" style="max-width: 40rem">
   <legend class="orca-label">Properties</legend>
-  <p class="orca-help">Extra details shown on reports. Keys must be unique.</p>
+  <div class="orca-help">Extra details shown on reports. Keys must be unique.</div>
   <div class="orca-property-rows" id="pe-list">
     <div class="orca-property-row" data-orca-row>
       <div>

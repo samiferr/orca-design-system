@@ -45,9 +45,18 @@
   <div class="orca-sidebar__foot"><button class="orca-icon-button orca-sidebar__toggle" type="button" aria-controls="orca-sidebar" aria-expanded="true" aria-label="Collapse navigation" data-orca-sidebar-toggle>{% icon "chevron-left" %}</button></div>
 </nav>{% endblock %}
 
+{% block blog_meta %}{% if version or updated or author or reading_time or el %}<dl class="orca-blog__meta">
+  {% if version %}<div><dt>Version</dt><dd>{{ version }}</dd></div>{% endif %}
+  {% if updated %}<div><dt>Last updated</dt><dd><time class="orca-date" datetime="{{ updated|date:'Y-m-d' }}">{{ updated|date:"j F Y" }}</time></dd></div>{% endif %}
+  {% if author %}<div><dt>Author</dt><dd>{{ author }}</dd></div>{% endif %}
+  {% if reading_time %}<div><dt>Reading time</dt><dd>{{ reading_time }} min</dd></div>{% endif %}
+  {% if el %}<div><dt>Element</dt><dd><span class="orca-row"><code class="orca-code">id: {{ el.id }}</code><a class="orca-badge orca-badge--grey" href="{{ level_url }}">{{ level_title }}</a><span class="orca-badge orca-badge--subtle orca-badge--info">Source: {{ el.source }}</span></span></dd></div>{% endif %}
+</dl>{% endif %}{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
 {% block messages %}{% endblock %}
 {% block blog_body %}{% block page %}{% endblock %}{% endblock %}
 
 {% block footer %}<footer class="orca-footer">
-  <p class="orca-footer__legal">ORCA {{ version }} · Built on Tangerine (Vanilla framework 4.59 values, LGPL-3.0) and Ubuntu Sans (Ubuntu Font Licence). Generated from the <code class="orca-code">orca</code> package: the catalogue, tokens and icons on these pages are the ones you install.</p>
+  <p class="orca-footer__legal">ORCA {{ version }} · Built on Tangerine (Vanilla framework 4.59 values, LGPL-3.0); Google Sans Flex (SIL Open Font Licence) and JetBrains Mono (SIL Open Font Licence). Generated from the <code class="orca-code">orca</code> package: the catalogue, tokens and icons on these pages are the ones you install.</p>
 </footer>{% endblock %}

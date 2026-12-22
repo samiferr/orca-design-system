@@ -1,7 +1,4 @@
 {% extends "orca/docs/base.html" %}{% load orca %}
-{% block page_subtitle %}<p class="orca-p orca-p--lead orca-blog__intro">{{ el.summary|orca_inline_code }}</p>{% endblock %}
-{% block blog_meta %}{{ block.super }}
-<div class="orca-page-head__meta"><code class="orca-code">id: {{ el.id }}</code><a class="orca-badge orca-badge--grey" href="{{ level_url }}">{{ level_title }}</a><span class="orca-badge orca-badge--subtle orca-badge--info">Source: {{ el.source }}</span></div>{% endblock %}
 {% block page %}
 {% block example %}
 {% for ex in examples %}{% include "orca/docs/_element_example.html" with ex=ex key=forloop.counter %}{% endfor %}

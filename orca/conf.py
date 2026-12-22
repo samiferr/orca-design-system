@@ -32,6 +32,8 @@ _FONT_STACK = re.compile(r'^[\w\s",\-.]+$')
 # Grounds the accent must read on (text 4.5:1).
 LIGHT_GROUNDS = ("#ffffff", "#f7f7f7")
 DARK_GROUNDS = ("#262626", "#202020", "#2c2c2c")
+# Stat cards: a very pale brand tint that keeps muted text at 4.5:1.
+STAT_TINT = 0.09
 
 
 @dataclass
@@ -149,6 +151,9 @@ def compute_brand(raw: dict | None = None) -> Brand:
     hover, active = _hover(strong, on)
     # The top bar (wise_people_analyzer): the brand mixed with 30% black, white text, lighter on hover and press.
     bar = color.toward(color.mix(brand, "#000000", 0.30), "#000000", "#ffffff", 4.5)
+    # Stat cards: a very pale brand tint in each theme, never the full brand colour.
+    stat_light = color.mix(brand, "#ffffff", 1 - STAT_TINT)
+    stat_dark = color.mix("#262626", brand, STAT_TINT)
 
     accent = values["accent"]
     accent_ok = accent
@@ -184,8 +189,24 @@ def compute_brand(raw: dict | None = None) -> Brand:
         "--orca-font-sans": values["font_sans"],
         "--orca-font-mono": values["font_mono"],
     }
-    light = dict(common, **{"--orca-accent": accent_ok, "--orca-accent-hover": color.mix(accent_ok, "#000000", 0.15)}, **primary_css["light"])
-    dark = dict(common, **{"--orca-accent": dark_ok, "--orca-accent-hover": color.mix(dark_ok, "#ffffff", 0.15)}, **primary_css["dark"])
+    light = dict(
+        common,
+        **{
+            "--orca-accent": accent_ok,
+            "--orca-accent-hover": color.mix(accent_ok, "#000000", 0.15),
+            "--orca-bg-stat": stat_light,
+        },
+        **primary_css["light"],
+    )
+    dark = dict(
+        common,
+        **{
+            "--orca-accent": dark_ok,
+            "--orca-accent-hover": color.mix(dark_ok, "#ffffff", 0.15),
+            "--orca-bg-stat": stat_dark,
+        },
+        **primary_css["dark"],
+    )
     values.update(on_color=on, accent=accent_ok, accent_dark=dark_ok)
     return Brand(values=values, css={"light": light, "dark": dark}, notes=notes, errors=errors)
 

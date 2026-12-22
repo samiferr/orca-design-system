@@ -12,7 +12,7 @@ add(Component(
     "Related buttons joined into one control, or spaced as a set.",
     why="Joining buttons shows they act on the same thing (Practical UI L01: common region); spacing keeps dangerous neighbours apart (Fitts's law).",
     when=["Joined: alternatives on one object (Zoom in, Zoom out, Reset).", "Spaced: a set of independent actions (Export, Print)."],
-    avoid=["Choosing a mode: use a segmented control or toggle buttons with aria-pressed."],
+    avoid=["Choosing a mode: use a segmented control."],
     how=["`<div class=\"orca-button-group\" role=\"group\" aria-label=…>` of `.orca-button`; `--spaced` for 8px gaps.",
          "Keep the same variant within a joined group; never join a destructive button."],
     classes=[".orca-button-group", ".orca-button-group--spaced"],

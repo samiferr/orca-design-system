@@ -102,7 +102,7 @@
 .orca-blog__meta { display: flex; flex-wrap: wrap; gap: var(--orca-space-4) var(--orca-space-24); margin: 0; font: var(--orca-type-detail); }
 .orca-blog__meta > div { display: flex; gap: var(--orca-space-8); }
 .orca-blog__meta dt { color: var(--orca-text-muted); }
-.orca-blog__meta dd { margin: 0; color: var(--orca-text); font-weight: 550; }
+.orca-blog__meta dd { margin: 0; color: var(--orca-text); font-weight: var(--orca-weight-strong); }
 .orca-blog__body { display: flex; flex-direction: column; gap: var(--orca-space-40); min-width: 0; }
 .orca-blog__body :is(h2, h3, [id]) { scroll-margin-top: calc(var(--orca-nav-height) + var(--orca-space-24)); }
 .orca-blog__body :is(p, li) { text-wrap: pretty; }

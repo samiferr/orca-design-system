@@ -1364,7 +1364,7 @@ A row of small tiles, each showing a count for a status or group. They give a qu
 
 ### How to use
 
-- `<ul class="orca-summary-tiles">` of links or toggle buttons `.orca-summary-tile` with `__value` and `__label` (status dot + word); the active one `aria-current="true"`.
+- `<ul class="orca-summary-tiles">` of links `.orca-summary-tile` with `__value` and `__label` (status dot + word); the active one `aria-current="true"`.
 - Include 'All' as the first tile.
 
 #### Example: Tiles

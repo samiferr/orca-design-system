@@ -143,7 +143,7 @@ ctx["hourly"] = [per_hour.get(h, 0) for h in range(8, 20)]
 
 **Classes:** `.orca-stat-card`, `.orca-stat-card__head`, `.orca-stat-card__icon`, `.orca-stat-card__foot`
 
-**Tokens:** `--orca-space-4`, `--orca-space-16`, `--orca-bg-stat`, `--orca-border-width`, `--orca-border-stat`, `--orca-type-label`, `--orca-type-figure`, `--orca-space-8`, `--orca-border-strong`, `--orca-shadow-card`, `--orca-text-muted`, `--orca-icon-s`, `--orca-type-detail`
+**Tokens:** `--orca-space-4`, `--orca-space-16`, `--orca-bg-stat`, `--orca-type-label`, `--orca-type-figure`, `--orca-space-8`, `--orca-shadow-card`, `--orca-text-muted`, `--orca-icon-s`, `--orca-type-detail`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
@@ -1420,9 +1420,9 @@ A card where the whole area can be clicked to open the item it describes. It giv
 
 A stack of sections that open and close, built on details and summary.
 
-Built from: `chevron`, `icon`, `paragraph`
+Built from: `icon`, `paragraph`
 
-Composition: A stack of sections that open and close, built on details and summary. Accordion is a simple component composed of 3 primitives: Accordion chevron, Icon and Paragraph. Accordion chevron, Icon and Paragraph come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
+Composition: A stack of sections that open and close, built on details and summary. Accordion is a simple component composed of 2 primitives: Icon and Paragraph. Icon and Paragraph come one or more times (1..*). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -1430,18 +1430,14 @@ classDiagram
   class n0["Accordion"] {
     <<simple component>>
   }
-  class n1["Accordion chevron"] {
+  class n1["Icon"] {
     <<primitive>>
   }
-  class n2["Icon"] {
-    <<primitive>>
-  }
-  class n3["Paragraph"] {
+  class n2["Paragraph"] {
     <<primitive>>
   }
   n0 *-- "1..*" n1
   n0 *-- "1..*" n2
-  n0 *-- "1..*" n3
 ```
 
 ### General description
@@ -1478,7 +1474,7 @@ A stack of headings that each open and close a section of content. People see al
 
 ### How to use
 
-- `<div class="orca-accordion">` of `<details>` with `<summary>` (chevron + heading text) and `.orca-accordion__panel`.
+- `<div class="orca-accordion">` of `<details>` with `<summary>` (a plus and minus `.orca-accordion__marker` + heading text) and `.orca-accordion__panel`; open sections show minus, closed sections show plus.
 - Write summaries as the question or topic people look for. Several sections may be open at once.
 
 #### Example: Accordion
@@ -1487,8 +1483,11 @@ A stack of headings that each open and close a section of content. People see al
 <div class="orca-accordion" style="max-width: 32rem">
   <details open>
     <summary>
-      <span class="orca-chevron">
-        {% icon "chevron-down" %}
+      <span class="orca-accordion__marker orca-accordion__marker--plus">
+        {% icon "plus" size="xs" %}
+      </span>
+      <span class="orca-accordion__marker orca-accordion__marker--minus">
+        {% icon "minus" size="xs" %}
       </span>
       How often are counts updated?
     </summary>
@@ -1498,8 +1497,11 @@ A stack of headings that each open and close a section of content. People see al
   </details>
   <details>
     <summary>
-      <span class="orca-chevron">
-        {% icon "chevron-down" %}
+      <span class="orca-accordion__marker orca-accordion__marker--plus">
+        {% icon "plus" size="xs" %}
+      </span>
+      <span class="orca-accordion__marker orca-accordion__marker--minus">
+        {% icon "minus" size="xs" %}
       </span>
       Can I export the data?
     </summary>
@@ -1510,7 +1512,7 @@ A stack of headings that each open and close a section of content. People see al
 </div>
 ```
 
-**Classes:** `.orca-accordion`, `.orca-accordion__panel`
+**Classes:** `.orca-accordion`, `.orca-accordion__marker`, `.orca-accordion__marker--plus`, `.orca-accordion__marker--minus`, `.orca-accordion__panel`
 
 **Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-16`, `--orca-control-lg`, `--orca-space-8`, `--orca-type-body`, `--orca-duration-brisk`, `--orca-ease-out`, `--orca-bg-hover`, `--orca-space-48`
 
@@ -1604,7 +1606,7 @@ A row or column of numbered stages that shows how far someone has got in a multi
 
 **Classes:** `.orca-steps`, `.orca-steps__item`, `.orca-steps__item--done`, `.orca-steps__title`, `.orca-steps__desc`, `.orca-steps--vertical`
 
-**Tokens:** `--orca-type-detail`, `--orca-space-8`, `--orca-space-16`, `--orca-border-width`, `--orca-border`, `--orca-text`, `--orca-accent`, `--orca-type-body`, `--orca-text-muted`, `--orca-space-24`
+**Tokens:** `--orca-type-detail`, `--orca-space-8`, `--orca-space-16`, `--orca-border-width`, `--orca-border`, `--orca-text`, `--orca-weight-strong`, `--orca-accent`, `--orca-type-body`, `--orca-text-muted`, `--orca-space-24`
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Hick's law: fewer, clearer choices mean faster decisions; Practical UI R16: Break long forms into sensible steps
 
@@ -1733,7 +1735,7 @@ A hierarchy of items that people can expand and collapse, like folders within fo
 
 **Classes:** `.orca-tree`, `.orca-tree__leaf`, `.orca-tree__meta`
 
-**Tokens:** `--orca-space-24`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-8`, `--orca-space-2`, `--orca-bg-hover`, `--orca-control-lg`, `--orca-text`, `--orca-bg-active`, `--orca-type-detail`, `--orca-text-muted`
+**Tokens:** `--orca-space-24`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-8`, `--orca-space-2`, `--orca-bg-hover`, `--orca-control-lg`, `--orca-text`, `--orca-bg-active`, `--orca-weight-strong`, `--orca-type-detail`, `--orca-text-muted`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
@@ -2060,7 +2062,7 @@ One line in a change history that states what happened, who did it, when, and ho
 
 **Classes:** `.orca-activity`, `.orca-activity__head`, `.orca-activity__time`, `.orca-activity__change`
 
-**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`, `--orca-space-2`
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-hairline`, `--orca-border-weak`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`, `--orca-space-2`, `--orca-weight-strong`
 
 **Principles applied:** Peak–end rule: people judge an experience by its peak and its end; Practical UI C03: Communicate meaning beyond colour
 

@@ -20,5 +20,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Third-party material (Vanilla framework values and icons, LGPL-3.0; Ubuntu Sans
-fonts, Ubuntu Font Licence 1.0) keeps its own licence: see THIRD_PARTY_NOTICES.md.
+Third-party material (Vanilla framework values and icons, LGPL-3.0; Google Sans Flex
+and JetBrains Mono fonts, SIL Open Font Licence) keeps its own licence: see THIRD_PARTY_NOTICES.md.

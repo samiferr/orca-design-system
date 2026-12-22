@@ -318,7 +318,7 @@ class VideoList(ListView):
 
 **Classes:** `.orca-pagination`, `.orca-page-link`
 
-**Tokens:** `--orca-space-4`, `--orca-control-md`, `--orca-space-12`, `--orca-border-width`, `--orca-border-strong`, `--orca-neutral-bg`, `--orca-text`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-accent`, `--orca-bg`, `--orca-opacity-disabled`, `--orca-control-lg`
+**Tokens:** `--orca-space-4`, `--orca-control-md`, `--orca-space-12`, `--orca-border-width`, `--orca-border-strong`, `--orca-neutral-bg`, `--orca-text`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-accent`, `--orca-bg`, `--orca-weight-strong`, `--orca-opacity-disabled`, `--orca-control-lg`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_pagination %}` — Renders page links and a range summary while preserving the other query parameters.
 
@@ -579,7 +579,7 @@ Tabs on the page of a parent record, each leading to one kind of related item an
 
 **Classes:** `.orca-tabs__list`, `.orca-tab`
 
-**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-8`, `--orca-tab-height`, `--orca-space-16`, `--orca-text-inactive`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-text`, `--orca-bar`, `--orca-accent`, `--orca-control-lg`
+**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-8`, `--orca-tab-height`, `--orca-space-16`, `--orca-text-inactive`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-text`, `--orca-bar`, `--orca-accent`, `--orca-weight-strong`, `--orca-control-lg`
 
 **Principles applied:** Practical UI S06: Make essential content visible or discoverable; Miller's law: chunk information so working memory is not overloaded
 
@@ -677,7 +677,7 @@ A bar fixed to the bottom of a phone screen with three to five main destinations
 
 **Classes:** `.orca-bottom-nav`, `.orca-bottom-nav--static`
 
-**Tokens:** `--orca-layer-sticky`, `--orca-bg`, `--orca-hairline`, `--orca-border`, `--orca-space-2`, `--orca-space-4`, `--orca-text-inactive`, `--orca-font-sans`, `--orca-icon-m`, `--orca-text`, `--orca-bar`, `--orca-brand`
+**Tokens:** `--orca-layer-sticky`, `--orca-bg`, `--orca-hairline`, `--orca-border`, `--orca-space-2`, `--orca-space-4`, `--orca-text-inactive`, `--orca-font-sans`, `--orca-icon-m`, `--orca-text`, `--orca-weight-strong`, `--orca-bar`, `--orca-brand`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
@@ -963,7 +963,7 @@ A small control that lets people switch how the same collection is shown, for ex
 
 **Classes:** `.orca-segmented`, `.orca-segmented__item`, `.orca-segmented--dense`
 
-**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-border-weak`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-bg`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`, `--orca-control-dense`, `--orca-space-12`
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-border-weak`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-bg`, `--orca-weight-strong`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`, `--orca-control-dense`, `--orca-space-12`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 

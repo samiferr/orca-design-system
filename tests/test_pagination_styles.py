@@ -39,7 +39,7 @@ class PaginationStyleTests(SimpleTestCase):
                 "background": "var(--orca-accent)",
                 "border-color": "var(--orca-accent)",
                 "color": "var(--orca-bg)",
-                "font-weight": "550",
+                "font-weight": "var(--orca-weight-strong)",
             },
         )
         current_page = CSS.index('.orca-page-link[aria-current="page"]')

@@ -71,7 +71,7 @@ USAGE_EXAMPLES = [
 </div>"""),
     ("simple", "A form field", """<div class="orca-field" style="max-width: 24rem">
   <label class="orca-label" for="usage-email">Email address</label>
-  <p class="orca-help" id="usage-email-help">We send the monthly report here.</p>
+  <div class="orca-help" id="usage-email-help">We send the monthly report here.</div>
   <input class="orca-input" id="usage-email" name="email" type="email" autocomplete="email" aria-describedby="usage-email-help">
 </div>"""),
     ("complex", "A chart drawn from Python data", """{% orca_chart "bar" sample.by_entrance title="Visitors by entrance" subtitle="Today" %}"""),
@@ -948,7 +948,6 @@ def element(request, element_id):
         prev=primitive_prev, next=primitive_next,
         pager_label={"primitive": "Primitive pages", "simple": "Simple component pages", "complex": "Complex component pages"}.get(el.level, "Element pages"),
         kicker=f"{registry.LEVEL_TITLES[el.level]} · {category.title}",
-        breadcrumbs=[(registry.LEVEL_TITLES[el.level], level_url), (category.title, f"{level_url}#cat-{category.key}")],
     ))
 
 

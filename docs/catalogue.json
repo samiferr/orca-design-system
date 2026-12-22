@@ -66,7 +66,7 @@
     "--orca-brand"
    ],
    "default": "#0f95a1",
-   "usage": "The brand colour. Decorative brand marks and 3px bars use it unchanged. For fills with text, ORCA derives --orca-brand-strong, adjusting it darker or lighter as needed so --orca-brand-on has at least 4.5:1 contrast; hover and pressed fills are derived from that. The top bar uses --orca-brand-bar, based on the brand colour mixed with 30% black and darkened further if needed for white text; ORCA also derives its hover and pressed colours."
+   "usage": "The brand colour. Decorative brand marks and 3px bars use it unchanged. For fills with text, ORCA derives --orca-brand-strong, adjusting it darker or lighter as needed so --orca-brand-on has at least 4.5:1 contrast; hover and pressed fills are derived from that. The top bar uses --orca-brand-bar, based on the brand colour mixed with 30% black and darkened further if needed for white text; ORCA also derives its hover and pressed colours. Stat cards use --orca-bg-stat, a very pale brand tint with no border that keeps text readable in both themes."
   },
   {
    "key": "on_color",
@@ -115,8 +115,8 @@
    "css": [
     "--orca-font-sans"
    ],
-   "default": "\"Ubuntu Sans\", -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
-   "usage": "Font stack for all interface text. ORCA self-hosts Ubuntu Sans (variable, 100–800). To use a custom font, first place its files in Django's static directory and define it with @font-face in a stylesheet loaded by each page, then reference the family here. It must provide regular (400) and semibold (550 or 600) weights; see the example below."
+   "default": "\"Google Sans Flex\", -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "usage": "Font stack for all interface text. ORCA self-hosts Google Sans Flex (variable, opsz 1–144 and wght 1–1000, Latin and Latin Extended). To use a custom font, first place its files in Django's static directory and define it with @font-face in a stylesheet loaded by each page, then reference the family here. ORCA uses weights from 400 to 700; a custom font should provide regular (400) and semibold (600), and ORCA disables synthetic bold and italic styles; see the example below."
   },
   {
    "key": "font_mono",
@@ -749,23 +749,25 @@
    "id": "typography",
    "name": "Fonts and type styles",
    "category": "foundations",
-   "summary": "Ubuntu Sans (variable) for everything, JetBrains Mono for code, on a fixed type scale.",
+   "summary": "Google Sans Flex (variable) for interface text, JetBrains Mono for code, on a fixed type scale.",
    "when": [
-    "Every piece of text; pick the style by role: heading, title, body, detail, label or code."
+    "Every piece of text; pick the style by role: heading, title, body, detail, help, label or code."
    ],
    "how": [
     "Heading: `--orca-type-h1`…`h6`, `--orca-type-page-title`, `--orca-type-display`.",
-    "Title: `--orca-type-title` (panel and card titles, 18/24 550).",
-    "Body: `--orca-type-body` (16/24) and `--orca-type-body-strong` (550). Bold is 550, not 700.",
-    "Detail: `--orca-type-detail` (14/20) for help, meta and timestamps; `--orca-type-label` (12/16 550) for table headers, badges, kickers and stat card labels.",
-    "Figure: `--orca-type-figure` (28/36 550) for a stat card's number.",
+    "Use 400 for body and detail, 500 for buttons, 600 for labels and subheadings, and 700 for page titles.",
+    "Title: `--orca-type-title` (panel and card titles, 18/24 600); body: `--orca-type-body` (16/24) and `--orca-type-body-strong` (600).",
+    "Detail: `--orca-type-detail` (14/20) for meta, validation messages and timestamps; help text: `--orca-type-help` (13/18) for form hints; `--orca-type-label` (12/16 600) for table headers, badges, kickers and stat card labels.",
+    "Figure: `--orca-type-figure` (28/36 600) for a stat card's number.",
+    "Google Sans Flex uses optical sizing automatically: body and UI text get text proportions, while display text gets display proportions. Keep `font-optical-sizing: auto` enabled.",
+    "Use `--orca-tracking-tight` for display and large headings and `--orca-tracking-snug` for subheadings and page titles.",
     "Code: `--orca-type-code` with `--orca-font-mono` (JetBrains Mono, self-hosted; it keeps 0/O and 1/l/I distinct). Code blocks use the `--orca-code-*` tokens.",
     "Numbers in tables and stats get `font-variant-numeric: tabular-nums` (`.orca-num`).",
     "Apply as `font: var(--orca-type-body)`. Brand tokens `font_sans` / `font_mono` swap the families."
    ],
    "avoid": [
     "New sizes or weights in page CSS.",
-    "Weights other than 400 and 550 for interface text (thin 180/275 only for the large h2/h4 styles).",
+    "Weights outside 400–700 or faux bold and italic styles.",
     "All caps for anything longer than a short label (W07)."
    ],
    "a11y": [
@@ -777,8 +779,14 @@
     "type-title",
     "type-body",
     "type-detail",
+    "type-help",
     "type-label",
     "type-code",
+    "weight-regular",
+    "weight-medium",
+    "weight-strong",
+    "tracking-tight",
+    "tracking-snug",
     "font-sans",
     "font-mono"
    ],
@@ -794,11 +802,11 @@
    "examples": [
     {
      "title": "The scale",
-     "html": "<div class=\"orca-stack\">\n  <p class=\"orca-h3\">Heading 3 · 24/32 550</p>\n  <p class=\"orca-panel-title\">Title · 18/24 550</p>\n  <p class=\"orca-p\">Body · 16/24 400</p>\n  <p class=\"orca-small orca-muted\">Detail · 14/20 400</p>\n  <p class=\"orca-card-kicker\">Label · 12/16 550</p>\n  <code class=\"orca-code\">Code · JetBrains Mono</code>\n</div>"
+     "html": "<div class=\"orca-stack\">\n  <p class=\"orca-h3\">Heading 3 · 24/32 600</p>\n  <p class=\"orca-panel-title\">Title · 18/24 600</p>\n  <p class=\"orca-p\">Body · 16/24 400</p>\n  <p class=\"orca-small orca-muted\">Detail · 14/20 400</p>\n  <p class=\"orca-card-kicker\">Label · 12/16 600</p>\n  <code class=\"orca-code\">Code · JetBrains Mono</code>\n</div>"
     },
     {
      "title": "Font families",
-     "html": "<div class=\"orca-stack\">\n  <p class=\"orca-p\">Interface text · Ubuntu Sans</p>\n  <code class=\"orca-code\">const index = 0; // 0/O and 1/l/I</code>\n</div>"
+     "html": "<div class=\"orca-stack\">\n  <p class=\"orca-p\">Interface text · Google Sans Flex</p>\n  <code class=\"orca-code\">const index = 0; // 0/O and 1/l/I</code>\n</div>"
     },
     {
      "title": "Measure and numbers",
@@ -859,7 +867,7 @@
     "Every margin, padding and gap."
    ],
    "how": [
-    "`--orca-space-4` menu rows · `-8` icon to label, related controls, label to field · `-12` field to help text · `-16` button and input side padding, card padding, between fields · `-24` between sections · `-32` between page regions · `-48` alert text inset.",
+    "`--orca-space-2` label to field · `--orca-space-4` menu rows and help text · `-8` icon to label, related controls, between options · `-12` inside tabs and small control padding · `-16` button and input side padding, card padding, between fields · `-24` between sections · `-32` between page regions · `-48` alert text inset.",
     "Work from the inside out: the innermost gap is smallest.",
     "For a tighter interface, use `ORCA['DENSITY'] = 'dense'` or `data-density=\"dense\"` on a region instead of inventing smaller spacing values.",
     "Utilities: `.orca-stack` (column, 8px), `.orca-row` (wrapping row, 8px; `.orca-row--16`)."
@@ -949,8 +957,8 @@
    "summary": "Three line weights: 1px hairline, 1.5px outline, 3px emphasis bar.",
    "when": [
     "Hairline: rules, table header line, row separators.",
-    "1.5px: outlines of buttons, cards, alerts and tick boxes.",
-    "3px: the selected tab, an alert's side bar, the focus ring, a highlight rule."
+    "1.5px: outlines of buttons, cards and tick boxes.",
+    "3px: the selected tab, the focus ring, a highlight rule."
    ],
    "how": [
     "Width tokens: `--orca-hairline`, `--orca-border-width`, `--orca-bar`.",
@@ -1106,21 +1114,33 @@
    "id": "shadows",
    "name": "Shadows and elevation",
    "category": "foundations",
-   "summary": "Three shadows (card, elevated, dragged) and elevation utilities. Only floating things cast a shadow.",
+   "summary": "Six Material Design–inspired shadow levels (0–5), with semantic aliases for cards, floating surfaces and dragged items.",
    "when": [
-    "`shadow-card`: the hover lift of an interactive card.",
-    "`shadow-elevated`: menus, dropdown lists, popovers, toasts, drawers.",
-    "`shadow-dragged`: a dragged item, a dialog, a sidebar opened over content."
+    "`shadow-0`: resting cards, panels and page sections.",
+    "`shadow-1` / `shadow-card`: the subtle hover lift of an interactive card.",
+    "`shadow-2` / `shadow-elevated`: menus, dropdown lists and popovers.",
+    "`shadow-3` and `shadow-4`: intermediate levels for floating surfaces that need more separation.",
+    "`shadow-5` / `shadow-dragged`: dragged items, floating action buttons and prominent overlays such as dialogs, drawers and toasts."
    ],
    "how": [
-    "Utilities: `.orca-elevation-0` … `.orca-elevation-3` (2 and 3 also set `--orca-bg-elevated`).",
-    "In dark themes elevation also comes from the lighter `--orca-bg-elevated` surface."
+    "Use the fixed `.orca-elevation-0` … `.orca-elevation-5` utilities instead of custom shadow values.",
+    "Utilities 2–5 also set `--orca-bg-elevated`; this surface contrast helps elevation remain visible in dark themes.",
+    "Semantic aliases keep component intent clear: `shadow-card` is level 1, `shadow-elevated` is level 2, and `shadow-dragged` is level 5."
    ],
    "avoid": [
-    "Shadows on resting cards, panels or page sections: use a border or `bg-alt`."
+    "Shadows on resting cards, panels or page sections: use a border or `bg-alt`.",
+    "Using a shadow as a substitute for the named `z-index` layers; stacking order and visual elevation are separate."
    ],
-   "a11y": [],
+   "a11y": [
+    "Do not rely on shadow alone to communicate state or focus; retain visible labels, focus indicators and surface contrast."
+   ],
    "tokens": [
+    "shadow-0",
+    "shadow-1",
+    "shadow-2",
+    "shadow-3",
+    "shadow-4",
+    "shadow-5",
     "shadow-card",
     "shadow-elevated",
     "shadow-dragged",
@@ -1130,7 +1150,9 @@
     ".orca-elevation-0",
     ".orca-elevation-1",
     ".orca-elevation-2",
-    ".orca-elevation-3"
+    ".orca-elevation-3",
+    ".orca-elevation-4",
+    ".orca-elevation-5"
    ],
    "laws": [
     "C12",
@@ -1143,11 +1165,11 @@
     },
     {
      "title": "Floating surfaces",
-     "html": "<div class=\"orca-row orca-row--16\">\n  <div class=\"orca-elevation-2\" style=\"padding: var(--orca-space-16)\">Menu or popover</div>\n  <div class=\"orca-elevation-3\" style=\"padding: var(--orca-space-16)\">Dragged item</div>\n</div>"
+     "html": "<div class=\"orca-row orca-row--16\">\n  <div class=\"orca-elevation-2\" style=\"padding: var(--orca-space-16)\">Menu or popover</div>\n  <div class=\"orca-elevation-5\" style=\"padding: var(--orca-space-16)\">Dragged item</div>\n</div>"
     },
     {
      "title": "Elevation utilities",
-     "html": "<div class=\"orca-row orca-row--16\">\n  <div class=\"orca-elevation-0\" style=\"padding: var(--orca-space-8)\">0 · flat</div>\n  <div class=\"orca-elevation-1\" style=\"padding: var(--orca-space-8)\">1 · card hover</div>\n  <div class=\"orca-elevation-2\" style=\"padding: var(--orca-space-8)\">2 · floating</div>\n  <div class=\"orca-elevation-3\" style=\"padding: var(--orca-space-8)\">3 · lifted</div>\n</div>"
+     "html": "<div class=\"orca-row orca-row--16\">\n  <div class=\"orca-elevation-0\" style=\"padding: var(--orca-space-8)\">0 · flat</div>\n  <div class=\"orca-elevation-1\" style=\"padding: var(--orca-space-8)\">1 · card hover</div>\n  <div class=\"orca-elevation-2\" style=\"padding: var(--orca-space-8)\">2 · menu</div>\n  <div class=\"orca-elevation-3\" style=\"padding: var(--orca-space-8)\">3 · raised surface</div>\n  <div class=\"orca-elevation-4\" style=\"padding: var(--orca-space-8)\">4 · higher surface</div>\n  <div class=\"orca-elevation-5\" style=\"padding: var(--orca-space-8)\">5 · prominent overlay</div>\n</div>"
     }
    ],
    "guide": [
@@ -1164,21 +1186,22 @@
    "blocks": [],
    "context": [],
    "about": {
-    "what": "Shadows suggest depth by making an element look lifted above the page. They help show what floats, such as menus, or what can be moved.",
+    "what": "Shadows suggest depth and relative height. ORCA provides six Material Design–inspired levels with separate key and ambient layers, from flat to the highest lift.",
     "uses": [
      "Lifting menus, dropdowns, popovers and toasts above content.",
-     "Showing a dragged item or a dialog.",
-     "Giving a card a hover lift."
+     "Showing a dragged item, dialog or other floating surface.",
+     "Giving an interactive card a restrained hover lift."
     ],
     "avoid": [
      "Putting shadows on every card and panel; use a border or background tint.",
-     "Using heavy shadows for decoration; they add noise."
+     "Using heavy shadows for decoration; they add noise.",
+     "Treating shadow elevation as a replacement for the page's z-index stacking order."
     ],
     "practices": [
-     "Reserve shadows for things that float.",
-     "Use a few fixed levels, not custom blurs.",
-     "In dark themes, lighten the surface as well.",
-     "Keep shadows soft and subtle."
+     "Reserve levels 1–5 for raised surfaces; use level 0 for resting content.",
+     "Use the fixed two-layer key and ambient shadows instead of custom blurs.",
+     "In dark themes, pair a shadow with the lighter elevated surface.",
+     "Keep visual elevation separate from z-index stacking order."
     ]
    },
    "law_names": [
@@ -1196,7 +1219,8 @@
    ],
    "how": [
     "Order: `layer-base` 0 < `raised` 1 < `sticky` 10 < `sidebar` 20 < `dropdown` 100 < `drawer` 150 < `dialog` 200 < `toast` 300 < `tooltip` 400 < `skip` 1000.",
-    "Use `z-index: var(--orca-layer-dropdown)`."
+    "Use the matching `z-index: var(--orca-layer-…)` token; ORCA's toast stack already uses `--orca-layer-toast`.",
+    "A toast that must appear above a native modal dialog must be inside that dialog; a z-index cannot move an element out of the browser top layer."
    ],
    "avoid": [
     "Raw z-index numbers."
@@ -1220,12 +1244,20 @@
    ],
    "examples": [
     {
-     "title": "Dropdown above page content",
-     "html": "<div style=\"position: relative; min-height: var(--orca-space-64); background: var(--orca-bg-alt)\">\n  <p class=\"orca-p\" style=\"padding: var(--orca-space-16)\">Page content · layer-base</p>\n  <div class=\"orca-elevation-2\" style=\"position: absolute; z-index: var(--orca-layer-dropdown); inset-block-start: var(--orca-space-8); inset-inline-start: var(--orca-space-8); padding: var(--orca-space-8)\">Dropdown · layer-dropdown</div>\n</div>"
+     "title": "Dialog layer",
+     "html": "<button class=\"orca-button\" type=\"button\" data-orca-dialog-open=\"layers-dialog\">Open dialog</button>\n<dialog class=\"orca-dialog\" id=\"layers-dialog\" aria-labelledby=\"layers-dialog-title\" style=\"z-index: var(--orca-layer-dialog)\">\n  <form method=\"dialog\">\n    <div class=\"orca-dialog__header\">\n      <h2 class=\"orca-dialog-title\" id=\"layers-dialog-title\">Save settings</h2>\n      <button class=\"orca-icon-button\" type=\"button\" aria-label=\"Close\" data-orca-dialog-close>\n        {% icon \"close\" %}\n      </button>\n    </div>\n    <div class=\"orca-dialog__body\">\n      <p class=\"orca-p\">Choose Save settings to apply your changes.</p>\n    </div>\n    <div class=\"orca-dialog__footer\">\n      <button class=\"orca-button orca-button--primary\" type=\"submit\" value=\"save\">Save settings</button>\n      <button class=\"orca-button\" type=\"submit\" value=\"cancel\">Cancel</button>\n    </div>\n  </form>\n</dialog>"
     },
     {
-     "title": "System layers",
-     "html": "<ul class=\"orca-stack\">\n  <li>Dialog · <code class=\"orca-code\">--orca-layer-dialog</code></li>\n  <li>Toast · <code class=\"orca-code\">--orca-layer-toast</code> (above dialogs)</li>\n  <li>Skip link · <code class=\"orca-code\">--orca-layer-skip</code> (visible on focus)</li>\n</ul>"
+     "title": "Toast layer",
+     "html": "<div class=\"orca-stack\">\n  <button class=\"orca-button\" type=\"button\" data-orca-toast=\"Settings saved\" data-orca-toast-tone=\"positive\">Show toast</button>\n  <p class=\"orca-small orca-muted\">ORCA positions its toast stack with <code class=\"orca-code\">--orca-layer-toast</code>.</p>\n</div>"
+    },
+    {
+     "title": "Dropdown layer",
+     "html": "<div class=\"orca-anchor\">\n  <button class=\"orca-button\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"layers-menu\" data-orca-menu>\n    Actions\n    {% icon \"chevron-down\" %}\n  </button>\n  <ul class=\"orca-popover\" role=\"menu\" id=\"layers-menu\" hidden style=\"z-index: var(--orca-layer-dropdown)\">\n    <li role=\"none\">\n      <button class=\"orca-menu__item\" role=\"menuitem\" type=\"button\">\n        {% icon \"edit\" %}\n        Rename\n      </button>\n    </li>\n    <li role=\"none\">\n      <button class=\"orca-menu__item\" role=\"menuitem\" type=\"button\">\n        {% icon \"copy\" %}\n        Duplicate\n      </button>\n    </li>\n  </ul>\n</div>"
+    },
+    {
+     "title": "Skip link visible on focus",
+     "html": "<div style=\"position: relative; min-height: var(--orca-space-64); overflow: hidden\">\n  <a class=\"orca-skip-link\" href=\"#layers-main\" style=\"z-index: var(--orca-layer-skip)\">Skip to main content</a>\n  <p class=\"orca-p\">Tab into this example to reveal the skip link.</p>\n  <div id=\"layers-main\" tabindex=\"-1\" class=\"orca-p\">Main content starts here.</div>\n</div>"
     }
    ],
    "guide": [
@@ -1268,7 +1300,7 @@
    "category": "foundations",
    "summary": "Five heights shared by buttons, single-line fields, selects and toggles: sm, dense, md, lg, xl.",
    "when": [
-    "md (37px) by default; dense (29px) in top bars and filter bars; sm (22.5px) inside table rows; lg (44px) for touch-first screens; xl (48px) for phone primary actions."
+    "md (40px) by default; dense (37px) in top bars and filter bars; sm (22.5px) inside table rows; lg (44px) for touch-first screens; xl (48px) for phone primary actions."
    ],
    "how": [
     "Modifiers: `--sm`, `--dense`, `--lg`, `--xl` on `.orca-button`, `.orca-input`, `.orca-select`, `.orca-icon-button`.",
@@ -1297,7 +1329,7 @@
     },
     {
      "title": "Aligned fields and actions",
-     "html": "<div class=\"orca-row\">\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"height-search\">Search</label>\n    <input class=\"orca-input\" id=\"height-search\" type=\"search\" value=\"Invoices\">\n  </div>\n  <button class=\"orca-button\" type=\"button\">Find</button>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"height-sort\">Sort results</label>\n    <select class=\"orca-select\" id=\"height-sort\">\n      <option>Newest first</option>\n    </select>\n  </div>\n</div>"
+     "html": "<div class=\"orca-row\" style=\"align-items: flex-end\">\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"height-search\">Search</label>\n    <input class=\"orca-input\" id=\"height-search\" type=\"search\" value=\"Invoices\">\n  </div>\n  <button class=\"orca-button\" type=\"button\">Find</button>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"height-sort\">Sort results</label>\n    <select class=\"orca-select\" id=\"height-sort\">\n      <option>Newest first</option>\n    </select>\n  </div>\n</div>"
     }
    ],
    "guide": [
@@ -1384,7 +1416,7 @@
     },
     {
      "title": "Accordion summary · brisk",
-     "html": "<div class=\"orca-accordion\">\n  <details>\n    <summary>Why did this report change?</summary>\n    <div class=\"orca-accordion__panel\">\n      <p class=\"orca-p\">The content follows the disclosure control; motion stays attached to the user's action.</p>\n    </div>\n  </details>\n</div>"
+     "html": "<div class=\"orca-accordion\">\n  <details>\n    <summary>\n      <span class=\"orca-accordion__marker orca-accordion__marker--plus\">\n        {% icon \"plus\" size=\"xs\" %}\n      </span>\n      <span class=\"orca-accordion__marker orca-accordion__marker--minus\">\n        {% icon \"minus\" size=\"xs\" %}\n      </span>\n      Why did this report change?\n    </summary>\n    <div class=\"orca-accordion__panel\">\n      <p class=\"orca-p\">The content follows the disclosure control; motion stays attached to the user's action.</p>\n    </div>\n  </details>\n</div>"
     },
     {
      "title": "Reduced-motion support",
@@ -1436,8 +1468,9 @@
     "Any image, video, snapshot or chart whose size is unknown until it loads."
    ],
    "how": [
-    "Wrapper: `.orca-ratio.orca-ratio--16x9` (also 1x1, 4x3, 3x2, 21x9, 3x4) with the media inside.",
-    "Single element: `.orca-aspect-16x9` etc. Custom ratio: `style=\"--orca-ratio: 5 / 4\"` on `.orca-ratio`."
+    "Wrapper: put `.orca-ratio orca-ratio--16x9` around the media. The wrapper reserves the space, clips overflow, paints `--orca-bg-alt` while loading and crops direct `img`, `video`, `iframe` and `canvas` children with `object-fit: cover`. Modifiers: 1x1, 4x3, 3x2, 16x9, 21x9 and 3x4; add `.orca-ratio--contain` to letterbox instead of crop.",
+    "Single element: add `.orca-aspect-16x9` (also 1x1, 4x3, 3x2, 21x9) directly to the media when no wrapper is wanted. It only sets `aspect-ratio`, so give the element a width and `object-fit: cover` yourself.",
+    "Custom ratio: keep the `.orca-ratio` wrapper and set `style=\"--orca-ratio: 5 / 4\"`. The custom property overrides its default 16 / 9 without needing a modifier class."
    ],
    "avoid": [],
    "a11y": [],
@@ -1463,19 +1496,19 @@
    "examples": [
     {
      "title": "Landscape image · 16:9",
-     "html": "<figure class=\"orca-vstack orca-vstack--tight\">\n  <div class=\"orca-ratio orca-ratio--16x9\" style=\"max-width: var(--orca-space-96)\">\n    <img src=\"{% static \"orca/img/sample-street.svg\" %}\" alt=\"City street at dusk\" loading=\"lazy\">\n  </div>\n  <figcaption class=\"orca-small orca-muted\">The frame reserves its space before the image loads.</figcaption>\n</figure>"
+     "html": "<figure class=\"orca-vstack orca-vstack--tight\">\n  <div class=\"orca-ratio orca-ratio--16x9\" style=\"max-width: 40rem\">\n    <img src=\"{% static \"orca/img/sample-aspect-landscape.jpg\" %}\" alt=\"City street with yellow taxis between tall buildings\" loading=\"lazy\">\n  </div>\n  <figcaption class=\"orca-small orca-muted\">The frame reserves its space before the image loads.</figcaption>\n</figure>"
     },
     {
      "title": "Portrait media · 3:4",
-     "html": "<div class=\"orca-ratio orca-ratio--3x4\" style=\"max-width: var(--orca-space-48)\">\n  <img src=\"{% static \"orca/img/sample-street.svg\" %}\" alt=\"City street at dusk, cropped to a portrait frame\" loading=\"lazy\">\n</div>"
+     "html": "<div class=\"orca-ratio orca-ratio--3x4\" style=\"max-width: 20rem\">\n  <img src=\"{% static \"orca/img/sample-aspect-portrait.jpg\" %}\" alt=\"Smiling woman in a red top\" loading=\"lazy\">\n</div>"
     },
     {
      "title": "Square avatar crop",
-     "html": "<div class=\"orca-ratio orca-ratio--1x1\" style=\"max-width: var(--orca-space-48)\">\n  <img src=\"{% static \"orca/img/sample-street.svg\" %}\" alt=\"City street thumbnail\" loading=\"lazy\">\n</div>"
+     "html": "<div class=\"orca-ratio orca-ratio--1x1\" style=\"max-width: 12rem\">\n  <img src=\"{% static \"orca/img/sample-aspect-square.jpg\" %}\" alt=\"Headshot of a smiling man\" loading=\"lazy\">\n</div>"
     },
     {
      "title": "Single element and custom ratio",
-     "html": "<div class=\"orca-stack\">\n  <div class=\"orca-aspect-16x9\" style=\"max-width: var(--orca-space-96); background: var(--orca-bg-alt)\" role=\"img\" aria-label=\"Reserved landscape video preview\"></div>\n  <div class=\"orca-ratio\" style=\"--orca-ratio: 5 / 4; max-width: var(--orca-space-64); background: var(--orca-bg-alt)\" role=\"img\" aria-label=\"Custom 5:4 preview frame\"></div>\n</div>"
+     "html": "<div class=\"orca-row orca-row--16\" style=\"align-items: flex-start\">\n  <figure class=\"orca-vstack orca-vstack--tight\" style=\"flex: 1 1 14rem; max-width: 20rem; margin: 0\">\n    <img class=\"orca-aspect-4x3\" src=\"{% static \"orca/img/sample-aspect-landscape.jpg\" %}\" alt=\"City street with yellow taxis between tall buildings\" loading=\"lazy\" style=\"width: 100%; object-fit: cover\">\n    <figcaption class=\"orca-small orca-muted\"><strong>Single element:</strong> <code class=\"orca-code\">.orca-aspect-4x3</code> on the image itself, with a width and <code class=\"orca-code\">object-fit: cover</code>.</figcaption>\n  </figure>\n  <figure class=\"orca-vstack orca-vstack--tight\" style=\"flex: 1 1 14rem; max-width: 20rem; margin: 0\">\n    <div class=\"orca-ratio\" style=\"--orca-ratio: 5 / 4\">\n      <img src=\"{% static \"orca/img/sample-aspect-square.jpg\" %}\" alt=\"Headshot of a smiling man\" loading=\"lazy\">\n    </div>\n    <figcaption class=\"orca-small orca-muted\"><strong>Custom ratio:</strong> a <code class=\"orca-code\">.orca-ratio</code> wrapper with <code class=\"orca-code\">--orca-ratio: 5 / 4</code> instead of a modifier class.</figcaption>\n  </figure>\n</div>"
     }
    ],
    "guide": [
@@ -1525,6 +1558,7 @@
     "Add `.orca-scroll` to the element that owns overflow; it sets `overflow: auto` and a thin themed scrollbar.",
     "Give a region a meaningful accessible name and `tabindex=\"0\"` when keyboard users need to focus and scroll it.",
     "Use a token-based max size to bound a panel; let its content determine the scrolling direction when possible.",
+    "Pair keyboard-focusable regions with visible scroll instructions linked through `aria-describedby`.",
     "Scrollbar colours follow `--orca-border-strong`; the transparent track keeps the surface visible."
    ],
    "avoid": [
@@ -1535,6 +1569,7 @@
    "a11y": [
     "Keep the scrollbar visible as a cue that more content is available.",
     "Make independently scrollable regions reachable by keyboard and give each region an accessible name.",
+    "Name the arrow keys in visible instructions and associate them with the region using `aria-describedby`.",
     "Do not rely on a scrollbar alone to expose essential content; provide visible labels and natural page structure."
    ],
    "tokens": [
@@ -1549,15 +1584,15 @@
    "examples": [
     {
      "title": "Scrollable list",
-     "html": "<div class=\"orca-scroll\" role=\"region\" aria-label=\"Recent activity\" tabindex=\"0\" style=\"max-block-size: var(--orca-space-64); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border)\">\n  <ul class=\"orca-stack\">\n    <li>Report created</li>\n    <li>Owner changed</li>\n    <li>Comment added</li>\n    <li>Review requested</li>\n    <li>Report updated</li>\n    <li>Review completed</li>\n  </ul>\n</div>"
+     "html": "<p class=\"orca-small orca-muted\" id=\"recent-activity-scroll-help\">Focus the list and press the Down Arrow to read older activity.</p>\n<div class=\"orca-scroll\" role=\"region\" aria-label=\"Recent activity\" aria-describedby=\"recent-activity-scroll-help\" tabindex=\"0\" style=\"max-block-size: calc(var(--orca-space-96) + var(--orca-space-64)); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border)\">\n  <ul class=\"orca-stack\">\n    <li>Quarterly report created</li>\n    <li>Owner changed to Priya Shah</li>\n    <li>3 new comments added</li>\n    <li>Review requested from Alex Chen</li>\n    <li>Revenue forecast updated</li>\n    <li>Finance team mentioned you</li>\n    <li>Attachment added to project</li>\n    <li>Review completed by Alex Chen</li>\n    <li>Due date moved to 18 December</li>\n    <li>Quarterly report shared with the team</li>\n    <li>Budget assumptions updated</li>\n    <li>Report approved by Priya Shah</li>\n  </ul>\n</div>"
     },
     {
      "title": "Scrollable code sample",
-     "html": "<pre class=\"orca-scroll\" role=\"region\" aria-label=\"Long configuration example\" tabindex=\"0\"><code>ORCA = {\n    \"BRAND\": {\"name\": \"Northstar\"},\n    \"DENSITY\": \"dense\",\n    \"THEME\": \"auto\",\n}</code></pre>"
+     "html": "<p class=\"orca-small orca-muted\" id=\"orca-config-scroll-help\">Focus the configuration and use the arrow keys to inspect every line.</p>\n<pre class=\"orca-scroll\" role=\"region\" aria-label=\"Long configuration example\" aria-describedby=\"orca-config-scroll-help\" tabindex=\"0\" style=\"max-block-size: calc(var(--orca-space-96) + var(--orca-space-64)); max-inline-size: var(--orca-measure); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border)\"><code>ORCA = {\n    \"BRAND\": {\n        \"name\": \"Northstar\",\n        \"logo\": \"brand/logo.svg\",\n        \"font_sans\": '\"Inter\", \"Segoe UI\", \"Helvetica Neue\", \"Noto Sans\", sans-serif',\n        \"font_mono\": '\"JetBrains Mono\", \"SFMono-Regular\", Consolas, monospace',\n    },\n    \"DENSITY\": \"dense\",\n    \"THEME\": \"auto\",\n    \"DOCS_ENABLED\": True,\n}</code></pre>"
     },
     {
      "title": "Horizontal overflow",
-     "html": "<div class=\"orca-scroll\" role=\"region\" aria-label=\"Monthly report periods\" tabindex=\"0\" style=\"max-width: var(--orca-space-96); white-space: nowrap; padding-block-end: var(--orca-space-8)\">\n  <span>January · February · March · April · May · June · July · August · September · October · November · December</span>\n</div>"
+     "html": "<p class=\"orca-small orca-muted\" id=\"report-period-scroll-help\">Focus the report and use the Left and Right Arrow keys to see every month.</p>\n<div class=\"orca-scroll\" role=\"region\" aria-label=\"Monthly report periods\" aria-describedby=\"report-period-scroll-help\" tabindex=\"0\" style=\"max-inline-size: var(--orca-measure); padding: var(--orca-space-8); border: var(--orca-border-width) solid var(--orca-border); white-space: nowrap\">\n  <span>January 2026 · February 2026 · March 2026 · April 2026 · May 2026 · June 2026 · July 2026 · August 2026 · September 2026 · October 2026 · November 2026 · December 2026</span>\n</div>"
     }
    ],
    "guide": [
@@ -1606,7 +1641,9 @@
    "how": [
     "Use real `<h1>`–`<h6>` elements with `.orca-h1`…`.orca-h6`.",
     "One `<h1>` per page. Never skip a level going down.",
-    "h1 and h2 are 42/48 from 1036px and 32/40 below; h4 (light) suits dialog and empty-state titles.",
+    "H1–h3 scale fluidly with `clamp()`; h4–h6 stay close to body size.",
+    "Use semibold weights, tight line-height and tracking, and `text-wrap: balance` for readable multi-line headings.",
+    "Spacing: use 24px before a heading and 8px after it for adjacent ORCA paragraphs, keeping its text close.",
     "Write in sentence case, no full stop (W02, W12)."
    ],
    "avoid": [
@@ -1623,8 +1660,18 @@
     "type-h4",
     "type-h5",
     "type-h6",
+    "type-size-h1",
+    "type-size-h2",
+    "type-size-h3",
+    "type-size-h4",
+    "type-size-h5",
+    "type-size-h6",
     "type-display",
     "text",
+    "weight-strong",
+    "tracking-tight",
+    "space-8",
+    "tracking-snug",
     "font-sans"
    ],
    "classes": [
@@ -1644,7 +1691,7 @@
    "examples": [
     {
      "title": "Levels",
-     "html": "<h1 class=\"orca-h1\">Capacity report</h1>\n<h2 class=\"orca-h2\">Weekly overview</h2>\n<h3 class=\"orca-h3\">Entrances</h3>\n<h4 class=\"orca-h4\">No data for this week</h4>"
+     "html": "<h1 class=\"orca-h1\">Capacity report</h1>\n<h2 class=\"orca-h2\">Weekly overview</h2>\n<h3 class=\"orca-h3\">Entrances</h3>\n<h4 class=\"orca-h4\">No data for this week</h4>\n<h5 class=\"orca-h5\">Capacity by entrance</h5>\n<h6 class=\"orca-h6\">Updated hourly</h6>"
     }
    ],
    "guide": [
@@ -1712,6 +1759,7 @@
    "tokens": [
     "type-page-title",
     "text",
+    "tracking-snug",
     "space-8"
    ],
    "classes": [
@@ -1987,7 +2035,7 @@
     "Every alert or callout with more than one sentence."
    ],
    "how": [
-    "`<p class=\"orca-alert-title\">` (16/24, 550).",
+    "`<p class=\"orca-alert-title\">` (16/24, 550); inside the alert component use `.orca-alert__title`.",
     "State the fact: 'Video unavailable', 'Report sent'. No 'Error:' prefix, no exclamation marks."
    ],
    "avoid": [],
@@ -2006,7 +2054,7 @@
    "examples": [
     {
      "title": "Alert title",
-     "html": "<p class=\"orca-alert-title\">Video unavailable</p>\n<p class=\"orca-p\">The file could not be loaded. Check your connection, then try playing it again.</p>"
+     "html": "<div class=\"orca-alert orca-alert--negative\" role=\"alert\">\n  {% status_icon \"negative\" %}\n  <p class=\"orca-alert__title\">Video unavailable</p>\n  <p class=\"orca-alert__body\">The file could not be loaded. Check your connection, then try playing it again.</p>\n</div>"
     }
    ],
    "guide": [
@@ -2063,6 +2111,7 @@
    "tokens": [
     "type-body",
     "measure",
+    "space-24",
     "space-16",
     "text"
    ],
@@ -2128,13 +2177,15 @@
     "Linking to another page or resource from within text."
    ],
    "how": [
-    "`<a class=\"orca-link\" href=…>`. In navigation lists where position already signals a link: `.orca-link--quiet`.",
+    "`<a class=\"orca-link\" href=…>`. Where position already signals a link, in navigation lists or tables: `.orca-link--quiet` (default text colour, medium weight, accent on hover).",
     "External links: add `.orca-link--external` (adds ↗) and say so in the text when it matters.",
-    "Visited state uses `--orca-link-visited` except with `.orca-link--plain` (for app navigation)."
+    "Visited links use `--orca-link-visited`. Add `.orca-link--plain` in app navigation that repeats across screens (breadcrumbs, record lists) so visited links keep the accent colour.",
+    "In tables, put `.orca-link--quiet` on the record name in the first column; leave the other cells as data."
    ],
    "avoid": [
     "Actions that change data: use a button.",
-    "'Click here' or 'Learn more': name the destination (W14)."
+    "'Click here' or 'Learn more': name the destination (W14).",
+    "Plain or repeated links across table cells, or a clickable row: link one descriptive record name in the first column."
    ],
    "a11y": [
     "Link text must make sense on its own: screen-reader users list links.",
@@ -2144,6 +2195,8 @@
     "accent",
     "accent-hover",
     "link-visited",
+    "text",
+    "weight-medium",
     "radius-none"
    ],
    "classes": [
@@ -2160,8 +2213,24 @@
    ],
    "examples": [
     {
-     "title": "Links",
-     "html": "<p class=\"orca-p\">Shots are deleted after 30 days. Change this in <a class=\"orca-link orca-link--plain\" href=\"#\">retention settings</a>.</p>\n<p class=\"orca-p\">\n  <a class=\"orca-link orca-link--external\" href=\"https://www.w3.org/WAI/\">WCAG overview</a>\n</p>"
+     "title": "Link in a sentence",
+     "html": "<p class=\"orca-p\">Shots are deleted after 30 days. Change this in <a class=\"orca-link\" href=\"#\">retention settings</a>.</p>"
+    },
+    {
+     "title": "External link",
+     "html": "<p class=\"orca-p\">The checklist is based on the <a class=\"orca-link orca-link--external\" href=\"https://www.w3.org/WAI/\">W3C accessibility overview<span class=\"orca-sr-only\"> (external site)</span></a>.</p>"
+    },
+    {
+     "title": "Plain link in a breadcrumb",
+     "html": "<nav aria-label=\"Breadcrumb\" class=\"orca-small\">\n  <a class=\"orca-link orca-link--plain\" href=\"#\">Library</a>\n  <span class=\"orca-sep\" aria-hidden=\"true\">\n    {% icon \"chevron-right\" %}\n  </span>\n  <span aria-current=\"page\">Harbour at dusk</span>\n</nav>"
+    },
+    {
+     "title": "Quiet links in navigation",
+     "html": "<nav aria-label=\"Settings sections\" class=\"orca-vstack orca-vstack--tight\">\n  <a class=\"orca-link orca-link--quiet\" href=\"#\">Video retention</a>\n  <a class=\"orca-link orca-link--quiet\" href=\"#\">Entrances</a>\n  <a class=\"orca-link orca-link--quiet\" href=\"#\">Notifications</a>\n</nav>"
+    },
+    {
+     "title": "Record link in a table",
+     "html": "<div class=\"orca-table-wrap\">\n  <table class=\"orca-table\">\n    <caption class=\"orca-sr-only\">Recorded events, newest first</caption>\n    <thead>\n      <tr>\n        <th scope=\"col\">Recording</th>\n        <th scope=\"col\">Camera</th>\n        <th scope=\"col\" class=\"is-num\">Duration</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>\n          <a class=\"orca-link orca-link--quiet\" href=\"#\">Entrance A at 14:02</a>\n        </td>\n        <td>North door</td>\n        <td class=\"is-num\">42 s</td>\n      </tr>\n      <tr>\n        <td>\n          <a class=\"orca-link orca-link--quiet\" href=\"#\">Entrance B at 13:58</a>\n        </td>\n        <td>Garage</td>\n        <td class=\"is-num\">18 s</td>\n      </tr>\n    </tbody>\n  </table>\n</div>"
     }
    ],
    "guide": [
@@ -3185,7 +3254,7 @@
     "Every input, select, textarea and group of ticks (use `<legend>` for groups)."
    ],
    "how": [
-    "`<label class=\"orca-label\" for=\"id\">` directly above the control; 8px gap (`--orca-space-8`).",
+    "`<label class=\"orca-label\" for=\"id\">` directly above the control; 2px gap (`--orca-space-2`).",
     "Short noun phrase, sentence case, no colon.",
     "Group of ticks or radios: `<fieldset>` with `<legend class=\"orca-label\">`."
    ],
@@ -3199,7 +3268,8 @@
    ],
    "tokens": [
     "type-body",
-    "space-8",
+    "space-2",
+    "space-4",
     "text"
    ],
    "classes": [
@@ -3262,24 +3332,28 @@
    "id": "required-marker",
    "name": "Required marker",
    "category": "form-text",
-   "summary": "The word 'required' or 'optional' after a label.",
+   "summary": "A red asterisk for required fields, or an optional note after a label.",
    "when": [
-    "Mark whichever kind is rarer; mark both in long or unfamiliar forms."
+    "Mark required fields with a red asterisk.",
+    "Mark optional fields with '(optional)' when most fields are required; mark both in long or unfamiliar forms."
    ],
    "how": [
-    "Inside the label: `<span class=\"orca-optional\">(optional)</span>` or `<span class=\"orca-required\">(required)</span>`.",
+    "Inside the label: `<span class=\"orca-required\" aria-hidden=\"true\">*</span>` for a required field or `<span class=\"orca-optional\">(optional)</span>` for an optional one.",
     "Also set the `required` attribute on required controls."
    ],
    "avoid": [
-    "A red asterisk.",
+    "An asterisk with no explanation of what it means.",
     "'All fields are required' notices people skip."
    ],
    "a11y": [
-    "`required` tells assistive technology; the word shows it to everyone."
+    "`required` tells assistive technology; the asterisk is decorative and hidden from screen readers.",
+    "Explain the asterisk once above the form ('* Required') when its meaning may be unclear."
    ],
    "tokens": [
+    "negative",
     "text-muted",
     "space-4",
+    "type-body",
     "type-detail"
    ],
    "classes": [
@@ -3295,6 +3369,10 @@
     {
      "title": "Optional field",
      "html": "<label class=\"orca-label\" for=\"image-note\">Note <span class=\"orca-optional\">(optional)</span></label>\n<input class=\"orca-input\" id=\"image-note\" name=\"note\">"
+    },
+    {
+     "title": "Required field",
+     "html": "<label class=\"orca-label\" for=\"image-name-required\">Image name <span class=\"orca-required\" aria-hidden=\"true\">*</span></label>\n<input class=\"orca-input\" id=\"image-name-required\" name=\"name\" required>"
     }
    ],
    "guide": [
@@ -3310,18 +3388,18 @@
    "blocks": [],
    "context": [],
    "about": {
-    "what": "A short note beside a label, such as '(required)' or '(optional)', that tells people whether they must fill in a field.",
+    "what": "A red asterisk or a short optional note beside a label that tells people whether they must fill in a field.",
     "uses": [
+     "Marking required fields with a red asterisk.",
      "Marking optional fields in a mostly required form.",
-     "Marking required fields in a mostly optional form.",
      "Long or unfamiliar forms where both states help."
     ],
     "avoid": [
-     "Using only a red asterisk; it can look like an error and may be missed.",
+     "Using an asterisk without explaining what it means.",
      "A general 'all fields required' notice that people skip."
     ],
     "practices": [
-     "Use words rather than symbols alone.",
+     "Use a red asterisk for required fields and explain it once above the form.",
      "Mark whichever kind of field is rarer.",
      "Also set the required attribute so assistive technology knows.",
      "Keep the marker beside the label, not in the field."
@@ -3342,8 +3420,9 @@
     "Expected format ('Use the address from the video's Share menu'), consequences, or where to find a value."
    ],
    "how": [
-    "`<p class=\"orca-help\" id=\"x-help\">` after the label, before the field.",
-    "Link it: `aria-describedby=\"x-help\"` on the input."
+    "`<div class=\"orca-help\" id=\"x-help\">` after the label, before the field.",
+    "Link it: `aria-describedby=\"x-help\"` on the input.",
+    "Rendered with `--orca-type-help` (13/18 400), one step below detail so it reads as supporting text."
    ],
    "avoid": [
     "Repeating the label.",
@@ -3354,10 +3433,9 @@
     "`aria-describedby` makes screen readers read the hint after the label."
    ],
    "tokens": [
-    "type-detail",
+    "type-help",
     "text-muted",
     "space-4",
-    "space-8",
     "measure"
    ],
    "classes": [
@@ -3371,7 +3449,7 @@
    "examples": [
     {
      "title": "Hint before the field",
-     "html": "<label class=\"orca-label\" for=\"video-url\">Video address</label>\n<p class=\"orca-help\" id=\"video-url-help\">Starts with https://. Copy it from the video's Share menu.</p>\n<input class=\"orca-input\" id=\"video-url\" name=\"video_url\" inputmode=\"url\" aria-describedby=\"video-url-help\">"
+     "html": "<label class=\"orca-label\" for=\"video-url\">Video address</label>\n<div class=\"orca-help\" id=\"video-url-help\">Starts with https://. Copy it from the video's Share menu.</div>\n<input class=\"orca-input\" id=\"video-url\" name=\"video_url\" inputmode=\"url\" aria-describedby=\"video-url-help\">"
     }
    ],
    "guide": [
@@ -3578,104 +3656,24 @@
    ]
   },
   {
-   "id": "error-list",
-   "name": "Error list",
-   "category": "form-text",
-   "summary": "An error summary at the top of a form, linking to each invalid field.",
-   "when": [
-    "After a failed submit with two or more invalid fields, or a form-wide error."
-   ],
-   "how": [
-    "Render above the form: `<div class=\"orca-error-list\" role=\"alert\" tabindex=\"-1\">` with the error icon, a title with the count ('2 fields need attention') and a `<ul>` of links to `#field-id`.",
-    "Move focus to it after the failed submit.",
-    "Repeat each message at its field (error-text)."
-   ],
-   "avoid": [],
-   "a11y": [
-    "`role=\"alert\"` announces it; `tabindex=\"-1\"` lets code move focus to it."
-   ],
-   "tokens": [
-    "negative",
-    "space-12",
-    "space-16",
-    "space-48",
-    "bg",
-    "border-width",
-    "border",
-    "bar",
-    "space-4",
-    "type-body-strong"
-   ],
-   "classes": [
-    ".orca-error-list",
-    ".orca-error-list__title"
-   ],
-   "laws": [
-    "R20",
-    "W15",
-    "peak-end"
-   ],
-   "examples": [
-    {
-     "title": "Error summary",
-     "html": "<div class=\"orca-error-list\" role=\"alert\" tabindex=\"-1\">\n  {% icon \"error\" %}\n  <p class=\"orca-error-list__title\">2 fields need attention</p>\n  <ul>\n    <li>\n      <a href=\"#video-url2\">Enter a video address that starts with https://</a>\n    </li>\n    <li>\n      <a href=\"#image-name\">Enter an image name</a>\n    </li>\n  </ul>\n</div>"
-    }
-   ],
-   "guide": [
-    "Error list"
-   ],
-   "related": [
-    "error-text"
-   ],
-   "server": [],
-   "source": "Tangerine",
-   "level": "primitive",
-   "uses": [],
-   "template": "",
-   "preview": "",
-   "blocks": [],
-   "context": [],
-   "about": {
-    "what": "A summary at the top of a form that lists every problem and links to each field. It gives people one place to start fixing things.",
-    "uses": [
-     "Showing several problems after a failed submit.",
-     "Reporting an error that applies to the whole form.",
-     "Helping screen reader users find all the problems."
-    ],
-    "avoid": [
-     "A single field error; show a message beside the field.",
-     "Warnings or tips that do not block submitting; use inline messages."
-    ],
-    "practices": [
-     "State the number of problems in the title.",
-     "Make each item a link to its field.",
-     "Move focus to the summary after a failed submit.",
-     "Repeat each message beside its field."
-    ]
-   },
-   "law_names": [
-    "Practical UI R20: Submit-time validation with an error summary",
-    "Practical UI W15: Help people recover from errors",
-    "Peak–end rule: people judge an experience by its peak and its end"
-   ]
-  },
-  {
    "id": "button",
    "name": "Button",
    "category": "actions",
-   "summary": "A command. Variants show importance: primary, secondary (default), ghost, link, plus brand, danger, neutral, elevated and outlines.",
+   "summary": "A command. Variants show importance: primary, wider form submission, secondary (default), ghost, link, plus brand, danger, neutral, outline and accent/danger outlines.",
    "when": [
     "`orca-button--primary`: the one main action of a screen or form (Save, Add image).",
+    "`.orca-button-submit`: a primary-style form action with extra horizontal padding.",
     "default (no modifier): secondary actions and equal alternatives (Cancel, Export).",
     "`--ghost`: low-priority or repeated actions in toolbars and rows.",
     "`--danger`: only to confirm a destructive action inside a confirm dialog.",
     "`--brand`: the single brand moment on a marketing or onboarding screen.",
     "`--neutral`: filled grey for toggles and filter chips in toolbars.",
-    "`--elevated`: a button floating over media or maps.",
+    "`--outline`: a neutral outlined secondary action with dark-gray text and icon content.",
     "`--outline-accent` / `--outline-danger`: a secondary action that needs a colour cue (a quiet first step of a delete)."
    ],
    "how": [
     "`<button class=\"orca-button orca-button--primary\" type=\"submit\">Save image</button>`. Always set `type`.",
+    "For a wider form submission action, use `<button class=\"orca-button orca-button-submit\" type=\"submit\">Save changes</button>`.",
     "Label: verb + object, 1 to 3 words, sentence case (B10).",
     "Order: most important first, left to right; stack full width on phones (B08).",
     "Icon + label: put `{% icon %}` before the text; the icon is decorative.",
@@ -3698,14 +3696,18 @@
     "danger",
     "brand-strong",
     "border-strong",
+    "text-inactive",
+    "hairline",
     "control-md",
-    "space-8",
+    "space-32",
     "border-width",
-    "space-16",
+    "space-8",
+    "space-24",
     "radius-none",
     "bg",
     "text",
     "type-body",
+    "weight-medium",
     "duration-snap",
     "ease-in",
     "bg-hover",
@@ -3725,8 +3727,6 @@
     "danger-on",
     "danger-hover",
     "danger-active",
-    "bg-elevated",
-    "shadow-elevated",
     "accent",
     "negative",
     "accent-hover"
@@ -3734,11 +3734,12 @@
    "classes": [
     ".orca-button",
     ".orca-button--primary",
+    ".orca-button-submit",
     ".orca-button--brand",
     ".orca-button--danger",
     ".orca-button--neutral",
     ".orca-button--ghost",
-    ".orca-button--elevated",
+    ".orca-button--outline",
     ".orca-button--outline-accent",
     ".orca-button--outline-danger",
     ".orca-button--link"
@@ -3758,8 +3759,12 @@
      "html": "<div class=\"orca-row\">\n  <button class=\"orca-button orca-button--primary\" type=\"button\">Save image</button>\n  <button class=\"orca-button\" type=\"button\">Cancel</button>\n  <button class=\"orca-button orca-button--ghost\" type=\"button\">\n    {% icon \"copy\" %}\n    Duplicate\n  </button>\n</div>"
     },
     {
+     "title": "Form submission",
+     "html": "<button class=\"orca-button orca-button-submit\" type=\"submit\">Save changes</button>"
+    },
+    {
      "title": "Other variants",
-     "html": "<div class=\"orca-row\">\n  <button class=\"orca-button orca-button--brand\" type=\"button\">Start free trial</button>\n  <button class=\"orca-button orca-button--danger\" type=\"button\">Delete image</button>\n  <button class=\"orca-button orca-button--neutral\" type=\"button\">Neutral</button>\n  <button class=\"orca-button orca-button--elevated\" type=\"button\">Elevated</button>\n  <button class=\"orca-button orca-button--outline-accent\" type=\"button\">Outline accent</button>\n  <button class=\"orca-button orca-button--outline-danger\" type=\"button\">Delete</button>\n</div>"
+     "html": "<div class=\"orca-row\">\n  <button class=\"orca-button orca-button--brand\" type=\"button\">Start free trial</button>\n  <button class=\"orca-button orca-button--danger\" type=\"button\">Delete image</button>\n  <button class=\"orca-button orca-button--neutral\" type=\"button\">Neutral</button>\n  <button class=\"orca-button orca-button--outline\" type=\"button\">Outline</button>\n  <button class=\"orca-button orca-button--outline-accent\" type=\"button\">Outline accent</button>\n  <button class=\"orca-button orca-button--outline-danger\" type=\"button\">Delete</button>\n</div>"
     },
     {
      "title": "Busy and disabled",
@@ -3768,8 +3773,8 @@
    ],
    "guide": [
     "Button (base, positive, negative, brand)",
-    "Button (primary, brand, secondary, neutral, ghost, elevated, danger)",
-    "Button outlines (accent, neutral, danger)",
+    "Button (primary, brand, secondary, neutral, ghost, outline, danger)",
+    "Button outlines (neutral, accent, danger)",
     "Disabled button"
    ],
    "related": [
@@ -3841,9 +3846,9 @@
     "control-xl",
     "space-8",
     "type-detail",
-    "border-width",
+    "weight-medium",
     "space-24",
-    "type-body-strong"
+    "type-body"
    ],
    "classes": [
     ".orca-button--sm",
@@ -4012,9 +4017,7 @@
    "guide": [
     "Pin button"
    ],
-   "related": [
-    "toggle-button"
-   ],
+   "related": [],
    "server": [],
    "source": "Tangerine",
    "level": "primitive",
@@ -4047,171 +4050,17 @@
    ]
   },
   {
-   "id": "email-button",
-   "name": "Email button",
-   "category": "actions",
-   "summary": "A mailto link styled as a button, with the address shown beside it.",
-   "when": [
-    "Contact support, send a report link, reply to an alert."
-   ],
-   "how": [
-    "`<a class=\"orca-button\" href=\"mailto:…?subject=…\">{% icon \"mail\" %}Email support</a>` followed by `<span class=\"orca-email-button__fallback\">support@example.com</span>`.",
-    "URL-encode subject and body with `urlencode`."
-   ],
-   "avoid": [],
-   "a11y": [],
-   "tokens": [
-    "space-4",
-    "type-detail",
-    "text-muted"
-   ],
-   "classes": [
-    ".orca-email-button__fallback"
-   ],
-   "laws": [
-    "postel"
-   ],
-   "examples": [
-    {
-     "title": "Email with fallback",
-     "html": "<div>\n  <a class=\"orca-button\" href=\"mailto:support@example.com?subject=Video%20will%20not%20play\">\n    {% icon \"mail\" %}\n    Email support\n  </a>\n  <span class=\"orca-email-button__fallback\">support@example.com</span>\n</div>"
-    }
-   ],
-   "guide": [
-    "Email button"
-   ],
-   "related": [],
-   "server": [],
-   "source": "Tangerine",
-   "level": "primitive",
-   "uses": [],
-   "template": "",
-   "preview": "",
-   "blocks": [],
-   "context": [],
-   "about": {
-    "what": "A link that opens the user's email app with the recipient, subject and body filled in, styled as a button.",
-    "uses": [
-     "Contacting support or sales.",
-     "Sending a link or report by email.",
-     "Replying to an alert or notice."
-    ],
-    "avoid": [
-     "Forms that collect detailed messages: use a contact form.",
-     "Users without a mail app: always show the address as well."
-    ],
-    "practices": [
-     "Show the email address beside the button.",
-     "Set a helpful subject line.",
-     "Encode special characters in the link.",
-     "Label it with what will happen, such as 'Email support'."
-    ]
-   },
-   "law_names": [
-    "Postel's law: accept varied input, output reliable and accessible UI"
-   ]
-  },
-  {
-   "id": "toggle-button",
-   "name": "Toggle button (pressed)",
-   "category": "actions",
-   "summary": "A button that stays pressed to show an on state.",
-   "when": [
-    "Toolbar modes: show grid, bold, live view on/off, mute."
-   ],
-   "how": [
-    "`<button class=\"orca-button\" type=\"button\" aria-pressed=\"false\" data-orca-toggle>`.",
-    "Keep the label fixed ('Show grid'); the pressed state shows whether it is on."
-   ],
-   "avoid": [
-    "Settings that are saved: use a switch.",
-    "Choosing one of several views: use a view toggle group (segmented, phase 2)."
-   ],
-   "a11y": [
-    "Do not change the label when pressed unless you remove aria-pressed; both together confuse."
-   ],
-   "tokens": [
-    "bg-active",
-    "control-md",
-    "space-8",
-    "border-width",
-    "space-16",
-    "border-strong",
-    "radius-none",
-    "bg",
-    "text",
-    "type-body",
-    "duration-snap",
-    "ease-in",
-    "bg-hover",
-    "neutral-bg",
-    "neutral-bg-hover",
-    "neutral-bg-active",
-    "opacity-disabled",
-    "space-4",
-    "control-lg"
-   ],
-   "classes": [
-    ".orca-button[aria-pressed]"
-   ],
-   "laws": [
-    "jakob",
-    "C03",
-    "R14"
-   ],
-   "examples": [
-    {
-     "title": "Toggle",
-     "html": "<button class=\"orca-button orca-button--dense\" type=\"button\" aria-pressed=\"true\" data-orca-toggle>\n  {% icon \"grid\" %}\n  Show grid\n</button>"
-    }
-   ],
-   "guide": [
-    "Toggle button (pressed)"
-   ],
-   "related": [],
-   "server": [],
-   "source": "Tangerine",
-   "level": "primitive",
-   "uses": [],
-   "template": "",
-   "preview": "",
-   "blocks": [],
-   "context": [],
-   "about": {
-    "what": "A button that stays pressed to show something is on and pops back when pressed again, used to switch a mode or a display option.",
-    "uses": [
-     "Turning toolbar options on or off, such as grid lines or bold.",
-     "Switching a live view or mute on and off.",
-     "Filtering a list with an on-off chip."
-    ],
-    "avoid": [
-     "Settings that are saved and applied later: use a switch.",
-     "Choosing one option from several: use radio buttons or a segmented control."
-    ],
-    "practices": [
-     "Keep the label the same in both states.",
-     "Show the pressed state with more than colour.",
-     "Tell assistive tools the pressed state.",
-     "Make the change take effect right away."
-    ]
-   },
-   "law_names": [
-    "Jakob's law: work the way products people already know work",
-    "Practical UI C03: Communicate meaning beyond colour",
-    "Practical UI R14: Checkbox or switch according to timing"
-   ]
-  },
-  {
    "id": "icon-button",
    "name": "Icon button",
    "category": "actions",
-   "summary": "A square button with one 16px icon and an accessible name. Quiet, outlined, accent and neutral-fill variants.",
+   "summary": "A square button with one 16px icon and an accessible name. Quiet, outlined, accent and neutral-fill variants; outlined matches the neutral outline's 2px border and gray icon color.",
    "when": [
     "Close, more actions, refresh, pin, previous/next and other often-used toolbar actions."
    ],
    "how": [
     "`<button class=\"orca-icon-button\" type=\"button\" aria-label=\"Close\">{% icon \"close\" %}</button>`.",
     "Variants: default quiet, `--outlined`, `--accent`, `--neutral`. Sizes: `--sm`, `--dense`, `--lg`.",
+    "The `--outlined` variant uses the same 2px border and gray content color as neutral outlined text buttons.",
     "Add a visible tooltip with the same text when the meaning may be unclear (tooltip: phase 2)."
    ],
    "avoid": [
@@ -4224,7 +4073,10 @@
    ],
    "tokens": [
     "icon",
+    "text-inactive",
     "bg-hover",
+    "border-strong",
+    "hairline",
     "control-md",
     "border-width",
     "radius-none",
@@ -4233,7 +4085,6 @@
     "bg-active",
     "opacity-disabled",
     "control-lg",
-    "border-strong",
     "bg",
     "accent",
     "neutral-bg",
@@ -4330,7 +4181,6 @@
     "space-8",
     "radius-none",
     "primary-on",
-    "shadow-elevated",
     "type-body-strong",
     "primary-hover",
     "primary-active",
@@ -4422,6 +4272,7 @@
     "space-16",
     "focus",
     "focus-width",
+    "weight-strong",
     "control-lg"
    ],
    "classes": [
@@ -4485,7 +4336,7 @@
     "Set `type` (email, tel, url, number, password, search), `inputmode`, and `autocomplete` (name, email, one-time-code…).",
     "Space fields 24px apart and put each label 8px above its field, so it never looks like the previous field's caption (R10).",
     "Match width to the answer with `--w4`, `--w8`, `--w12`, `--w20`, `--w30` (R06); default is full width.",
-    "Sizes: `--sm`, `--dense`, `--lg`; all reach 44px on touch.",
+    "Use `--dense` to keep the standard input height, or `--lg` for a larger field; both reach 44px on touch.",
     "States: hover fill, inside focus ring, `aria-invalid=\"true\"` (red tint), `disabled`, `readonly` (muted fill).",
     "Accept loose input and clean it on the server: trim spaces, ignore case, strip separators (Postel's law)."
    ],
@@ -4514,16 +4365,13 @@
     "negative-bg-hover",
     "negative",
     "opacity-disabled",
-    "bg-alt",
-    "control-lg",
-    "control-sm",
-    "space-8",
-    "type-detail",
-    "control-dense"
+    "text-readonly",
+    "hairline",
+    "border",
+    "control-lg"
    ],
    "classes": [
     ".orca-input",
-    ".orca-input--sm",
     ".orca-input--dense",
     ".orca-input--lg",
     ".orca-input--w2",
@@ -4548,13 +4396,12 @@
     },
     {
      "title": "Sizes",
-     "html": "<div class=\"orca-stack\" style=\"max-width: 24rem\">\n  <input class=\"orca-input orca-input--sm\" aria-label=\"Small input\" placeholder=\"Small\">\n  <input class=\"orca-input orca-input--dense\" aria-label=\"Dense input\" placeholder=\"Dense\">\n  <input class=\"orca-input orca-input--lg\" aria-label=\"Large input\" placeholder=\"Large\">\n</div>"
+     "html": "<div class=\"orca-stack\" style=\"max-width: 24rem\">\n  <input class=\"orca-input orca-input--dense\" aria-label=\"Dense input\" placeholder=\"Dense\">\n  <input class=\"orca-input orca-input--lg\" aria-label=\"Large input\" placeholder=\"Large\">\n</div>"
     }
    ],
    "guide": [
     "Text input",
     "Dense text input",
-    "Small input",
     "Large input"
    ],
    "related": [
@@ -4637,7 +4484,9 @@
     "negative-bg-hover",
     "negative",
     "opacity-disabled",
-    "bg-alt",
+    "text-readonly",
+    "hairline",
+    "border",
     "space-8"
    ],
    "classes": [
@@ -4832,7 +4681,8 @@
     "control-md",
     "space-4",
     "space-16",
-    "text"
+    "text",
+    "weight-strong"
    ],
    "classes": [
     ".orca-listbox"
@@ -4844,7 +4694,7 @@
    "examples": [
     {
      "title": "Listbox",
-     "html": "<label class=\"orca-label\" for=\"lb-1\">Albums</label>\n<p class=\"orca-help\" id=\"lb-1-help\">Hold Ctrl (Cmd on Mac) to choose more than one.</p>\n<select class=\"orca-select orca-listbox\" id=\"lb-1\" multiple size=\"4\" aria-describedby=\"lb-1-help\" style=\"max-width: 20rem\">\n  <option selected>Entrance A</option>\n  <option>Entrance B</option>\n  <option selected>Loading dock</option>\n  <option>Car park</option>\n</select>"
+     "html": "<label class=\"orca-label\" for=\"lb-1\">Albums</label>\n<div class=\"orca-help\" id=\"lb-1-help\">Hold Ctrl (Cmd on Mac) to choose more than one.</div>\n<select class=\"orca-select orca-listbox\" id=\"lb-1\" multiple size=\"4\" aria-describedby=\"lb-1-help\" style=\"max-width: 20rem\">\n  <option selected>Entrance A</option>\n  <option>Entrance B</option>\n  <option selected>Loading dock</option>\n  <option>Car park</option>\n</select>"
     }
    ],
    "guide": [
@@ -4999,16 +4849,20 @@
     "type-body",
     "text",
     "bg-hover",
+    "space-8",
+    "hairline",
+    "bg",
     "focus-width",
     "border-width",
     "negative",
     "opacity-disabled",
     "control-lg",
-    "bg",
     "duration-brisk",
     "ease-out",
     "radius-none",
-    "type-detail",
+    "space-4",
+    "space-2",
+    "type-help",
     "text-muted"
    ],
    "classes": [
@@ -5110,7 +4964,8 @@
     "bg",
     "duration-brisk",
     "ease-out",
-    "radius-round"
+    "radius-round",
+    "space-8"
    ],
    "classes": [
     ".orca-radio",
@@ -5276,6 +5131,7 @@
    ],
    "how": [
     "`<div class=\"orca-number\">` with a minus `orca-icon-button` (`data-orca-step=\"-1\"`), the `<input type=\"number\" class=\"orca-input\" min max step>`, and a plus button (`data-orca-step=\"1\"`).",
+    "Use `orca-icon-button--outlined` on both buttons.",
     "Show the unit in the label or an addon ('Minutes')."
    ],
    "avoid": [
@@ -5300,7 +5156,7 @@
    "examples": [
     {
      "title": "Stepper",
-     "html": "<label class=\"orca-label\" for=\"cap\">Zone capacity</label>\n<div class=\"orca-number\">\n  <button class=\"orca-icon-button\" type=\"button\" aria-label=\"Decrease zone capacity\" data-orca-step=\"-1\">\n    {% icon \"minus\" %}\n  </button>\n  <input class=\"orca-input\" id=\"cap\" type=\"number\" min=\"0\" max=\"999\" step=\"1\" value=\"40\">\n  <button class=\"orca-icon-button\" type=\"button\" aria-label=\"Increase zone capacity\" data-orca-step=\"1\">\n    {% icon \"plus\" %}\n  </button>\n</div>"
+     "html": "<label class=\"orca-label\" for=\"cap\">Zone capacity</label>\n<div class=\"orca-number\">\n  <button class=\"orca-icon-button orca-icon-button--outlined\" type=\"button\" aria-label=\"Decrease zone capacity\" data-orca-step=\"-1\">\n    {% icon \"minus\" %}\n  </button>\n  <input class=\"orca-input\" id=\"cap\" type=\"number\" min=\"0\" max=\"999\" step=\"1\" value=\"40\">\n  <button class=\"orca-icon-button orca-icon-button--outlined\" type=\"button\" aria-label=\"Increase zone capacity\" data-orca-step=\"1\">\n    {% icon \"plus\" %}\n  </button>\n</div>"
     }
    ],
    "guide": [
@@ -5366,7 +5222,7 @@
     "space-8",
     "control-md",
     "space-4",
-    "border-width",
+    "hairline",
     "radius-none",
     "bg",
     "font-mono"
@@ -5454,13 +5310,14 @@
    "tokens": [
     "border-strong",
     "type-body",
-    "text",
+    "accent",
     "space-12",
     "control-md",
     "space-16",
     "border-width",
     "radius-none",
     "bg",
+    "text",
     "bg-hover",
     "control-lg"
    ],
@@ -5474,7 +5331,7 @@
    "examples": [
     {
      "title": "File",
-     "html": "<label class=\"orca-label\" for=\"fi\">Floor plan</label>\n<p class=\"orca-help\" id=\"fi-help\">PNG or JPG, up to 10 MB.</p>\n<input class=\"orca-file\" type=\"file\" id=\"fi\" accept=\"image/png,image/jpeg\" aria-describedby=\"fi-help\">"
+     "html": "<label class=\"orca-label\" for=\"fi\">Floor plan</label>\n<div class=\"orca-help\" id=\"fi-help\">PNG or JPG, up to 10 MB.</div>\n<input class=\"orca-file\" type=\"file\" id=\"fi\" accept=\"image/png,image/jpeg\" aria-describedby=\"fi-help\">"
     }
    ],
    "guide": [
@@ -9323,16 +9180,13 @@
     "negative-bg-hover",
     "negative",
     "opacity-disabled",
-    "bg-alt",
-    "control-lg",
-    "control-sm",
-    "space-8",
-    "type-detail",
-    "control-dense"
+    "text-readonly",
+    "hairline",
+    "border",
+    "control-lg"
    ],
    "classes": [
     ".orca-input[type=date]",
-    ".orca-input--sm",
     ".orca-input--dense",
     ".orca-input--lg",
     ".orca-input--w2",
@@ -9430,16 +9284,13 @@
     "negative-bg-hover",
     "negative",
     "opacity-disabled",
-    "bg-alt",
-    "control-lg",
-    "control-sm",
-    "space-8",
-    "type-detail",
-    "control-dense"
+    "text-readonly",
+    "hairline",
+    "border",
+    "control-lg"
    ],
    "classes": [
     ".orca-input[type=time]",
-    ".orca-input--sm",
     ".orca-input--dense",
     ".orca-input--lg",
     ".orca-input--w2",
@@ -9535,16 +9386,13 @@
     "negative-bg-hover",
     "negative",
     "opacity-disabled",
-    "bg-alt",
-    "control-lg",
-    "control-sm",
-    "space-8",
-    "type-detail",
-    "control-dense"
+    "text-readonly",
+    "hairline",
+    "border",
+    "control-lg"
    ],
    "classes": [
     ".orca-input[type=datetime-local]",
-    ".orca-input--sm",
     ".orca-input--dense",
     ".orca-input--lg",
     ".orca-input--w2",
@@ -9810,6 +9658,7 @@
     "duration-snap",
     "ease-in",
     "bg-hover",
+    "weight-strong",
     "focus-width",
     "focus",
     "opacity-disabled",
@@ -10836,6 +10685,7 @@
     "text",
     "type-detail",
     "bg-hover",
+    "weight-strong",
     "border-width",
     "accent",
     "bg",
@@ -10908,6 +10758,7 @@
    "tokens": [
     "accent",
     "bg",
+    "weight-strong",
     "accent-hover"
    ],
    "classes": [
@@ -11823,7 +11674,8 @@
     "negative",
     "space-8",
     "type-detail",
-    "text-muted"
+    "text-muted",
+    "weight-strong"
    ],
    "classes": [
     ".orca-priority",
@@ -11964,7 +11816,8 @@
    "tokens": [
     "negative",
     "space-4",
-    "type-detail"
+    "type-detail",
+    "weight-strong"
    ],
    "classes": [
     ".orca-overdue"
@@ -12319,14 +12172,14 @@
    "id": "form-field",
    "name": "Form field",
    "category": "simple-forms",
-   "summary": "One control with its label, optional marker, help and error, linked together. For text inputs and selects.",
+   "summary": "One control with its label, requirement marker, help and error, linked together. For text inputs and selects.",
    "when": [
     "Any single-value field: text, number, email, date, select, textarea."
    ],
    "how": [
     "Django forms: `{% orca_field form.name %}`. Options: `width=\"w8\"` (input width), `label=\"…\"`, `help_text=\"…\"`, `hide_label=True` (search only).",
     "Manual markup: `<div class=\"orca-field\">` with `orca-label`, `orca-help` (id), `orca-error` (id) and the control with `aria-describedby=\"error-id help-id\"` and `aria-invalid` when invalid.",
-    "`required=False` adds “(optional)” automatically.",
+    "`required=False` adds “(optional)” automatically; required fields show a red `*`.",
     "Stack fields in `.orca-fields` (24px apart) so each label sits nearer its own control than the field above.",
     "Django date, time and date-time widgets render as native pickers with ISO values."
    ],
@@ -12338,7 +12191,8 @@
     "List the error id first in `aria-describedby` so it is read before the hint."
    ],
    "tokens": [
-    "space-8",
+    "space-2",
+    "space-4",
     "space-16",
     "space-24"
    ],
@@ -12357,11 +12211,11 @@
    "examples": [
     {
      "title": "Text and select fields",
-     "html": "<div class=\"orca-fields\" style=\"max-width: 24rem\">\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"ff-name\">Video name</label>\n    <p class=\"orca-help\" id=\"ff-name-help\">Shown on dashboards and in alert emails.</p>\n    <input class=\"orca-input\" id=\"ff-name\" name=\"name\" value=\"Entrance A\" aria-describedby=\"ff-name-help\">\n  </div>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"ff-notes\">Notes <span class=\"orca-optional\">(optional)</span></label>\n    <textarea class=\"orca-textarea\" id=\"ff-notes\" name=\"notes\" rows=\"3\"></textarea>\n  </div>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"ff-site\">Site <span class=\"orca-optional\">(optional)</span></label>\n    <select class=\"orca-select\" id=\"ff-site\" name=\"site\">\n      <option value=\"\">No site</option>\n      <option>North building</option>\n      <option>Warehouse</option>\n    </select>\n  </div>\n</div>"
+     "html": "<div class=\"orca-fields\" style=\"max-width: 24rem\">\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"ff-name\">Video name <span class=\"orca-required\" aria-hidden=\"true\">*</span></label>\n    <div class=\"orca-help\" id=\"ff-name-help\">Shown on dashboards and in alert emails.</div>\n    <input class=\"orca-input\" id=\"ff-name\" name=\"name\" value=\"Entrance A\" required aria-describedby=\"ff-name-help\">\n  </div>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"ff-notes\">Notes <span class=\"orca-optional\">(optional)</span></label>\n    <textarea class=\"orca-textarea\" id=\"ff-notes\" name=\"notes\" rows=\"3\"></textarea>\n  </div>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"ff-site\">Site <span class=\"orca-optional\">(optional)</span></label>\n    <select class=\"orca-select\" id=\"ff-site\" name=\"site\">\n      <option value=\"\">No site</option>\n      <option>North building</option>\n      <option>Warehouse</option>\n    </select>\n  </div>\n</div>"
     },
     {
      "title": "Invalid field",
-     "html": "<div class=\"orca-field\" style=\"max-width: 24rem\">\n  <label class=\"orca-label\" for=\"ff-port\">Port</label>\n  <p class=\"orca-help\" id=\"ff-port-help\">Usually 554 for HTTPS.</p>\n  <p class=\"orca-error\" id=\"ff-port-error\">\n    {% icon \"error\" %}\n    <span>Enter a port between 1 and 65535.</span>\n  </p>\n  <input class=\"orca-input orca-input--w8\" id=\"ff-port\" name=\"port\" value=\"70000\" inputmode=\"numeric\" aria-invalid=\"true\" aria-describedby=\"ff-port-error ff-port-help\">\n</div>"
+     "html": "<div class=\"orca-field\" style=\"max-width: 24rem\">\n  <label class=\"orca-label\" for=\"ff-port\">Port</label>\n  <div class=\"orca-help\" id=\"ff-port-help\">Usually 554 for HTTPS.</div>\n  <p class=\"orca-error\" id=\"ff-port-error\">\n    {% icon \"error\" %}\n    <span>Enter a port between 1 and 65535.</span>\n  </p>\n  <input class=\"orca-input orca-input--w8\" id=\"ff-port\" name=\"port\" value=\"70000\" inputmode=\"numeric\" aria-invalid=\"true\" aria-describedby=\"ff-port-error ff-port-help\">\n</div>"
     },
     {
      "title": "With Django",
@@ -12459,7 +12313,8 @@
    ],
    "a11y": [],
    "tokens": [
-    "space-8",
+    "space-2",
+    "space-4",
     "space-16"
    ],
    "classes": [
@@ -12473,7 +12328,7 @@
    "examples": [
     {
      "title": "Checkbox and switch",
-     "html": "<div class=\"orca-fields\">\n  <div class=\"orca-field\">\n    <label class=\"orca-check\">\n      <input type=\"checkbox\" name=\"daily\" checked>\n      <span class=\"orca-check__box\"></span>\n      <span class=\"orca-check__text\">Email me a daily report<span class=\"orca-check__desc\">Sent at 07:00 with yesterday's counts.</span></span>\n    </label>\n  </div>\n  <div class=\"orca-field\">\n    <label class=\"orca-switch\">\n      <input type=\"checkbox\" role=\"switch\" checked aria-describedby=\"tf-help\">\n      <span class=\"orca-switch__track\"></span>\n      <span>Video enabled</span>\n    </label>\n    <p class=\"orca-help\" id=\"tf-help\">Turning it off stops counting immediately.</p>\n  </div>\n  <div class=\"orca-field\">\n    <label class=\"orca-check\">\n      <input type=\"checkbox\" name=\"terms\" aria-invalid=\"true\" aria-describedby=\"tf-err\">\n      <span class=\"orca-check__box\"></span>\n      <span class=\"orca-check__text\">I accept the terms of use</span>\n    </label>\n    <p class=\"orca-error\" id=\"tf-err\">Accept the terms of use to continue.</p>\n  </div>\n</div>"
+     "html": "<div class=\"orca-fields\">\n  <div class=\"orca-field\">\n    <label class=\"orca-check\">\n      <input type=\"checkbox\" name=\"daily\" checked>\n      <span class=\"orca-check__box\"></span>\n      <span class=\"orca-check__text\">Email me a daily report<span class=\"orca-check__desc\">Sent at 07:00 with yesterday's counts.</span></span>\n    </label>\n  </div>\n  <div class=\"orca-field\">\n    <label class=\"orca-switch\">\n      <input type=\"checkbox\" role=\"switch\" checked aria-describedby=\"tf-help\">\n      <span class=\"orca-switch__track\"></span>\n      <span>Video enabled</span>\n    </label>\n    <div class=\"orca-help\" id=\"tf-help\">Turning it off stops counting immediately.</div>\n  </div>\n  <div class=\"orca-field\">\n    <label class=\"orca-check\">\n      <input type=\"checkbox\" name=\"terms\" aria-invalid=\"true\" aria-describedby=\"tf-err\">\n      <span class=\"orca-check__box\"></span>\n      <span class=\"orca-check__text\">I accept the terms of use</span>\n    </label>\n    <p class=\"orca-error\" id=\"tf-err\">Accept the terms of use to continue.</p>\n  </div>\n</div>"
     }
    ],
    "guide": [
@@ -12572,7 +12427,7 @@
    "examples": [
     {
      "title": "Radio group and checkbox group",
-     "html": "<div class=\"orca-fields\">\n  <fieldset class=\"orca-choice-group\">\n    <legend class=\"orca-label\">Snapshot interval</legend>\n    <div class=\"orca-choice-group__items\">\n      <label class=\"orca-radio\"><input type=\"radio\" name=\"cg-i\" value=\"1\"><span class=\"orca-radio__dot\"></span>Every minute</label>\n      <label class=\"orca-radio\"><input type=\"radio\" name=\"cg-i\" value=\"5\" checked><span class=\"orca-radio__dot\"></span>Every 5 minutes (recommended)</label>\n      <label class=\"orca-radio\"><input type=\"radio\" name=\"cg-i\" value=\"15\"><span class=\"orca-radio__dot\"></span>Every 15 minutes</label>\n    </div>\n  </fieldset>\n  <fieldset class=\"orca-choice-group orca-choice-group--horizontal\" aria-describedby=\"cg-help\">\n    <legend class=\"orca-label\">Send alerts by</legend>\n    <p class=\"orca-help\" id=\"cg-help\">Choose at least one.</p>\n    <div class=\"orca-choice-group__items\">\n      <label class=\"orca-check\"><input type=\"checkbox\" name=\"cg-c\" checked><span class=\"orca-check__box\"></span>Email</label>\n      <label class=\"orca-check\"><input type=\"checkbox\" name=\"cg-c\"><span class=\"orca-check__box\"></span>Text message</label>\n    </div>\n  </fieldset>\n</div>"
+     "html": "<div class=\"orca-fields\">\n  <fieldset class=\"orca-choice-group\">\n    <legend class=\"orca-label\">Snapshot interval</legend>\n    <div class=\"orca-choice-group__items\">\n      <label class=\"orca-radio\"><input type=\"radio\" name=\"cg-i\" value=\"1\"><span class=\"orca-radio__dot\"></span>Every minute</label>\n      <label class=\"orca-radio\"><input type=\"radio\" name=\"cg-i\" value=\"5\" checked><span class=\"orca-radio__dot\"></span>Every 5 minutes (recommended)</label>\n      <label class=\"orca-radio\"><input type=\"radio\" name=\"cg-i\" value=\"15\"><span class=\"orca-radio__dot\"></span>Every 15 minutes</label>\n    </div>\n  </fieldset>\n  <fieldset class=\"orca-choice-group orca-choice-group--horizontal\" aria-describedby=\"cg-help\">\n    <legend class=\"orca-label\">Send alerts by</legend>\n    <div class=\"orca-help\" id=\"cg-help\">Choose at least one.</div>\n    <div class=\"orca-choice-group__items\">\n      <label class=\"orca-check\"><input type=\"checkbox\" name=\"cg-c\" checked><span class=\"orca-check__box\"></span>Email</label>\n      <label class=\"orca-check\"><input type=\"checkbox\" name=\"cg-c\"><span class=\"orca-check__box\"></span>Text message</label>\n    </div>\n  </fieldset>\n</div>"
     }
    ],
    "guide": [
@@ -12819,7 +12674,8 @@
     "space-8",
     "control-md",
     "space-4",
-    "info-bg"
+    "info-bg",
+    "weight-strong"
    ],
    "classes": [
     ".orca-toolbar",
@@ -13185,14 +13041,15 @@
    "a11y": [],
    "tokens": [
     "control-md",
-    "space-8",
     "border-width",
-    "space-16",
+    "space-8",
+    "space-24",
     "border-strong",
     "radius-none",
     "bg",
     "text",
     "type-body",
+    "weight-medium",
     "duration-snap",
     "ease-in",
     "bg-hover",
@@ -13313,6 +13170,7 @@
     "shadow-elevated",
     "focus-width",
     "focus",
+    "weight-strong",
     "accent",
     "opacity-disabled",
     "type-detail"
@@ -13421,6 +13279,7 @@
     "bg-hover",
     "focus-width",
     "focus",
+    "weight-strong",
     "accent",
     "opacity-disabled",
     "control-lg",
@@ -13521,7 +13380,9 @@
     "negative-bg-hover",
     "negative",
     "opacity-disabled",
-    "bg-alt",
+    "text-readonly",
+    "hairline",
+    "border",
     "control-lg"
    ],
    "classes": [
@@ -13605,7 +13466,7 @@
    "examples": [
     {
      "title": "Verification code",
-     "html": "<fieldset class=\"orca-choice-group\" aria-describedby=\"otp-help\">\n  <legend class=\"orca-label\">Verification code</legend>\n  <p class=\"orca-help\" id=\"otp-help\">We sent a 6-digit code to a••••@acme.com. It expires in <span class=\"orca-countdown\" role=\"timer\">9:41</span>.</p>\n  <div class=\"orca-row\" data-orca-otp>\n    {% for i in \"123456\" %}\n      <input class=\"orca-input orca-otp-digit\" inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit {{ i }} of 6\"{% if forloop.first %} autocomplete=\"one-time-code\"{% endif %}>\n    {% endfor %}\n  </div>\n  <p class=\"orca-small\">Didn't get it? <button class=\"orca-button orca-button--link\" type=\"button\">Send a new code</button></p>\n</fieldset>"
+     "html": "<fieldset class=\"orca-choice-group\" aria-describedby=\"otp-help\">\n  <legend class=\"orca-label\">Verification code</legend>\n  <div class=\"orca-help\" id=\"otp-help\">We sent a 6-digit code to a••••@acme.com. It expires in <span class=\"orca-countdown\" role=\"timer\">9:41</span>.</div>\n  <div class=\"orca-row\" data-orca-otp>\n    {% for i in \"123456\" %}\n      <input class=\"orca-input orca-otp-digit\" inputmode=\"numeric\" maxlength=\"1\" aria-label=\"Digit {{ i }} of 6\"{% if forloop.first %} autocomplete=\"one-time-code\"{% endif %}>\n    {% endfor %}\n  </div>\n  <p class=\"orca-small\">Didn't get it? <button class=\"orca-button orca-button--link\" type=\"button\">Send a new code</button></p>\n</fieldset>"
     }
    ],
    "guide": [
@@ -13776,7 +13637,7 @@
    "examples": [
     {
      "title": "Licence expiry",
-     "html": "<fieldset class=\"orca-split-date\" aria-describedby=\"sd-help\">\n  <legend class=\"orca-label\">Licence expiry date</legend>\n  <p class=\"orca-help\" id=\"sd-help\">For example, 27 3 2027</p>\n  <div class=\"orca-split-date__parts\">\n    <div class=\"orca-split-date__part\">\n      <label class=\"orca-label\" for=\"sd-d\">Day</label>\n      <input class=\"orca-input\" id=\"sd-d\" inputmode=\"numeric\" maxlength=\"2\">\n    </div>\n    <div class=\"orca-split-date__part\">\n      <label class=\"orca-label\" for=\"sd-m\">Month</label>\n      <input class=\"orca-input\" id=\"sd-m\" inputmode=\"numeric\" maxlength=\"2\">\n    </div>\n    <div class=\"orca-split-date__part orca-split-date__part--year\">\n      <label class=\"orca-label\" for=\"sd-y\">Year</label>\n      <input class=\"orca-input\" id=\"sd-y\" inputmode=\"numeric\" maxlength=\"4\">\n    </div>\n  </div>\n</fieldset>"
+     "html": "<fieldset class=\"orca-split-date\" aria-describedby=\"sd-help\">\n  <legend class=\"orca-label\">Licence expiry date</legend>\n  <div class=\"orca-help\" id=\"sd-help\">For example, 27 3 2027</div>\n  <div class=\"orca-split-date__parts\">\n    <div class=\"orca-split-date__part\">\n      <label class=\"orca-label\" for=\"sd-d\">Day</label>\n      <input class=\"orca-input\" id=\"sd-d\" inputmode=\"numeric\" maxlength=\"2\">\n    </div>\n    <div class=\"orca-split-date__part\">\n      <label class=\"orca-label\" for=\"sd-m\">Month</label>\n      <input class=\"orca-input\" id=\"sd-m\" inputmode=\"numeric\" maxlength=\"2\">\n    </div>\n    <div class=\"orca-split-date__part orca-split-date__part--year\">\n      <label class=\"orca-label\" for=\"sd-y\">Year</label>\n      <input class=\"orca-input\" id=\"sd-y\" inputmode=\"numeric\" maxlength=\"4\">\n    </div>\n  </div>\n</fieldset>"
     }
    ],
    "guide": [
@@ -13866,7 +13727,7 @@
    "examples": [
     {
      "title": "Drop zone",
-     "html": "<div class=\"orca-field\" style=\"max-width: 28rem\">\n  <label class=\"orca-label\" for=\"fz\">Floor plan</label>\n  <p class=\"orca-help\" id=\"fz-help\">PNG or JPG, up to 10 MB.</p>\n  <div class=\"orca-dropzone\">\n    {% icon \"upload\" size=\"l\" %}\n    <span class=\"orca-dropzone__title\">Drop a file here or choose one</span>\n    <span class=\"orca-dropzone__hint\">One file</span>\n    <input type=\"file\" id=\"fz\" accept=\"image/png,image/jpeg\" aria-describedby=\"fz-help\" data-orca-file-list=\"fz-list\">\n  </div>\n  <ul class=\"orca-file-list\" id=\"fz-list\" aria-live=\"polite\"></ul>\n</div>"
+     "html": "<div class=\"orca-field\" style=\"max-width: 28rem\">\n  <label class=\"orca-label\" for=\"fz\">Floor plan</label>\n  <div class=\"orca-help\" id=\"fz-help\">PNG or JPG, up to 10 MB.</div>\n  <div class=\"orca-dropzone\">\n    {% icon \"upload\" size=\"l\" %}\n    <span class=\"orca-dropzone__title\">Drop a file here or choose one</span>\n    <span class=\"orca-dropzone__hint\">One file</span>\n    <input type=\"file\" id=\"fz\" accept=\"image/png,image/jpeg\" aria-describedby=\"fz-help\" data-orca-file-list=\"fz-list\">\n  </div>\n  <ul class=\"orca-file-list\" id=\"fz-list\" aria-live=\"polite\"></ul>\n</div>"
     }
    ],
    "guide": [
@@ -14014,6 +13875,96 @@
     "Practical UI W15: Help people recover from errors",
     "Peak–end rule: people judge an experience by its peak and its end",
     "Practical UI R20: Submit-time validation with an error summary"
+   ]
+  },
+  {
+   "id": "error-list",
+   "name": "Error list",
+   "category": "simple-forms",
+   "summary": "An error summary at the top of a form, linking to each invalid field.",
+   "when": [
+    "After a failed submit with two or more invalid fields, or a form-wide error."
+   ],
+   "how": [
+    "Render above the form: `<div class=\"orca-callout orca-callout--negative\" role=\"alert\" tabindex=\"-1\">` with the error icon, a `.orca-callout__title` with the count ('2 fields need attention') and a `.orca-callout__body` holding a `<ul>` of links to `#field-id`.",
+    "Move focus to it after the failed submit.",
+    "Repeat each message at its field (error-text)."
+   ],
+   "avoid": [],
+   "a11y": [
+    "`role=\"alert\"` announces it; `tabindex=\"-1\"` lets code move focus to it."
+   ],
+   "tokens": [
+    "space-4",
+    "space-12",
+    "space-16",
+    "info-bg",
+    "text",
+    "info",
+    "negative-bg",
+    "negative"
+   ],
+   "classes": [
+    ".orca-callout",
+    ".orca-callout--negative"
+   ],
+   "laws": [
+    "R20",
+    "W15",
+    "peak-end"
+   ],
+   "examples": [
+    {
+     "title": "Error summary",
+     "html": "<div class=\"orca-callout orca-callout--negative\" role=\"alert\" tabindex=\"-1\">\n  {% icon \"error\" %}\n  <p class=\"orca-callout__title\">2 fields need attention</p>\n  <div class=\"orca-callout__body\">\n    <ul>\n      <li>\n        <a href=\"#video-url2\">Enter a video address that starts with https://</a>\n      </li>\n      <li>\n        <a href=\"#image-name\">Enter an image name</a>\n      </li>\n    </ul>\n  </div>\n</div>"
+    }
+   ],
+   "guide": [
+    "Error list"
+   ],
+   "related": [
+    "error-text",
+    "form-alert"
+   ],
+   "server": [],
+   "source": "ORCA",
+   "level": "simple",
+   "uses": [
+    "callout"
+   ],
+   "template": "",
+   "preview": "",
+   "blocks": [],
+   "context": [],
+   "about": {
+    "what": "A summary at the top of a form that lists every problem and links to each field. It gives people one place to start fixing things.",
+    "uses": [
+     "Showing several problems after a failed submit.",
+     "Reporting an error that applies to the whole form.",
+     "Helping screen reader users find all the problems."
+    ],
+    "avoid": [
+     "A single field error; show a message beside the field.",
+     "Warnings or tips that do not block submitting; use inline messages."
+    ],
+    "practices": [
+     "State the number of problems in the title.",
+     "Make each item a link to its field.",
+     "Move focus to the summary after a failed submit.",
+     "Repeat each message beside its field."
+    ]
+   },
+   "apis": [
+    {
+     "name": "{% icon %}",
+     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
+     "source": "icons"
+    }
+   ],
+   "law_names": [
+    "Practical UI R20: Submit-time validation with an error summary",
+    "Practical UI W15: Help people recover from errors",
+    "Peak–end rule: people judge an experience by its peak and its end"
    ]
   },
   {
@@ -14367,6 +14318,7 @@
     "neutral-bg-active",
     "accent",
     "bg",
+    "weight-strong",
     "opacity-disabled",
     "control-lg"
    ],
@@ -14633,6 +14585,7 @@
     "text",
     "bar",
     "accent",
+    "weight-strong",
     "control-lg",
     "brand"
    ],
@@ -14724,6 +14677,7 @@
     "text",
     "bar",
     "accent",
+    "weight-strong",
     "control-lg"
    ],
    "classes": [
@@ -14807,6 +14761,7 @@
     "font-sans",
     "icon-m",
     "text",
+    "weight-strong",
     "bar",
     "brand"
    ],
@@ -15072,6 +15027,7 @@
     "bg-hover",
     "accent",
     "bg",
+    "weight-strong",
     "focus-width",
     "focus",
     "control-lg",
@@ -15310,7 +15266,7 @@
    "id": "alert",
    "name": "Alert",
    "category": "simple-feedback",
-   "summary": "A message about an event, in a box with a coloured side bar, icon, title, text and optional actions.",
+   "summary": "A message about an event, in a tinted box with a large status icon, title, text and optional actions.",
    "when": [
     "Action results that stay on the page: a failed test, an offline video, a setting saved with a warning.",
     "Server messages after a redirect (see flash message)."
@@ -15327,17 +15283,20 @@
    "a11y": [],
    "tokens": [
     "space-4",
-    "space-16",
     "space-12",
-    "bg",
+    "measure",
+    "space-16",
+    "info-bg",
     "text",
-    "border-width",
-    "border",
-    "bar",
+    "icon-l",
     "info",
+    "positive-bg",
     "positive",
+    "caution-bg",
     "caution",
+    "negative-bg",
     "negative",
+    "neutral-bg",
     "neutral",
     "type-body-strong",
     "space-8"
@@ -16167,13 +16126,12 @@
     "space-8",
     "space-24",
     "space-4",
-    "space-16",
     "space-12",
-    "bg",
+    "measure",
+    "space-16",
+    "info-bg",
     "text",
-    "border-width",
-    "border",
-    "bar",
+    "icon-l",
     "info"
    ],
    "classes": [
@@ -16352,7 +16310,7 @@
     "Keep the same variant within a joined group; never join a destructive button."
    ],
    "avoid": [
-    "Choosing a mode: use a segmented control or toggle buttons with aria-pressed."
+    "Choosing a mode: use a segmented control."
    ],
    "a11y": [],
    "tokens": [
@@ -16396,7 +16354,7 @@
      "Keeping toolbars tidy."
     ],
     "avoid": [
-     "Choosing one mode among several: use a segmented control or toggle buttons.",
+     "Choosing one mode among several: use a segmented control.",
      "Many actions: use a menu."
     ],
     "practices": [
@@ -16873,12 +16831,9 @@
     "space-4",
     "space-16",
     "bg-stat",
-    "border-width",
-    "border-stat",
     "type-label",
     "type-figure",
     "space-8",
-    "border-strong",
     "shadow-card",
     "text-muted",
     "icon-s",
@@ -17919,7 +17874,7 @@
     "FAQs, advanced settings, long lists of grouped details."
    ],
    "how": [
-    "`<div class=\"orca-accordion\">` of `<details>` with `<summary>` (chevron + heading text) and `.orca-accordion__panel`.",
+    "`<div class=\"orca-accordion\">` of `<details>` with `<summary>` (a plus and minus `.orca-accordion__marker` + heading text) and `.orca-accordion__panel`; open sections show minus, closed sections show plus.",
     "Write summaries as the question or topic people look for. Several sections may be open at once."
    ],
    "avoid": [
@@ -17941,6 +17896,9 @@
    ],
    "classes": [
     ".orca-accordion",
+    ".orca-accordion__marker",
+    ".orca-accordion__marker--plus",
+    ".orca-accordion__marker--minus",
     ".orca-accordion__panel"
    ],
    "laws": [
@@ -17951,7 +17909,7 @@
    "examples": [
     {
      "title": "Accordion",
-     "html": "<div class=\"orca-accordion\" style=\"max-width: 32rem\">\n  <details open>\n    <summary>\n      <span class=\"orca-chevron\">\n        {% icon \"chevron-down\" %}\n      </span>\n      How often are counts updated?\n    </summary>\n    <div class=\"orca-accordion__panel\">\n      <p class=\"orca-p\">Every minute. Reports group older data by hour.</p>\n    </div>\n  </details>\n  <details>\n    <summary>\n      <span class=\"orca-chevron\">\n        {% icon \"chevron-down\" %}\n      </span>\n      Can I export the data?\n    </summary>\n    <div class=\"orca-accordion__panel\">\n      <p class=\"orca-p\">Yes, as CSV from any report.</p>\n    </div>\n  </details>\n</div>"
+     "html": "<div class=\"orca-accordion\" style=\"max-width: 32rem\">\n  <details open>\n    <summary>\n      <span class=\"orca-accordion__marker orca-accordion__marker--plus\">\n        {% icon \"plus\" size=\"xs\" %}\n      </span>\n      <span class=\"orca-accordion__marker orca-accordion__marker--minus\">\n        {% icon \"minus\" size=\"xs\" %}\n      </span>\n      How often are counts updated?\n    </summary>\n    <div class=\"orca-accordion__panel\">\n      <p class=\"orca-p\">Every minute. Reports group older data by hour.</p>\n    </div>\n  </details>\n  <details>\n    <summary>\n      <span class=\"orca-accordion__marker orca-accordion__marker--plus\">\n        {% icon \"plus\" size=\"xs\" %}\n      </span>\n      <span class=\"orca-accordion__marker orca-accordion__marker--minus\">\n        {% icon \"minus\" size=\"xs\" %}\n      </span>\n      Can I export the data?\n    </summary>\n    <div class=\"orca-accordion__panel\">\n      <p class=\"orca-p\">Yes, as CSV from any report.</p>\n    </div>\n  </details>\n</div>"
     }
    ],
    "guide": [
@@ -17962,7 +17920,6 @@
    "source": "Tangerine",
    "level": "simple",
    "uses": [
-    "chevron",
     "icon",
     "paragraph"
    ],
@@ -18023,6 +17980,7 @@
     "border-width",
     "border",
     "text",
+    "weight-strong",
     "accent",
     "type-body",
     "text-muted",
@@ -18112,6 +18070,7 @@
     "control-lg",
     "text",
     "bg-active",
+    "weight-strong",
     "type-detail",
     "text-muted"
    ],
@@ -18434,7 +18393,8 @@
     "space-8",
     "type-detail",
     "text-muted",
-    "space-2"
+    "space-2",
+    "weight-strong"
    ],
    "classes": [
     ".orca-activity",
@@ -19672,7 +19632,7 @@
    "how": [
     "`<fieldset class=\"orca-segmented\" data-orca-theme-choice>` with a legend and three radio labels `.orca-segmented__item` (values auto, light, dark).",
     "orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.",
-    "A compact top-bar alternative is a theme toggle button (`data-orca-theme-toggle`)."
+    "A compact top-bar alternative uses the theme preference control (`data-orca-theme-toggle`)."
    ],
    "avoid": [],
    "a11y": [],
@@ -19687,6 +19647,7 @@
     "bg-hover",
     "accent",
     "bg",
+    "weight-strong",
     "focus-width",
     "focus",
     "control-lg"
@@ -19756,79 +19717,6 @@
    ]
   },
   {
-   "id": "email-fallback",
-   "name": "Email button (with fallback link)",
-   "category": "complex-frame",
-   "summary": "An email button with the address shown and a Copy button, for when no mail app opens.",
-   "when": [
-    "Contact and support actions, sharing a report by email."
-   ],
-   "how": [
-    "`<div class=\"orca-stack\">` with the mailto button, then a copy button component holding the address.",
-    "Prefill the subject with `?subject=` (URL-encoded); never put personal data in the URL."
-   ],
-   "avoid": [],
-   "a11y": [],
-   "tokens": [],
-   "classes": [
-    ".orca-copy"
-   ],
-   "laws": [
-    "postel",
-    "peak-end"
-   ],
-   "examples": [
-    {
-     "title": "Email support",
-     "html": "<div class=\"orca-stack\" style=\"align-items: flex-start\">\n  <a class=\"orca-button\" href=\"mailto:support@example.com?subject=Video%20offline\">\n    {% icon \"mail\" %}\n    Email support\n  </a>\n  <div class=\"orca-copy\">\n    <code class=\"orca-copy__value\" id=\"ef-addr\">support@example.com</code>\n    <button class=\"orca-button orca-button--dense\" type=\"button\" data-orca-copy=\"ef-addr\">\n      {% icon \"copy\" class=\"orca-icon--copy\" %}\n      {% icon \"check\" class=\"orca-icon--copied\" %}\n      <span data-orca-copy-label>Copy address</span>\n    </button>\n  </div>\n</div>"
-    }
-   ],
-   "guide": [
-    "Email button (with fallback link)"
-   ],
-   "related": [],
-   "server": [],
-   "source": "Tangerine",
-   "level": "complex",
-   "uses": [
-    "copy-button",
-    "icon"
-   ],
-   "template": "",
-   "preview": "",
-   "blocks": [],
-   "context": [],
-   "about": {
-    "what": "An email link paired with the visible address and a Copy button. It covers people whose device has no mail app set up.",
-    "uses": [
-     "Contact and support pages.",
-     "Sharing a report by email.",
-     "Any link that starts an email."
-    ],
-    "avoid": [
-     "Long conversations; use a contact form or a chat tool.",
-     "Sensitive details in the link; avoid putting personal data in it."
-    ],
-    "practices": [
-     "Show the address in plain text.",
-     "Add a Copy button and confirm when copied.",
-     "Prefill a clear subject line.",
-     "Keep personal data out of the link."
-    ]
-   },
-   "apis": [
-    {
-     "name": "{% icon %}",
-     "description": "Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.",
-     "source": "icons"
-    }
-   ],
-   "law_names": [
-    "Postel's law: accept varied input, output reliable and accessible UI",
-    "Peak–end rule: people judge an experience by its peak and its end"
-   ]
-  },
-  {
    "id": "date-picker",
    "name": "Date picker",
    "category": "simple-dates",
@@ -19846,9 +19734,10 @@
    ],
    "a11y": [],
    "tokens": [
-    "space-8",
+    "space-2",
+    "space-4",
     "space-16",
-    "space-4"
+    "space-8"
    ],
    "classes": [
     ".orca-field",
@@ -19862,7 +19751,7 @@
    "examples": [
     {
      "title": "Due date",
-     "html": "<div class=\"orca-field\" style=\"max-width: 20rem\">\n  <label class=\"orca-label\" for=\"dp-1\">Due date</label>\n  <p class=\"orca-help\" id=\"dp-1-help\">Any day from today to 31 December 2026.</p>\n  <input class=\"orca-input\" type=\"date\" id=\"dp-1\" name=\"due\" min=\"2026-11-06\" max=\"2026-12-31\" aria-describedby=\"dp-1-help\">\n  <div class=\"orca-shortcuts\" role=\"group\" aria-label=\"Quick dates\">\n    <button class=\"orca-tag\" type=\"button\" aria-pressed=\"false\" data-orca-set-date=\"0\" aria-controls=\"dp-1\">Today</button>\n    <button class=\"orca-tag\" type=\"button\" aria-pressed=\"false\" data-orca-set-date=\"1\" aria-controls=\"dp-1\">Tomorrow</button>\n    <button class=\"orca-tag\" type=\"button\" aria-pressed=\"false\" data-orca-set-date=\"7\" aria-controls=\"dp-1\">In a week</button>\n  </div>\n</div>"
+     "html": "<div class=\"orca-field\" style=\"max-width: 20rem\">\n  <label class=\"orca-label\" for=\"dp-1\">Due date</label>\n  <div class=\"orca-help\" id=\"dp-1-help\">Any day from today to 31 December 2026.</div>\n  <input class=\"orca-input\" type=\"date\" id=\"dp-1\" name=\"due\" min=\"2026-11-06\" max=\"2026-12-31\" aria-describedby=\"dp-1-help\">\n  <div class=\"orca-shortcuts\" role=\"group\" aria-label=\"Quick dates\">\n    <button class=\"orca-tag\" type=\"button\" aria-pressed=\"false\" data-orca-set-date=\"0\" aria-controls=\"dp-1\">Today</button>\n    <button class=\"orca-tag\" type=\"button\" aria-pressed=\"false\" data-orca-set-date=\"1\" aria-controls=\"dp-1\">Tomorrow</button>\n    <button class=\"orca-tag\" type=\"button\" aria-pressed=\"false\" data-orca-set-date=\"7\" aria-controls=\"dp-1\">In a week</button>\n  </div>\n</div>"
     }
    ],
    "guide": [
@@ -19936,7 +19825,8 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "space-8",
+    "space-2",
+    "space-4",
     "space-16"
    ],
    "classes": [
@@ -20309,7 +20199,8 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "space-8",
+    "space-2",
+    "space-4",
     "space-16"
    ],
    "classes": [
@@ -20322,7 +20213,7 @@
    "examples": [
     {
      "title": "Site timezone",
-     "html": "<div class=\"orca-field\" style=\"max-width: 30rem\">\n  <label class=\"orca-label\" for=\"tzs\">Site timezone</label>\n  <p class=\"orca-help\" id=\"tzs-help\">Reports and schedules use this zone.</p>\n  <div class=\"orca-row\" style=\"flex-wrap: nowrap\">\n    <select class=\"orca-select\" id=\"tzs\" aria-describedby=\"tzs-help\">\n      {% orca_timezone_options \"Europe/Paris\" %}\n    </select>\n    <button class=\"orca-button orca-button--ghost\" type=\"button\" data-orca-detect-tz aria-controls=\"tzs\">Use my timezone</button>\n  </div>\n</div>"
+     "html": "<div class=\"orca-field\" style=\"max-width: 30rem\">\n  <label class=\"orca-label\" for=\"tzs\">Site timezone</label>\n  <div class=\"orca-help\" id=\"tzs-help\">Reports and schedules use this zone.</div>\n  <div class=\"orca-row\" style=\"flex-wrap: nowrap\">\n    <select class=\"orca-select\" id=\"tzs\" aria-describedby=\"tzs-help\">\n      {% orca_timezone_options \"Europe/Paris\" %}\n    </select>\n    <button class=\"orca-button orca-button--ghost\" type=\"button\" data-orca-detect-tz aria-controls=\"tzs\">Use my timezone</button>\n  </div>\n</div>"
     }
    ],
    "guide": [
@@ -20821,6 +20712,7 @@
     "bg-hover",
     "accent",
     "bg",
+    "weight-strong",
     "focus-width",
     "focus",
     "control-lg"
@@ -21186,6 +21078,7 @@
     "type-detail",
     "bg-hover",
     "today",
+    "weight-strong",
     "text-muted",
     "weekend-bg",
     "holiday-bg",
@@ -21722,6 +21615,7 @@
     "bg",
     "text",
     "type-detail",
+    "weight-strong",
     "text-muted"
    ],
    "classes": [
@@ -22530,6 +22424,7 @@
     "type-body",
     "bg-hover",
     "accent",
+    "weight-strong",
     "text-muted",
     "bg-alt",
     "font-sans"
@@ -22753,7 +22648,8 @@
    "avoid": [],
    "a11y": [],
    "tokens": [
-    "space-8"
+    "space-8",
+    "weight-strong"
    ],
    "classes": [
     ".orca-working-hours",
@@ -23315,7 +23211,8 @@
     "type-detail",
     "icon-xs",
     "caution",
-    "negative"
+    "negative",
+    "weight-strong"
    ],
    "classes": [
     ".orca-chip",
@@ -23399,7 +23296,8 @@
     "info",
     "positive",
     "caution",
-    "negative"
+    "negative",
+    "weight-strong"
    ],
    "classes": [
     ".orca-chip--planned",
@@ -27215,7 +27113,8 @@
     "space-4",
     "type-detail",
     "text-muted",
-    "type-body-strong"
+    "type-body-strong",
+    "weight-strong"
    ],
    "classes": [
     ".orca-data-table",
@@ -27844,7 +27743,7 @@
     "Above lists with a few meaningful states: online/offline, open/closed, by severity."
    ],
    "how": [
-    "`<ul class=\"orca-summary-tiles\">` of links or toggle buttons `.orca-summary-tile` with `__value` and `__label` (status dot + word); the active one `aria-current=\"true\"`.",
+    "`<ul class=\"orca-summary-tiles\">` of links `.orca-summary-tile` with `__value` and `__label` (status dot + word); the active one `aria-current=\"true\"`.",
     "Include 'All' as the first tile."
    ],
    "avoid": [],
@@ -28474,7 +28373,7 @@
    "examples": [
     {
      "title": "Properties",
-     "html": "<fieldset class=\"orca-choice-group\" style=\"max-width: 40rem\">\n  <legend class=\"orca-label\">Properties</legend>\n  <p class=\"orca-help\">Extra details shown on reports. Keys must be unique.</p>\n  <div class=\"orca-property-rows\" id=\"pe-list\">\n    <div class=\"orca-property-row\" data-orca-row>\n      <div>\n        <label class=\"orca-label\" for=\"pe-k0\">Key</label>\n        <input class=\"orca-input\" id=\"pe-k0\" value=\"cost-centre\">\n      </div>\n      <div>\n        <label class=\"orca-label\" for=\"pe-v0\">Value</label>\n        <input class=\"orca-input\" id=\"pe-v0\" value=\"NB-OPS\">\n      </div>\n      <button class=\"orca-icon-button\" type=\"button\" aria-label=\"Remove property cost-centre\" data-orca-remove-row>\n        {% icon \"delete\" %}\n      </button>\n    </div>\n  </div>\n  <template id=\"pe-tpl\">\n    <div class=\"orca-property-row\" data-orca-row>\n      <div>\n        <label class=\"orca-label\" for=\"pe-k__prefix__\">Key</label>\n        <input class=\"orca-input\" id=\"pe-k__prefix__\">\n      </div>\n      <div>\n        <label class=\"orca-label\" for=\"pe-v__prefix__\">Value</label>\n        <input class=\"orca-input\" id=\"pe-v__prefix__\">\n      </div>\n      <button class=\"orca-icon-button\" type=\"button\" aria-label=\"Remove property\" data-orca-remove-row>\n        {% icon \"delete\" %}\n      </button>\n    </div>\n  </template>\n  <div>\n    <button class=\"orca-button orca-button--ghost\" type=\"button\" data-orca-add-row=\"pe-tpl\" aria-controls=\"pe-list\">\n      {% icon \"plus\" %}\n      Add property\n    </button>\n  </div>\n</fieldset>"
+     "html": "<fieldset class=\"orca-choice-group\" style=\"max-width: 40rem\">\n  <legend class=\"orca-label\">Properties</legend>\n  <div class=\"orca-help\">Extra details shown on reports. Keys must be unique.</div>\n  <div class=\"orca-property-rows\" id=\"pe-list\">\n    <div class=\"orca-property-row\" data-orca-row>\n      <div>\n        <label class=\"orca-label\" for=\"pe-k0\">Key</label>\n        <input class=\"orca-input\" id=\"pe-k0\" value=\"cost-centre\">\n      </div>\n      <div>\n        <label class=\"orca-label\" for=\"pe-v0\">Value</label>\n        <input class=\"orca-input\" id=\"pe-v0\" value=\"NB-OPS\">\n      </div>\n      <button class=\"orca-icon-button\" type=\"button\" aria-label=\"Remove property cost-centre\" data-orca-remove-row>\n        {% icon \"delete\" %}\n      </button>\n    </div>\n  </div>\n  <template id=\"pe-tpl\">\n    <div class=\"orca-property-row\" data-orca-row>\n      <div>\n        <label class=\"orca-label\" for=\"pe-k__prefix__\">Key</label>\n        <input class=\"orca-input\" id=\"pe-k__prefix__\">\n      </div>\n      <div>\n        <label class=\"orca-label\" for=\"pe-v__prefix__\">Value</label>\n        <input class=\"orca-input\" id=\"pe-v__prefix__\">\n      </div>\n      <button class=\"orca-icon-button\" type=\"button\" aria-label=\"Remove property\" data-orca-remove-row>\n        {% icon \"delete\" %}\n      </button>\n    </div>\n  </template>\n  <div>\n    <button class=\"orca-button orca-button--ghost\" type=\"button\" data-orca-add-row=\"pe-tpl\" aria-controls=\"pe-list\">\n      {% icon \"plus\" %}\n      Add property\n    </button>\n  </div>\n</fieldset>"
     }
    ],
    "guide": [
@@ -30713,7 +30612,8 @@
     "space-12",
     "bar",
     "text",
-    "bg-hover"
+    "bg-hover",
+    "weight-strong"
    ],
    "classes": [
     ".orca-toc",
@@ -32009,7 +31909,7 @@
    "examples": [
     {
      "title": "Working hours",
-     "html": "<form class=\"orca-form-stack\" style=\"max-width: 30rem\" onsubmit=\"return false\">\n  <fieldset class=\"orca-weekday-toggles\">\n    <legend class=\"orca-label\">Working days</legend>\n    {% for d in \"MTWTFSS\" %}\n      <label class=\"orca-weekday\">\n        <input type=\"checkbox\" {% if forloop.counter < 6 %}checked{% endif %}>\n        <span aria-hidden=\"true\">{{ d }}</span>\n        <span class=\"orca-sr-only\">\n          {% cycle \"Monday\" \"Tuesday\" \"Wednesday\" \"Thursday\" \"Friday\" \"Saturday\" \"Sunday\" %}\n        </span>\n      </label>\n    {% endfor %}\n  </fieldset>\n  <fieldset class=\"orca-inline-fields\">\n    <legend class=\"orca-label\">Hours</legend>\n    <div class=\"orca-field\">\n      <label class=\"orca-label\" for=\"wh-a\">Start</label>\n      <input class=\"orca-input\" type=\"time\" id=\"wh-a\" value=\"08:00\">\n    </div>\n    <span class=\"orca-inline-fields__sep\" aria-hidden=\"true\">–</span>\n    <div class=\"orca-field\">\n      <label class=\"orca-label\" for=\"wh-b\">End</label>\n      <input class=\"orca-input\" type=\"time\" id=\"wh-b\" value=\"17:00\">\n    </div>\n    <p class=\"orca-inline-fields__note orca-duration-label\" data-orca-range-output aria-live=\"polite\">9 h</p>\n  </fieldset>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"wh-tz\">Timezone</label>\n    <p class=\"orca-help\" id=\"wh-tz-help\">Hours are in this zone.</p>\n    <select class=\"orca-select\" id=\"wh-tz\" aria-describedby=\"wh-tz-help\">\n      <option>Europe/Paris</option>\n      <option>Europe/London</option>\n    </select>\n  </div>\n  <p class=\"orca-small orca-muted\">Monday to Friday, 08:00–17:00, Paris time. <a class=\"orca-link\" href=\"#\">Different hours per day</a></p>\n  <div class=\"orca-form-actions\">\n    <button class=\"orca-button orca-button--primary\" type=\"submit\">Save hours</button>\n  </div>\n</form>"
+     "html": "<form class=\"orca-form-stack\" style=\"max-width: 30rem\" onsubmit=\"return false\">\n  <fieldset class=\"orca-weekday-toggles\">\n    <legend class=\"orca-label\">Working days</legend>\n    {% for d in \"MTWTFSS\" %}\n      <label class=\"orca-weekday\">\n        <input type=\"checkbox\" {% if forloop.counter < 6 %}checked{% endif %}>\n        <span aria-hidden=\"true\">{{ d }}</span>\n        <span class=\"orca-sr-only\">\n          {% cycle \"Monday\" \"Tuesday\" \"Wednesday\" \"Thursday\" \"Friday\" \"Saturday\" \"Sunday\" %}\n        </span>\n      </label>\n    {% endfor %}\n  </fieldset>\n  <fieldset class=\"orca-inline-fields\">\n    <legend class=\"orca-label\">Hours</legend>\n    <div class=\"orca-field\">\n      <label class=\"orca-label\" for=\"wh-a\">Start</label>\n      <input class=\"orca-input\" type=\"time\" id=\"wh-a\" value=\"08:00\">\n    </div>\n    <span class=\"orca-inline-fields__sep\" aria-hidden=\"true\">–</span>\n    <div class=\"orca-field\">\n      <label class=\"orca-label\" for=\"wh-b\">End</label>\n      <input class=\"orca-input\" type=\"time\" id=\"wh-b\" value=\"17:00\">\n    </div>\n    <p class=\"orca-inline-fields__note orca-duration-label\" data-orca-range-output aria-live=\"polite\">9 h</p>\n  </fieldset>\n  <div class=\"orca-field\">\n    <label class=\"orca-label\" for=\"wh-tz\">Timezone</label>\n    <div class=\"orca-help\" id=\"wh-tz-help\">Hours are in this zone.</div>\n    <select class=\"orca-select\" id=\"wh-tz\" aria-describedby=\"wh-tz-help\">\n      <option>Europe/Paris</option>\n      <option>Europe/London</option>\n    </select>\n  </div>\n  <p class=\"orca-small orca-muted\">Monday to Friday, 08:00–17:00, Paris time. <a class=\"orca-link\" href=\"#\">Different hours per day</a></p>\n  <div class=\"orca-form-actions\">\n    <button class=\"orca-button orca-button--primary\" type=\"submit\">Save hours</button>\n  </div>\n</form>"
     }
    ],
    "guide": [
@@ -33442,6 +33342,7 @@
     "space-8",
     "bg-alt",
     "negative",
+    "weight-strong",
     "space-4",
     "type-body-strong",
     "type-detail",
@@ -33541,7 +33442,8 @@
     "space-4",
     "type-label",
     "text-muted",
-    "today"
+    "today",
+    "weight-strong"
    ],
    "classes": [
     ".orca-gantt-chart",
@@ -33799,7 +33701,8 @@
     "text-muted",
     "space-8",
     "type-detail",
-    "negative"
+    "negative",
+    "weight-strong"
    ],
    "classes": [
     ".orca-capacity",

@@ -9,7 +9,7 @@ C = category(
 
 add(Component(
     "form-field", "Form field", C,
-    "One control with its label, optional marker, help and error, linked together. For text inputs and selects.",
+    "One control with its label, requirement marker, help and error, linked together. For text inputs and selects.",
     why="Most form errors come from fields people misread. A fixed order (label, hint, error, control) means every field is read the same "
         "way, the hint is seen before answering and the error sits above the control where the keyboard cannot hide it (Practical UI R08, R10, R20). "
         "Generating the ARIA wiring removes the most common accessibility bug (Tesler's law).",
@@ -17,7 +17,7 @@ add(Component(
     avoid=["One on/off option: use the toggle field.", "Choices from a short list: use a choice group."],
     how=["Django forms: `{% orca_field form.name %}`. Options: `width=\"w8\"` (input width), `label=\"…\"`, `help_text=\"…\"`, `hide_label=True` (search only).",
          "Manual markup: `<div class=\"orca-field\">` with `orca-label`, `orca-help` (id), `orca-error` (id) and the control with `aria-describedby=\"error-id help-id\"` and `aria-invalid` when invalid.",
-         "`required=False` adds “(optional)” automatically.",
+         "`required=False` adds “(optional)” automatically; required fields show a red `*`.",
          "Stack fields in `.orca-fields` (24px apart) so each label sits nearer its own control than the field above.",
          "Django date, time and date-time widgets render as native pickers with ISO values."],
     a11y=["List the error id first in `aria-describedby` so it is read before the hint."],
@@ -27,9 +27,9 @@ add(Component(
     examples=[
         ("Text and select fields", """<div class="orca-fields" style="max-width: 24rem">
   <div class="orca-field">
-    <label class="orca-label" for="ff-name">Video name</label>
-    <p class="orca-help" id="ff-name-help">Shown on dashboards and in alert emails.</p>
-    <input class="orca-input" id="ff-name" name="name" value="Entrance A" aria-describedby="ff-name-help">
+    <label class="orca-label" for="ff-name">Video name <span class="orca-required" aria-hidden="true">*</span></label>
+    <div class="orca-help" id="ff-name-help">Shown on dashboards and in alert emails.</div>
+    <input class="orca-input" id="ff-name" name="name" value="Entrance A" required aria-describedby="ff-name-help">
   </div>
   <div class="orca-field">
     <label class="orca-label" for="ff-notes">Notes <span class="orca-optional">(optional)</span></label>
@@ -42,7 +42,7 @@ add(Component(
 </div>"""),
         ("Invalid field", """<div class="orca-field" style="max-width: 24rem">
   <label class="orca-label" for="ff-port">Port</label>
-  <p class="orca-help" id="ff-port-help">Usually 554 for HTTPS.</p>
+  <div class="orca-help" id="ff-port-help">Usually 554 for HTTPS.</div>
   <p class="orca-error" id="ff-port-error">{% icon "error" %}<span>Enter a port between 1 and 65535.</span></p>
   <input class="orca-input orca-input--w8" id="ff-port" name="port" value="70000" inputmode="numeric" aria-invalid="true" aria-describedby="ff-port-error ff-port-help">
 </div>"""),
@@ -69,7 +69,7 @@ add(Component(
     uses=["checkbox", "switch", "help-text", "error-text"],
     examples=[("Checkbox and switch", """<div class="orca-fields">
   <div class="orca-field"><label class="orca-check"><input type="checkbox" name="daily" checked><span class="orca-check__box"></span><span class="orca-check__text">Email me a daily report<span class="orca-check__desc">Sent at 07:00 with yesterday's counts.</span></span></label></div>
-  <div class="orca-field"><label class="orca-switch"><input type="checkbox" role="switch" checked aria-describedby="tf-help"><span class="orca-switch__track"></span><span>Video enabled</span></label><p class="orca-help" id="tf-help">Turning it off stops counting immediately.</p></div>
+  <div class="orca-field"><label class="orca-switch"><input type="checkbox" role="switch" checked aria-describedby="tf-help"><span class="orca-switch__track"></span><span>Video enabled</span></label><div class="orca-help" id="tf-help">Turning it off stops counting immediately.</div></div>
   <div class="orca-field"><label class="orca-check"><input type="checkbox" name="terms" aria-invalid="true" aria-describedby="tf-err"><span class="orca-check__box"></span><span class="orca-check__text">I accept the terms of use</span></label><p class="orca-error" id="tf-err">Accept the terms of use to continue.</p></div>
 </div>""")],
     guide=["Form field (checkbox)", "Form field (switch)"],
@@ -101,7 +101,7 @@ add(Component(
   </fieldset>
   <fieldset class="orca-choice-group orca-choice-group--horizontal" aria-describedby="cg-help">
     <legend class="orca-label">Send alerts by</legend>
-    <p class="orca-help" id="cg-help">Choose at least one.</p>
+    <div class="orca-help" id="cg-help">Choose at least one.</div>
     <div class="orca-choice-group__items">
       <label class="orca-check"><input type="checkbox" name="cg-c" checked><span class="orca-check__box"></span>Email</label>
       <label class="orca-check"><input type="checkbox" name="cg-c"><span class="orca-check__box"></span>Text message</label>
@@ -353,7 +353,7 @@ add(Component(
     uses=["otp-digit", "help-text", "countdown-label", "button", "text-input", "label", "link-action", "small-text"],
     examples=[("Verification code", """<fieldset class="orca-choice-group" aria-describedby="otp-help">
   <legend class="orca-label">Verification code</legend>
-  <p class="orca-help" id="otp-help">We sent a 6-digit code to a••••@acme.com. It expires in <span class="orca-countdown" role="timer">9:41</span>.</p>
+  <div class="orca-help" id="otp-help">We sent a 6-digit code to a••••@acme.com. It expires in <span class="orca-countdown" role="timer">9:41</span>.</div>
   <div class="orca-row" data-orca-otp>{% for i in "123456" %}<input class="orca-input orca-otp-digit" inputmode="numeric" maxlength="1" aria-label="Digit {{ i }} of 6"{% if forloop.first %} autocomplete="one-time-code"{% endif %}>{% endfor %}</div>
   <p class="orca-small">Didn't get it? <button class="orca-button orca-button--link" type="button">Send a new code</button></p>
 </fieldset>""")],
@@ -391,7 +391,7 @@ add(Component(
     uses=["text-input", "label", "help-text"],
     examples=[("Licence expiry", """<fieldset class="orca-split-date" aria-describedby="sd-help">
   <legend class="orca-label">Licence expiry date</legend>
-  <p class="orca-help" id="sd-help">For example, 27 3 2027</p>
+  <div class="orca-help" id="sd-help">For example, 27 3 2027</div>
   <div class="orca-split-date__parts">
     <div class="orca-split-date__part"><label class="orca-label" for="sd-d">Day</label><input class="orca-input" id="sd-d" inputmode="numeric" maxlength="2"></div>
     <div class="orca-split-date__part"><label class="orca-label" for="sd-m">Month</label><input class="orca-input" id="sd-m" inputmode="numeric" maxlength="2"></div>
@@ -414,7 +414,7 @@ add(Component(
     uses=["help-text", "icon"],
     examples=[("Drop zone", """<div class="orca-field" style="max-width: 28rem">
   <label class="orca-label" for="fz">Floor plan</label>
-  <p class="orca-help" id="fz-help">PNG or JPG, up to 10 MB.</p>
+  <div class="orca-help" id="fz-help">PNG or JPG, up to 10 MB.</div>
   <div class="orca-dropzone">{% icon "upload" size="l" %}<span class="orca-dropzone__title">Drop a file here or choose one</span><span class="orca-dropzone__hint">One file</span>
     <input type="file" id="fz" accept="image/png,image/jpeg" aria-describedby="fz-help" data-orca-file-list="fz-list"></div>
   <ul class="orca-file-list" id="fz-list" aria-live="polite"></ul>
@@ -434,6 +434,33 @@ add(Component(
     uses=["callout"],
     examples=[("Non-field error", """<div class="orca-callout orca-callout--negative" role="alert">{% icon "error" %}<p class="orca-callout__title">This run overlaps “Morning check”</p><p class="orca-callout__body">Choose a start after 10:00 or stop the other run first.</p></div>""")],
     guide=["Form alert (non-field errors)"],
+))
+
+add(Component(
+    "error-list", "Error list", C,
+    "An error summary at the top of a form, linking to each invalid field.",
+    why="With several errors, a counted list of links lets people fix them in order without hunting (Practical UI R20) "
+        "and gives screen-reader users one place to start.",
+    when=["After a failed submit with two or more invalid fields, or a form-wide error."],
+    how=["Render above the form: `<div class=\"orca-callout orca-callout--negative\" role=\"alert\" tabindex=\"-1\">` with the error icon, "
+         "a `.orca-callout__title` with the count ('2 fields need attention') and a `.orca-callout__body` holding a `<ul>` of links to `#field-id`.",
+         "Move focus to it after the failed submit.", "Repeat each message at its field (error-text)."],
+    a11y=["`role=\"alert\"` announces it; `tabindex=\"-1\"` lets code move focus to it."],
+    classes=[".orca-callout", ".orca-callout--negative"],
+    laws=["R20", "W15", "peak-end"],
+    uses=["callout"],
+    examples=[("Error summary", """<div class="orca-callout orca-callout--negative" role="alert" tabindex="-1">
+  {% icon "error" %}
+  <p class="orca-callout__title">2 fields need attention</p>
+  <div class="orca-callout__body">
+    <ul>
+      <li><a href="#video-url2">Enter a video address that starts with https://</a></li>
+      <li><a href="#image-name">Enter an image name</a></li>
+    </ul>
+  </div>
+</div>""")],
+    guide=["Error list"],
+    related=["error-text", "form-alert"],
 ))
 
 add(Component(

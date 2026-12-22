@@ -38,6 +38,30 @@
     <li>Show status with a word and an icon, never colour alone.</li>
     <li>Primitives set no outer margins. Space them with a layout from the simple components, such as <code class="orca-code">.orca-stack</code> (a column) or <code class="orca-code">.orca-row</code> (a wrapping row).</li>
   </ul>
+  <h3 class="orca-h5" id="button-choices">Choose a button style</h3>
+  <p class="orca-p">Button styles show the importance of an action. Use one <code class="orca-code">orca-button--primary</code> for the main next step; use quieter variants for alternatives. In ORCA, the default button is a neutral-filled secondary style, not an outlined button.</p>
+  <div class="orca-table-wrap"><table class="orca-table">
+    <thead><tr><th scope="col">Style</th><th scope="col">Emphasis</th><th scope="col">When to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code class="orca-code">orca-button--primary</code></td><td>Highest</td><td>The one main action that advances or completes this screen, such as Save image or Continue.</td></tr>
+      <tr><td><code class="orca-code">orca-button</code> (default)</td><td>Secondary, neutral-filled</td><td>Useful alternatives that should remain easy to find, such as Preview or Cancel.</td></tr>
+      <tr><td><code class="orca-code">orca-button--outline</code></td><td>Secondary, outlined</td><td>A neutral, outlined alternative when a supporting action should be quieter than the default button.</td></tr>
+      <tr><td><code class="orca-code">orca-button--ghost</code></td><td>Low</td><td>Repeated or low-priority actions in a toolbar or dense list.</td></tr>
+      <tr><td><code class="orca-code">orca-button--link</code></td><td>Lowest</td><td>A small, low-priority command such as Show details; use a link, not a button, to navigate.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Put the most important action first, left to right, and keep one primary button in each screen or decision area. In forms and dialogs, pair the primary action with quieter alternatives instead of giving every choice equal weight.</li>
+    <li>Use <code class="orca-code">--brand</code> for a single brand moment, <code class="orca-code">--neutral</code> for neutral toolbar controls, and <code class="orca-code">--outline-accent</code> or <code class="orca-code">--outline-danger</code> only when a secondary action needs a colour cue.</li>
+    <li>For an irreversible action, start with a quiet button and confirm the consequence in a <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'confirm-dialog' %}">confirm dialog</a>. Use <code class="orca-code">--danger</code> for the destructive action inside the dialog, and make the safe choice easy to take.</li>
+    <li>Name the result with a verb, keep the built-in contrast and keyboard focus state, and choose an ORCA button size suitable for touch. See the <a class="orca-link orca-link--plain" href="{% url 'orca:element' 'button' %}">button reference</a> for every variant.</li>
+  </ul>
+  <div class="orca-code-block"><div class="orca-code-block__head"><span>Button choices</span><button class="orca-button orca-button--ghost orca-button--sm" type="button" data-orca-copy="usage-button-choices">{% icon "copy" class="orca-icon--copy" %}{% icon "check" class="orca-icon--copied" %}<span data-orca-copy-label>Copy</span></button></div><pre><code id="usage-button-choices" data-orca-highlight="html">{% verbatim %}&lt;div class="orca-row"&gt;
+  &lt;button class="orca-button orca-button--primary" type="submit"&gt;Save image&lt;/button&gt;
+  &lt;button class="orca-button" type="button"&gt;Preview&lt;/button&gt;
+  &lt;button class="orca-button orca-button--outline" type="button"&gt;Cancel&lt;/button&gt;
+  &lt;button class="orca-button orca-button--ghost" type="button"&gt;Copy link&lt;/button&gt;
+&lt;/div&gt;{% endverbatim %}</code></pre></div>
   <p class="orca-row"><a class="orca-button" href="{% url 'orca:index' %}">Browse {{ stats.primitives }} primitives</a></p>
 </section>
 

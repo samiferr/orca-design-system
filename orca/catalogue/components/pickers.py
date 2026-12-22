@@ -21,7 +21,7 @@ add(Component(
     uses=["form-field", "date-input", "tag"],
     examples=[("Due date", """<div class="orca-field" style="max-width: 20rem">
   <label class="orca-label" for="dp-1">Due date</label>
-  <p class="orca-help" id="dp-1-help">Any day from today to 31 December 2026.</p>
+  <div class="orca-help" id="dp-1-help">Any day from today to 31 December 2026.</div>
   <input class="orca-input" type="date" id="dp-1" name="due" min="2026-11-06" max="2026-12-31" aria-describedby="dp-1-help">
   <div class="orca-shortcuts" role="group" aria-label="Quick dates"><button class="orca-tag" type="button" aria-pressed="false" data-orca-set-date="0" aria-controls="dp-1">Today</button><button class="orca-tag" type="button" aria-pressed="false" data-orca-set-date="1" aria-controls="dp-1">Tomorrow</button><button class="orca-tag" type="button" aria-pressed="false" data-orca-set-date="7" aria-controls="dp-1">In a week</button></div>
 </div>""")],
@@ -127,7 +127,7 @@ add(Component(
     classes=[".orca-field"],
     laws=["tesler", "postel"],
     uses=["form-field", "timezone-select", "button"],
-    examples=[("Site timezone", """<div class="orca-field" style="max-width: 30rem"><label class="orca-label" for="tzs">Site timezone</label><p class="orca-help" id="tzs-help">Reports and schedules use this zone.</p>
+    examples=[("Site timezone", """<div class="orca-field" style="max-width: 30rem"><label class="orca-label" for="tzs">Site timezone</label><div class="orca-help" id="tzs-help">Reports and schedules use this zone.</div>
   <div class="orca-row" style="flex-wrap: nowrap"><select class="orca-select" id="tzs" aria-describedby="tzs-help">{% orca_timezone_options "Europe/Paris" %}</select><button class="orca-button orca-button--ghost" type="button" data-orca-detect-tz aria-controls="tzs">Use my timezone</button></div></div>""")],
     guide=["Timezone selector"], source="Tangerine",
 ))

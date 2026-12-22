@@ -120,7 +120,7 @@ add(Pattern(
     classes=[".orca-property-rows"],
     laws=["tesler", "postel"],
     uses=["property-row", "add-row-button"],
-    examples=[("Properties", """<fieldset class="orca-choice-group" style="max-width: 40rem"><legend class="orca-label">Properties</legend><p class="orca-help">Extra details shown on reports. Keys must be unique.</p>
+    examples=[("Properties", """<fieldset class="orca-choice-group" style="max-width: 40rem"><legend class="orca-label">Properties</legend><div class="orca-help">Extra details shown on reports. Keys must be unique.</div>
   <div class="orca-property-rows" id="pe-list">
     <div class="orca-property-row" data-orca-row><div><label class="orca-label" for="pe-k0">Key</label><input class="orca-input" id="pe-k0" value="cost-centre"></div><div><label class="orca-label" for="pe-v0">Value</label><input class="orca-input" id="pe-v0" value="NB-OPS"></div><button class="orca-icon-button" type="button" aria-label="Remove property cost-centre" data-orca-remove-row>{% icon "delete" %}</button></div>
   </div>

@@ -9,7 +9,7 @@ C = category(
 
 add(Component(
     "alert", "Alert", C,
-    "A message about an event, in a box with a coloured side bar, icon, title, text and optional actions.",
+    "A message about an event, in a tinted box with a large status icon, title, text and optional actions.",
     why="Something happened that needs attention; a distinct shape, a status glyph and a title that states the fact make it noticed and understood (Von Restorff, Practical UI W15). Saying what to do next prevents a negative peak (Peak–end rule).",
     when=["Action results that stay on the page: a failed test, an offline video, a setting saved with a warning.",
           "Server messages after a redirect (see flash message)."],

@@ -763,7 +763,7 @@ A small tag that shows the date something is due, and changes its look as the da
 
 **Classes:** `.orca-chip`, `.orca-chip--soon`, `.orca-chip--overdue`
 
-**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-hairline`, `--orca-border`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-icon-xs`, `--orca-caution`, `--orca-negative`
+**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-hairline`, `--orca-border`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-icon-xs`, `--orca-caution`, `--orca-negative`, `--orca-weight-strong`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
@@ -839,7 +839,7 @@ A small tag that says what state an item is in, such as planned, in progress, do
 
 **Classes:** `.orca-chip--planned`, `.orca-chip--progress`, `.orca-chip--done`, `.orca-chip--blocked`, `.orca-chip--overdue`
 
-**Tokens:** `--orca-radius-round`, `--orca-neutral`, `--orca-info`, `--orca-positive`, `--orca-caution`, `--orca-negative`
+**Tokens:** `--orca-radius-round`, `--orca-neutral`, `--orca-info`, `--orca-positive`, `--orca-caution`, `--orca-negative`, `--orca-weight-strong`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI W10: Use one term for one concept
 
@@ -1942,7 +1942,7 @@ A grid of people against days that shows how many hours each person is booked co
 
 **Classes:** `.orca-capacity`, `.orca-capacity__scale`, `.orca-capacity__total`
 
-**Tokens:** `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-space-8`, `--orca-type-detail`, `--orca-negative`
+**Tokens:** `--orca-space-4`, `--orca-type-label`, `--orca-text-muted`, `--orca-space-8`, `--orca-type-detail`, `--orca-negative`, `--orca-weight-strong`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-cols` — Sets the number of columns in the component's grid; the CSS default applies when unset.
 

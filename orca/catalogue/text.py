@@ -9,23 +9,29 @@ add(Element(
     "heading", "Heading (h1–h6)", C,
     "Headings h1 to h6, plus a display style for marketing pages.",
     why="A heading outline lets people scan and lets screen-reader users jump between sections (Miller's law: "
-        "chunking; Practical UI W08). ORCA's thin h2 is the system's typographic signature.",
+        "chunking; Practical UI W08). A fluid type scale, balanced wrapping and consistent weight keep that outline clear.",
     when=["Structuring long content: docs, settings pages, reports.",
           "Marketing pages: `.orca-display` for the one hero line."],
     avoid=["Picking a level for its size: keep levels in order and restyle with a class.",
            "Page and panel titles in applications: use `page-title` and `panel-title`."],
     how=["Use real `<h1>`–`<h6>` elements with `.orca-h1`…`.orca-h6`.",
          "One `<h1>` per page. Never skip a level going down.",
-         "h1 and h2 are 42/48 from 1036px and 32/40 below; h4 (light) suits dialog and empty-state titles.",
+         "H1–h3 scale fluidly with `clamp()`; h4–h6 stay close to body size.",
+         "Use semibold weights, tight line-height and tracking, and `text-wrap: balance` for readable multi-line headings.",
+         "Spacing: use 24px before a heading and 8px after it for adjacent ORCA paragraphs, keeping its text close.",
          "Write in sentence case, no full stop (W02, W12)."],
     a11y=["The heading level conveys structure; the class only changes looks."],
     classes=[".orca-h1", ".orca-h2", ".orca-h3", ".orca-h4", ".orca-h5", ".orca-h6", ".orca-display"],
-    tokens=["type-h1", "type-h2", "type-h3", "type-h4", "type-h5", "type-h6", "type-display"],
+    tokens=["type-h1", "type-h2", "type-h3", "type-h4", "type-h5", "type-h6",
+            "type-size-h1", "type-size-h2", "type-size-h3", "type-size-h4", "type-size-h5", "type-size-h6",
+            "type-display"],
     laws=["miller", "W02", "T05"],
     examples=[("Levels", """<h1 class="orca-h1">Capacity report</h1>
 <h2 class="orca-h2">Weekly overview</h2>
 <h3 class="orca-h3">Entrances</h3>
-<h4 class="orca-h4">No data for this week</h4>""")],
+<h4 class="orca-h4">No data for this week</h4>
+<h5 class="orca-h5">Capacity by entrance</h5>
+<h6 class="orca-h6">Updated hourly</h6>""")],
     guide=["Heading (h1–h6)"],
     related=["page-title", "section-title"],
 ))
@@ -106,11 +112,11 @@ add(Element(
     "Bold first line of an alert, callout or notification, stating what happened.",
     why="People read the first words and decide; a bold, specific title is enough on its own to act (Practical UI W15).",
     when=["Every alert or callout with more than one sentence."],
-    how=["`<p class=\"orca-alert-title\">` (16/24, 550).", "State the fact: 'Video unavailable', 'Report sent'. No 'Error:' prefix, no exclamation marks."],
+    how=["`<p class=\"orca-alert-title\">` (16/24, 550); inside the alert component use `.orca-alert__title`.",
+         "State the fact: 'Video unavailable', 'Report sent'. No 'Error:' prefix, no exclamation marks."],
     classes=[".orca-alert-title"], tokens=["type-body-strong"],
     laws=["W15", "peak-end"],
-    examples=[("Alert title", """<p class="orca-alert-title">Video unavailable</p>
-<p class="orca-p">The file could not be loaded. Check your connection, then try playing it again.</p>""")],
+    examples=[("Alert title", """<div class="orca-alert orca-alert--negative" role="alert">{% status_icon "negative" %}<p class="orca-alert__title">Video unavailable</p><p class="orca-alert__body">The file could not be loaded. Check your connection, then try playing it again.</p></div>""")],
     guide=["Alert title"],
 ))
 
@@ -135,17 +141,41 @@ add(Element(
     why="Colour plus underline is the convention people recognise without thinking (Jakob's law, Practical UI S03) "
         "and it survives colour-blindness (C03).",
     when=["Linking to another page or resource from within text."],
-    avoid=["Actions that change data: use a button.", "'Click here' or 'Learn more': name the destination (W14)."],
-    how=["`<a class=\"orca-link\" href=…>`. In navigation lists where position already signals a link: `.orca-link--quiet`.",
+    avoid=["Actions that change data: use a button.", "'Click here' or 'Learn more': name the destination (W14).",
+           "Plain or repeated links across table cells, or a clickable row: link one descriptive record name in the first column."],
+    how=["`<a class=\"orca-link\" href=…>`. Where position already signals a link, in navigation lists or tables: `.orca-link--quiet` (default text colour, medium weight, accent on hover).",
          "External links: add `.orca-link--external` (adds ↗) and say so in the text when it matters.",
-         "Visited state uses `--orca-link-visited` except with `.orca-link--plain` (for app navigation)."],
+         "Visited links use `--orca-link-visited`. Add `.orca-link--plain` in app navigation that repeats across screens (breadcrumbs, record lists) so visited links keep the accent colour.",
+         "In tables, put `.orca-link--quiet` on the record name in the first column; leave the other cells as data."],
     a11y=["Link text must make sense on its own: screen-reader users list links.",
           "Focus shows the 3px ring; hover thickens the underline."],
     classes=[".orca-link", ".orca-link--quiet", ".orca-link--external", ".orca-link--plain"],
-    tokens=["accent", "accent-hover", "link-visited"],
+    tokens=["accent", "accent-hover", "link-visited", "text", "weight-medium"],
     laws=["jakob", "S03", "W14", "C03"],
-    examples=[("Links", """<p class="orca-p">Shots are deleted after 30 days. Change this in <a class="orca-link orca-link--plain" href="#">retention settings</a>.</p>
-<p class="orca-p"><a class="orca-link orca-link--external" href="https://www.w3.org/WAI/">WCAG overview</a></p>""")],
+    examples=[
+       ("Link in a sentence", """<p class="orca-p">Shots are deleted after 30 days. Change this in <a class="orca-link" href="#">retention settings</a>.</p>"""),
+       ("External link", """<p class="orca-p">The checklist is based on the <a class="orca-link orca-link--external" href="https://www.w3.org/WAI/">W3C accessibility overview<span class="orca-sr-only"> (external site)</span></a>.</p>"""),
+       ("Plain link in a breadcrumb", """<nav aria-label="Breadcrumb" class="orca-small">
+   <a class="orca-link orca-link--plain" href="#">Library</a>
+   <span class="orca-sep" aria-hidden="true">{% icon "chevron-right" %}</span>
+   <span aria-current="page">Harbour at dusk</span>
+ </nav>"""),
+       ("Quiet links in navigation", """<nav aria-label="Settings sections" class="orca-vstack orca-vstack--tight">
+  <a class="orca-link orca-link--quiet" href="#">Video retention</a>
+  <a class="orca-link orca-link--quiet" href="#">Entrances</a>
+  <a class="orca-link orca-link--quiet" href="#">Notifications</a>
+</nav>"""),
+       ("Record link in a table", """<div class="orca-table-wrap">
+  <table class="orca-table">
+    <caption class="orca-sr-only">Recorded events, newest first</caption>
+    <thead><tr><th scope="col">Recording</th><th scope="col">Camera</th><th scope="col" class="is-num">Duration</th></tr></thead>
+    <tbody>
+      <tr><td><a class="orca-link orca-link--quiet" href="#">Entrance A at 14:02</a></td><td>North door</td><td class="is-num">42 s</td></tr>
+      <tr><td><a class="orca-link orca-link--quiet" href="#">Entrance B at 13:58</a></td><td>Garage</td><td class="is-num">18 s</td></tr>
+    </tbody>
+  </table>
+</div>"""),
+   ],
     guide=["Text link"],
     related=["link-action"],
 ))

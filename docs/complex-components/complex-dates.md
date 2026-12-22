@@ -341,7 +341,7 @@ A control for choosing a time zone, often with a button to use the person's own.
 ```django
 <div class="orca-field" style="max-width: 30rem">
   <label class="orca-label" for="tzs">Site timezone</label>
-  <p class="orca-help" id="tzs-help">Reports and schedules use this zone.</p>
+  <div class="orca-help" id="tzs-help">Reports and schedules use this zone.</div>
   <div class="orca-row" style="flex-wrap: nowrap">
     <select class="orca-select" id="tzs" aria-describedby="tzs-help">
       {% orca_timezone_options "Europe/Paris" %}
@@ -389,7 +389,7 @@ class TimezoneMiddleware:
 
 **Classes:** `.orca-field`
 
-**Tokens:** `--orca-space-8`, `--orca-space-16`
+**Tokens:** `--orca-space-2`, `--orca-space-4`, `--orca-space-16`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.; `{% orca_timezone_options selected='' %}` — <option> elements for every IANA timezone, grouped by region, the selected one marked.
 

@@ -20,13 +20,13 @@ PRIMITIVES = {
     "Form text": ["Label", "Required marker", "Help text", "Error text", "Help icon", "Error list"],
     "Actions": [
         "Button (base, positive, negative, brand)", "Button sizes (small, dense, block, icon-only)", "Link", "Pin button",
-        "Email button", "Button (primary, brand, secondary, neutral, ghost, elevated, danger)", "Button outlines (accent, neutral, danger)",
-        "Button sizes (sm, lg, xl)", "Toggle button (pressed)", "Disabled button", "Icon button (quiet, outlined, accent, neutral fill)",
+        "Button (primary, brand, secondary, neutral, ghost, outline, danger)", "Button outlines (neutral, accent, danger)",
+        "Button sizes (sm, lg, xl)", "Disabled button", "Icon button (quiet, outlined, accent, neutral fill)",
         "Floating action button (FAB)", "Extended FAB",
     ],
     "Inputs": [
         "Text input", "Dense text input", "Textarea", "Select", "Search input", "Checkbox", "Radio", "Switch", "Number input",
-        "Colour input", "File input", "OTP digit box", "Native select", "Multiple select (listbox)", "Small input", "Large input",
+        "Colour input", "File input", "OTP digit box", "Native select", "Multiple select (listbox)", "Large input",
         "Fixed-size textarea", "Input addon (prefix, suffix)", "Search clear button",
     ],
     "Icons": [
@@ -78,7 +78,7 @@ COMPONENTS = {
     'Actions': ['Button group', 'Dropdown menu', 'Dropdown item', 'Copy button (copied confirmation)', 'Record actions (one button + overflow menu)', 'Row actions'],
     'Data display': ['Stat card', 'Key/value list', 'List', 'List item', 'Timeline item', 'Sortable column header', 'Legend item', 'Zone row', 'Line-count item', 'Media object', 'Card', 'Accordion', 'Steps', 'Tree', 'Avatar group', 'Card (outlined, elevated, filled)', 'Table card', 'Card footer', 'Linked card', 'Property row (key, value, remove)', 'Activity entry (badge, actor, time, before and after)', 'Carousel', 'Scroller (scroll-snap region)', 'Sparkline', 'Donut chart', 'Chart frame'],
     'Content blocks': ['Product item', 'Person block', 'Block post (thumbnail + headline + excerpt)', 'Hero', 'Photo-actions bar', 'Video card'],
-    'Identity and controls': ['User chip', 'Panel header', 'Pin control', 'Theme toggle', 'Email button (with fallback link)'],
+    'Identity and controls': ['User chip', 'Panel header', 'Pin control', 'Theme toggle'],
     'Date and time pickers': ['Date picker', 'Time picker', 'Date-time picker', 'Date-range picker', 'Time-range input (start and end)', 'Duration picker', 'Timezone selector', 'Month and year switcher', 'Mini calendar'],
     'Planning selectors': ['Weekday selector', 'Recurrence selector', 'Reminder selector', 'Period selector', 'Granularity selector', 'Calendar view switcher (day, week, month, agenda)', 'Preset buttons (Today, Weekdays, This week, Next 7 days)', 'Calendar navigation (previous, today, next)'],
     'Calendar parts': ['Day cell', 'Week header', 'Weekday header', 'Week row', 'Hour row', 'Time slot', 'All-day row', 'Event chip', 'Event card', 'Agenda item', 'Date badge', 'Holiday label', 'More-events link ("+3 more")', 'Calendar header (month label + navigation)'],

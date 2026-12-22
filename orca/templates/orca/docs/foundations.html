@@ -1,7 +1,4 @@
 {% extends "orca/docs/base.html" %}{% load orca %}
-{% block page_subtitle %}<p class="orca-p orca-p--lead orca-blog__intro">{{ el.summary|orca_inline_code }}</p>{% endblock %}
-{% block blog_meta %}{{ block.super }}
-<div class="orca-page-head__meta"><code class="orca-code">id: {{ el.id }}</code><a class="orca-badge orca-badge--grey" href="{{ level_url }}">{{ level_title }}</a><span class="orca-badge orca-badge--subtle orca-badge--info">Source: {{ el.source }}</span></div>{% endblock %}
 {% block page %}
 {% for ex in examples %}{% include "orca/docs/_element_example.html" with ex=ex key=forloop.counter %}{% endfor %}
 
@@ -13,6 +10,19 @@
   </div>
 </section>
 
+{% if ratio_references %}
+<section class="orca-panel" aria-labelledby="ratio-usage-h">
+  <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="ratio-usage-h">Wrapper, single element or custom ratio</h2><p class="orca-panel-header__desc">The first three examples use built-in wrapper modifiers; the last example shows the two alternatives for other cases.</p></div></div>
+  <div class="orca-panel__body orca-vstack orca-vstack--tight">
+    <p class="orca-p">Aspect-ratio utilities always set the same CSS property. They differ in where the ratio lives and whether a wrapper crops the media for you.</p>
+    <ul>
+      {% for step in el.how %}<li>{{ step|orca_inline_code }}</li>{% endfor %}
+    </ul>
+    <p class="orca-p">In “Single element and custom ratio”, the first frame puts <code class="orca-code">.orca-aspect-4x3</code> directly on the image; the second keeps the <code class="orca-code">.orca-ratio</code> wrapper and sets <code class="orca-code">--orca-ratio: 5 / 4</code> instead of using a modifier class. Use the wrapper for most media; choose the single element when an extra wrapper is unwanted and you can set the width and cropping on the media itself.</p>
+  </div>
+</section>
+{% endif %}
+
 <section class="orca-panel" aria-labelledby="practices-h">
   <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="practices-h">Best practices</h2></div></div>
   <div class="orca-panel__body"><ul>{% for practice in el.about.practices %}<li>{{ practice }}</li>{% endfor %}</ul></div>
@@ -21,7 +31,7 @@
 <section class="orca-table-card" aria-labelledby="references-h">
   <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="references-h">References</h2><p class="orca-panel-header__desc">Theme-independent scales show their default and dense values; semantic colour roles show light and dark defaults. All values are fixed ORCA tokens.</p></div></div>
   <div class="orca-accordion"><details>
-    <summary>{% if ratio_references %}View all aspect-ratio utilities{% else %}View all {{ el.name|lower }} token references{% endif %}</summary>
+    <summary><span class="orca-accordion__marker orca-accordion__marker--plus">{% icon "plus" size="xs" %}</span><span class="orca-accordion__marker orca-accordion__marker--minus">{% icon "minus" size="xs" %}</span>{% if ratio_references %}View all aspect-ratio utilities{% else %}View all {{ el.name|lower }} token references{% endif %}</summary>
     <div class="orca-accordion__panel"><div class="orca-table-wrap"><table class="orca-table">
       {% if ratio_references %}
       <thead><tr><th scope="col">Ratio</th><th scope="col">Media wrapper</th><th scope="col">Single element</th></tr></thead>

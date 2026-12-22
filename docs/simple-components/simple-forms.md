@@ -6,11 +6,11 @@ Fields with their labels, help and errors, groups of choices, form sections, the
 
 `id: form-field` · level: simple components · source: ORCA
 
-One control with its label, optional marker, help and error, linked together. For text inputs and selects.
+One control with its label, requirement marker, help and error, linked together. For text inputs and selects.
 
 Built from: `label`, `required-marker`, `help-text`, `error-text`, `text-input`, `select`, `textarea`, `icon`
 
-Composition: One control with its label, optional marker, help and error, linked together. For text inputs and selects. Form field is a simple component composed of 8 primitives: Label, Required marker, Help text, Error text, Text input, Select (native), Textarea and Icon. Required marker, Help text, Error text and 4 more are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
+Composition: One control with its label, requirement marker, help and error, linked together. For text inputs and selects. Form field is a simple component composed of 8 primitives: Label, Required marker, Help text, Error text, Text input, Select (native), Textarea and Icon. Required marker, Help text, Error text and 4 more are optional (0..1); every other part is there exactly once (1). It is simple because HTML and CSS are enough to do its job.
 
 ```mermaid
 classDiagram
@@ -88,7 +88,7 @@ A form field pairs one input with its label, hint and error message. It is the b
 
 - Django forms: `{% orca_field form.name %}`. Options: `width="w8"` (input width), `label="…"`, `help_text="…"`, `hide_label=True` (search only).
 - Manual markup: `<div class="orca-field">` with `orca-label`, `orca-help` (id), `orca-error` (id) and the control with `aria-describedby="error-id help-id"` and `aria-invalid` when invalid.
-- `required=False` adds “(optional)” automatically.
+- `required=False` adds “(optional)” automatically; required fields show a red `*`.
 - Stack fields in `.orca-fields` (24px apart) so each label sits nearer its own control than the field above.
 - Django date, time and date-time widgets render as native pickers with ISO values.
 
@@ -101,9 +101,9 @@ A form field pairs one input with its label, hint and error message. It is the b
 ```django
 <div class="orca-fields" style="max-width: 24rem">
   <div class="orca-field">
-    <label class="orca-label" for="ff-name">Video name</label>
-    <p class="orca-help" id="ff-name-help">Shown on dashboards and in alert emails.</p>
-    <input class="orca-input" id="ff-name" name="name" value="Entrance A" aria-describedby="ff-name-help">
+    <label class="orca-label" for="ff-name">Video name <span class="orca-required" aria-hidden="true">*</span></label>
+    <div class="orca-help" id="ff-name-help">Shown on dashboards and in alert emails.</div>
+    <input class="orca-input" id="ff-name" name="name" value="Entrance A" required aria-describedby="ff-name-help">
   </div>
   <div class="orca-field">
     <label class="orca-label" for="ff-notes">Notes <span class="orca-optional">(optional)</span></label>
@@ -125,7 +125,7 @@ A form field pairs one input with its label, hint and error message. It is the b
 ```django
 <div class="orca-field" style="max-width: 24rem">
   <label class="orca-label" for="ff-port">Port</label>
-  <p class="orca-help" id="ff-port-help">Usually 554 for HTTPS.</p>
+  <div class="orca-help" id="ff-port-help">Usually 554 for HTTPS.</div>
   <p class="orca-error" id="ff-port-error">
     {% icon "error" %}
     <span>Enter a port between 1 and 65535.</span>
@@ -182,7 +182,7 @@ def edit_video(request, pk):
 
 **Classes:** `.orca-field`, `.orca-fields`
 
-**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-24`
+**Tokens:** `--orca-space-2`, `--orca-space-4`, `--orca-space-16`, `--orca-space-24`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
@@ -284,7 +284,7 @@ A single checkbox or switch with its label and description. It lets people turn 
       <span class="orca-switch__track"></span>
       <span>Video enabled</span>
     </label>
-    <p class="orca-help" id="tf-help">Turning it off stops counting immediately.</p>
+    <div class="orca-help" id="tf-help">Turning it off stops counting immediately.</div>
   </div>
   <div class="orca-field">
     <label class="orca-check">
@@ -319,7 +319,7 @@ class NotificationForm(forms.Form):
 
 **Classes:** `.orca-field`
 
-**Tokens:** `--orca-space-8`, `--orca-space-16`
+**Tokens:** `--orca-space-2`, `--orca-space-4`, `--orca-space-16`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
@@ -421,7 +421,7 @@ A set of radio buttons or checkboxes under one question. Radios allow one answer
   </fieldset>
   <fieldset class="orca-choice-group orca-choice-group--horizontal" aria-describedby="cg-help">
     <legend class="orca-label">Send alerts by</legend>
-    <p class="orca-help" id="cg-help">Choose at least one.</p>
+    <div class="orca-help" id="cg-help">Choose at least one.</div>
     <div class="orca-choice-group__items">
       <label class="orca-check"><input type="checkbox" name="cg-c" checked><span class="orca-check__box"></span>Email</label>
       <label class="orca-check"><input type="checkbox" name="cg-c"><span class="orca-check__box"></span>Text message</label>
@@ -790,7 +790,7 @@ A row of controls above a table or list that holds search, filters, view options
 
 **Classes:** `.orca-toolbar`, `.orca-toolbar__spacer`, `.orca-toolbar__selection`
 
-**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-4`, `--orca-info-bg`
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-4`, `--orca-info-bg`, `--orca-weight-strong`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
@@ -970,7 +970,7 @@ A free text box that offers common answers from a list while still allowing anyt
 
 **Classes:** `.orca-input`
 
-**Tokens:** `--orca-control-md`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-bg-alt`, `--orca-control-lg`
+**Tokens:** `--orca-control-md`, `--orca-space-16`, `--orca-bg-input`, `--orca-text`, `--orca-radius-none`, `--orca-type-body`, `--orca-duration-fast`, `--orca-ease-out`, `--orca-text-muted`, `--orca-bg-hover`, `--orca-focus-width`, `--orca-focus`, `--orca-negative-bg`, `--orca-negative-bg-hover`, `--orca-negative`, `--orca-opacity-disabled`, `--orca-text-readonly`, `--orca-hairline`, `--orca-border`, `--orca-control-lg`
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -1147,7 +1147,7 @@ Three separate boxes for day, month and year. People type a date they already kn
 ```django
 <fieldset class="orca-split-date" aria-describedby="sd-help">
   <legend class="orca-label">Licence expiry date</legend>
-  <p class="orca-help" id="sd-help">For example, 27 3 2027</p>
+  <div class="orca-help" id="sd-help">For example, 27 3 2027</div>
   <div class="orca-split-date__parts">
     <div class="orca-split-date__part">
       <label class="orca-label" for="sd-d">Day</label>
@@ -1239,7 +1239,7 @@ An area where people choose or drag files to upload. It lists the chosen files a
 ```django
 <div class="orca-field" style="max-width: 28rem">
   <label class="orca-label" for="fz">Floor plan</label>
-  <p class="orca-help" id="fz-help">PNG or JPG, up to 10 MB.</p>
+  <div class="orca-help" id="fz-help">PNG or JPG, up to 10 MB.</div>
   <div class="orca-dropzone">
     {% icon "upload" size="l" %}
     <span class="orca-dropzone__title">Drop a file here or choose one</span>
@@ -1390,6 +1390,101 @@ class ShareForm(forms.Form):
 **Principles applied:** Practical UI W15: Help people recover from errors; Peak–end rule: people judge an experience by its peak and its end; Practical UI R20: Submit-time validation with an error summary
 
 **ORCA guide items covered:** Form alert (non-field errors)
+
+---
+
+## Error list
+
+`id: error-list` · level: simple components · source: ORCA
+
+An error summary at the top of a form, linking to each invalid field.
+
+Built from: `callout`
+
+Composition: An error summary at the top of a form, linking to each invalid field. Error list is a simple component composed of 1 simple component: Callout (info, success, warning, danger). Callout (info, success, warning, danger) is itself composed of Icon. It is simple because HTML and CSS are enough to do its job. Altogether it comes down to 1 distinct primitive.
+
+```mermaid
+classDiagram
+  direction LR
+  class n0["Error list"] {
+    <<simple component>>
+  }
+  class n1["Callout (info, success, warning, danger)"] {
+    <<simple component>>
+  }
+  class n2["Icon"] {
+    <<primitive>>
+  }
+  n0 *-- "1" n1
+  n1 *-- "1" n2
+```
+
+### General description
+
+A summary at the top of a form that lists every problem and links to each field. It gives people one place to start fixing things.
+
+#### Use cases
+
+- Showing several problems after a failed submit.
+- Reporting an error that applies to the whole form.
+- Helping screen reader users find all the problems.
+
+#### When not to use it
+
+- A single field error; show a message beside the field.
+- Warnings or tips that do not block submitting; use inline messages.
+
+#### Best practices
+
+- State the number of problems in the title.
+- Make each item a link to its field.
+- Move focus to the summary after a failed submit.
+- Repeat each message beside its field.
+
+### When to use
+
+- After a failed submit with two or more invalid fields, or a form-wide error.
+
+### How to use
+
+- Render above the form: `<div class="orca-callout orca-callout--negative" role="alert" tabindex="-1">` with the error icon, a `.orca-callout__title` with the count ('2 fields need attention') and a `.orca-callout__body` holding a `<ul>` of links to `#field-id`.
+- Move focus to it after the failed submit.
+- Repeat each message at its field (error-text).
+
+### Accessibility
+
+- `role="alert"` announces it; `tabindex="-1"` lets code move focus to it.
+
+#### Example: Error summary
+
+```django
+<div class="orca-callout orca-callout--negative" role="alert" tabindex="-1">
+  {% icon "error" %}
+  <p class="orca-callout__title">2 fields need attention</p>
+  <div class="orca-callout__body">
+    <ul>
+      <li>
+        <a href="#video-url2">Enter a video address that starts with https://</a>
+      </li>
+      <li>
+        <a href="#image-name">Enter an image name</a>
+      </li>
+    </ul>
+  </div>
+</div>
+```
+
+**Classes:** `.orca-callout`, `.orca-callout--negative`
+
+**Tokens:** `--orca-space-4`, `--orca-space-12`, `--orca-space-16`, `--orca-info-bg`, `--orca-text`, `--orca-info`, `--orca-negative-bg`, `--orca-negative`
+
+**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
+
+**Principles applied:** Practical UI R20: Submit-time validation with an error summary; Practical UI W15: Help people recover from errors; Peak–end rule: people judge an experience by its peak and its end
+
+**Related:** `error-text`, `form-alert`
+
+**ORCA guide items covered:** Error list
 
 ---
 

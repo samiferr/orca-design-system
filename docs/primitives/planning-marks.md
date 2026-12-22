@@ -51,7 +51,7 @@ A visual mark that highlights the current day in a calendar so people can find '
 
 **Classes:** `.orca-day`, `.orca-day--today`
 
-**Tokens:** `--orca-today`, `--orca-radius-round`, `--orca-text`, `--orca-type-detail`, `--orca-bg-hover`, `--orca-border-width`, `--orca-accent`, `--orca-bg`, `--orca-accent-hover`, `--orca-opacity-disabled`, `--orca-control-lg`
+**Tokens:** `--orca-today`, `--orca-radius-round`, `--orca-text`, `--orca-type-detail`, `--orca-bg-hover`, `--orca-weight-strong`, `--orca-border-width`, `--orca-accent`, `--orca-bg`, `--orca-accent-hover`, `--orca-opacity-disabled`, `--orca-control-lg`
 
 **Principles applied:** Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI C03: Communicate meaning beyond colour
 
@@ -103,7 +103,7 @@ A visual mark showing which calendar day or range the user has chosen.
 
 **Classes:** `.orca-day--selected`
 
-**Tokens:** `--orca-accent`, `--orca-bg`, `--orca-accent-hover`
+**Tokens:** `--orca-accent`, `--orca-bg`, `--orca-weight-strong`, `--orca-accent-hover`
 
 **Principles applied:** Practical UI F09: Keep visual and functional behaviour consistent; Practical UI C03: Communicate meaning beyond colour
 
@@ -830,7 +830,7 @@ A small mark that shows how important a task, ticket or alert is, such as low, m
 
 **Classes:** `.orca-priority`, `.orca-priority--low`, `.orca-priority--medium`, `.orca-priority--high`, `.orca-priority--urgent`
 
-**Tokens:** `--orca-caution`, `--orca-negative`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`
+**Tokens:** `--orca-caution`, `--orca-negative`, `--orca-space-8`, `--orca-type-detail`, `--orca-text-muted`, `--orca-weight-strong`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly
 
@@ -947,7 +947,7 @@ A strong mark that shows something has passed its due date, ideally saying how l
 
 **Classes:** `.orca-overdue`
 
-**Tokens:** `--orca-negative`, `--orca-space-4`, `--orca-type-detail`
+**Tokens:** `--orca-negative`, `--orca-space-4`, `--orca-type-detail`, `--orca-weight-strong`
 
 **Principles applied:** Practical UI C03: Communicate meaning beyond colour; Practical UI C04: Reserve status colours for their meanings
 

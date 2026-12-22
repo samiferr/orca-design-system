@@ -242,7 +242,7 @@ A row of labelled tabs that switches between related views of the same content o
 
 **Classes:** `.orca-tabs`, `.orca-tabs__list`, `.orca-tab`, `.orca-tabs__panel`, `.orca-tabs--brand`
 
-**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-8`, `--orca-tab-height`, `--orca-space-16`, `--orca-text-inactive`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-text`, `--orca-bar`, `--orca-accent`, `--orca-control-lg`, `--orca-brand`
+**Tokens:** `--orca-hairline`, `--orca-border`, `--orca-space-8`, `--orca-tab-height`, `--orca-space-16`, `--orca-text-inactive`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-text`, `--orca-bar`, `--orca-accent`, `--orca-weight-strong`, `--orca-control-lg`, `--orca-brand`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Jakob's law: work the way products people already know work
 
@@ -535,7 +535,7 @@ A control to switch the look of an interface between themes such as light and da
 
 - `<fieldset class="orca-segmented" data-orca-theme-choice>` with a legend and three radio labels `.orca-segmented__item` (values auto, light, dark).
 - orca.js applies and remembers the theme; ORCA's head script restores it before the page paints.
-- A compact top-bar alternative is a theme toggle button (`data-orca-theme-toggle`).
+- A compact top-bar alternative uses the theme preference control (`data-orca-theme-toggle`).
 
 #### Example: Theme choice
 
@@ -558,103 +558,13 @@ A control to switch the look of an interface between themes such as light and da
 
 **Classes:** `.orca-segmented`, `.orca-segmented__item`
 
-**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-border-weak`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-bg`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-border-weak`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-bg`, `--orca-weight-strong`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 
 **Principles applied:** Practical UI R11: Visible choices for small sets; Tesler's law: move unavoidable complexity from the user to the system; Postel's law: accept varied input, output reliable and accessible UI
 
 **ORCA guide items covered:** Theme toggle; Themes (light, dark); Appearances (Lumen, Tangerine)
-
----
-
-## Email button (with fallback link)
-
-`id: email-fallback` · level: complex components · source: Tangerine
-
-An email button with the address shown and a Copy button, for when no mail app opens.
-
-Built from: `copy-button`, `icon`
-
-Composition: An email button with the address shown and a Copy button, for when no mail app opens. Email button (with fallback link) is a complex component composed of 2 parts: Copy button and Icon. Icon comes one or more times (1..*); every other part is there exactly once (1). Copy button is itself composed of Button. It is complex rather than simple because it needs orca.js (data-orca-copy and data-orca-copy-label) and the complex component Copy button. Altogether it comes down to 2 distinct primitives.
-
-```mermaid
-classDiagram
-  direction LR
-  class n0["Email button (with fallback link)"] {
-    <<complex component>>
-  }
-  class n1["Copy button"] {
-    <<complex component>>
-  }
-  class n2["Button"] {
-    <<primitive>>
-  }
-  class n3["Icon"] {
-    <<primitive>>
-  }
-  n0 *-- "1" n1
-  n1 *-- "1" n2
-  n0 *-- "1..*" n3
-```
-
-### General description
-
-An email link paired with the visible address and a Copy button. It covers people whose device has no mail app set up.
-
-#### Use cases
-
-- Contact and support pages.
-- Sharing a report by email.
-- Any link that starts an email.
-
-#### When not to use it
-
-- Long conversations; use a contact form or a chat tool.
-- Sensitive details in the link; avoid putting personal data in it.
-
-#### Best practices
-
-- Show the address in plain text.
-- Add a Copy button and confirm when copied.
-- Prefill a clear subject line.
-- Keep personal data out of the link.
-
-### When to use
-
-- Contact and support actions, sharing a report by email.
-
-### How to use
-
-- `<div class="orca-stack">` with the mailto button, then a copy button component holding the address.
-- Prefill the subject with `?subject=` (URL-encoded); never put personal data in the URL.
-
-#### Example: Email support
-
-```django
-<div class="orca-stack" style="align-items: flex-start">
-  <a class="orca-button" href="mailto:support@example.com?subject=Video%20offline">
-    {% icon "mail" %}
-    Email support
-  </a>
-  <div class="orca-copy">
-    <code class="orca-copy__value" id="ef-addr">support@example.com</code>
-    <button class="orca-button orca-button--dense" type="button" data-orca-copy="ef-addr">
-      {% icon "copy" class="orca-icon--copy" %}
-      {% icon "check" class="orca-icon--copied" %}
-      <span data-orca-copy-label>Copy address</span>
-    </button>
-  </div>
-</div>
-```
-
-**Classes:** `.orca-copy`
-
-**APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
-
-**Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Peak–end rule: people judge an experience by its peak and its end
-
-**ORCA guide items covered:** Email button (with fallback link)
 
 ---
 

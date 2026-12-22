@@ -6,6 +6,9 @@
     <ul>
       <li>Choose a heading level for document structure, not appearance; use real <code class="orca-code">&lt;h1&gt;</code>–<code class="orca-code">&lt;h6&gt;</code> elements and do not skip levels.</li>
       <li>Use one <code class="orca-code">&lt;h1&gt;</code> per page; a style class changes appearance, not semantic level.</li>
+      <li>Use a fluid scale: h1–h3 grow with <code class="orca-code">clamp()</code>, while h4–h6 stay close to body size.</li>
+      <li>Use semibold headings with compact line-height and tracking; <code class="orca-code">text-wrap: balance</code> helps prevent awkward breaks. For marketing hero headlines, keep the line length to 20ch–30ch.</li>
+      <li>Keep headings closer to the copy they introduce than to the content above; ORCA paragraphs use 24px before and 8px after headings.</li>
       <li>Use <code class="orca-code">.orca-display</code> for a marketing hero; application page and panel titles use <code class="orca-code">.orca-page-title</code> and <code class="orca-code">.orca-panel-title</code>.</li>
       <li>Write short headings in sentence case, without a final full stop.</li>
     </ul>

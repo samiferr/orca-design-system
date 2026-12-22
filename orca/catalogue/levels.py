@@ -28,7 +28,7 @@ COMPLEX = frozenset({
     "rich-text-editor",
     # Page frame, navigation, overlays and menus
     "sidebar", "drawer", "settings-panel", "filter-drawer", "top-actions-header", "tab-bar",
-    "settings-toggle", "user-chip", "top-bar", "utility-navigation", "theme-toggle", "email-fallback", "collapse-toggle",
+    "settings-toggle", "user-chip", "top-bar", "utility-navigation", "theme-toggle", "collapse-toggle",
     "dialog", "confirm-dialog",
     "toast", "dropdown-menu", "copy-button", "record-actions", "row-actions",
     # Data and records

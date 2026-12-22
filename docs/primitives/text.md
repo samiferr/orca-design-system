@@ -44,7 +44,9 @@ Headings are titles that label each part of a page, from the main title (h1) dow
 
 - Use real `<h1>`–`<h6>` elements with `.orca-h1`…`.orca-h6`.
 - One `<h1>` per page. Never skip a level going down.
-- h1 and h2 are 42/48 from 1036px and 32/40 below; h4 (light) suits dialog and empty-state titles.
+- H1–h3 scale fluidly with `clamp()`; h4–h6 stay close to body size.
+- Use semibold weights, tight line-height and tracking, and `text-wrap: balance` for readable multi-line headings.
+- Spacing: use 24px before a heading and 8px after it for adjacent ORCA paragraphs, keeping its text close.
 - Write in sentence case, no full stop (W02, W12).
 
 ### Accessibility
@@ -58,11 +60,13 @@ Headings are titles that label each part of a page, from the main title (h1) dow
 <h2 class="orca-h2">Weekly overview</h2>
 <h3 class="orca-h3">Entrances</h3>
 <h4 class="orca-h4">No data for this week</h4>
+<h5 class="orca-h5">Capacity by entrance</h5>
+<h6 class="orca-h6">Updated hourly</h6>
 ```
 
 **Classes:** `.orca-h1`, `.orca-h2`, `.orca-h3`, `.orca-h4`, `.orca-h5`, `.orca-h6`, `.orca-display`
 
-**Tokens:** `--orca-type-h1`, `--orca-type-h2`, `--orca-type-h3`, `--orca-type-h4`, `--orca-type-h5`, `--orca-type-h6`, `--orca-type-display`, `--orca-text`, `--orca-font-sans`
+**Tokens:** `--orca-type-h1`, `--orca-type-h2`, `--orca-type-h3`, `--orca-type-h4`, `--orca-type-h5`, `--orca-type-h6`, `--orca-type-size-h1`, `--orca-type-size-h2`, `--orca-type-size-h3`, `--orca-type-size-h4`, `--orca-type-size-h5`, `--orca-type-size-h6`, `--orca-type-display`, `--orca-text`, `--orca-weight-strong`, `--orca-tracking-tight`, `--orca-space-8`, `--orca-tracking-snug`, `--orca-font-sans`
 
 **Principles applied:** Miller's law: chunk information so working memory is not overloaded; Practical UI W02: Use sentence case; Practical UI T05: Build sizes from a type scale
 
@@ -133,7 +137,7 @@ The page title is the main heading of a page. It tells people which page or item
 
 **Classes:** `.orca-page-title`
 
-**Tokens:** `--orca-type-page-title`, `--orca-text`, `--orca-space-8`
+**Tokens:** `--orca-type-page-title`, `--orca-text`, `--orca-tracking-snug`, `--orca-space-8`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Practical UI W04: Lead with the information people seek; Practical UI L15: Design for long and unusual content
 
@@ -351,14 +355,17 @@ An alert title is the bold first line of a message box. It states plainly what h
 
 ### How to use
 
-- `<p class="orca-alert-title">` (16/24, 550).
+- `<p class="orca-alert-title">` (16/24, 550); inside the alert component use `.orca-alert__title`.
 - State the fact: 'Video unavailable', 'Report sent'. No 'Error:' prefix, no exclamation marks.
 
 #### Example: Alert title
 
 ```django
-<p class="orca-alert-title">Video unavailable</p>
-<p class="orca-p">The file could not be loaded. Check your connection, then try playing it again.</p>
+<div class="orca-alert orca-alert--negative" role="alert">
+  {% status_icon "negative" %}
+  <p class="orca-alert__title">Video unavailable</p>
+  <p class="orca-alert__body">The file could not be loaded. Check your connection, then try playing it again.</p>
+</div>
 ```
 
 **Classes:** `.orca-alert-title`
@@ -421,7 +428,7 @@ A paragraph is a block of running text. It carries explanations and descriptions
 
 **Classes:** `.orca-p`, `.orca-p--lead`
 
-**Tokens:** `--orca-type-body`, `--orca-measure`, `--orca-space-16`, `--orca-text`
+**Tokens:** `--orca-type-body`, `--orca-measure`, `--orca-space-24`, `--orca-space-16`, `--orca-text`
 
 **Principles applied:** Practical UI T07: Comfortable line spacing; Practical UI T09: Limit reading measure; Practical UI W01: Make every word useful; Practical UI W05: Order explanations as an inverted pyramid
 
@@ -465,30 +472,90 @@ A text link is clickable text that takes the reader to another page, file or pla
 
 - Actions that change data: use a button.
 - 'Click here' or 'Learn more': name the destination (W14).
+- Plain or repeated links across table cells, or a clickable row: link one descriptive record name in the first column.
 
 ### How to use
 
-- `<a class="orca-link" href=…>`. In navigation lists where position already signals a link: `.orca-link--quiet`.
+- `<a class="orca-link" href=…>`. Where position already signals a link, in navigation lists or tables: `.orca-link--quiet` (default text colour, medium weight, accent on hover).
 - External links: add `.orca-link--external` (adds ↗) and say so in the text when it matters.
-- Visited state uses `--orca-link-visited` except with `.orca-link--plain` (for app navigation).
+- Visited links use `--orca-link-visited`. Add `.orca-link--plain` in app navigation that repeats across screens (breadcrumbs, record lists) so visited links keep the accent colour.
+- In tables, put `.orca-link--quiet` on the record name in the first column; leave the other cells as data.
 
 ### Accessibility
 
 - Link text must make sense on its own: screen-reader users list links.
 - Focus shows the 3px ring; hover thickens the underline.
 
-#### Example: Links
+#### Example: Link in a sentence
 
 ```django
-<p class="orca-p">Shots are deleted after 30 days. Change this in <a class="orca-link orca-link--plain" href="#">retention settings</a>.</p>
-<p class="orca-p">
-  <a class="orca-link orca-link--external" href="https://www.w3.org/WAI/">WCAG overview</a>
-</p>
+<p class="orca-p">Shots are deleted after 30 days. Change this in <a class="orca-link" href="#">retention settings</a>.</p>
+```
+
+#### Example: External link
+
+```django
+<p class="orca-p">The checklist is based on the <a class="orca-link orca-link--external" href="https://www.w3.org/WAI/">W3C accessibility overview<span class="orca-sr-only"> (external site)</span></a>.</p>
+```
+
+#### Example: Plain link in a breadcrumb
+
+```django
+<nav aria-label="Breadcrumb" class="orca-small">
+  <a class="orca-link orca-link--plain" href="#">Library</a>
+  <span class="orca-sep" aria-hidden="true">
+    {% icon "chevron-right" %}
+  </span>
+  <span aria-current="page">Harbour at dusk</span>
+</nav>
+```
+
+#### Example: Quiet links in navigation
+
+```django
+<nav aria-label="Settings sections" class="orca-vstack orca-vstack--tight">
+  <a class="orca-link orca-link--quiet" href="#">Video retention</a>
+  <a class="orca-link orca-link--quiet" href="#">Entrances</a>
+  <a class="orca-link orca-link--quiet" href="#">Notifications</a>
+</nav>
+```
+
+#### Example: Record link in a table
+
+```django
+<div class="orca-table-wrap">
+  <table class="orca-table">
+    <caption class="orca-sr-only">Recorded events, newest first</caption>
+    <thead>
+      <tr>
+        <th scope="col">Recording</th>
+        <th scope="col">Camera</th>
+        <th scope="col" class="is-num">Duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <a class="orca-link orca-link--quiet" href="#">Entrance A at 14:02</a>
+        </td>
+        <td>North door</td>
+        <td class="is-num">42 s</td>
+      </tr>
+      <tr>
+        <td>
+          <a class="orca-link orca-link--quiet" href="#">Entrance B at 13:58</a>
+        </td>
+        <td>Garage</td>
+        <td class="is-num">18 s</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 ```
 
 **Classes:** `.orca-link`, `.orca-link--quiet`, `.orca-link--external`, `.orca-link--plain`
 
-**Tokens:** `--orca-accent`, `--orca-accent-hover`, `--orca-link-visited`, `--orca-radius-none`
+**Tokens:** `--orca-accent`, `--orca-accent-hover`, `--orca-link-visited`, `--orca-text`, `--orca-weight-medium`, `--orca-radius-none`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Practical UI S03: Use link styling with context; Practical UI W14: Give links meaningful destination names; Practical UI C03: Communicate meaning beyond colour
 

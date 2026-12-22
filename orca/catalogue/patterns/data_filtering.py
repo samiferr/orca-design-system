@@ -154,7 +154,7 @@ add(Pattern(
     "A row of small counts by status that also act as quick filters.",
     why="Counts by state answer 'how many need attention?' immediately (Miller's law) and clicking one filters the list to it, a one-step path (Fitts's law, Tesler's law).",
     when=["Above lists with a few meaningful states: online/offline, open/closed, by severity."],
-    how=["`<ul class=\"orca-summary-tiles\">` of links or toggle buttons `.orca-summary-tile` with `__value` and `__label` (status dot + word); the active one `aria-current=\"true\"`.",
+    how=["`<ul class=\"orca-summary-tiles\">` of links `.orca-summary-tile` with `__value` and `__label` (status dot + word); the active one `aria-current=\"true\"`.",
          "Include 'All' as the first tile."],
     classes=[".orca-summary-tiles", ".orca-summary-tile", ".orca-summary-tile__value", ".orca-summary-tile__label"],
     laws=["miller", "fitts", "tesler"],

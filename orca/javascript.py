@@ -32,7 +32,7 @@ GROUPS: tuple[Group, ...] = (
         Hook("data-orca-clear", "The clear button inside a search input", "Empties the input, fires an input event and returns focus to it."),
         Hook('data-orca-step="-1"', "The − and + buttons next to a number input", "Steps the value by the input's step, within its min and max. Use 1 or -1."),
         Hook("data-orca-otp", "The wrapper of the one-time-code digit boxes", "Moves to the next box on each digit, back on Backspace, and spreads a pasted code across the boxes."),
-        Hook("data-orca-toggle", "A button with aria-pressed (pin, toggle button, tag)", "Flips aria-pressed. With labels, it also swaps the accessible name and the visible state text, and can announce the change.",
+        Hook("data-orca-toggle", "A button with aria-pressed (pin and tag controls)", "Flips aria-pressed. With labels, it also swaps the accessible name and the visible state text, and can announce the change.",
              ("data-orca-label-on", "data-orca-label-off", "data-orca-toggle-text", "data-orca-state-for", "data-orca-state-on", "data-orca-state-off", "data-orca-announce")),
         Hook('data-orca-copy="id"', "A Copy button", "Copies the text or value of the element with that id, says “Copied” for 1.5 s and sets data-copied so a check icon can show.",
              ("data-orca-copy-label",)),

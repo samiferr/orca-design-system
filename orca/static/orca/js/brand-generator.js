@@ -126,14 +126,16 @@
       "--orca-brand-bar-on": "#ffffff", "--orca-font-sans": values.font_sans, "--orca-font-mono": values.font_mono
     };
     function extend(extra, primary) { var o = {}, key; for (key in common) o[key] = common[key]; for (key in extra) o[key] = extra[key]; for (key in primary) o[key] = primary[key]; return o; }
+    var statLight = mix(brand, "#ffffff", 1 - 0.10), statDark = mix("#262626", brand, 0.10);
     return {
       values: { color: brand, strong: strong, on: on, bar: bar, accent: accentOk, accentDark: darkOk,
+        statLight: statLight, statDark: statDark,
         primaryLight: primaryLight["--orca-primary"], primaryDark: primaryDark["--orca-primary"],
         primaryOnLight: primaryLight["--orca-primary-on"], primaryOnDark: primaryDark["--orca-primary-on"] },
       notes: notes,
       css: {
-        light: extend({ "--orca-accent": accentOk, "--orca-accent-hover": mix(accentOk, "#000000", 0.15) }, primaryLight),
-        dark: extend({ "--orca-accent": darkOk, "--orca-accent-hover": mix(darkOk, "#ffffff", 0.15) }, primaryDark)
+        light: extend({ "--orca-accent": accentOk, "--orca-accent-hover": mix(accentOk, "#000000", 0.15), "--orca-bg-stat": statLight }, primaryLight),
+        dark: extend({ "--orca-accent": darkOk, "--orca-accent-hover": mix(darkOk, "#ffffff", 0.15), "--orca-bg-stat": statDark }, primaryDark)
       }
     };
   }
@@ -257,6 +259,8 @@
       { name: "Brand colour", hex: v.color, note: "Used as given on decorative marks and bars.", ratio: "", adjusted: false },
       { name: "Brand fill", hex: v.strong, note: "Buttons and badges, with " + v.on + " text.", ratio: ratio(v.on, v.strong), adjusted: v.strong !== v.color },
       { name: "Top bar", hex: v.bar, note: "The brand mixed with 30% black, white text.", ratio: ratio("#ffffff", v.bar), adjusted: false },
+      { name: "Stat card, light", hex: v.statLight, note: "Borderless pale brand tint with muted labels.", ratio: ratio("rgba(0,0,0,0.6)", v.statLight), adjusted: false },
+      { name: "Stat card, dark", hex: v.statDark, note: "Borderless pale brand tint with muted labels.", ratio: ratio("rgba(255,255,255,0.6)", v.statDark), adjusted: false },
       { name: "Primary action, light", hex: primaryLight, note: "Main action with " + primaryOnLight + " text; hover and pressed states stay readable.", ratio: ratio(primaryOnLight, primaryLight), adjusted: raw.primary ? primaryLight !== raw.primary : primaryLight !== DATA.primaryDefaults.light["--orca-primary"] },
       { name: "Primary action, dark", hex: primaryDark, note: "Main action with " + primaryOnDark + " text; hover and pressed states stay readable.", ratio: ratio(primaryOnDark, primaryDark), adjusted: raw.primary ? primaryDark !== raw.primary : primaryDark !== DATA.primaryDefaults.dark["--orca-primary"] },
       { name: "Accent, light", hex: v.accent, note: "Links, checked controls, progress.", ratio: minAccent.toFixed(1) + ":1", adjusted: raw.accent ? v.accent !== raw.accent : v.accent !== D.accent },

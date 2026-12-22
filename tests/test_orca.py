@@ -1,6 +1,8 @@
+import ast
 import html as html_lib
 import io
 import json
+import random
 import re
 import subprocess
 import sys
@@ -13,7 +15,7 @@ from django.template import Context, Template
 from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 
-from orca import build, color, icons, tokens
+from orca import build, color, conf, icons, tokens
 from orca.catalogue import registry
 from orca.catalogue.guide import LEVELS as GUIDE_LEVELS, all_items
 from orca.conf import compute_brand
@@ -25,7 +27,8 @@ TOKENS_CSS = (ROOT / "orca/static/orca/css/tokens.css").read_text()
 CSS_CLASSES = set(m[1:] for m in re.findall(r"\.orca-[a-z0-9_-]+", CSS))
 CSS_TOKENS = set(re.findall(r"--orca-([a-z0-9-]+)\s*:", TOKENS_CSS))
 LOCAL_CSS_PROPERTIES = {"ratio", "value", "swatch", "zone", "event", "days", "cols", "start", "span", "progress",
-                        "rows", "at", "planned", "done", "table-max"}
+                       "rows", "at", "planned", "done", "table-max"}
+ACCORDION_MARKERS = r'<span class="orca-accordion__marker orca-accordion__marker--plus">.*?</span><span class="orca-accordion__marker orca-accordion__marker--minus">.*?</span>'
 
 
 class GuideCoverageTests(SimpleTestCase):
@@ -83,6 +86,35 @@ class CatalogueTests(SimpleTestCase):
         for el in registry.all_elements():
             for rid in el.related + el.uses:
                 self.assertIsNotNone(registry.get(rid), f"{el.id}: related {rid} missing")
+
+    def test_removed_button_capabilities_are_absent_but_related_controls_remain(self):
+        removed = {"email-button", "toggle-button", "email-fallback"}
+        for element_id in removed:
+            with self.subTest(element=element_id):
+                self.assertIsNone(registry.get(element_id))
+
+        for element_id in ("pin-button", "pin-control", "theme-toggle", "email-frame", "copy-button"):
+            with self.subTest(element=element_id):
+                self.assertIsNotNone(registry.get(element_id))
+
+        self.assertNotIn("toggle-button", registry.get("pin-button").related)
+        guide_items = [item for _, item in all_items("primitive")]
+        self.assertNotIn("Email button", guide_items)
+        self.assertNotIn("Toggle button (pressed)", guide_items)
+        self.assertNotIn("Email button (with fallback link)", [item for _, item in all_items("component")])
+
+        catalogue = json.loads((ROOT / "docs/catalogue.json").read_text(encoding="utf-8"))
+        documented_ids = {element["id"] for element in catalogue["elements"]}
+        self.assertTrue(removed.isdisjoint(documented_ids))
+
+        self.assertNotIn(".orca-email-button__fallback", CSS)
+        self.assertIn('.orca-pin[aria-pressed="true"]', CSS)
+
+        from orca.javascript import GROUPS
+
+        toggle_hook = next(hook for group in GROUPS for hook in group.hooks if hook.attr == "data-orca-toggle")
+        self.assertIn("pin and tag controls", toggle_hook.on)
+        self.assertNotIn("toggle button", toggle_hook.on.lower())
 
     def test_documented_classes_and_tokens_exist(self):
         for el in registry.all_elements():
@@ -364,7 +396,7 @@ class CatalogueTests(SimpleTestCase):
         expected_classes = {
             "button": {".orca-button--link"},
             "icon-button": {".orca-icon-button--sm", ".orca-icon-button--dense", ".orca-icon-button--lg"},
-            "text-input": {".orca-input--w2", ".orca-input--w4", ".orca-input--w12", ".orca-input--w20"},
+            "text-input": {".orca-input--dense", ".orca-input--w2", ".orca-input--w4", ".orca-input--w12", ".orca-input--w20"},
             "select": {".orca-select--sm", ".orca-select--dense", ".orca-select--lg"},
             "icon": {".orca-icon--small", ".orca-icon--large", ".orca-icon--spin"},
             "status-icon": {".orca-status-icon--neutral"},
@@ -375,9 +407,9 @@ class CatalogueTests(SimpleTestCase):
             "progress-bar": {".orca-progress--positive", ".orca-progress--caution", ".orca-progress--negative",
                              ".orca-progress-fill--positive", ".orca-progress-fill--caution", ".orca-progress-fill--negative"},
             "heat-cell": {f".orca-heat--{level}" for level in range(6)},
-            "date-input": {".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4", ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"},
-            "time-input": {".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4", ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"},
-            "datetime-input": {".orca-input--sm", ".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4", ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"},
+            "date-input": {".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4", ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"},
+            "time-input": {".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4", ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"},
+            "datetime-input": {".orca-input--dense", ".orca-input--lg", ".orca-input--w2", ".orca-input--w4", ".orca-input--w8", ".orca-input--w12", ".orca-input--w20", ".orca-input--w30"},
             "timezone-select": {".orca-select--sm", ".orca-select--dense", ".orca-select--lg"},
             "recurrence-select": {".orca-select--sm", ".orca-select--dense", ".orca-select--lg"},
             "reminder-select": {".orca-select--sm", ".orca-select--dense", ".orca-select--lg"},
@@ -414,6 +446,25 @@ class CatalogueTests(SimpleTestCase):
                 for api in element.apis:
                     self.assertGreater(len(api.description), 20, f"{element_id}: {api.name} needs a useful description")
 
+    def test_input_catalogue_uses_dense_without_small_input_variant(self):
+        for element_id in ("text-input", "date-input", "time-input", "datetime-input"):
+            element = registry.get(element_id)
+            with self.subTest(element=element_id):
+                self.assertIn(".orca-input--dense", element.classes)
+                self.assertNotIn(".orca-input--sm", element.classes)
+
+        text_input = registry.get("text-input")
+        self.assertNotIn("Small input", text_input.guide)
+        self.assertTrue(all(".orca-input--sm" not in html for _, html in text_input.examples))
+        self.assertNotIn("Small input", [item for _, item in all_items("primitive")])
+
+        catalogue = json.loads((ROOT / "docs/catalogue.json").read_text(encoding="utf-8"))
+        documented = {element["id"]: element for element in catalogue["elements"]}
+        generated = {element["id"]: element for element in registry.as_json()["elements"]}
+        for element_id in ("text-input", "date-input", "time-input", "datetime-input"):
+            with self.subTest(documented_input=element_id):
+                self.assertEqual(documented[element_id], generated[element_id])
+
     def test_generated_catalogue_records_are_synchronized_for_non_foundation_primitives(self):
         catalogue = json.loads((ROOT / "docs/catalogue.json").read_text(encoding="utf-8"))
         documented = {element["id"]: element for element in catalogue["elements"]}
@@ -447,6 +498,26 @@ class CatalogueTests(SimpleTestCase):
                         self.assertIn("type=", btn, f"{el.id}: button without type")
                     for img in re.findall(r"<img\b[^>]*>", out):
                         self.assertIn("alt=", img, f"{el.id}: img without alt")
+
+    def test_submit_button_example_is_in_generated_documentation(self):
+        from orca.catalogue.render import element_markdown
+
+        button = registry.get("button")
+        examples = dict(button.examples)
+        example = examples["Form submission"]
+        self.assertIn('class="orca-button orca-button-submit"', example)
+        self.assertIn('type="submit"', example)
+        self.assertIn("Save changes", render_snippet(example))
+
+        actions_doc = (ROOT / "docs/primitives/actions.md").read_text(encoding="utf-8")
+        documented_button = actions_doc.split("## Button\n", 1)[1].split("\n## ", 1)[0].rstrip()
+        generated_button = element_markdown(button).removeprefix("## Button\n").rstrip()
+        self.assertEqual(documented_button, generated_button)
+
+        catalogue = json.loads((ROOT / "docs/catalogue.json").read_text(encoding="utf-8"))
+        documented_button_record = next(item for item in catalogue["elements"] if item["id"] == "button")
+        generated_button_record = next(item for item in registry.as_json()["elements"] if item["id"] == "button")
+        self.assertEqual(documented_button_record, generated_button_record)
 
     def test_css_uses_only_defined_tokens(self):
         used = set(re.findall(r"var\(--orca-([a-z0-9-]+)", CSS))
@@ -573,6 +644,33 @@ class BrandTests(SimpleTestCase):
         pale = compute_brand({"color": "#ffd400"}).css["light"]["--orca-brand-bar"]
         self.assertGreaterEqual(color.contrast("#ffffff", pale), 4.5)
 
+    def test_stat_grounds_are_borderless_pale_brand_tints_with_readable_contrast(self):
+        semantic = {token.name: token for token in tokens.semantic_tokens()}
+        self.assertNotIn("border-stat", semantic)
+        default = compute_brand({})
+        for theme in tokens.THEMES:
+            self.assertEqual(default.css[theme]["--orca-bg-stat"], semantic["bg-stat"].value(theme))
+            self.assertNotIn("--orca-border-stat", default.css[theme])
+        rng = random.Random(7)
+        colours = ["#0f95a1", "#ffffff", "#000000", "#ffd400", "#4f46e5", "#66e6db"]
+        colours += ["#%06x" % rng.randrange(1 << 24) for _ in range(64)]
+        for value in colours:
+            brand = compute_brand({"color": value})
+            for theme in tokens.THEMES:
+                stat = brand.css[theme]["--orca-bg-stat"]
+                expected = (
+                    color.mix(value, "#ffffff", 1 - conf.STAT_TINT)
+                    if theme == "light"
+                    else color.mix("#262626", value, conf.STAT_TINT)
+                )
+                with self.subTest(color=value, theme=theme):
+                    self.assertEqual(stat, expected)
+                    self.assertNotIn("--orca-border-stat", brand.css[theme])
+                    for name in ("text", "text-muted", "text-inactive"):
+                        self.assertGreaterEqual(color.contrast(semantic[name].value(theme), stat), 4.5, name)
+                    for name in ("border-strong", "focus"):
+                        self.assertGreaterEqual(color.contrast(semantic[name].value(theme), stat), 3.0, name)
+
     def test_liberal_input_is_normalised(self):
         b = compute_brand({"color": "7A1FA2", "accent": "#06C"})
         self.assertEqual(b.errors, [])
@@ -678,6 +776,15 @@ class DocsSiteTests(SimpleTestCase):
     def test_removed_themes_element_is_not_available(self):
         self.assertEqual(self.client.get(reverse("orca:element", args=["themes"])).status_code, 404)
 
+    def test_accordion_uses_plus_and_minus_markers(self):
+        example = registry.get("accordion").examples[0][1]
+        self.assertIn('<span class="orca-accordion__marker orca-accordion__marker--plus">{% icon "plus" size="xs" %}</span>', example)
+        self.assertIn('<span class="orca-accordion__marker orca-accordion__marker--minus">{% icon "minus" size="xs" %}</span>', example)
+        self.assertNotIn("chevron", example)
+        self.assertIn(".orca-accordion summary .orca-accordion__marker--minus { display: none; }", CSS)
+        self.assertIn("details[open] > summary .orca-accordion__marker--minus { display: inline-flex; }", CSS)
+        self.assertIn("details[open] > summary .orca-accordion__marker--plus { display: none; }", CSS)
+
     def test_primitive_pages_use_only_the_requested_sections(self):
         for element in registry.all_elements("primitive"):
             if element.category == "foundations":
@@ -704,7 +811,7 @@ class DocsSiteTests(SimpleTestCase):
                 expected_references = [*element.classes, *(f"--orca-{name}" for name in element.tokens), *(api.name for api in element.apis)]
                 self.assertEqual(reference_names, expected_references)
                 self.assertEqual(len(reference_rows), len(expected_references) + 1)
-                self.assertRegex(references, rf'<details>\s*<summary>View all {re.escape(element.name.lower())} references</summary>')
+                self.assertRegex(references, rf'<details>\s*<summary>{ACCORDION_MARKERS}View all {re.escape(element.name.lower())} references</summary>')
                 self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
                 self.assertNotIn("Unresolved token", references)
                 self.assertNotIn("Not available", references)
@@ -861,7 +968,7 @@ class DocsSiteTests(SimpleTestCase):
         reference_names = re.findall(r'<th scope="row"><code class="orca-code">([^<]+)</code></th>', table)
 
         self.assertIn('<h2 class="orca-panel-title" id="references-h">References</h2>', html)
-        self.assertRegex(references, r'<details>\s*<summary>View all heading \(h1–h6\) references</summary>')
+        self.assertRegex(references, rf'<details>\s*<summary>{ACCORDION_MARKERS}View all heading \(h1–h6\) references</summary>')
         self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
         self.assertEqual(reference_names, [*element.classes, *(f"--orca-{name}" for name in element.tokens)])
         self.assertEqual(len(rows), len(reference_names))
@@ -964,7 +1071,7 @@ class DocsSiteTests(SimpleTestCase):
         semantic = {token.name: token for token in tokens.semantic_tokens()}
 
         self.assertIn('<h2 class="orca-panel-title" id="references-h">References</h2>', html)
-        self.assertRegex(references, r'<details>\s*<summary>View all page subtitle references</summary>')
+        self.assertRegex(references, rf'<details>\s*<summary>{ACCORDION_MARKERS}View all page subtitle references</summary>')
         self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
         self.assertEqual(element.tokens, css_tokens)
         self.assertEqual(documented_tokens, css_tokens)
@@ -1745,7 +1852,7 @@ class DocsSiteTests(SimpleTestCase):
         references = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</section>', html, re.S).group()
 
         self.assertIn('<h2 class="orca-panel-title" id="references-h">References</h2>', references)
-        self.assertRegex(references, r'<details>\s*<summary>View all colour references</summary>')
+        self.assertRegex(references, rf'<details>\s*<summary>{ACCORDION_MARKERS}View all colour references</summary>')
         self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
         self.assertIn('<table class="orca-table">', references)
 
@@ -1816,7 +1923,7 @@ class DocsSiteTests(SimpleTestCase):
         references = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</section>', html, re.S).group()
 
         self.assertIn('<h2 class="orca-panel-title" id="references-h">References</h2>', references)
-        self.assertRegex(references, r'<details>\s*<summary>View all semantic colour tokens</summary>')
+        self.assertRegex(references, rf'<details>\s*<summary>{ACCORDION_MARKERS}View all semantic colour tokens</summary>')
         self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
         self.assertIn('<table class="orca-table">', references)
 
@@ -1914,7 +2021,7 @@ class DocsSiteTests(SimpleTestCase):
         references = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</section>', html, re.S).group()
 
         self.assertIn('<h2 class="orca-panel-title" id="references-h">References</h2>', references)
-        self.assertRegex(references, r'<details>\s*<summary>View all accent and contrast references</summary>')
+        self.assertRegex(references, rf'<details>\s*<summary>{ACCORDION_MARKERS}View all accent and contrast references</summary>')
         self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
         self.assertIn('<table class="orca-table">', references)
 
@@ -1972,9 +2079,17 @@ class DocsSiteTests(SimpleTestCase):
                     self.assertIn(f'id="ex-{index}-t">{title}</h2>', html)
 
                 article = html[html.index('class="orca-blog__article"'):]
+                expected_headings = [
+                    *(f"ex-{index}-t" for index in range(1, len(el.examples) + 1)),
+                    "definition-h",
+                    *(["ratio-usage-h"] if element_id == "aspect-ratio" else []),
+                    "practices-h", "references-h",
+                ]
+                if element_id == "layers":
+                    expected_headings.insert(1, "layers-dialog-title")
                 self.assertEqual(
                     re.findall(r'<h2[^>]*id="([^"]+)"', article),
-                    [*(f"ex-{index}-t" for index in range(1, len(el.examples) + 1)), "definition-h", "practices-h", "references-h"],
+                    expected_headings,
                 )
 
                 references = html_lib.unescape(
@@ -1983,6 +2098,13 @@ class DocsSiteTests(SimpleTestCase):
                 if element_id == "aspect-ratio":
                     self.assertIn(".orca-ratio--3x4", references)
                     self.assertIn("Not available", references)
+                    section = re.search(r'<section class="orca-panel" aria-labelledby="ratio-usage-h">.*?</section>', html, re.S).group()
+                    self.assertIn("Wrapper, single element or custom ratio", section)
+                    self.assertIn(".orca-ratio--contain", section)
+                    self.assertIn(".orca-aspect-4x3", section)
+                    self.assertIn("--orca-ratio: 5 / 4", section)
+                    self.assertIn("<strong>Single element:</strong>", html)
+                    self.assertIn("<strong>Custom ratio:</strong>", html)
                     continue
 
                 names = re.findall(r'<th scope="row"><code class="orca-code">([^<]+)</code></th>', references)
@@ -2002,6 +2124,92 @@ class DocsSiteTests(SimpleTestCase):
         scrollbar = self.client.get(reverse("orca:element", args=["scrollbar"])).content.decode()
         self.assertIn("tabindex=\"0\"", scrollbar)
         self.assertIn('<h2 class="orca-panel-title" id="ex-3-t">Horizontal overflow</h2>', scrollbar)
+
+    def test_scrollbar_examples_show_overflow_and_match_generated_docs(self):
+        element = registry.get("scrollbar")
+        examples = dict(element.examples)
+        self.assertEqual(
+            list(examples),
+            ["Scrollable list", "Scrollable code sample", "Horizontal overflow"],
+        )
+
+        for title, snippet in examples.items():
+            with self.subTest(example=title):
+                rendered = render_snippet(snippet)
+                self.assertNotIn("Example failed to render", rendered)
+                region = re.search(r'<(?:div|pre) class="orca-scroll"([^>]*)>', rendered)
+                self.assertIsNotNone(region)
+                attributes = region.group(1)
+                self.assertIn('role="region"', attributes)
+                self.assertIn('tabindex="0"', attributes)
+                description = re.search(r'aria-describedby="([^"]+)"', attributes)
+                self.assertIsNotNone(description)
+                self.assertIn(f'id="{description.group(1)}"', rendered)
+
+        self.assertGreaterEqual(examples["Scrollable list"].count("<li>"), 10)
+        code_sample = examples["Scrollable code sample"]
+        self.assertIn("max-block-size: calc(var(--orca-space-96) + var(--orca-space-64))", code_sample)
+        self.assertIn("max-inline-size: var(--orca-measure)", code_sample)
+        configuration = re.search(r"<code>(.*?)</code>", code_sample, re.DOTALL).group(1)
+        ast.parse(configuration)
+        self.assertIn("max-inline-size: var(--orca-measure)", examples["Horizontal overflow"])
+
+        catalogue = json.loads((ROOT / "docs/catalogue.json").read_text(encoding="utf-8"))
+        documented = next(item for item in catalogue["elements"] if item["id"] == "scrollbar")
+        generated = next(item for item in registry.as_json()["elements"] if item["id"] == "scrollbar")
+        self.assertEqual(documented["examples"], generated["examples"])
+        markdown = (ROOT / "docs/primitives/foundations.md").read_text(encoding="utf-8")
+        scrollbar_markdown = markdown.split("## Scrollbar style", 1)[1].split("\n---\n", 1)[0]
+        for example in generated["examples"]:
+            with self.subTest(documented_example=example["title"]):
+                self.assertIn(
+                    f"#### Example: {example['title']}\n\n```django\n{example['html'].strip()}\n```",
+                    scrollbar_markdown,
+                )
+
+    def test_layers_examples_use_orca_layers_and_match_generated_docs(self):
+        element = registry.get("layers")
+        examples = dict(element.examples)
+        self.assertEqual(
+            list(examples),
+            ["Dialog layer", "Toast layer", "Dropdown layer", "Skip link visible on focus"],
+        )
+
+        dialog = render_snippet(examples["Dialog layer"])
+        self.assertIn('data-orca-dialog-open="layers-dialog"', dialog)
+        self.assertIn('style="z-index: var(--orca-layer-dialog)"', dialog)
+        self.assertIn('<dialog class="orca-dialog" id="layers-dialog"', dialog)
+        self.assertNotIn("data-orca-toast", dialog)
+
+        toast = render_snippet(examples["Toast layer"])
+        self.assertIn('data-orca-toast="Settings saved"', toast)
+        self.assertIn('data-orca-toast-tone="positive"', toast)
+        self.assertIn("--orca-layer-toast", toast)
+        self.assertNotIn("<dialog", toast)
+
+        dropdown = render_snippet(examples["Dropdown layer"])
+        self.assertIn('aria-controls="layers-menu" data-orca-menu', dropdown)
+        self.assertIn('class="orca-popover" role="menu" id="layers-menu" hidden', dropdown)
+        self.assertIn('style="z-index: var(--orca-layer-dropdown)"', dropdown)
+        self.assertNotIn("data-orca-toast", dropdown)
+
+        skip_link = render_snippet(examples["Skip link visible on focus"])
+        self.assertIn('class="orca-skip-link" href="#layers-main"', skip_link)
+        self.assertIn('style="z-index: var(--orca-layer-skip)"', skip_link)
+        self.assertIn('id="layers-main" tabindex="-1"', skip_link)
+
+        catalogue = json.loads((ROOT / "docs/catalogue.json").read_text(encoding="utf-8"))
+        documented = next(item for item in catalogue["elements"] if item["id"] == "layers")
+        generated = next(item for item in registry.as_json()["elements"] if item["id"] == "layers")
+        self.assertEqual(documented["examples"], generated["examples"])
+        markdown = (ROOT / "docs/primitives/foundations.md").read_text(encoding="utf-8")
+        layers_markdown = markdown.split("## Layers (z-index)", 1)[1].split("## Control heights", 1)[0]
+        for example in generated["examples"]:
+            with self.subTest(example=example["title"]):
+                self.assertIn(
+                    f"#### Example: {example['title']}\n\n```django\n{example['html'].strip()}\n```",
+                    layers_markdown,
+                )
 
     def test_accent_color_pager_follows_primitive_sidebar_order(self):
         primitives = [el for category in registry.categories("primitive") for el in registry.by_category(category.key)]
@@ -2089,7 +2297,7 @@ class DocsSiteTests(SimpleTestCase):
         references = re.search(r'<section class="orca-table-card" aria-labelledby="references-h">.*?</section>', html, re.S).group()
 
         self.assertIn('<h2 class="orca-panel-title" id="references-h">References</h2>', references)
-        self.assertRegex(references, r'<details>\s*<summary>View all brand and surface references</summary>')
+        self.assertRegex(references, rf'<details>\s*<summary>{ACCORDION_MARKERS}View all brand and surface references</summary>')
         self.assertNotRegex(references, r'<details\s+[^>]*\bopen\b')
         self.assertIn('<table class="orca-table">', references)
 
@@ -2201,7 +2409,7 @@ class DocsSiteTests(SimpleTestCase):
         from orca.views import GUIDE
 
         urls = [reverse(f"orca:{n}") for n in ("index", "simple", "complex", "templates", "tokens", "icons", "javascript")]
-        urls += [reverse("orca:guide", args=[slug]) for slug, _, _ in GUIDE] + [reverse("orca:element", args=["button"])]
+        urls += [reverse("orca:guide", args=[slug]) for slug, _, _ in GUIDE] + [reverse("orca:element", args=[registry.all_elements("simple")[0].id])]
         for url in urls:
             with self.subTest(url=url):
                 html = self.client.get(url).content.decode()
@@ -2212,6 +2420,7 @@ class DocsSiteTests(SimpleTestCase):
                 self.assertIn(f'<time class="orca-date" datetime="{__released__:%Y-%m-%d}">{__released__.day} {__released__:%B %Y}</time>', html)
                 self.assertIn('data-orca-toc="orca-blog-body"', html)
                 self.assertIn('id="orca-blog-body"', html)
+                self.assertNotIn('<div class="orca-page-head__meta"><code class="orca-code">', html)
 
     def test_blog_layout_toc_can_be_written_by_the_page(self):
         from django.template.loader import render_to_string
@@ -2270,6 +2479,16 @@ class DocsSiteTests(SimpleTestCase):
                     self.assertNotContains(res, "How to use")
                 else:
                     self.assertContains(res, "How to use")
+                intro = 'class="orca-p orca-p--lead orca-blog__intro"'
+                if el.level == "primitive":
+                    self.assertNotContains(res, intro)
+                else:
+                    self.assertContains(res, intro)
+                html = res.content.decode()
+                meta = re.search(r'<dl class="orca-blog__meta">(.*?)</dl>', html, re.S).group(1)
+                self.assertNotIn('<div class="orca-page-head__meta"><code class="orca-code">', html)
+                self.assertIn(f'<code class="orca-code">id: {el.id}</code>', meta)
+                self.assertIn(f"Source: {el.source}", meta)
                 self.assertNotContains(res, 'id="why-h"')
 
     def test_every_guide_page(self):
@@ -2408,7 +2627,7 @@ class DocsSiteTests(SimpleTestCase):
                     if ":" not in target and not target.startswith("/") and not (root / target).exists():
                         broken.append(f"{page.name} -> {target}")
             self.assertEqual(broken, [])
-            self.assertTrue((root / "static/orca/fonts/UbuntuSans-Variable.woff2").exists())
+            self.assertTrue((root / "static/orca/fonts/GoogleSansFlex-Latin-Variable.woff2").exists())
 
     def test_site_uses_only_orca(self):
         """The documentation website is built from ORCA elements only: no stylesheet or classes of its own."""
@@ -3036,12 +3255,15 @@ class ComponentTagTests(SimpleTestCase):
         self.assertIn('aria-describedby="id_name-error id_name-help"', out)
         self.assertIn('aria-invalid="true"', out)
         self.assertIn('class="orca-input"', out)
+        self.assertIn('<div class="orca-help"', out)
+        self.assertNotIn('<p class="orca-help"', out)
         self.assertLess(out.index("orca-help"), out.index("orca-error"))
         self.assertLess(out.index("orca-error"), out.index("<input"))
 
     def test_field_kinds(self):
         f = self.form()
         self.assertIn("(optional)", self.render("{% orca_field f.note %}", f=f))
+        self.assertIn('<span class="orca-required" aria-hidden="true">*</span>', self.render("{% orca_field f.name %}", f=f))
         self.assertIn("orca-textarea", self.render("{% orca_field f.note %}", f=f))
         radios = self.render("{% orca_field f.kind %}", f=f)
         self.assertIn("<fieldset", radios)
@@ -3157,6 +3379,13 @@ class PatternTagTests(SimpleTestCase):
         self.assertIn("Highlight.js v11", hl)
         self.assertIn('registerLanguage("django"', hl)
         self.assertIn("vendor/highlight.min.js", (ROOT / "orca/static/orca/js/orca.js").read_text())
+
+    def test_sans_font_is_vendored_and_default(self):
+        for name in ("GoogleSansFlex-Latin-Variable.woff2", "GoogleSansFlex-LatinExt-Variable.woff2",
+                     "GoogleSansFlex-Latin-Italic-Variable.woff2", "GoogleSansFlex-LatinExt-Italic-Variable.woff2"):
+            self.assertTrue((ROOT / "orca/static/orca/fonts" / name).exists(), name)
+        self.assertIn('font-family: "Google Sans Flex"', CSS)
+        self.assertTrue(compute_brand({}).css["light"]["--orca-font-sans"].startswith('"Google Sans Flex"'))
 
     def test_chartjs_is_vendored_and_loaded_on_demand(self):
         self.assertTrue((ROOT / "orca/static/orca/vendor/chart.umd.js").read_text().startswith("/*!\n * Chart.js v4"))
@@ -3360,7 +3589,45 @@ class ServerCodeTests(SimpleTestCase):
         self.assertIn("```python", md)
 
 
+class TypographyTests(SimpleTestCase):
+    def test_type_tokens_use_weights_from_400_to_700(self):
+        specifications = [scale.value for scale in tokens.TYPE if scale.name.startswith(("type-", "weight-"))]
+        specifications.extend(value for name, value in tokens.DENSE.items() if name.startswith("type-"))
+
+        for specification in specifications:
+            match = re.match(r"(?:italic\s+)?(\d+)(?:\s|$)", specification)
+            with self.subTest(specification=specification):
+                self.assertIsNotNone(match, "type and weight tokens start with a font weight")
+                if match:
+                    self.assertGreaterEqual(int(match.group(1)), 400)
+                    self.assertLessEqual(int(match.group(1)), 700)
+
+    def test_base_enables_optical_sizing_and_disables_synthetic_styles(self):
+        orca_css = (ROOT / "orca/static/orca/css/orca.css").read_text()
+        body = re.search(r"(?s)\bbody\s*\{([^}]*)\}", orca_css).group(1)
+
+        self.assertRegex(body, r"font-optical-sizing:\s*auto")
+        self.assertRegex(body, r"font-synthesis:\s*none")
+
+    def test_stylesheets_do_not_use_unapproved_or_thin_font_weights(self):
+        css = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
+        css = re.sub(r"@font-face\s*\{[^}]*\}", "", css, flags=re.S)
+        font_declarations = re.findall(r"(?m)\bfont(?:-weight)?\s*:\s*([^;{}]+)", css)
+
+        for declaration in font_declarations:
+            with self.subTest(declaration=declaration):
+                self.assertNotRegex(declaration, r"(?<!\d)(?:100|180|275|300|550)(?!\d)")
+
+
 class StatCardTests(SimpleTestCase):
+    def test_stat_cards_have_no_border(self):
+        rules = [(selector, declarations) for selector, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", CSS)
+                 if ".orca-stat-card" in selector]
+        self.assertTrue(rules)
+        for selector, declarations in rules:
+            with self.subTest(selector=selector.strip()):
+                self.assertNotIn("border", declarations)
+
     def test_templates_render_the_descriptive_icon_of_each_stat(self):
         from django.template.loader import render_to_string
 
@@ -3409,6 +3676,13 @@ class BuildAndCliTests(SimpleTestCase):
         self.assertLess(res.stdout.index("### General description"), res.stdout.index("### When to use"))
         self.assertIn("### When to use", res.stdout)
         self.assertIn("### How to use", res.stdout)
+
+    def test_cli_list_omits_removed_button_capabilities(self):
+        res = subprocess.run([sys.executable, "-m", "orca", "list"], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(res.returncode, 0)
+        for element_id in ("email-button", "toggle-button", "email-fallback"):
+            with self.subTest(element=element_id):
+                self.assertNotIn(element_id, res.stdout)
 
 
 class ExampleFormatTests(SimpleTestCase):

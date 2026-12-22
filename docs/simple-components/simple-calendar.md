@@ -121,7 +121,7 @@ One day in a month calendar. It shows the date number and a few events for that 
 
 **Classes:** `.orca-cal-cell`, `.orca-cal-cell__inner`, `.orca-cal-cell__day`, `.orca-cal-cell--today`, `.orca-cal-cell--outside`, `.orca-cal-cell--weekend`, `.orca-cal-cell--holiday`, `.orca-cal-cell--selected`, `.orca-cal-cell--closed`
 
-**Tokens:** `--orca-space-4`, `--orca-hairline`, `--orca-border-weak`, `--orca-radius-round`, `--orca-text`, `--orca-type-detail`, `--orca-bg-hover`, `--orca-today`, `--orca-text-muted`, `--orca-weekend-bg`, `--orca-holiday-bg`, `--orca-border-width`, `--orca-accent`, `--orca-bg-alt`, `--orca-bg`
+**Tokens:** `--orca-space-4`, `--orca-hairline`, `--orca-border-weak`, `--orca-radius-round`, `--orca-text`, `--orca-type-detail`, `--orca-bg-hover`, `--orca-today`, `--orca-weight-strong`, `--orca-text-muted`, `--orca-weekend-bg`, `--orca-holiday-bg`, `--orca-border-width`, `--orca-accent`, `--orca-bg-alt`, `--orca-bg`
 
 **Principles applied:** Jakob's law: work the way products people already know work; Miller's law: chunk information so working memory is not overloaded; Practical UI C03: Communicate meaning beyond colour
 
@@ -758,7 +758,7 @@ A block that represents an event in a day or week calendar, showing its title, t
 
 **Classes:** `.orca-event-card`, `.orca-event-card__title`, `.orca-event-card__meta`, `.orca-event-card--tentative`
 
-**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-bar`, `--orca-accent`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-text-muted`
+**Tokens:** `--orca-space-4`, `--orca-space-8`, `--orca-bar`, `--orca-accent`, `--orca-bg`, `--orca-text`, `--orca-type-detail`, `--orca-weight-strong`, `--orca-text-muted`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.; `--orca-event` — Sets an event's raw chart color; it defaults to the ORCA accent color.
 

@@ -868,7 +868,7 @@ A short form for regular working hours: which days, one start and end time, an o
   </fieldset>
   <div class="orca-field">
     <label class="orca-label" for="wh-tz">Timezone</label>
-    <p class="orca-help" id="wh-tz-help">Hours are in this zone.</p>
+    <div class="orca-help" id="wh-tz-help">Hours are in this zone.</div>
     <select class="orca-select" id="wh-tz" aria-describedby="wh-tz-help">
       <option>Europe/Paris</option>
       <option>Europe/London</option>

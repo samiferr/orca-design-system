@@ -619,7 +619,7 @@
    "Keeping toolbars tidy."
   ],
   "avoid": [
-   "Choosing one mode among several: use a segmented control or toggle buttons.",
+   "Choosing one mode among several: use a segmented control.",
    "Many actions: use a menu."
   ],
   "practices": [

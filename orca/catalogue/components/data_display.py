@@ -252,15 +252,15 @@ add(Component(
     why="Collapsing secondary content lets people see the whole list of topics first and open only what they need (Practical UI S04, Miller's law).",
     when=["FAQs, advanced settings, long lists of grouped details."],
     avoid=["Content most people need: show it.", "Steps of a process: use steps."],
-    how=["`<div class=\"orca-accordion\">` of `<details>` with `<summary>` (chevron + heading text) and `.orca-accordion__panel`.",
+    how=["`<div class=\"orca-accordion\">` of `<details>` with `<summary>` (a plus and minus `.orca-accordion__marker` + heading text) and `.orca-accordion__panel`; open sections show minus, closed sections show plus.",
          "Write summaries as the question or topic people look for. Several sections may be open at once."],
-    classes=[".orca-accordion", ".orca-accordion__panel"],
+    classes=[".orca-accordion", ".orca-accordion__marker", ".orca-accordion__marker--plus", ".orca-accordion__marker--minus", ".orca-accordion__panel"],
     laws=["S04", "miller", "jakob"],
-    uses=["chevron", "icon", "paragraph"],
+    uses=["icon", "paragraph"],
     examples=[("Accordion", """<div class="orca-accordion" style="max-width: 32rem">
-  <details open><summary><span class="orca-chevron">{% icon "chevron-down" %}</span>How often are counts updated?</summary><div class="orca-accordion__panel"><p class="orca-p">Every minute. Reports group older data by hour.</p></div></details>
-  <details><summary><span class="orca-chevron">{% icon "chevron-down" %}</span>Can I export the data?</summary><div class="orca-accordion__panel"><p class="orca-p">Yes, as CSV from any report.</p></div></details>
-</div>""")],
+   <details open><summary><span class="orca-accordion__marker orca-accordion__marker--plus">{% icon "plus" size="xs" %}</span><span class="orca-accordion__marker orca-accordion__marker--minus">{% icon "minus" size="xs" %}</span>How often are counts updated?</summary><div class="orca-accordion__panel"><p class="orca-p">Every minute. Reports group older data by hour.</p></div></details>
+   <details><summary><span class="orca-accordion__marker orca-accordion__marker--plus">{% icon "plus" size="xs" %}</span><span class="orca-accordion__marker orca-accordion__marker--minus">{% icon "minus" size="xs" %}</span>Can I export the data?</summary><div class="orca-accordion__panel"><p class="orca-p">Yes, as CSV from any report.</p></div></details>
+ </div>""")],
     guide=["Accordion"], source="Tangerine",
 ))
 

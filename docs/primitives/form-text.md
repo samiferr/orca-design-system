@@ -42,7 +42,7 @@ A short text above or beside a form field that names what to enter. It tells peo
 
 ### How to use
 
-- `<label class="orca-label" for="id">` directly above the control; 8px gap (`--orca-space-8`).
+- `<label class="orca-label" for="id">` directly above the control; 2px gap (`--orca-space-2`).
 - Short noun phrase, sentence case, no colon.
 - Group of ticks or radios: `<fieldset>` with `<legend class="orca-label">`.
 
@@ -59,7 +59,7 @@ A short text above or beside a form field that names what to enter. It tells peo
 
 **Classes:** `.orca-label`
 
-**Tokens:** `--orca-type-body`, `--orca-space-8`, `--orca-text`
+**Tokens:** `--orca-type-body`, `--orca-space-2`, `--orca-space-4`, `--orca-text`
 
 **Principles applied:** Practical UI R01: Keep the main form flow in one column; Practical UI R09: Persistent labels, not placeholders; Practical UI R10: Keep labels close to their inputs; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -73,47 +73,49 @@ A short text above or beside a form field that names what to enter. It tells peo
 
 `id: required-marker` · level: primitives · source: Tangerine
 
-The word 'required' or 'optional' after a label.
+A red asterisk for required fields, or an optional note after a label.
 
 ### General description
 
-A short note beside a label, such as '(required)' or '(optional)', that tells people whether they must fill in a field.
+A red asterisk or a short optional note beside a label that tells people whether they must fill in a field.
 
 #### Use cases
 
+- Marking required fields with a red asterisk.
 - Marking optional fields in a mostly required form.
-- Marking required fields in a mostly optional form.
 - Long or unfamiliar forms where both states help.
 
 #### When not to use it
 
-- Using only a red asterisk; it can look like an error and may be missed.
+- Using an asterisk without explaining what it means.
 - A general 'all fields required' notice that people skip.
 
 #### Best practices
 
-- Use words rather than symbols alone.
+- Use a red asterisk for required fields and explain it once above the form.
 - Mark whichever kind of field is rarer.
 - Also set the required attribute so assistive technology knows.
 - Keep the marker beside the label, not in the field.
 
 ### When to use
 
-- Mark whichever kind is rarer; mark both in long or unfamiliar forms.
+- Mark required fields with a red asterisk.
+- Mark optional fields with '(optional)' when most fields are required; mark both in long or unfamiliar forms.
 
 ### When not to use
 
-- A red asterisk.
+- An asterisk with no explanation of what it means.
 - 'All fields are required' notices people skip.
 
 ### How to use
 
-- Inside the label: `<span class="orca-optional">(optional)</span>` or `<span class="orca-required">(required)</span>`.
+- Inside the label: `<span class="orca-required" aria-hidden="true">*</span>` for a required field or `<span class="orca-optional">(optional)</span>` for an optional one.
 - Also set the `required` attribute on required controls.
 
 ### Accessibility
 
-- `required` tells assistive technology; the word shows it to everyone.
+- `required` tells assistive technology; the asterisk is decorative and hidden from screen readers.
+- Explain the asterisk once above the form ('* Required') when its meaning may be unclear.
 
 #### Example: Optional field
 
@@ -122,9 +124,16 @@ A short note beside a label, such as '(required)' or '(optional)', that tells pe
 <input class="orca-input" id="image-note" name="note">
 ```
 
+#### Example: Required field
+
+```django
+<label class="orca-label" for="image-name-required">Image name <span class="orca-required" aria-hidden="true">*</span></label>
+<input class="orca-input" id="image-name-required" name="name" required>
+```
+
 **Classes:** `.orca-required`, `.orca-optional`
 
-**Tokens:** `--orca-text-muted`, `--orca-space-4`, `--orca-type-detail`
+**Tokens:** `--orca-negative`, `--orca-text-muted`, `--orca-space-4`, `--orca-type-body`, `--orca-type-detail`
 
 **Principles applied:** Practical UI R03: Label optional information; Practical UI R05: Make requirement status clear; Postel's law: accept varied input, output reliable and accessible UI
 
@@ -173,8 +182,9 @@ A short hint placed with a field that explains what to enter, such as a format o
 
 ### How to use
 
-- `<p class="orca-help" id="x-help">` after the label, before the field.
+- `<div class="orca-help" id="x-help">` after the label, before the field.
 - Link it: `aria-describedby="x-help"` on the input.
+- Rendered with `--orca-type-help` (13/18 400), one step below detail so it reads as supporting text.
 
 ### Accessibility
 
@@ -184,13 +194,13 @@ A short hint placed with a field that explains what to enter, such as a format o
 
 ```django
 <label class="orca-label" for="video-url">Video address</label>
-<p class="orca-help" id="video-url-help">Starts with https://. Copy it from the video's Share menu.</p>
+<div class="orca-help" id="video-url-help">Starts with https://. Copy it from the video's Share menu.</div>
 <input class="orca-input" id="video-url" name="video_url" inputmode="url" aria-describedby="video-url-help">
 ```
 
 **Classes:** `.orca-help`
 
-**Tokens:** `--orca-type-detail`, `--orca-text-muted`, `--orca-space-4`, `--orca-space-8`, `--orca-measure`
+**Tokens:** `--orca-type-help`, `--orca-text-muted`, `--orca-space-4`, `--orca-measure`
 
 **Principles applied:** Practical UI R08: Put essential help before the input; Peak–end rule: people judge an experience by its peak and its end; Tesler's law: move unavoidable complexity from the user to the system
 
@@ -336,76 +346,5 @@ A small question-mark button that reveals extra explanation on demand. It keeps 
 **Principles applied:** Practical UI S04: Reveal secondary information when needed; Tesler's law: move unavoidable complexity from the user to the system; Practical UI B07: Explain necessary disabled states
 
 **ORCA guide items covered:** Help icon
-
----
-
-## Error list
-
-`id: error-list` · level: primitives · source: Tangerine
-
-An error summary at the top of a form, linking to each invalid field.
-
-### General description
-
-A summary at the top of a form that lists every problem and links to each field. It gives people one place to start fixing things.
-
-#### Use cases
-
-- Showing several problems after a failed submit.
-- Reporting an error that applies to the whole form.
-- Helping screen reader users find all the problems.
-
-#### When not to use it
-
-- A single field error; show a message beside the field.
-- Warnings or tips that do not block submitting; use inline messages.
-
-#### Best practices
-
-- State the number of problems in the title.
-- Make each item a link to its field.
-- Move focus to the summary after a failed submit.
-- Repeat each message beside its field.
-
-### When to use
-
-- After a failed submit with two or more invalid fields, or a form-wide error.
-
-### How to use
-
-- Render above the form: `<div class="orca-error-list" role="alert" tabindex="-1">` with the error icon, a title with the count ('2 fields need attention') and a `<ul>` of links to `#field-id`.
-- Move focus to it after the failed submit.
-- Repeat each message at its field (error-text).
-
-### Accessibility
-
-- `role="alert"` announces it; `tabindex="-1"` lets code move focus to it.
-
-#### Example: Error summary
-
-```django
-<div class="orca-error-list" role="alert" tabindex="-1">
-  {% icon "error" %}
-  <p class="orca-error-list__title">2 fields need attention</p>
-  <ul>
-    <li>
-      <a href="#video-url2">Enter a video address that starts with https://</a>
-    </li>
-    <li>
-      <a href="#image-name">Enter an image name</a>
-    </li>
-  </ul>
-</div>
-```
-
-**Classes:** `.orca-error-list`, `.orca-error-list__title`
-
-**Tokens:** `--orca-negative`, `--orca-space-12`, `--orca-space-16`, `--orca-space-48`, `--orca-bg`, `--orca-border-width`, `--orca-border`, `--orca-bar`, `--orca-space-4`, `--orca-type-body-strong`
-
-**Principles applied:** Practical UI R20: Submit-time validation with an error summary; Practical UI W15: Help people recover from errors; Peak–end rule: people judge an experience by its peak and its end
-
-**Related:** `error-text`
-
-**ORCA guide items covered:** Error list
 
 ---

@@ -1,4 +1,5 @@
 {% extends "orca/docs/primitive-standard.html" %}{% load orca %}
+{% block page_subtitle %}<p class="orca-p orca-p--lead orca-blog__intro">{{ el.summary|orca_inline_code }}</p>{% endblock %}
 {% block example %}
 <section class="orca-vstack orca-vstack--tight" aria-labelledby="example-h">
   <div class="orca-panel-header"><div class="orca-panel-header__text"><h2 class="orca-panel-title" id="example-h">Example</h2></div></div>

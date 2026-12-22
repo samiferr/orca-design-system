@@ -614,18 +614,18 @@
   ]
  },
  "required-marker": {
-  "what": "A short note beside a label, such as '(required)' or '(optional)', that tells people whether they must fill in a field.",
+  "what": "A red asterisk or a short optional note beside a label that tells people whether they must fill in a field.",
   "uses": [
+   "Marking required fields with a red asterisk.",
    "Marking optional fields in a mostly required form.",
-   "Marking required fields in a mostly optional form.",
    "Long or unfamiliar forms where both states help."
   ],
   "avoid": [
-   "Using only a red asterisk; it can look like an error and may be missed.",
+   "Using an asterisk without explaining what it means.",
    "A general 'all fields required' notice that people skip."
   ],
   "practices": [
-   "Use words rather than symbols alone.",
+   "Use a red asterisk for required fields and explain it once above the form.",
    "Mark whichever kind of field is rarer.",
    "Also set the required attribute so assistive technology knows.",
    "Keep the marker beside the label, not in the field."

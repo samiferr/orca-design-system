@@ -554,7 +554,7 @@ A table of contents lists the sections of a long page as links. It shows what th
 
 **Classes:** `.orca-toc`, `.orca-toc__title`, `.orca-toc__list`
 
-**Tokens:** `--orca-brand`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`, `--orca-space-4`, `--orca-hairline`, `--orca-border`, `--orca-space-12`, `--orca-bar`, `--orca-text`, `--orca-bg-hover`
+**Tokens:** `--orca-brand`, `--orca-text-inactive`, `--orca-type-detail`, `--orca-space-8`, `--orca-type-label`, `--orca-text-muted`, `--orca-space-4`, `--orca-hairline`, `--orca-border`, `--orca-space-12`, `--orca-bar`, `--orca-text`, `--orca-bg-hover`, `--orca-weight-strong`
 
 **APIs:** `{% icon %}` — Renders an ORCA glyph by name or alias; supports size, an accessible label, and an additional class.
 

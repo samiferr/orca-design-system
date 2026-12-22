@@ -387,7 +387,7 @@ A booking slot is a button showing one time someone can book, with its state: fr
 
 **Classes:** `.orca-booking-slots`, `.orca-booking-slot`, `.orca-booking-slot__note`, `.orca-booking-slot--limited`
 
-**Tokens:** `--orca-space-8`, `--orca-control-lg`, `--orca-space-4`, `--orca-border-width`, `--orca-border-strong`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-text-muted`, `--orca-bg-alt`, `--orca-font-sans`
+**Tokens:** `--orca-space-8`, `--orca-control-lg`, `--orca-space-4`, `--orca-border-width`, `--orca-border-strong`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-weight-strong`, `--orca-text-muted`, `--orca-bg-alt`, `--orca-font-sans`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI C03: Communicate meaning beyond colour; Fitts's law: big, close, well-spaced targets are faster and safer
 
@@ -628,7 +628,7 @@ A working-hours label is a short line saying whether a place is open right now a
 
 **Classes:** `.orca-working-hours`, `.orca-working-hours__state`
 
-**Tokens:** `--orca-space-8`
+**Tokens:** `--orca-space-8`, `--orca-weight-strong`
 
 **Principles applied:** Tesler's law: move unavoidable complexity from the user to the system; Practical UI C03: Communicate meaning beyond colour
 

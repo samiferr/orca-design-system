@@ -12,7 +12,7 @@ the tokens and classes it uses, the UX principles it applies, and a copy-ready t
 - **Base:** the Tangerine system from `wise_people_analyzer` (Vanilla framework 4.59 values): square corners,
   1.5px borders, filled fields, an 8px grid, light / dark themes. ORCA has one appearance, named ORCA.
 - **Grounds:** the same backgrounds as `wise_people_analyzer`: a grey page (`--orca-bg-page`), white panels and
-  sidebar (`--orca-bg-panel`), pale yellow stat cards (`--orca-bg-stat`) and a dark brand top bar (`--orca-brand-bar`).
+  sidebar (`--orca-bg-panel`), borderless pale brand-tinted stat cards (`--orca-bg-stat`) and a dark brand top bar (`--orca-brand-bar`).
 - **Page filters** always open in a right drawer from a Filters button in the page actions (the `filter-drawer` component).
 - **Primitives.** 141 elements covering all 214 primitive items of the guide, including the planning
   primitives (date, time, calendar marks) the guide marks as not built yet.
@@ -152,7 +152,7 @@ A project changes **brand tokens only**, through `settings.ORCA["BRAND"]`:
 |---|---|---|
 | `name` | – | Product name: logo alt text and wordmark |
 | `logo`, `favicon` | – | Static paths of the logo and favicon |
-| `color` | `--orca-brand`, `--orca-brand-strong*`, `--orca-brand-bar*` | Brand colour; fills that carry text are derived to reach 4.5:1; the top bar is the colour mixed with 30% black |
+| `color` | `--orca-brand`, `--orca-brand-strong*`, `--orca-brand-bar*`, `--orca-bg-stat` | Brand colour; fills that carry text are derived to reach 4.5:1; the top bar is the colour mixed with 30% black; stat cards use a very pale, borderless tint of it (`--orca-bg-stat`) |
 | `on_color` | `--orca-brand-on` | Text on brand fills (auto black/white when empty) |
 | `primary` | `--orca-primary`, `--orca-primary-hover`, `--orca-primary-active` | Main action fill; empty keeps ORCA's light and dark defaults, otherwise adjusted for text contrast |
 | `primary_on` | `--orca-primary-on` | Main action text; empty picks readable text automatically for a custom fill |
@@ -221,5 +221,5 @@ documented classes and tokens exist, text and control contrast hold in all three
 ## Licences
 
 ORCA's code is MIT. Token values, component measurements and 106 icon shapes come from Canonical's Vanilla framework
-4.59 (LGPL-3.0) through Tangerine; Ubuntu Sans fonts are under the Ubuntu Font Licence 1.0; the vendored Chart.js 4.4.7 is MIT, highlight.js 11.10 is BSD-3-Clause and JetBrains Mono is under the SIL Open Font Licence 1.1. ORCA is not affiliated with
+4.59 (LGPL-3.0) through Tangerine; Google Sans Flex and JetBrains Mono are under the SIL Open Font Licence; the vendored Chart.js 4.4.7 is MIT and highlight.js 11.10 is BSD-3-Clause. ORCA is not affiliated with
 Canonical. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

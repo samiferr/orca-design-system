@@ -106,7 +106,7 @@ A field for choosing a date, usually through the browser's calendar or typing. S
 ```django
 <div class="orca-field" style="max-width: 20rem">
   <label class="orca-label" for="dp-1">Due date</label>
-  <p class="orca-help" id="dp-1-help">Any day from today to 31 December 2026.</p>
+  <div class="orca-help" id="dp-1-help">Any day from today to 31 December 2026.</div>
   <input class="orca-input" type="date" id="dp-1" name="due" min="2026-11-06" max="2026-12-31" aria-describedby="dp-1-help">
   <div class="orca-shortcuts" role="group" aria-label="Quick dates">
     <button class="orca-tag" type="button" aria-pressed="false" data-orca-set-date="0" aria-controls="dp-1">Today</button>
@@ -134,7 +134,7 @@ class PublishForm(forms.Form):
 
 **Classes:** `.orca-field`, `.orca-shortcuts`
 
-**Tokens:** `--orca-space-8`, `--orca-space-16`, `--orca-space-4`
+**Tokens:** `--orca-space-2`, `--orca-space-4`, `--orca-space-16`, `--orca-space-8`
 
 **APIs:** `{% orca_field %}` — Renders bound Django fields with labels, help text, errors, ARIA wiring, and ORCA control classes.
 
@@ -253,7 +253,7 @@ A field for choosing a time of day. It follows the person's 12 or 24 hour habit 
 
 **Classes:** `.orca-field`
 
-**Tokens:** `--orca-space-8`, `--orca-space-16`
+**Tokens:** `--orca-space-2`, `--orca-space-4`, `--orca-space-16`
 
 **Principles applied:** Postel's law: accept varied input, output reliable and accessible UI; Jakob's law: work the way products people already know work
 
@@ -782,7 +782,7 @@ A period selector lets people choose a time range for data, such as today, this 
 
 **Classes:** `.orca-segmented`, `.orca-segmented__item`
 
-**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-border-weak`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-bg`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`
+**Tokens:** `--orca-space-8`, `--orca-control-md`, `--orca-space-16`, `--orca-border-width`, `--orca-border-weak`, `--orca-text`, `--orca-type-body`, `--orca-bg-hover`, `--orca-accent`, `--orca-bg`, `--orca-weight-strong`, `--orca-focus-width`, `--orca-focus`, `--orca-control-lg`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI R11: Visible choices for small sets; Practical UI S04: Reveal secondary information when needed
 

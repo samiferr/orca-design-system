@@ -13,21 +13,21 @@
   <div class="orca-token-panel">
     <div class="orca-token-panel__controls">
       <div class="orca-field"><label class="orca-label" for="bg-color">Brand colour</label>
-        <p class="orca-help" id="bg-color-help">The colour of your logo. ORCA derives fills, the top bar and hover states from it.</p>
+        <div class="orca-help" id="bg-color-help">The colour of your logo. ORCA derives fills, the top bar and hover states from it.</div>
         <p class="orca-error" id="bg-color-error" hidden>{% icon "error" %}<span></span></p>
         <div class="orca-color"><input type="color" id="bg-color-pick" value="{{ brand_defaults.color }}" aria-label="Pick the brand colour"><input class="orca-input" id="bg-color" value="{{ brand_defaults.color }}" spellcheck="false" autocomplete="off" data-help="bg-color-help"></div></div>
       <div class="orca-field"><label class="orca-label" for="bg-on">Text on brand fills</label>
         <select class="orca-select" id="bg-on"><option value="" selected>Automatic (black or white)</option><option value="#ffffff">White</option><option value="#000000">Black</option></select></div>
       <div class="orca-field"><label class="orca-label" for="bg-primary">Primary action fill</label>
-        <p class="orca-help" id="bg-primary-help">Leave blank to keep ORCA's light and dark primary colours. A custom fill is used in both themes and adjusted if needed for readable text.</p>
+        <div class="orca-help" id="bg-primary-help">Leave blank to keep ORCA's light and dark primary colours. A custom fill is used in both themes and adjusted if needed for readable text.</div>
         <p class="orca-error" id="bg-primary-error" hidden>{% icon "error" %}<span></span></p>
         <div class="orca-color"><input type="color" id="bg-primary-pick" value="{{ primary_default_fill }}" aria-label="Pick the primary action fill"><input class="orca-input" id="bg-primary" value="" spellcheck="false" autocomplete="off" data-help="bg-primary-help"></div></div>
       <div class="orca-field"><label class="orca-label" for="bg-primary-on">Text on primary action</label>
-        <p class="orca-help" id="bg-primary-on-help">Leave blank to choose readable text automatically. A custom fill uses black or white.</p>
+        <div class="orca-help" id="bg-primary-on-help">Leave blank to choose readable text automatically. A custom fill uses black or white.</div>
         <p class="orca-error" id="bg-primary-on-error" hidden>{% icon "error" %}<span></span></p>
         <div class="orca-color"><input type="color" id="bg-primary-on-pick" value="{{ primary_default_on }}" aria-label="Pick the primary action text colour"><input class="orca-input" id="bg-primary-on" value="" spellcheck="false" autocomplete="off" data-help="bg-primary-on-help"></div></div>
       <div class="orca-field"><label class="orca-label" for="bg-accent">Accent</label>
-        <p class="orca-help" id="bg-accent-help">The colour of links, checked controls and progress.</p>
+        <div class="orca-help" id="bg-accent-help">The colour of links, checked controls and progress.</div>
         <p class="orca-error" id="bg-accent-error" hidden>{% icon "error" %}<span></span></p>
         <div class="orca-color"><input type="color" id="bg-accent-pick" value="{{ brand_defaults.accent }}" aria-label="Pick the accent"><input class="orca-input" id="bg-accent" value="{{ brand_defaults.accent }}" spellcheck="false" autocomplete="off" data-help="bg-accent-help"></div></div>
       <label class="orca-switch"><input type="checkbox" role="switch" id="bg-dark-custom"><span class="orca-switch__track"></span><span>Choose the dark theme accent myself</span></label>
@@ -54,7 +54,7 @@
 <section class="orca-vstack orca-vstack--tight" aria-labelledby="bg-h-behaviour">
   <h2 class="orca-section-title" id="bg-h-behaviour">2. Name, theme and density</h2>
   <div class="orca-field"><label class="orca-label" for="bg-name">Product name</label>
-    <p class="orca-help" id="bg-name-help">Shown as the wordmark and as the logo's alt text.</p>
+    <div class="orca-help" id="bg-name-help">Shown as the wordmark and as the logo's alt text.</div>
     <input class="orca-input orca-input--w20" id="bg-name" value="Acme" autocomplete="off" aria-describedby="bg-name-help"></div>
   <fieldset class="orca-segmented"><legend class="orca-label">Theme</legend>
     <label class="orca-segmented__item"><input type="radio" name="bg-theme" value="auto" checked>Auto</label>
@@ -96,7 +96,7 @@
     "DENSITY": "comfortable",           # or "dense"
     "DOCS_ENABLED": True,               # serve this documentation in your project
 }</code></pre></div>
-  <p class="orca-help" id="bg-status" role="status"></p>
+  <div class="orca-help" id="bg-status" role="status"></div>
   <div class="orca-row"><button class="orca-button" type="button" data-brand-reset>Reset to defaults</button></div>
 </section>
 </form>

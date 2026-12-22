@@ -540,42 +540,6 @@
    "Update the label when the state changes."
   ]
  },
- "email-button": {
-  "what": "A link that opens the user's email app with the recipient, subject and body filled in, styled as a button.",
-  "uses": [
-   "Contacting support or sales.",
-   "Sending a link or report by email.",
-   "Replying to an alert or notice."
-  ],
-  "avoid": [
-   "Forms that collect detailed messages: use a contact form.",
-   "Users without a mail app: always show the address as well."
-  ],
-  "practices": [
-   "Show the email address beside the button.",
-   "Set a helpful subject line.",
-   "Encode special characters in the link.",
-   "Label it with what will happen, such as 'Email support'."
-  ]
- },
- "toggle-button": {
-  "what": "A button that stays pressed to show something is on and pops back when pressed again, used to switch a mode or a display option.",
-  "uses": [
-   "Turning toolbar options on or off, such as grid lines or bold.",
-   "Switching a live view or mute on and off.",
-   "Filtering a list with an on-off chip."
-  ],
-  "avoid": [
-   "Settings that are saved and applied later: use a switch.",
-   "Choosing one option from several: use radio buttons or a segmented control."
-  ],
-  "practices": [
-   "Keep the label the same in both states.",
-   "Show the pressed state with more than colour.",
-   "Tell assistive tools the pressed state.",
-   "Make the change take effect right away."
-  ]
- },
  "icon-button": {
   "what": "A button that shows only an icon, used for common actions such as close, search or more options, when space is limited.",
   "uses": [

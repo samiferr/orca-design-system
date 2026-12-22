@@ -14,11 +14,11 @@ The tokens all other elements are built from: colour, type, space, shape, elevat
 - `semantic-colors` **Semantic colour tokens**: Colours named by their job: text, backgrounds, lines, interaction, status, actions, planning and data.
 - `brand-color` **Brand colour and surfaces**: The one brand colour, the fills derived from it, and the page surfaces it sits on.
 - `accent-color` **Accent colour**: The single interactive colour: links, checked ticks, radios, switches, progress, selected days.
-- `typography` **Fonts and type styles**: Ubuntu Sans (variable) for everything, JetBrains Mono for code, on a fixed type scale.
+- `typography` **Fonts and type styles**: Google Sans Flex (variable) for interface text, JetBrains Mono for code, on a fixed type scale.
 - `spacing` **Spacing scale**: Eleven spacing steps on the 8px unit, named by their pixel value.
 - `borders` **Borders**: Three line weights: 1px hairline, 1.5px outline, 3px emphasis bar.
 - `radii` **Corner radii**: ORCA is square; only round marks and bar ends are rounded.
-- `shadows` **Shadows and elevation**: Three shadows (card, elevated, dragged) and elevation utilities. Only floating things cast a shadow.
+- `shadows` **Shadows and elevation**: Six Material Design–inspired shadow levels (0–5), with semantic aliases for cards, floating surfaces and dragged items.
 - `layers` **Layers (z-index)**: A fixed stacking order from page content to the skip link.
 - `control-heights` **Control heights**: Five heights shared by buttons, single-line fields, selects and toggles: sm, dense, md, lg, xl.
 - `motion` **Motion**: Short, purposeful transitions explain interface changes; ORCA keeps feedback quick and respects reduced-motion preferences.
@@ -52,28 +52,25 @@ Text styles with a fixed role. Choose by what the text is (a page title, a stat 
 - `empty-title` **Empty-state title**: What is missing, said plainly, in an empty region.
 - `empty-text` **Empty-state text**: One sentence that says why it is empty and what to do next.
 
-## [Form text](form-text.md) (6)
+## [Form text](form-text.md) (5)
 
 The words around a field: label, requirement marker, help and errors. They decide whether people finish a form.
 
 - `label` **Label**: A name that stays visible above every field.
-- `required-marker` **Required marker**: The word 'required' or 'optional' after a label.
+- `required-marker` **Required marker**: A red asterisk for required fields, or an optional note after a label.
 - `help-text` **Help text**: A hint between label and field that helps people answer correctly.
 - `error-text` **Error text**: A message above the field that says what is wrong and how to fix it.
 - `help-icon` **Help icon**: A question-mark button that reveals extra explanation in place.
-- `error-list` **Error list**: An error summary at the top of a form, linking to each invalid field.
 
-## [Actions](actions.md) (9)
+## [Actions](actions.md) (7)
 
 Things people press. One primary action per screen; everything else is quieter.
 
-- `button` **Button**: A command. Variants show importance: primary, secondary (default), ghost, link, plus brand, danger, neutral, elevated and outlines.
+- `button` **Button**: A command. Variants show importance: primary, wider form submission, secondary (default), ghost, link, plus brand, danger, neutral, outline and accent/danger outlines.
 - `button-size` **Button sizes**: Size modifiers: sm, dense, default, lg, xl, plus block (full width) and icon-only.
 - `link-action` **Link (tertiary action)**: A text-styled button or link for the least important actions.
 - `pin-button` **Pin button**: A toggle that pins an item to the top of a list or the dashboard.
-- `email-button` **Email button**: A mailto link styled as a button, with the address shown beside it.
-- `toggle-button` **Toggle button (pressed)**: A button that stays pressed to show an on state.
-- `icon-button` **Icon button**: A square button with one 16px icon and an accessible name. Quiet, outlined, accent and neutral-fill variants.
+- `icon-button` **Icon button**: A square button with one 16px icon and an accessible name. Quiet, outlined, accent and neutral-fill variants; outlined matches the neutral outline's 2px border and gray icon color.
 - `fab` **Floating action button (FAB)**: A large floating button for a phone screen's one create action.
 - `segmented-control` **Segmented control**: Two to five joined options, one of them current: links, pressed buttons or radios that look alike.
 

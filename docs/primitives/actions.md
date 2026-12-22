@@ -6,7 +6,7 @@ Things people press. One primary action per screen; everything else is quieter.
 
 `id: button` · level: primitives · source: Tangerine
 
-A command. Variants show importance: primary, secondary (default), ghost, link, plus brand, danger, neutral, elevated and outlines.
+A command. Variants show importance: primary, wider form submission, secondary (default), ghost, link, plus brand, danger, neutral, outline and accent/danger outlines.
 
 ### General description
 
@@ -34,12 +34,13 @@ A control that triggers an action when pressed, such as saving a form or opening
 ### When to use
 
 - `orca-button--primary`: the one main action of a screen or form (Save, Add image).
+- `.orca-button-submit`: a primary-style form action with extra horizontal padding.
 - default (no modifier): secondary actions and equal alternatives (Cancel, Export).
 - `--ghost`: low-priority or repeated actions in toolbars and rows.
 - `--danger`: only to confirm a destructive action inside a confirm dialog.
 - `--brand`: the single brand moment on a marketing or onboarding screen.
 - `--neutral`: filled grey for toggles and filter chips in toolbars.
-- `--elevated`: a button floating over media or maps.
+- `--outline`: a neutral outlined secondary action with dark-gray text and icon content.
 - `--outline-accent` / `--outline-danger`: a secondary action that needs a colour cue (a quiet first step of a delete).
 
 ### When not to use
@@ -52,6 +53,7 @@ A control that triggers an action when pressed, such as saving a form or opening
 ### How to use
 
 - `<button class="orca-button orca-button--primary" type="submit">Save image</button>`. Always set `type`.
+- For a wider form submission action, use `<button class="orca-button orca-button-submit" type="submit">Save changes</button>`.
 - Label: verb + object, 1 to 3 words, sentence case (B10).
 - Order: most important first, left to right; stack full width on phones (B08).
 - Icon + label: put `{% icon %}` before the text; the icon is decorative.
@@ -76,6 +78,12 @@ A control that triggers an action when pressed, such as saving a form or opening
 </div>
 ```
 
+#### Example: Form submission
+
+```django
+<button class="orca-button orca-button-submit" type="submit">Save changes</button>
+```
+
 #### Example: Other variants
 
 ```django
@@ -83,7 +91,7 @@ A control that triggers an action when pressed, such as saving a form or opening
   <button class="orca-button orca-button--brand" type="button">Start free trial</button>
   <button class="orca-button orca-button--danger" type="button">Delete image</button>
   <button class="orca-button orca-button--neutral" type="button">Neutral</button>
-  <button class="orca-button orca-button--elevated" type="button">Elevated</button>
+  <button class="orca-button orca-button--outline" type="button">Outline</button>
   <button class="orca-button orca-button--outline-accent" type="button">Outline accent</button>
   <button class="orca-button orca-button--outline-danger" type="button">Delete</button>
 </div>
@@ -99,15 +107,15 @@ A control that triggers an action when pressed, such as saving a form or opening
 </div>
 ```
 
-**Classes:** `.orca-button`, `.orca-button--primary`, `.orca-button--brand`, `.orca-button--danger`, `.orca-button--neutral`, `.orca-button--ghost`, `.orca-button--elevated`, `.orca-button--outline-accent`, `.orca-button--outline-danger`, `.orca-button--link`
+**Classes:** `.orca-button`, `.orca-button--primary`, `.orca-button-submit`, `.orca-button--brand`, `.orca-button--danger`, `.orca-button--neutral`, `.orca-button--ghost`, `.orca-button--outline`, `.orca-button--outline-accent`, `.orca-button--outline-danger`, `.orca-button--link`
 
-**Tokens:** `--orca-primary`, `--orca-primary-hover`, `--orca-danger`, `--orca-brand-strong`, `--orca-border-strong`, `--orca-control-md`, `--orca-space-8`, `--orca-border-width`, `--orca-space-16`, `--orca-radius-none`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-opacity-disabled`, `--orca-space-4`, `--orca-control-lg`, `--orca-primary-on`, `--orca-primary-active`, `--orca-brand-on`, `--orca-brand-strong-hover`, `--orca-brand-strong-active`, `--orca-focus-width`, `--orca-danger-on`, `--orca-danger-hover`, `--orca-danger-active`, `--orca-bg-elevated`, `--orca-shadow-elevated`, `--orca-accent`, `--orca-negative`, `--orca-accent-hover`
+**Tokens:** `--orca-primary`, `--orca-primary-hover`, `--orca-danger`, `--orca-brand-strong`, `--orca-border-strong`, `--orca-text-inactive`, `--orca-hairline`, `--orca-control-md`, `--orca-space-32`, `--orca-border-width`, `--orca-space-8`, `--orca-space-24`, `--orca-radius-none`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-weight-medium`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-bg-active`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-opacity-disabled`, `--orca-space-4`, `--orca-control-lg`, `--orca-primary-on`, `--orca-primary-active`, `--orca-brand-on`, `--orca-brand-strong-hover`, `--orca-brand-strong-active`, `--orca-focus-width`, `--orca-danger-on`, `--orca-danger-hover`, `--orca-danger-active`, `--orca-accent`, `--orca-negative`, `--orca-accent-hover`
 
 **Principles applied:** Practical UI B01: Three distinguishable action weights; Practical UI B03: One primary action; Practical UI B10: Name the action clearly; Practical UI B13: Scale friction to the consequence; Hick's law: fewer, clearer choices mean faster decisions; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Fitts's law: big, close, well-spaced targets are faster and safer
 
 **Related:** `button-size`, `icon-button`, `link-action`
 
-**ORCA guide items covered:** Button (base, positive, negative, brand); Button (primary, brand, secondary, neutral, ghost, elevated, danger); Button outlines (accent, neutral, danger); Disabled button
+**ORCA guide items covered:** Button (base, positive, negative, brand); Button (primary, brand, secondary, neutral, ghost, outline, danger); Button outlines (neutral, accent, danger); Disabled button
 
 ---
 
@@ -174,7 +182,7 @@ Different heights and widths for buttons, such as small, regular and large, chos
 
 **Classes:** `.orca-button--sm`, `.orca-button--dense`, `.orca-button--lg`, `.orca-button--xl`, `.orca-button--block`, `.orca-button--icon-only`
 
-**Tokens:** `--orca-control-sm`, `--orca-control-dense`, `--orca-control-md`, `--orca-control-lg`, `--orca-control-xl`, `--orca-space-8`, `--orca-type-detail`, `--orca-border-width`, `--orca-space-24`, `--orca-type-body-strong`
+**Tokens:** `--orca-control-sm`, `--orca-control-dense`, `--orca-control-md`, `--orca-control-lg`, `--orca-control-xl`, `--orca-space-8`, `--orca-type-detail`, `--orca-weight-medium`, `--orca-space-24`, `--orca-type-body`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI B11: Make targets large and separated
 
@@ -299,133 +307,7 @@ A toggle button that pins an item so it stays at the top of a list or on a dashb
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Practical UI F03: Reduce the total effort of a task
 
-**Related:** `toggle-button`
-
 **ORCA guide items covered:** Pin button
-
----
-
-## Email button
-
-`id: email-button` · level: primitives · source: Tangerine
-
-A mailto link styled as a button, with the address shown beside it.
-
-### General description
-
-A link that opens the user's email app with the recipient, subject and body filled in, styled as a button.
-
-#### Use cases
-
-- Contacting support or sales.
-- Sending a link or report by email.
-- Replying to an alert or notice.
-
-#### When not to use it
-
-- Forms that collect detailed messages: use a contact form.
-- Users without a mail app: always show the address as well.
-
-#### Best practices
-
-- Show the email address beside the button.
-- Set a helpful subject line.
-- Encode special characters in the link.
-- Label it with what will happen, such as 'Email support'.
-
-### When to use
-
-- Contact support, send a report link, reply to an alert.
-
-### How to use
-
-- `<a class="orca-button" href="mailto:…?subject=…">{% icon "mail" %}Email support</a>` followed by `<span class="orca-email-button__fallback">support@example.com</span>`.
-- URL-encode subject and body with `urlencode`.
-
-#### Example: Email with fallback
-
-```django
-<div>
-  <a class="orca-button" href="mailto:support@example.com?subject=Video%20will%20not%20play">
-    {% icon "mail" %}
-    Email support
-  </a>
-  <span class="orca-email-button__fallback">support@example.com</span>
-</div>
-```
-
-**Classes:** `.orca-email-button__fallback`
-
-**Tokens:** `--orca-space-4`, `--orca-type-detail`, `--orca-text-muted`
-
-**Principles applied:** Postel's law: accept varied input, output reliable and accessible UI
-
-**ORCA guide items covered:** Email button
-
----
-
-## Toggle button (pressed)
-
-`id: toggle-button` · level: primitives · source: Tangerine
-
-A button that stays pressed to show an on state.
-
-### General description
-
-A button that stays pressed to show something is on and pops back when pressed again, used to switch a mode or a display option.
-
-#### Use cases
-
-- Turning toolbar options on or off, such as grid lines or bold.
-- Switching a live view or mute on and off.
-- Filtering a list with an on-off chip.
-
-#### When not to use it
-
-- Settings that are saved and applied later: use a switch.
-- Choosing one option from several: use radio buttons or a segmented control.
-
-#### Best practices
-
-- Keep the label the same in both states.
-- Show the pressed state with more than colour.
-- Tell assistive tools the pressed state.
-- Make the change take effect right away.
-
-### When to use
-
-- Toolbar modes: show grid, bold, live view on/off, mute.
-
-### When not to use
-
-- Settings that are saved: use a switch.
-- Choosing one of several views: use a view toggle group (segmented, phase 2).
-
-### How to use
-
-- `<button class="orca-button" type="button" aria-pressed="false" data-orca-toggle>`.
-- Keep the label fixed ('Show grid'); the pressed state shows whether it is on.
-
-### Accessibility
-
-- Do not change the label when pressed unless you remove aria-pressed; both together confuse.
-
-#### Example: Toggle
-
-```django
-<button class="orca-button orca-button--dense" type="button" aria-pressed="true" data-orca-toggle>
-  {% icon "grid" %}
-  Show grid
-</button>
-```
-
-**Classes:** `.orca-button[aria-pressed]`
-
-**Tokens:** `--orca-bg-active`, `--orca-control-md`, `--orca-space-8`, `--orca-border-width`, `--orca-space-16`, `--orca-border-strong`, `--orca-radius-none`, `--orca-bg`, `--orca-text`, `--orca-type-body`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-hover`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-neutral-bg-active`, `--orca-opacity-disabled`, `--orca-space-4`, `--orca-control-lg`
-
-**Principles applied:** Jakob's law: work the way products people already know work; Practical UI C03: Communicate meaning beyond colour; Practical UI R14: Checkbox or switch according to timing
-
-**ORCA guide items covered:** Toggle button (pressed)
 
 ---
 
@@ -433,7 +315,7 @@ A button that stays pressed to show something is on and pops back when pressed a
 
 `id: icon-button` · level: primitives · source: Tangerine
 
-A square button with one 16px icon and an accessible name. Quiet, outlined, accent and neutral-fill variants.
+A square button with one 16px icon and an accessible name. Quiet, outlined, accent and neutral-fill variants; outlined matches the neutral outline's 2px border and gray icon color.
 
 ### General description
 
@@ -470,6 +352,7 @@ A button that shows only an icon, used for common actions such as close, search 
 
 - `<button class="orca-icon-button" type="button" aria-label="Close">{% icon "close" %}</button>`.
 - Variants: default quiet, `--outlined`, `--accent`, `--neutral`. Sizes: `--sm`, `--dense`, `--lg`.
+- The `--outlined` variant uses the same 2px border and gray content color as neutral outlined text buttons.
 - Add a visible tooltip with the same text when the meaning may be unclear (tooltip: phase 2).
 
 ### Accessibility
@@ -498,7 +381,7 @@ A button that shows only an icon, used for common actions such as close, search 
 
 **Classes:** `.orca-icon-button`, `.orca-icon-button--outlined`, `.orca-icon-button--accent`, `.orca-icon-button--neutral`, `.orca-icon-button--sm`, `.orca-icon-button--dense`, `.orca-icon-button--lg`
 
-**Tokens:** `--orca-icon`, `--orca-bg-hover`, `--orca-control-md`, `--orca-border-width`, `--orca-radius-none`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-active`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-border-strong`, `--orca-bg`, `--orca-accent`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-control-sm`, `--orca-control-dense`
+**Tokens:** `--orca-icon`, `--orca-text-inactive`, `--orca-bg-hover`, `--orca-border-strong`, `--orca-hairline`, `--orca-control-md`, `--orca-border-width`, `--orca-radius-none`, `--orca-duration-snap`, `--orca-ease-in`, `--orca-bg-active`, `--orca-opacity-disabled`, `--orca-control-lg`, `--orca-bg`, `--orca-accent`, `--orca-neutral-bg`, `--orca-neutral-bg-hover`, `--orca-control-sm`, `--orca-control-dense`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Hick's law: fewer, clearer choices mean faster decisions; Practical UI B11: Make targets large and separated; Practical UI B12: Balance icons and labels
 
@@ -571,7 +454,7 @@ A large round or pill-shaped button that floats above the page, usually at the b
 
 **Classes:** `.orca-fab`, `.orca-fab--extended`, `.orca-fab--static`
 
-**Tokens:** `--orca-primary`, `--orca-shadow-dragged`, `--orca-layer-sticky`, `--orca-space-16`, `--orca-space-8`, `--orca-radius-none`, `--orca-primary-on`, `--orca-shadow-elevated`, `--orca-type-body-strong`, `--orca-primary-hover`, `--orca-primary-active`, `--orca-icon-l`, `--orca-space-24`
+**Tokens:** `--orca-primary`, `--orca-shadow-dragged`, `--orca-layer-sticky`, `--orca-space-16`, `--orca-space-8`, `--orca-radius-none`, `--orca-primary-on`, `--orca-type-body-strong`, `--orca-primary-hover`, `--orca-primary-active`, `--orca-icon-l`, `--orca-space-24`
 
 **Principles applied:** Fitts's law: big, close, well-spaced targets are faster and safer; Von Restorff effect: the one thing that differs is noticed; use emphasis sparingly; Jakob's law: work the way products people already know work
 
@@ -632,7 +515,7 @@ A segmented control joins two to five options into one row, with exactly one cur
 
 **Classes:** `.orca-segmented`, `.orca-segmented__item`, `.orca-segmented--dense`, `.orca-segmented--icons`
 
-**Tokens:** `--orca-border-width`, `--orca-border-weak`, `--orca-bg`, `--orca-bg-hover`, `--orca-text`, `--orca-accent`, `--orca-control-md`, `--orca-control-dense`, `--orca-type-body`, `--orca-space-8`, `--orca-space-12`, `--orca-space-16`, `--orca-focus`, `--orca-focus-width`, `--orca-control-lg`
+**Tokens:** `--orca-border-width`, `--orca-border-weak`, `--orca-bg`, `--orca-bg-hover`, `--orca-text`, `--orca-accent`, `--orca-control-md`, `--orca-control-dense`, `--orca-type-body`, `--orca-space-8`, `--orca-space-12`, `--orca-space-16`, `--orca-focus`, `--orca-focus-width`, `--orca-weight-strong`, `--orca-control-lg`
 
 **Principles applied:** Hick's law: fewer, clearer choices mean faster decisions; Practical UI R11: Visible choices for small sets
 

@@ -40,7 +40,7 @@ A button group is a set of related buttons placed together. Joined buttons act o
 
 #### When not to use it
 
-- Choosing one mode among several: use a segmented control or toggle buttons.
+- Choosing one mode among several: use a segmented control.
 - Many actions: use a menu.
 
 #### Best practices
@@ -57,7 +57,7 @@ A button group is a set of related buttons placed together. Joined buttons act o
 
 ### When not to use
 
-- Choosing a mode: use a segmented control or toggle buttons with aria-pressed.
+- Choosing a mode: use a segmented control.
 
 ### How to use
 

@@ -709,23 +709,5 @@
    "Remember the choice for the next visit.",
    "Apply it before the page appears to avoid flashes."
   ]
- },
- "email-fallback": {
-  "what": "An email link paired with the visible address and a Copy button. It covers people whose device has no mail app set up.",
-  "uses": [
-   "Contact and support pages.",
-   "Sharing a report by email.",
-   "Any link that starts an email."
-  ],
-  "avoid": [
-   "Long conversations; use a contact form or a chat tool.",
-   "Sensitive details in the link; avoid putting personal data in it."
-  ],
-  "practices": [
-   "Show the address in plain text.",
-   "Add a Copy button and confirm when copied.",
-   "Prefill a clear subject line.",
-   "Keep personal data out of the link."
-  ]
  }
 }
